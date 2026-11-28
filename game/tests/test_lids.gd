@@ -183,7 +183,7 @@ func t_centrifuge_lid_paths() -> void:   # 0.1.3c: the lid opens to LidLeanSpot 
 	c.call("add_cells", cells, _jars_of(cells))
 	c.call("close_lid")
 	var secs: float = float(cv("lid_lift_seconds")) + float(cv("lid_drop_seconds")) + float(cv("close_delay_seconds")) + 0.4
-	var s1: Array = await _sample_lid(lid, body_fn, secs)
+	var s1: Array = await _sample_lid(lid, body_fn, secs, 1.0)   # plan-fast-tests Q1: scale 1.0 (was 0.25): fewer frames, the same check points
 	var glass: Array = _glass_of(c)
 	ck(glass.size() > 0, "a glass.tres bucket mesh exists on the centrifuge")
 	var closed_xf: Transform3D = lid.global_transform
@@ -197,7 +197,7 @@ func t_centrifuge_lid_paths() -> void:   # 0.1.3c: the lid opens to LidLeanSpot 
 	var empty: int = _st(c, "EMPTY")
 	var jars: int = maxi(int(floorf(_jars_of(cells))), 1)
 	var secs2: float = float(cv("bottling_seconds_per_jar")) * float(jars) + float(cv("lid_lift_seconds")) + float(cv("lid_drop_seconds")) + 1.0
-	var s2: Array = await _sample_lid(lid, body_fn, secs2, 0.5)
+	var s2: Array = await _sample_lid(lid, body_fn, secs2, 1.0)   # was 0.5
 	ck(int(c.get("state")) == empty, "bottling ended (EMPTY)")
 	_judge_path("centrifuge lid, opening", s2, open_xf, float(cv("lid_lift_height")), true, false)
 	var tilt1: float = _lid_tilt(lid)

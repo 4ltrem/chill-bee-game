@@ -97,17 +97,24 @@ func t_hint_skip_ends_for_good_twice() -> void:
 
 ## One whole farm through real input: the steps show in the spec's order (out-of-order ones skipped), each on screen and clear of its
 ## target, no bubble while bottling runs with no step due, and it is over once the first patch is planted. The second farm matches the first.
+## Run 1 is the real-input walk (fork, drags, Spin, crank taps); run 2 starts seeded at the second stop (_seed_second_stop), so it shows and
+## is compared from hint_crank on (the steps before it are run 1's alone; the seed shows no hint_harvest, hint_uncap or hint_spin).
 # goal T4.3
 func t_hint_steps_follow_state_in_order_twice() -> void:
 	var runs: Array = []
 	for run in [1, 2]:
-		var r: Dictionary = await _hi_walk()
+		var r: Dictionary = await _hi_walk(run == 2)
 		ck(bool(r["ok"]), "run %d: the walk reached the second stop" % run)
 		var keys: Array = (r["keys"] as Array).duplicate()
 		if not keys.is_empty() and keys[0] == "hint_wait":
 			keys.pop_front()   # the hive was frozen full a few frames in: hint_wait is optional here (the Play test covers it)
 		var order: Array = []
 		order.append_array(HINT_KEYS.slice(1))   # an untyped copy: the spec's order, hint_wait aside
+		if run == 2:
+			while not keys.is_empty() and keys[0] != "hint_crank":
+				keys.pop_front()   # whatever showed on the farm view before the seed's pan: not part of a seeded walk
+			order = order.slice(order.find("hint_crank"))
+			runs[0] = (runs[0] as Array).slice((runs[0] as Array).find("hint_crank"))
 		eq(keys, order, "run %d: the steps shown, in order" % run)
 		eq(r["problems"], [], "run %d: no off-screen, covered, mis-sized or mis-pointed bubble, none while bottling with no step due" % run)
 		runs.append(keys)
@@ -241,7 +248,8 @@ func t_hint_leaving_shows_step_that_fits_twice() -> void:
 		if run < 3:
 			ck(await _open_zoom(m, p, tr), "run %d: the fork opens the zoom again" % run)
 	_cleanup_main(m)
-	var s: Dictionary = await _second_stop_with_capped()
+	var m_seed: Node = await _mk_main()   # plan-fast-tests Q1: the second stop is seeded; the first-zoom half above kept the real route
+	var s: Dictionary = await _seed_second_stop(m_seed) if m_seed != null else {}
 	if s.is_empty():
 		_fin()
 		return

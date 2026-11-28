@@ -277,7 +277,9 @@ func _hi_unwatch(w: Dictionary) -> void:
 
 ## One whole farm through real input: full hive, the first zoom, every frame, Spin, the crank, the sale, Back, the Shop, the patch.
 ## Returns {"keys": the distinct steps shown in order, "problems": [...], "ok": bool}.
-func _hi_walk() -> Dictionary:
+## seeded (plan-fast-tests Q1): the farm starts at the second stop (_seed_second_stop, every frame already emptied) and the crank is turned by
+## the model's own turns, so a second walk costs only the part under test there: the steps from hint_crank on (the first walk is the real-input one).
+func _hi_walk(seeded: bool = false) -> Dictionary:
 	_hi_setup()
 	var quiet: Callable = func() -> String:
 		var c: Node = _hi_n("Centrifuge")
@@ -287,9 +289,13 @@ func _hi_walk() -> Dictionary:
 			return "a bubble (%s) showed while bottling ran and no step's condition held" % _hi_key()
 		return ""
 	var w: Dictionary = _hi_watch([quiet])
-	print("WALK go_second_stop")   # DIAG 11/23: stage markers for the unit-suite hang
-	var s: Dictionary = await _go_second_stop()
-	print("WALK at second stop: ", not s.is_empty())
+	var s: Dictionary = {}
+	if seeded:
+		var m0: Node = await _mk_main()
+		if m0 != null:
+			s = await _seed_second_stop(m0, false)
+	else:
+		s = await _go_second_stop()
 	var res: Dictionary = {"keys": [], "problems": [], "ok": false}
 	if s.is_empty():
 		_hi_unwatch(w)
@@ -304,35 +310,41 @@ func _hi_walk() -> Dictionary:
 	# load (it hung waiting for Sell after the first). It stops once the centrifuge is past cranking with no reload left (Sell shows).
 	var cap: int = (_turns_for(_bucket_cells()) * 2 + 10) * 4
 	var idle: float = 0.0
-	var idle_cap: float = _secs_for_jars(_hive_jars()) + float(cv("cell_fly_seconds")) + 20.0
-	while sent < cap and idle < idle_cap:
+	# game-time bounds from bottling_seconds_per_jar (never base_seconds_per_jar: _full_hive_frozen sets it to 1e9, which made every bound endless)
+	var load_s: float = float(cv("bottling_seconds_per_jar")) * _hive_jars() + float(cv("cell_fly_seconds")) + 20.0
+	var idle_cap: float = load_s
+	var t_end: int = _gms() + int(load_s * 1000.0 * 10.0)
+	while sent < cap and idle < idle_cap and _gms() < t_end:
 		var si0: Control = _hi_n("SellIcon") as Control
 		if si0 != null and si0.is_visible_in_tree():
 			break
 		if int(c2.get("state")) == _st(c2, "CRANKING"):
-			await fi.tap_at(fi.free_spot(m))
-			await _wait(_tap_gap())
-			sent += 1
+			if seeded:
+				if int(c2.get("turns_counted")) == 0:
+					# one turn first and some frames, as a player's first tap leaves: the bubble must see a turned crank (hint_crank ends) before
+					# the load finishes; finishing it inside one frame left the bubble on screen for the frame bottling began
+					c2.call("tap")
+					c2.call("advance", _tap_gap())
+					sent += 1
+					await _frames(3)
+				sent += _crank_done(c2)   # the model's own turns (the first walk sends them as real taps)
+				await _frames(2)
+			else:
+				await fi.tap_at(fi.free_spot(m))
+				await _wait(_tap_gap())
+				sent += 1
 		else:
 			await _wait(0.25)
 			idle += 0.25
 	await _frames(3)
-	print("WALK cranked: sent ", sent, " state ", c2.get("state"))
+	ck(_gms() < t_end and sent < cap, "walk: the crank loop ended before its bounds (sent %d of %d, state %d, seeded %s)" % [sent, cap, int(c2.get("state")), str(seeded)])
 	var money0: int = int(_eco().get("money"))
-	# Looked up on every poll (never held across frames) so a rebuilt or not-yet-made icon is a miss, not an error in the loop; one line
-	# per game-second block (frame, clock, centrifuge state) locates a stall if the poll ever stops again.
-	var beat: Array = [0]
+	# Looked up on every poll (never held across frames) so a rebuilt or not-yet-made icon is a miss, not an error in the loop.
 	var up: bool = await _until(func() -> bool:
 		var si: Control = _hi_n("SellIcon") as Control
-		var cc: Node = _hi_n("Centrifuge")
-		var blk: int = int(float(_gms()) / 5000.0)
-		if blk != beat[0]:
-			beat[0] = blk
-			print("WALK poll frame ", Engine.get_process_frames(), " gms ", _gms(), " state ", cc.get("state") if cc != null else -1, " icon ", si != null)
-		return si != null and si.is_visible_in_tree(), _secs_for_jars(_hive_jars()) + float(cv("cell_fly_seconds")) + 20.0)
+		return si != null and si.is_visible_in_tree(), load_s)
 	var sell_icon: Control = _hi_n("SellIcon") as Control
 	ck(up, "walk: SellIcon shows once bottled")
-	print("WALK sell up: ", up, " t=", Time.get_ticks_msec(), " limit=", _secs_for_jars(_hive_jars()), " paused=", paused, " ts=", Engine.time_scale)
 	if up:
 		eq(await _hi_wait_key("hint_sell", 3.0), true, "walk: SellIcon shows: the bubble is hint_sell")
 		await fi.click_icon(sell_icon)
@@ -340,20 +352,15 @@ func _hi_walk() -> Dictionary:
 	# hint.gd sets _sold from truck.sold (the money credited): wait for the bubble to leave hint_sell before asserting.
 	await _until(func() -> bool: return _hi_key() != "hint_sell", 8.0)
 	await _frames(3)
-	print("WALK sold: money ", _eco().get("money"), " t=", Time.get_ticks_msec())
 	# 0.3.2 C1 (designer, 2026-11-24): the bubble follows the state after the sale: none at the second stop or in a zoom, hint_shop on
 	# the farm view (the game may already be back there once the bubble leaves hint_sell).
 	var on_farm: bool = int(m.get("zoom")) == 0 and not bool(m.call("at_second_stop"))
 	eq(_hi_key(), "hint_shop" if on_farm else "", "walk: first sale made: hint_shop on the farm view, else no bubble | diag: key=%s money=%s second=%s zoom=%s" % [_hi_key(), _eco().get("money"), m.call("at_second_stop"), m.get("zoom")])
 	if bool(m.call("at_second_stop")):
 		await _hi_tap(_hi_n("BackButton") as Control)
-		print("WALK Back tapped t=", Time.get_ticks_msec())
 	await _until(func() -> bool: return not bool(m.call("at_second_stop")), float(cv("camera_pan_seconds")) + _zoom_settle() + 4.0)
-	print("WALK left second stop: ", not bool(m.call("at_second_stop")), " t=", Time.get_ticks_msec())
 	eq(await _hi_wait_key("hint_shop", 5.0), true, "walk: after the sale, on the farm view: hint_shop")
-	print("WALK sold, back on farm; opening Shop")
 	await _shop_open(m, true)
-	print("WALK Shop open")
 	eq(await _hi_wait_key("hint_plant", 3.0), true, "walk: in the Shop: hint_plant")
 	ck(await _hi_select_habitat(), "walk: with the Habitat tab selected the plant row shows")
 	_eco().call("earn", int(_eco().call("cost", "plant_patch")) * 2)
@@ -366,7 +373,6 @@ func _hi_walk() -> Dictionary:
 	await _frames(4)
 	eq(int(_eco().call("level", "plant_patch")), 1, "walk: a real tap on the row planted the first patch")
 	eq(_hi_key(), "", "walk: the first patch is planted: the hint is over")
-	print("WALK done")
 	_hi_unwatch(w)
 	res["keys"] = w["keys"]
 	res["problems"] = w["problems"]

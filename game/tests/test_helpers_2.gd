@@ -1,4 +1,4 @@
-extends "res://tests/test_helpers_1.gd"
+extends "res://tests/test_seeds.gd"
 
 # Quinn: shared helpers (part 2), split from run_tests.gd 2026-11-05. Each file extends the one before it.
 

@@ -151,6 +151,8 @@ func t_gearing_bottling_time_unchanged() -> void:
 		eq(times.size(), jars, "Gearing %d: one jar_bottled per whole jar" % n)
 		for k in times.size():
 			near(float(times[k]), float(k + 1) * spj, "Gearing %d: jar %d bottled at k x bottling_seconds_per_jar" % [n, k + 1], dt * 2.0 + 0.01)
+		_free_scene_of(c as Node)   # plan-fast-tests Q1: each level's two scenes are freed before the next level builds its own
+		_free_scene_of(t as Node)
 	_eco().call("reset")
 	_fin()
 

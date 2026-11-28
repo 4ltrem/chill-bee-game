@@ -89,7 +89,8 @@ func _cell_face_w(mi: MeshInstance3D, cam: Camera3D) -> float:
 	return cam.unproject_position(gt * (c + hx)).distance_to(cam.unproject_position(gt * (c - hx)))
 
 
-func _zoom_open_main() -> Dictionary:
+## emptied_frames > 0 (plan-fast-tests Q1): that many frames are emptied by _seed_emptied_frames before the zoom opens (bucket full).
+func _zoom_open_main(emptied_frames: int = 0) -> Dictionary:
 	var m: Node = await _mk_main()
 	if m == null:
 		return {}
@@ -98,6 +99,8 @@ func _zoom_open_main() -> Dictionary:
 		return {}
 	var tr: Dictionary = _track(p["Hive"])
 	_full_hive_frozen(p["Hive"])
+	if emptied_frames > 0:
+		_seed_emptied_frames(m, p, emptied_frames)
 	await _frames(4)
 	var cam0: Camera3D = root.get_viewport().get_camera_3d()
 	var farm: Dictionary = {"size": cam0.size, "pos": cam0.global_position} if cam0 != null else {}   # 0.2 item 9: the farm pose to come back to

@@ -22,6 +22,18 @@ func _fill_bucket_in_zoom(z: Dictionary) -> void:
 	await _wait(float(cv("cell_fly_seconds")) + _lid_t() + 0.3)
 
 
+## CHEAT (plan-fast-tests Q1): in the open first zoom the bucket is filled by the model, not by real drags: FULL, lid on, frames still Capped.
+## The real fill is the first-zoom tests' (t_second_stop_*, t_pan_after_all_frames_uncapped); three checks of its own here.
+func _seed_bucket_in_zoom(z: Dictionary, label: String) -> void:
+	var cen: Node = (z["p"] as Dictionary)["Centrifuge"]
+	_load_bucket(cen)
+	_land_lid(cen)
+	await _wait(float(cv("cell_fly_seconds")) + _lid_t() + 0.3)
+	eq(cen.get("state"), _st(cen, "FULL"), "%s seed: the bucket is FULL" % label)
+	ck(not _zoom_closed(z["m"]), "%s seed: the zoom is still open" % label)
+	ck(int((z["tr"] as Dictionary)["risen"]) >= 0, "%s seed: a frame is risen" % label)
+
+
 ## Step 1: the full bucket leaves the zoom open (no pan, still harvesting, cells go to the pile).
 func _ck_zoom_stays_open(z: Dictionary, label: String, paused_crank: bool = false) -> void:
 	var m: Node = z["m"]
@@ -85,7 +97,7 @@ func t_zoom_end_farm_pose_then_spin_second_stop_twice() -> void:
 		_fin()
 		return
 	var m: Node = z["m"]
-	await _fill_bucket_in_zoom(z)
+	await _seed_bucket_in_zoom(z, "run 1")
 	await _ck_zoom_stays_open(z, "run 1")
 	await _tap_back(z)   # exit: Back
 	await _ck_farm_pose(z, "run 1 (Back)")
@@ -104,11 +116,13 @@ func t_zoom_end_farm_pose_then_spin_second_stop_twice() -> void:
 	m.get_parent().remove_child(m)
 	_to_free.erase(m)
 	m.free()
-	var z3: Dictionary = await _zoom_open_main()
+	# seeded: all but the bucket's two frames' worth are already emptied and the bucket is full; the last frames go through one real _uncap_all
+	var left_real: int = int(ceil(float(_bucket_cells()) / float(_cpf())))
+	var z3: Dictionary = await _zoom_open_main(_frames_n() - left_real)
 	if z3.is_empty():
 		_fin()
 		return
-	await _fill_bucket_in_zoom(z3)
+	ck(int((z3["tr"] as Dictionary)["risen"]) >= 0, "run 3 seed: the zoom opened on the first frame left")
 	await _ck_zoom_stays_open(z3, "run 3")
 	var done: bool = await _uncap_all(z3["m"], z3["p"], z3["tr"])
 	ck(done, "run 3: every frame was uncapped with real drags")

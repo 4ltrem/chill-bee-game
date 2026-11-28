@@ -276,7 +276,8 @@ func t_skip_icon_farm_view_only() -> void:
 	var zi: Control = (z["m"] as Node).find_child("SkipIcon", true, false) as Control
 	ck(zi != null and not zi.is_visible_in_tree(), "first zoom: the skip icon is hidden")
 	_cleanup_main(z["m"])
-	var s: Dictionary = await _second_stop_with_capped()
+	var m_seed: Node = await _mk_main()   # plan-fast-tests Q1: the second stop is seeded (the first zoom above kept the real route)
+	var s: Dictionary = await _seed_second_stop(m_seed) if m_seed != null else {}
 	if s.is_empty():
 		_fin()
 		return

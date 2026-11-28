@@ -31,6 +31,8 @@ func _spigot_times(n: int) -> Array:
 	for i in int((spj * float(jars) + 2.0) / dt):
 		clock[0] += dt
 		c.call("advance", dt)
+	_free_scene_of(c as Node)   # plan-fast-tests Q1: each level's two scenes are freed before the next level builds its own
+	_free_scene_of(t as Node)
 	return times
 
 
