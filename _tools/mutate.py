@@ -19,7 +19,13 @@ to a temp folder (without builds/ and reports/); each mutation is applied, the s
 godot_run.py, and the file is restored. A mutation is CAUGHT when every test in `expect` fails (or, with
 `expect` empty, when anything fails). A unit mutation with `expect` runs only those tests, alone, through
 the CB_ONLY env var of run_tests.gd (minutes saved per mutation); without `expect` the whole suite runs.
-Each mutation logs to its own file. Exit 0 only when every mutation was caught. Standard library only.
+Each mutation logs to its own file. Exit 0 only when every mutation that ran was caught. Standard library only.
+
+--tests a,b keeps only the entries whose `expect` names one of those tests (after the name and --since filters;
+an entry with no `expect` runs its whole suite, so --tests drops it). --budget SECONDS (from the start of the run)
+is checked before each mutation; the ones not started print `SKIPPED (budget)`. SKIPPED is neither CAUGHT nor
+MISSED: it alone never makes the exit code non-zero, and the summary line counts it apart:
+`mutate: C of R caught, S SKIPPED (budget)` (R = mutations run).
 """
 import argparse
 import json
@@ -79,6 +85,12 @@ def changed_since(mutations, old):
     return [m for m in mutations if before.get(m.get("name")) != m]
 
 
+def filter_tests(mutations, tests):
+    """Pure: the mutations whose `expect` names one of the comma-separated `tests`; no `expect` = dropped."""
+    names = {t.strip() for t in tests.split(",") if t.strip()}
+    return [m for m in mutations if names & set(m.get("expect") or [])]
+
+
 def old_mutations(ref, path):
     """mutations.json as it was at git commit `ref` ([] when the file did not exist there)."""
     import subprocess
@@ -104,12 +116,17 @@ def main(argv=None):
     ap.add_argument("--suite", default=None, help="override every mutation's suite")
     ap.add_argument("--root", default=os.path.join(REPO, "game"))
     ap.add_argument("--timeout", type=int, default=900)
+    ap.add_argument("--tests", help="comma-separated test names: keep only mutations whose `expect` names one")
+    ap.add_argument("--budget", type=float, help="seconds; mutations not started by then are SKIPPED (budget)")
     args = ap.parse_args(argv)
+    run_start = time.time()
     mutations = json.load(open(args.file, encoding="utf-8"))
     if args.names:
         mutations = [m for m in mutations if m["name"] in args.names]
     if args.since:
         mutations = changed_since(mutations, old_mutations(args.since, args.file))
+    if args.tests is not None:
+        mutations = filter_tests(mutations, args.tests)
     sweep_stale()
     if not mutations:
         print("mutate: no mutations to run")
@@ -137,6 +154,9 @@ def main(argv=None):
             print(f"mutate baseline: {len(expected)} expected tests, {len(red_before)} already failing",
                   file=sys.stderr, flush=True)
         for i, m in enumerate(mutations, 1):
+            if args.budget is not None and time.time() - run_start >= args.budget:
+                rows.append((m["name"], "SKIPPED", "budget"))
+                continue
             path = os.path.join(copy, m["file"])
             original = open(path, encoding="utf-8").read()
             count = original.count(m["find"])
@@ -161,8 +181,10 @@ def main(argv=None):
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     for name, v, why in rows:
-        print(f"{v:7} {name}: {why}")
-    print(f"mutate: {sum(1 for r in rows if r[1] == 'CAUGHT')} of {len(rows)} caught")
+        print(f"SKIPPED (budget) {name}" if v == "SKIPPED" else f"{v:7} {name}: {why}")
+    skipped = sum(1 for r in rows if r[1] == "SKIPPED")
+    print(f"mutate: {sum(1 for r in rows if r[1] == 'CAUGHT')} of {len(rows) - skipped} caught, "
+          f"{skipped} SKIPPED (budget)")
     return 0 if all_caught else 1
 
 

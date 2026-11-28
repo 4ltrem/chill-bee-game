@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_carried_a.gd"
+extends "res://tests/test_probes.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose, own Engine.time_scale through the Dev speed row, or measure wall seconds
@@ -188,9 +188,19 @@ func _run() -> void:
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
 		var keep: Array[String] = []
-		for t in tests:
-			if (",%s," % only).contains(",%s," % t):
-				keep.append(t)
+		var unknown: bool = false
+		for raw in only.split(",", false):   # plan-fast-tests R2 (L59): a name not in the list can no longer "pass" as RAN 0 of 0
+			var n: String = raw.strip_edges()
+			if tests.has(n):
+				keep.append(n)
+			elif n.begins_with("t_probe_") and has_method(n):   # probes (test_probes.gd) are run by name only
+				keep.append(n)
+			else:
+				print("UNKNOWN ", n)
+				unknown = true
+		if unknown:
+			quit(1)
+			return
 		tests = keep
 		print("CB_ONLY: running ", tests.size(), " test(s): ", tests)
 	_selfcheck()

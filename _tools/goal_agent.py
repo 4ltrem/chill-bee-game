@@ -91,6 +91,7 @@ COST_UNIT = 10.0
 MAX_FIX_ROUNDS = 2
 FIX_MAX_TURNS = 15   # approved 2026-11-08: Patricia's T14 fix 1 ran 36 turns, 777k tokens, 25 min
 BUILD_MAX_TURNS = 30   # designer, 2026-11-09: Bob's 0.2 C3 build call ran 47 turns, 1.09M tokens with no cap
+QUINN_BATCH_MAX = 3   # plan-fast-tests criterion 6: at most 3 test lines per Quinn call; the rest wait for a later step
 # a Quinn line saying its test is "shown failing on the current build" reports a bug the designer saw: its tests must
 # fail before any fix counts, and only a script or scene change can fix it (0.1.4 T14.3: the lid test passed on a
 # clipping lid, and the step was committed green with no lid change; approved 2026-11-08, A and B)
@@ -1540,6 +1541,16 @@ def run_tests_first_then_rest(cmd, first, suites, board, label, env=None):
     return run_tests_once_more(full, board, label, env)
 
 
+def quinn_batch(spec, top, ready):
+    """The goals one step builds: top, and for a test goal its item's other ready test goals in ready order, at most
+    QUINN_BATCH_MAX in all (criterion 6); the ones left out stay unbuilt for a later step."""
+    batch = [top]
+    if top["kind"] == "test":   # one Quinn call per item: its other ready test goals ride along
+        batch += [spec["goals"][e["id"]] for e in ready[1:] if spec["goals"][e["id"]]["kind"] == "test"
+                  and set(spec["goals"][e["id"]]["items"]) & set(top["items"])]
+    return batch[:QUINN_BATCH_MAX]
+
+
 def own_tests(spec, goal, batch):
     """L40: the tests a round runs alone (`--only`): a test goal's marked tests; a change's registered item tests and the
     unit tests on its impact list. The round adds change_impact()'s tests and the last failures (L42)."""
@@ -2435,10 +2446,7 @@ def main(argv=None):
                 say(board, f"\n**Stop:** nothing ready to build ({result}); not done: {', '.join(left) or 'none'}.\n")
                 break
             top = spec["goals"][ready[0]["id"]]
-            batch = [top]
-            if top["kind"] == "test":   # one Quinn call per item: its other ready test goals ride along
-                batch += [spec["goals"][e["id"]] for e in ready[1:] if spec["goals"][e["id"]]["kind"] == "test"
-                          and set(spec["goals"][e["id"]]["items"]) & set(top["items"])]
+            batch = quinn_batch(spec, top, ready)
             say(board, f"\nNext: **{top['id']}** (score {ready[0]['score']}: {why(spec, ready[0])})" +
                      (f", with {', '.join(b['id'] for b in batch[1:])}" if batch[1:] else "") + ".\n")
             outcome = step(spec, top, batch, run, folder, board, branch, usage, dry=a.dry_run)

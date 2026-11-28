@@ -1265,6 +1265,25 @@ class OwnTestsFirst(unittest.TestCase):
         self.assertEqual(self.calls, [cmd])   # no split: the command as given
 
 
+class QuinnBatchCap(unittest.TestCase):
+    """Plan fast-tests criterion 6: one Quinn call takes at most QUINN_BATCH_MAX test lines."""
+
+    def test_five_ready_lines_on_one_item_give_a_batch_of_three(self):
+        spec = ga.parse_spec(SPEC)
+        ids = [f"T1.{n}" for n in range(1, 6)]
+        for gid in ids[1:]:
+            spec["goals"][gid] = dict(spec["goals"]["T1.1"], id=gid)          # four more Quinn lines on item 1
+        ready = [{"id": gid} for gid in ids]                                # ready order: T1.1 first
+        batch = ga.quinn_batch(spec, spec["goals"]["T1.1"], ready)
+        self.assertEqual([b["id"] for b in batch], ids[:3])                 # the goal and the next two, in ready order
+        self.assertEqual(ga.quinn_batch(spec, spec["goals"]["C3"], [{"id": "C3"}] + ready), [spec["goals"]["C3"]])
+        found = ga.scan(FIX / "game", ledger_path=FIX / "none.json")
+        found["ledger"] = {spec["file"]: {b["id"]: {"run": "t"} for b in batch}}   # the step ledgers its batch only
+        report = ga.gaps(spec, found)
+        for gid in ids[3:]:
+            self.assertNotEqual(report[gid]["status"], "done", gid)           # left out: still to build (L34)
+
+
 class FixRouting(unittest.TestCase):
     """L54: 0.3.1 C7/C8 round 2 went to Bob, who changed nothing and named Patricia's one-line fix; no round was left."""
     BOB = ("I changed nothing. The cause is in Patricia's folder, not in `scenes/` or `materials/`.\n\n**Fix for the "
