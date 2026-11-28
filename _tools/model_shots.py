@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Render a prop's colorbox variants, check each against STYLE_GUIDE.md, and build their vote page. No agent.
 
-    python -I _tools/model_shots.py PROP-rN [--size N] [--no-render] [--unnumbered]
+    python -I _tools/model_shots.py PROP-rN [--size N] [--no-render] [--unnumbered] [--time-scale 6]
+
+--time-scale X (default 6) is passed to Godot as CB_TIME_SCALE; 1 runs at real speed.
 
 Milo writes game/scenes/variants/PROP-rN/PROP-rN-a.tscn, -b, -c, a new folder per vote round (a name without -rN is
 refused unless --unnumbered, so one round can't overwrite another). This script then:
@@ -39,11 +41,12 @@ def report_dir(prop):
     return ROOT / "game" / "reports" / "variants" / (m.group(1) if m else prop) / f"round-{m.group(2) if m else 1}"
 
 
-def render(prop, out, size):
+def render(prop, out, size, time_scale=6.0):
     out.mkdir(parents=True, exist_ok=True)
     cmd = [GODOT, "--path", str(ROOT / "game"), "--resolution", "720x1280", "--position", "0,0",
            "-s", "res://tests/model_shots.gd", "--", f"--prop={prop}", f"--out={out}", f"--size={size:g}"]
-    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+    proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+                          env={**os.environ, "CB_TIME_SCALE": f"{time_scale:g}"})
     if "COMPLETED" not in proc.stdout:
         sys.exit("model_shots.gd did not complete:\n" + "\n".join((proc.stdout + proc.stderr).splitlines()[-8:]))
 
@@ -54,6 +57,8 @@ def main(argv=None):
     ap.add_argument("--size", type=float, default=0.0, help="fixed camera orthographic size (default 0: fit each variant close)")
     ap.add_argument("--no-render", action="store_true", help="reuse the shots already in the folder")
     ap.add_argument("--unnumbered", action="store_true", help="re-render an old folder without -r<N> (hive-frames, flower-patch)")
+    ap.add_argument("--time-scale", type=float, default=6.0,
+                    help="CB_TIME_SCALE for model_shots.gd (default 6; 1 = real speed)")
     a = ap.parse_args(argv)
     if not re.search(r"-r\d+$", a.prop) and not a.unnumbered:
         sys.exit(f"'{a.prop}' has no round number: Milo writes each round to game/scenes/variants/<prop>-r<N>/ so no "
@@ -64,7 +69,7 @@ def main(argv=None):
     out = report_dir(a.prop)
     if not a.no_render:
         print(f"rendering {len(variants)} variant(s)...", flush=True)
-        render(a.prop, out, a.size)
+        render(a.prop, out, a.size, a.time_scale)
     checks, md = {}, [f"# style_check.py on the {a.prop} variants\n"]
     for v in variants:
         rows = style_check.run(ROOT / "game", ROOT / "STYLE_GUIDE.md", scenes=[v])

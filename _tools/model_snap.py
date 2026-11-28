@@ -5,6 +5,8 @@
                                    [--set N:prop=JSON]... [--call N:method=JSON-array]... [--bg transparent|R,G,B]
     python -I _tools/model_snap.py --recipe NAME        (shots listed in _tools/snap_recipes.json)
 
+--time-scale X (default 6) is passed to Godot as CB_TIME_SCALE; 1 runs at real speed.
+
 Builds a job list, writes it to game/reports/snaps/_jobs.json, and runs game/tests/model_snap.gd once (a window, not
 --headless) for all the shots. Each target PNG (and its .import) is deleted first so a stale file can't pass. Then it
 checks each PNG: it exists, its IHDR size is px x px, and its coverage (from Godot's line) is at least 0.02. A PNG under
@@ -13,6 +15,7 @@ must be a key of PreviewTile.FILES (game/scripts/preview_tile.gd). Exit 0 only w
 """
 import argparse
 import json
+import os
 import re
 import struct
 import subprocess
@@ -127,6 +130,8 @@ def main(argv=None):
     ap.add_argument("--set", action="append", default=[], metavar="N:prop=JSON")
     ap.add_argument("--call", action="append", default=[], metavar="N:method=JSON-array")
     ap.add_argument("--bg", default="transparent", help="transparent or R,G,B (0-1 floats)")
+    ap.add_argument("--time-scale", type=float, default=6.0,
+                    help="CB_TIME_SCALE for model_snap.gd (default 6; 1 = real speed)")
     a = ap.parse_args(argv)
 
     if a.recipe:
@@ -151,7 +156,8 @@ def main(argv=None):
     try:
         cmd = [GODOT, "--path", str(GAME), "--resolution", "720x1280", "--position", "0,0",
                "-s", "res://tests/model_snap.gd", "--", f"--jobs={JOBS}"]
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+                              env={**os.environ, "CB_TIME_SCALE": f"{a.time_scale:g}"})
         if "COMPLETED" not in proc.stdout:
             fail("model_snap.gd did not complete:\n" + tail(proc))
 

@@ -916,6 +916,98 @@ class BuildToolsTest(unittest.TestCase):
         self.assertEqual(self.gr.suite_env(ns(only="t_a,t_b", time_scale="6", skip_x1=True)),
                          {"CB_ONLY": "t_a,t_b", "CB_TIME_SCALE": "6", "CB_SKIP_X1": "1"})
 
+    def test_godot_run_times_slowest_and_slow_warning(self):   # plan-fast-tests criterion 2
+        text = "\n".join([f"TIME  t_{i:02d}  {i * 1000} ms wall" for i in range(12)] + ["PASS  t_00  (1 checks, 1 ms)",
+                                                                                        "---- 1 passed, 0 failed"])
+        r = self.gr.summarise("unit", text, 0)
+        self.assertEqual(r["times"]["t_11"], 11000)
+        self.assertEqual(len(r["times"]), 12)
+        lines = self.gr.slow_lines(r["times"], x1={"t_10"})
+        self.assertTrue(lines[0].startswith("10 slowest: t_11 11.0s, t_10 10.0s"))
+        self.assertNotIn("t_01 ", lines[0])
+        slow = [s.split()[1] for s in lines[1:]]
+        self.assertEqual(slow, ["t_11", "t_09", "t_08", "t_07", "t_06"])   # over 5000 ms; the X1 test t_10 never warns
+        self.assertIn("SLOW  t_11", self.gr.render([{**r, "log": "x"}]))
+        self.assertEqual(self.gr.x1_tests('const X1_TESTS: Array[String] = [\n\t"t_a", "t_b",   # "t_c" in a comment\n\t"t_d"]\nvar x = ["t_e"]'),
+                         ["t_a", "t_b", "t_d"])
+
+    def test_godot_run_command_window_flags_fixed_fps_and_snapshot_scale(self):   # S1 (d), criterion 9
+        from unittest import mock
+        play = self.gr.command("play", "g")
+        self.assertIn("--disable-vsync", play)
+        self.assertEqual(play[play.index("--max-fps") + 1], "0")
+        self.assertNotIn("--disable-vsync", self.gr.command("unit", "g"))
+        self.assertNotIn("--disable-vsync", self.gr.command("snapshot", "g"))   # stays at its recorded speed
+        self.assertNotIn("--fixed-fps", self.gr.command("unit", "g"))
+        with mock.patch.dict(self.gr.SUITES["unit"], {"fixed_fps": 60}):
+            cmd = self.gr.command("unit", "g")
+            self.assertEqual(cmd[cmd.index("--fixed-fps") + 1], "60")
+            self.assertLess(cmd.index("--fixed-fps"), cmd.index("-s"))
+        cmd = self.gr.command("play", "g", fixed_fps=30)   # --fixed-fps N on the CLI, any suite
+        self.assertEqual(cmd[cmd.index("--fixed-fps") + 1], "30")
+        env = self.gr.child_env("snapshot", {"CB_TIME_SCALE": "6"}, {"CB_TIME_SCALE": "6", "PATH": "p"})
+        self.assertNotIn("CB_TIME_SCALE", env)
+        self.assertEqual(env["PATH"], "p")
+        self.assertEqual(self.gr.child_env("play", {"CB_TIME_SCALE": "6"}, {})["CB_TIME_SCALE"], "6")
+        self.assertIsNone(self.gr.child_env("unit", None, {}))
+
+    def test_godot_run_shard_split_keeps_pins_in_shard_zero(self):   # criterion 3
+        texts = {"run_tests.gd": 'const X1_TESTS: Array[String] = [\n\t"t_speed_a",   # x1\n]\n',
+                 "test_dev.gd": "func t_dev_x():\n\tpass\n",
+                 "test_welcome.gd": 'func _wl_csv(k):\n\tFileAccess.open("res://translations/journal.csv", 1)\n'
+                                    'func t_welcome_fr():\n\t_wl_csv("a")\nfunc t_plain():\n\tpass\n',
+                 "test_helpers_4.gd": 'func _hi_rows():\n\treturn _wl_csv("b")\nfunc t_hint():\n\t_hi_rows()\n'}
+        pins = self.gr.shard_pins(texts, self.gr.x1_tests(texts["run_tests.gd"]))
+        self.assertEqual(pins, {"t_speed_a", "t_dev_x", "t_welcome_fr", "t_hint"})
+        names = ["t_p", "t_a", "t_b", "t_c", "t_d"]
+        times = {"t_p": 50, "t_a": 100, "t_b": 60, "t_c": 40, "t_d": 10}
+        self.assertEqual(self.gr.split_shards(names, 2, times, {"t_p"}), [["t_p", "t_b", "t_d"], ["t_a", "t_c"]])
+        self.assertEqual(self.gr.split_shards(names[:4], 2, None, {"t_p"}), [["t_p", "t_b"], ["t_a", "t_c"]])   # round robin
+        env = self.gr.shard_env({"CB_TIME_SCALE": "6"}, ["t_a", "t_c"], "/runs/s/shard-1/appdata")
+        self.assertEqual((env["CB_ONLY"], env["APPDATA"], env["LOCALAPPDATA"], env["CB_TIME_SCALE"]),
+                         ("t_a,t_c", "/runs/s/shard-1/appdata", "/runs/s/shard-1/appdata", "6"))
+        import test_registry as tr   # the live tree: every registered test in exactly one shard, the pins in shard 0
+        reg = tr.registered_tests()
+        live_pins = self.gr.shard_pins({p.name: p.read_text(encoding="utf-8") for p in tr.chain_files()},
+                                       self.gr.x1_tests(tr.RUNNER.read_text(encoding="utf-8")))
+        shards = self.gr.split_shards(reg, 4, None, live_pins)
+        self.assertEqual(sorted(t for s in shards for t in s), sorted(reg))
+        self.assertTrue(set(reg) & live_pins <= set(shards[0]))
+        self.assertIn("t_journal_csv_every_key_en_and_fr", shards[0])
+
+    def test_godot_run_merge_shards_one_log_checkpoint_reads(self):   # criterion 3
+        import checkpoint
+        a = ("CB_ONLY: running 3 test(s): [t_a, t_b]\nTest speed: x6\nTIME  t_a  10 ms wall\nPASS  t_a  (3 checks, 9 ms)\n"
+             "TIME  t_b  20 ms wall\nFAIL  t_b  bad  (19 ms)\n---- 1 passed, 1 failed\nRAN 2 of 2\n")
+        c = "CB_ONLY: running 2 test(s): [t_c, t_d]\nTIME  t_c  5 ms wall\nPASS  t_c  (1 checks, 5 ms)\n"
+        merged = self.gr.merge_shards([(["t_a", "t_b", "t_x1"], a, 1), (["t_c", "t_d"], c, None)], "SHARDS 2", {"t_x1"})
+        self.assertNotIn("CB_ONLY: running", merged)
+        self.assertIn("FAIL  t_d  TIMEOUT", merged)
+        self.assertTrue(merged.endswith("---- 2 passed, 2 failed\nRAN 3 of 4\n"))
+        self.assertEqual(len(re.findall(r"^(PASS|FAIL)\s+(\S+)", merged, re.M)), 4)   # checkpoint.py:38's count
+        r = self.gr.summarise("unit", merged, None)
+        self.assertEqual((r["status"], r["total"]["passed"], r["total"]["failed"]), ("TIMEOUT", 2, 2))
+        self.assertEqual(r["times"], {"t_a": 10, "t_b": 20, "t_c": 5})
+        with tempfile.TemporaryDirectory() as tmp:
+            runs = Path(tmp, "game", "reports", "_runs")
+            Path(runs, "20261128-120000").mkdir(parents=True)
+            Path(runs, "20261128-120000", "unit.log").write_text(merged, encoding="utf-8")
+            self.assertEqual(checkpoint.unit_counts(Path(tmp))[:2], (2, 2))   # read as a full run, not a partial one
+            self.assertEqual(self.gr.unique_dir(str(Path(runs, "20261128-120000"))), str(Path(runs, "20261128-120000")) + "-2")
+
+    def test_godot_run_changed_picks_untracked_and_runs_all_on_core(self):   # criterion 4
+        changes = self.gr.changed_files("game/scripts/hive.gd\n_tools/x.py\ngame/reports/_runs/a.log\n",
+                                        "game/tests/test_new.gd\ngame/scripts/a.gd.uid\n", ["game/scripts", "game/tests"])
+        self.assertEqual(changes, {"game/scripts/hive.gd": False, "game/tests/test_new.gd": True})
+        cover = {"game/tests/test_new.gd": ["t_new"], "game/scripts/hive.gd": ["t_hive"]}
+        impact = lambda ch: {"tests": {t: ["x"] for p in ch for t in cover.get(p, [])}}
+        core = {"game/scripts/main.gd"}
+        self.assertEqual(self.gr.pick_tests(changes, impact(changes), core), (["t_hive", "t_new"], ""))
+        names, why = self.gr.pick_tests({**changes, "game/scripts/main.gd": False}, impact(changes), core)
+        self.assertIsNone(names)
+        self.assertIn("main.gd", why)
+        self.assertIsNone(self.gr.pick_tests({"game/scripts/zz.gd": False}, {"tests": {}}, core)[0])   # nothing mapped
+
     def test_mutation_env_runs_only_expected_unit_tests(self):
         self.assertEqual(self.mu.mutation_env({"expect": ["a", "b"]}, "unit"), {"CB_ONLY": "a,b"})
         self.assertIsNone(self.mu.mutation_env({"expect": []}, "unit"))

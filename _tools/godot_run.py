@@ -3,10 +3,18 @@
 
     python -I _tools/godot_run.py [SUITE ...] [--root game] [--refresh] [--json FILE] [--markdown] [--timeout S]
                                   [--only T1,T2] [--time-scale X] [--skip-x1] [--set KEY=VALUE ...]
+                                  [--shards N] [--changed [REF]] [--fixed-fps N]
 
 --only, --time-scale and --skip-x1 set CB_ONLY, CB_TIME_SCALE and CB_SKIP_X1=1 for the Godot run (run_tests.gd
 reads them), so no shell `VAR=value` prefix is needed: Claude Code cannot allow-list such prefixes cleanly. An
-env var already set in the caller's environment still works when its flag is not given. --set KEY=VALUE goes after
+env var already set in the caller's environment still works when its flag is not given. --time-scale goes to every
+suite and shot run (snapshot excepted: it stays at its recorded speed). Windowed suites run with --disable-vsync and
+--max-fps 0; --fixed-fps N (or a suite's "fixed_fps" key) adds Godot's --fixed-fps N.
+plan-fast-tests: unit prints its 10 slowest tests and a SLOW line for each over SLOW_TEST_MS (X1 tests excepted); a
+full unit run writes reports/_runs/test-times.json. --shards N splits the unit suite over N Godot processes (balanced
+by test-times.json, each with its own APPDATA/LOCALAPPDATA user folder) and merges their logs into one unit.log.
+--changed [REF] (default HEAD) runs only the unit tests goal_agent.change_impact maps to the files changed since REF
+(untracked included); a CORE_FILES change, or no mapped test, runs the full suite. --set KEY=VALUE goes after
 `--`; run_tests.gd (unit) lays it over the reset config for the whole run and prints "Config overrides (--set)";
 the windowed suites ignore it for now.
 
@@ -29,6 +37,7 @@ Every suite prints `PASS  ...` / `FAIL  ...` lines, a `---- N passed|checks, M f
 Standard library only.
 """
 import argparse
+import concurrent.futures
 import datetime
 import json
 import os
@@ -37,13 +46,15 @@ import subprocess
 import sys
 import threading
 import time
+from pathlib import Path
 
-TOOLS = os.path.dirname(os.path.abspath(__file__))
+TOOLS =os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)  # -I leaves the script's folder off sys.path
 from godot_path import GODOT  # noqa: E402
 import live  # noqa: E402
-WINDOW = ["--resolution", "720x1280", "--position", "0,0"]
+import test_registry  # noqa: E402
+WINDOW =["--resolution", "720x1280", "--position", "0,0"]
 
 SUITES = {
     "unit": {"script": "res://tests/run_tests.gd", "headless": True, "sets": True},   # reads --set (test_base.gd)
@@ -53,6 +64,8 @@ SUITES = {
     "snapshot": {"script": "res://tests/snapshot_pop.gd", "headless": False},
     "ui": {"script": "res://tests/ui_bounds_pixels.gd", "headless": False},
     "touch": {"script": "res://tests/touch_windowed.gd", "headless": False},
+    # a suite may set "fixed_fps": 60 (adds Godot's --fixed-fps 60: each frame is 1/60 s of game time, no wall wait);
+    # plan-fast-tests Q2/Q4 decide which suites use it, none does yet
     # shot runs: no pass/fail total; PASS = exit 0 + COMPLETED. --out is relative to the checkout root (the folder above game/)
     "lid": {"script": "res://tests/lid_shots.gd", "headless": False, "shots": True, "args": ["--out=game/reports/votes/lid-close/{date}"]},
     # fixture runs: rewrite a test fixture by driving the game; PASS = exit 0 + the `done` line
@@ -75,6 +88,16 @@ ERROR = re.compile(r"^(ERROR|SCRIPT ERROR|WARNING|USER ERROR|USER WARNING|Parse 
 # L53: 0.3.1 C4's duplicate `at_second_stop()` left main.gd unparsable and every suite still ran into its timeout (30 min
 # for one round). `start` (a few seconds) now runs first; a script that fails to parse there skips the other suites.
 PARSE_BROKEN = re.compile(r"Parse Error|Failed to load script")
+# plan-fast-tests criteria 2-4: per-test times, shards, diff-picked tests
+SLOW_TEST_MS = 5000   # a unit test over this prints a SLOW line (X1 tests excepted)
+SLOWEST_N = 10
+TIME_LINE = re.compile(r"^TIME\s+(\S+)\s+(\d+)\s*ms")
+RESULT_LINE = re.compile(r"^(PASS|FAIL|TIME)\s+(\S+)")
+TIMES_FILE = "test-times.json"   # in reports/_runs/: {test: ms}, from the newest full unit run
+SHARD0_FILES = ("test_dev.gd", "test_replay.gd", "test_journal.gd")   # user://dev_config, the replay file, journal.csv writes
+SHARED_FILE = re.compile(r"journal\.csv|JOURNAL_CSV")   # test_journal.gd rewrites it: its readers stay in shard 0
+FUNC_LINE = re.compile(r"^(?:static\s+)?func\s+(\w+)")
+NO_TIME_SCALE = ("snapshot",)   # snapshot_pop.gd stays at its recorded speed (plan-fast-tests, out of scope)
 
 
 def start_first(suites):
@@ -94,17 +117,23 @@ def skipped(suite):
             "errors": [], "noise_dropped": 0, "completed": False, "log": "-"}
 
 
-def command(suite, root, sets=()):
+def command(suite, root, sets=(), fixed_fps=None):
     """`sets`: --set KEY=VALUE config overrides, passed as user args after `--`, as ui_shots.py passes them to
-    ui_compare_shots.gd; the suite script applies them (obstacles item 7)."""
+    ui_compare_shots.gd; the suite script applies them (obstacles item 7). `fixed_fps` (--fixed-fps N), else the
+    suite's "fixed_fps" key, adds Godot's --fixed-fps. Windowed suites run uncapped (criterion 9), snapshot excepted."""
     spec = SUITES[suite]
     cmd = [GODOT]
     if spec["headless"]:
         cmd.append("--headless")
     cmd += ["--path", root]
+    fps = fixed_fps or spec.get("fixed_fps")
+    if fps:
+        cmd += ["--fixed-fps", str(fps)]
     if spec["script"]:
         if not spec["headless"]:
             cmd += WINDOW
+            if suite not in NO_TIME_SCALE:
+                cmd += ["--disable-vsync", "--max-fps", "0"]
         cmd += ["-s", spec["script"]]
         if spec.get("args") or sets:
             today = time.strftime("%Y-%m-%d")   # dated shot folders, never a moving "now" (naming review)
@@ -122,7 +151,7 @@ def deaf_to_sets(suites, sets):
 
 def summarise(suite, text, code):
     """Pure: turn one suite's raw output into a summary dict (tested in test_generate.py)."""
-    fails, measures, errors, noise = [], [], [], 0
+    fails, measures, errors, noise, times = [], [], [], 0, {}
     total = None
     completed = False
     for line in text.splitlines():
@@ -130,7 +159,10 @@ def summarise(suite, text, code):
             noise += 1
             continue
         s = line.rstrip()
-        if s.startswith("FAIL"):
+        tm = TIME_LINE.match(s)
+        if tm:
+            times[tm.group(1)] = int(tm.group(2))
+        elif s.startswith("FAIL"):
             fails.append(s[:240])
         elif s.startswith("MEASURE"):
             measures.append(s[:300])
@@ -153,7 +185,195 @@ def summarise(suite, text, code):
             ok = ok and completed
         status = "PASS" if ok else ("TIMEOUT" if code is None else "FAIL")
     return {"suite": suite, "status": status, "exit": code, "total": total, "fails": fails,
-            "measures": measures, "errors": errors[:20], "noise_dropped": noise, "completed": completed}
+            "measures": measures, "errors": errors[:20], "noise_dropped": noise, "completed": completed, "times": times}
+
+
+def slow_lines(times, x1=(), limit=SLOWEST_N, slow_ms=None):
+    """Pure: the report lines for per-test times: the `limit` slowest, then a SLOW line for each test over
+    SLOW_TEST_MS (X1 tests are listed but never warn: they run at x1 on purpose)."""
+    slow_ms = SLOW_TEST_MS if slow_ms is None else slow_ms
+    if not times:
+        return []
+    top = sorted(times.items(), key=lambda kv: (-kv[1], kv[0]))
+    lines = [f"{min(limit, len(top))} slowest: " + ", ".join(f"{t} {ms / 1000:.1f}s" for t, ms in top[:limit])]
+    lines += [f"SLOW  {t}  {ms / 1000:.1f} s (over {slow_ms / 1000:.0f} s)" for t, ms in top if ms > slow_ms and t not in x1]
+    return lines
+
+
+def x1_tests(text):
+    """Pure: the names in run_tests.gd's X1_TESTS list (comments stripped)."""
+    m = re.search(r"^const\s+X1_TESTS[^=]*=\s*\[", text, re.M)
+    names = []
+    for line in (text[m.end():].splitlines() if m else []):
+        code = line.split("#", 1)[0]
+        end = code.find("]")
+        names += re.findall(r'"(t_\w+)"', code if end < 0 else code[:end])
+        if end >= 0:
+            break
+    return names
+
+
+def func_bodies(text):
+    """Pure: {function: its text} of one GDScript file's top-level functions."""
+    out, cur = {}, None
+    for line in text.splitlines():
+        m = FUNC_LINE.match(line)
+        if m:
+            cur = m.group(1)
+            out[cur] = []
+        elif line and not line[0].isspace() and not line.startswith("#"):
+            cur = None
+        if cur:
+            out[cur].append(line)
+    return {k: "\n".join(v) for k, v in out.items()}
+
+
+def shard_pins(texts, x1=()):
+    """Pure: the tests that must run in shard 0, from {file name: text} of the unit chain: the X1 tests, every test in
+    SHARD0_FILES (shared user:// files) and every test reading journal.csv, directly or through helpers (S1 (b))."""
+    bodies, pins = {}, set(x1)
+    for name, text in texts.items():
+        for fn, body in func_bodies(text).items():
+            bodies[fn] = body
+            if name in SHARD0_FILES and fn.startswith("t_"):
+                pins.add(fn)
+    readers = {fn for fn, b in bodies.items() if SHARED_FILE.search(b)}
+    grew = True
+    while grew:   # a function calling a reader reads it too
+        grew = False
+        pat = re.compile(r"\b(?:" + "|".join(map(re.escape, sorted(readers))) + r")\s*\(") if readers else None
+        for fn, b in bodies.items():
+            if pat and fn not in readers and pat.search(b):
+                readers.add(fn)
+                grew = True
+    return pins | {fn for fn in readers if fn.startswith("t_")}
+
+
+def split_shards(names, n, times=None, pins=frozenset()):
+    """Pure: `names` in `n` lists. Pinned tests go to shard 0; the rest go greedily, longest first, to the least loaded
+    shard by `times` ({test: ms}; a test with no time counts as the mean), or round robin when there are no times.
+    Each list keeps the registered order."""
+    n = max(1, int(n))
+    order = {t: i for i, t in enumerate(names)}
+    pinned = [t for t in names if t in pins]
+    rest = [t for t in names if t not in pins]
+    shards = [list(pinned)] + [[] for _ in range(n - 1)]
+    if not times:
+        for i, t in enumerate(rest):
+            shards[(i + 1) % n].append(t)
+    else:
+        known = [times[t] for t in names if t in times]
+        mean = sum(known) / len(known) if known else 1
+        cost = lambda t: times.get(t, mean)
+        load = [sum(cost(t) for t in pinned)] + [0] * (n - 1)
+        for t in sorted(rest, key=lambda t: (-cost(t), order[t])):
+            i = min(range(n), key=lambda k: (load[k], k))
+            shards[i].append(t)
+            load[i] += cost(t)
+    return [sorted(s, key=order.get) for s in shards]
+
+
+def shard_env(env, shard, home):
+    """Pure: one shard's env: its CB_ONLY list and its own user data folder (Windows `user://` and the cache dir live
+    under APPDATA/LOCALAPPDATA; XDG_* on Linux), so dev_config and the recorder cache never clash."""
+    return {**(env or {}), "CB_ONLY": ",".join(shard), "APPDATA": home, "LOCALAPPDATA": home,
+            "XDG_DATA_HOME": home, "XDG_CACHE_HOME": home}
+
+
+def merge_shards(runs, header="", skipped=frozenset()):
+    """Pure: one unit.log text from the shards' runs [(names, text, exit code)]: every PASS/FAIL/TIME (and UNKNOWN)
+    line, then one summary in run_tests.gd's form. No shard's `CB_ONLY: running` line is kept (checkpoint.py and
+    goal_agent read that as a partial run). A test a shard never reported is written `FAIL  <name>  TIMEOUT` (or NOT
+    RUN), so PASS/FAIL counters still see it (L41). `skipped`: names the run skips on purpose (CB_SKIP_X1)."""
+    out = [header] if header else []
+    passed = failed = ran = expected = 0
+    for i, (names, text, code) in enumerate(runs):
+        seen = set()
+        for line in text.splitlines():
+            s = line.rstrip()
+            m = RESULT_LINE.match(s)
+            if s.startswith("UNKNOWN "):
+                out.append(s)
+            elif m:
+                out.append(s)
+                if m.group(1) != "TIME" and m.group(2) not in seen:
+                    seen.add(m.group(2))
+                    passed, failed = passed + (m.group(1) == "PASS"), failed + (m.group(1) == "FAIL")
+        want = [t for t in names if t not in skipped]
+        ran += len(seen)
+        expected += len(want)
+        why = "TIMEOUT" if code is None else f"NOT RUN (shard {i} exit {code})"
+        for t in want:
+            if t not in seen:
+                out.append(f"FAIL  {t}  {why}")
+                failed += 1
+    out += [f"---- {passed} passed, {failed} failed", f"RAN {ran} of {expected}"]
+    return "\n".join(out) + "\n"
+
+
+def changed_files(diff_out, untracked_out, prefixes):
+    """Pure: {path: untracked} from `git diff --name-only REF` and `git ls-files --others` output, kept to the paths a
+    test can depend on (goal_agent.IMPACT_PATHS; no reports, .uid or .import), as change_impact takes them."""
+    out = {}
+    for text, new in ((diff_out, False), (untracked_out, True)):
+        for p in text.splitlines():
+            p = p.strip().strip('"')
+            if p and p.startswith(tuple(prefixes)) and not p.startswith("game/reports/") \
+                    and not p.endswith((".uid", ".import")):
+                out[p] = new
+    return out
+
+
+def pick_tests(changes, impact, core):
+    """Pure: (test names, "") to run for `changes`, or (None, reason) for the full suite: a CORE_FILES change, or no
+    mapped test (change_impact counts only a core file's changed names, so this rule lives here: criterion 4)."""
+    hit = sorted(set(changes) & set(core))
+    if hit:
+        return None, "core file changed: " + ", ".join(hit)
+    tests = sorted((impact or {}).get("tests", {}))
+    if not tests:
+        return None, "no test maps to the changed files" if changes else "no changed files"
+    return tests, ""
+
+
+def changed_picks(ref):
+    """(test names or None for the full suite, reason, {windowed suite: reason}) for the files changed since `ref`."""
+    import goal_agent   # no import-time side effects (stdout reconfigure, name tables); slow, so only here
+    git = lambda *a: subprocess.run(["git", *a], cwd=REPO, capture_output=True, text=True, encoding="utf-8")
+    diff = git("diff", "--name-only", ref)
+    if diff.returncode:
+        raise SystemExit(f"godot_run: git diff {ref} failed: {diff.stderr.strip()}")
+    new = git("ls-files", "--others", "--exclude-standard")
+    changes = changed_files(diff.stdout, new.stdout, goal_agent.IMPACT_PATHS)
+    impact = goal_agent.change_impact(changes) if changes else None
+    names, why = pick_tests(changes, impact, goal_agent.CORE_FILES)
+    return names, why, (impact or {}).get("suites", {})
+
+
+def unique_dir(base):
+    """`base`, or `base-2`, `base-3` ... when it exists (two runs in one second; S1 (b))."""
+    path, k = base, 2
+    while os.path.exists(path):
+        path, k = f"{base}-{k}", k + 1
+    return path
+
+
+def read_times(root):
+    try:
+        with open(os.path.join(root, "reports", "_runs", TIMES_FILE), encoding="utf-8") as fh:
+            data = json.load(fh)
+        return {k: int(v) for k, v in data.items()} if isinstance(data, dict) else {}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
+def write_times(root, times):
+    """Lay a full run's per-test times over test-times.json (tests the run skipped keep their last time)."""
+    path = os.path.join(root, "reports", "_runs", TIMES_FILE)
+    merged = {**read_times(root), **times}
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(dict(sorted(merged.items())), fh, indent=1)
 
 
 def progress(msg):
@@ -183,10 +403,19 @@ def stream(cmd, timeout, env, step=None):
     return "".join(lines), (None if timed else proc.returncode)
 
 
-def run_suite(suite, root, logdir, timeout, env=None, log_name=None, sets=()):
+def child_env(suite, env, base=None):
+    """Pure: the env one suite's Godot gets: `env` over `base` (os.environ); None keeps os.environ unchanged. A suite in
+    NO_TIME_SCALE (snapshot) never gets CB_TIME_SCALE, from the flag or the caller's env."""
+    base = os.environ if base is None else base
+    if suite in NO_TIME_SCALE and "CB_TIME_SCALE" in {**base, **(env or {})}:
+        return {k: v for k, v in {**base, **(env or {})}.items() if k != "CB_TIME_SCALE"}
+    return {**base, **env} if env else None
+
+
+def run_suite(suite, root, logdir, timeout, env=None, log_name=None, sets=(), fixed_fps=None):
     """Run one suite; `env` is merged over os.environ, `log_name` names the log (default: the suite)."""
-    cmd = command(suite, root, sets)
-    full_env = {**os.environ, **env} if env else None
+    cmd = command(suite, root, sets, fixed_fps)
+    full_env = child_env(suite, env)
     progress(f"{suite} ...")
     started = time.time()
     with live.step(suite + ("" if not log_name or log_name == suite else f" ({log_name})")) as step:
@@ -204,12 +433,59 @@ def run_suite(suite, root, logdir, timeout, env=None, log_name=None, sets=()):
     return result
 
 
+def run_sharded(root, logdir, n, env=None, sets=(), timeout=None, fixed_fps=None):
+    """criterion 3: the unit suite (or its CB_ONLY list) in `n` Godot processes at once, each with its own user data
+    folder; writes shard-<i>.log and one merged unit.log; returns the merged summary."""
+    runner = os.path.join(root, "tests", "run_tests.gd")
+    full = {**os.environ, **(env or {})}
+    only = [t.strip() for t in full.get("CB_ONLY", "").split(",") if t.strip()]
+    names = only or test_registry.registered_tests(Path(runner))
+    texts = {p.name: p.read_text(encoding="utf-8", errors="replace")
+             for p in test_registry.chain_files(Path(runner), Path(root))}
+    x1 = x1_tests(texts.get("run_tests.gd", ""))
+    shards = [s for s in split_shards(names, n, read_times(root), shard_pins(texts, x1)) if s]
+    progress(f"unit: {len(names)} tests in {len(shards)} shards ({', '.join(str(len(s)) for s in shards)})")
+    started = time.time()
+
+    def one(i):
+        home = os.path.join(logdir, f"shard-{i}", "appdata")
+        os.makedirs(home, exist_ok=True)
+        e = shard_env(env, shards[i], home)
+        return run_suite("unit", root, logdir, suite_timeout("unit", root, timeout, e), env=e, log_name=f"shard-{i}",
+                         sets=sets, fixed_fps=fixed_fps)
+    with concurrent.futures.ThreadPoolExecutor(max_workers=len(shards)) as pool:
+        parts = list(pool.map(one, range(len(shards))))
+    runs = []
+    for i, r in enumerate(parts):
+        with open(os.path.join(logdir, f"shard-{i}.log"), encoding="utf-8", errors="replace") as fh:
+            runs.append((shards[i], fh.read(), r["exit"]))
+    skip = set(x1) if full.get("CB_SKIP_X1") == "1" else set()
+    header = f"SHARDS {len(shards)}: merged from " + ", ".join(f"shard-{i}.log" for i in range(len(shards)))
+    if only:   # a partial run stays partial for checkpoint.py:33 and goal_agent's newest_unit_log
+        header += f"\nCB_ONLY: running {len(names)} test(s) in {len(shards)} shards"
+    text = merge_shards(runs, header, skip)
+    codes = [r["exit"] for r in parts]
+    code = None if None in codes else (0 if all(c == 0 for c in codes) else 1)
+    log = os.path.join(logdir, "unit.log")
+    with open(log, "w", encoding="utf-8") as fh:
+        fh.write(text)
+    result = summarise("unit", text, code)
+    result["errors"] = [e for r in parts for e in r["errors"]][:20]
+    result["noise_dropped"] = sum(r["noise_dropped"] for r in parts)
+    result["shards"] = [{"log": r["log"], "status": r["status"], "tests": len(shards[i])} for i, r in enumerate(parts)]
+    result["log"] = os.path.relpath(log, REPO).replace(os.sep, "/")
+    secs = int(time.time() - started)
+    progress(f"unit: {len(shards)} shards done in {secs // 60}m{secs % 60:02d}s wall ({result['status']})")
+    return result
+
+
 def refresh(root, timeout):
     subprocess.run([GODOT, "--headless", "--editor", "--path", root, "--quit-after", "1500"],
                    capture_output=True, timeout=timeout)
 
 
-def render(results, markdown=False):
+def render(results, markdown=False, x1=()):
+    """`x1`: the X1 test names (listed among the slowest, never a SLOW warning)."""
     lines = []
     if markdown:
         lines += ["| Suite | Result | Passed | Failed | Log |", "|---|---|---|---|---|"]
@@ -238,6 +514,9 @@ def render(results, markdown=False):
             lines.append("    " + e)
         for m in r["measures"]:
             lines.append("    " + m)
+        for sh in r.get("shards", []):
+            lines.append(f"    shard {sh['status']} {sh['tests']} tests  {sh['log']}")
+        lines += ["    " + s for s in slow_lines(r.get("times"), x1)]
     return "\n".join(lines)
 
 
@@ -289,7 +568,13 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, help="seconds per suite (default: 900; unit follows its test count, "
                                                  "capped at 1800, L41)")
     ap.add_argument("--only", help="comma list of test names to run alone (sets CB_ONLY)")
-    ap.add_argument("--time-scale", help="Engine.time_scale for the unit tests, e.g. 6 (sets CB_TIME_SCALE)")
+    ap.add_argument("--time-scale", help="Engine.time_scale for every suite and shot run except snapshot, e.g. 6 "
+                                         "(sets CB_TIME_SCALE)")
+    ap.add_argument("--shards", type=int, default=1, help="run the unit suite in N Godot processes at once, balanced "
+                                                          "by test-times.json, one merged unit.log")
+    ap.add_argument("--changed", nargs="?", const="HEAD", metavar="REF",
+                    help="run only the unit tests change_impact maps to the files changed since REF (default HEAD)")
+    ap.add_argument("--fixed-fps", type=int, metavar="N", help="add Godot's --fixed-fps N to every suite's command")
     ap.add_argument("--skip-x1", action="store_true", help="skip the real-time X1_TESTS (sets CB_SKIP_X1=1)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="a config override for the run (e.g. shop_layout=0), passed after `--` as ui_shots.py does; repeatable")
@@ -306,19 +591,41 @@ def main(argv=None):
     deaf = deaf_to_sets(suites, args.set)
     if deaf:
         ap.error(f"--set is not read by {deaf} (only unit applies it); run those without --set")
+    if (args.shards > 1 or args.changed) and "unit" not in suites:
+        ap.error("--shards and --changed apply to the unit suite; add `unit`")
+    if args.changed and args.only:
+        ap.error("--changed picks the tests itself; drop --only")
+    if args.changed:
+        picks, why, touched = changed_picks(args.changed)
+        if picks is None:
+            print(f"CHANGED runs the full suite: {why}", flush=True)
+        else:
+            print(f"CHANGED picks {len(picks)} tests: {', '.join(picks)}", flush=True)
+            env = {**(env or {}), "CB_ONLY": ",".join(picks)}
+        if touched:
+            print("CHANGED also reaches the windowed suite(s): " + ", ".join(sorted(touched)), flush=True)
     root = os.path.abspath(args.root)
     stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
-    logdir = os.path.join(root, "reports", "_runs", stamp)
+    logdir = unique_dir(os.path.join(root, "reports", "_runs", stamp))
     os.makedirs(logdir, exist_ok=True)
-    if args.refresh:
+    if args.refresh:   # always alone, before any shard starts
         refresh(root, args.timeout or SUITE_TIMEOUT)
+    runner = os.path.join(root, "tests", "run_tests.gd")
+    x1 = x1_tests(Path(runner).read_text(encoding="utf-8", errors="replace")) if os.path.isfile(runner) else []
     results = []
     for s in start_first(suites):   # L53: start first; an unparsable script skips the rest
         if results and parse_broken(results[0]):
             results.append(skipped(s))
             continue
-        results.append(run_suite(s, root, logdir, suite_timeout(s, root, args.timeout, env), env=env, sets=args.set))
-    print(render(results, args.markdown))
+        if s == "unit" and args.shards > 1:
+            results.append(run_sharded(root, logdir, args.shards, env, args.set, args.timeout, args.fixed_fps))
+        else:
+            results.append(run_suite(s, root, logdir, suite_timeout(s, root, args.timeout, env), env=env, sets=args.set,
+                                     fixed_fps=args.fixed_fps))
+        partial = ({**os.environ, **(env or {})}).get("CB_ONLY", "").strip()
+        if s == "unit" and not partial and results[-1].get("times"):   # a full run: the shard balance's input
+            write_times(root, results[-1]["times"])
+    print(render(results, args.markdown, x1))
     if args.json:
         with open(args.json, "w", encoding="utf-8") as fh:
             json.dump(results, fh, indent=2)

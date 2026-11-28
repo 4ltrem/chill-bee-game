@@ -35,7 +35,7 @@ other `(designer)` row stops as a plain designer question. An agent call
 that fails on a network or API error is retried once, then the run pauses (resumable). A green step gets a ledger line and a checkpoint commit on the
 current branch, `main` since 2026-11-21 (never a push, never a detached HEAD); a step green only because no file changed is held for the
 designer instead, like an open question, until its spec text changes or --accept. When nothing is left (or a --goal
-list or --max-goals stop built something) it runs every suite (`all --time-scale 6 --skip-x1`), or reuses a green one
+list or --max-goals stop built something) it runs every suite (`all --time-scale 6 --skip-x1 --shards 4`), or reuses a green one
 newer than every build change: red gets one Quinn round for stale tests, then waits for the designer.
 It stops when nothing is left, when budget_guard denies an agent
 (the run pauses: run it again to resume), when a goal is ambiguous (Process 1), or after the fix rounds.
@@ -129,7 +129,10 @@ ENV = {"CB_TIME_SCALE": "6", "CB_SKIP_X1": "1"}   # routine runs: x6, the real-t
 SUITE_FILES = {"play_loop.gd": "play", "r4_measure.gd": "measure", "snapshot_pop.gd": "snapshot",
                "ui_bounds_pixels.gd": "ui", "touch_windowed.gd": "touch"}
 UNIT_FILES = re.compile(r"^(test_\w+|farm_input)\.gd$")   # the unit chain (run_tests.gd only lists names); shot scripts are not checks
-FULL_SUITE = ["all", "--time-scale", "6", "--skip-x1"]   # the end-of-run check: every suite, as at a checkpoint
+FULL_SUITE = ["all", "--time-scale", "6", "--skip-x1", "--shards", "4"]   # the end-of-run check: every suite, as at a checkpoint
+# plan-fast-tests criterion 5: a step's mutation run proves only its own tests and stops starting mutations after this
+# many seconds (the baseline run included); the rest print `SKIPPED (budget)` and the goal stays pending.
+MUTATE_BUDGET_S = 300
 # L40 (obstacles item 18): each round reran all ~200 unit tests (~12.5 min; T12.1 ran three for 2 min of agents), since
 # L39 only added suites. A round now runs the goal's own tests plus last round's failures (`--only`); L42 added the
 # tests the step's changes impact and dropped the step's full unit gate (the run's end runs every suite: final_suite()).
@@ -1418,8 +1421,25 @@ def checks(spec, goal, base, version, suites=()):
         out.append(("style", py + ["_tools/style_loop.py", slug, "--max-rounds", "1", "--request",
                                    f"goal_agent {version} {goal['id']}: check Bob's change against STYLE_GUIDE.md"], None))
     if goal["kind"] == "test":
-        out.append(("mutations", py + ["_tools/mutate.py", "--since", base], None))
-    return out
+        out.append(("mutations", py + ["_tools/mutate.py", "--since", base, "--budget", str(MUTATE_BUDGET_S)], None))
+    return out   # step() adds `--tests <own tests>` to `mutations`: Quinn marks them after this list is made
+
+
+def mutate_skipped(out):
+    """The mutations mutate.py did not start (`SKIPPED (budget) <name>` lines)."""
+    return re.findall(r"^SKIPPED \(budget\) (.+?)\s*$", out, re.M)
+
+
+def skipped_store(folder, goal_id, names=None):
+    """The goal's skipped mutation names in the run folder's mutations-skipped.json: read (names None) or write."""
+    path = folder / "mutations-skipped.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if names is None:
+        return data.get(goal_id, [])
+    data[goal_id] = names
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({k: v for k, v in data.items() if v}, indent=1), encoding="utf-8")
+    return names
 
 
 def summary_of(output, n=12):
@@ -1737,6 +1757,7 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
     start_files = file_states()   # style rows are kept only for files this step changes
     start_snap = change_snapshot()   # L42: the tests a round runs follow what the step changed since here
     needs_red = [b["id"] for b in batch if b["kind"] == "test" and FAIL_FIRST.search(b["text"])]
+    resumed = skipped_store(folder, goal["id"])   # criterion 5: the last step left these mutations SKIPPED (budget)
     seen_red = set()
     lines = [b for b in batch if b["kind"] == "test" and not re.search(r"\bmutations?\b", b["text"], re.I)]
     written = goal["kind"] == "test" and lines and all(marked_tests(b["id"], spec["version"]) for b in lines)
@@ -1771,6 +1792,12 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                     cmd += ["--only", ",".join(focus)]
                 else:
                     cmd.remove("unit")
+            if label == "mutations":   # criterion 5: only the own tests' mutations; a resumed step runs only the skipped
+                left = skipped_store(folder, goal["id"])
+                if left:
+                    cmd = [sys.executable, "-I", "_tools/mutate.py", *left, "--budget", str(MUTATE_BUDGET_S)]
+                if own:
+                    cmd = cmd + ["--tests", ",".join(own)]
             if label == "tests":
                 code, out, stuck = run_tests_first_then_rest(cmd, own_first(own, prev_failed, wrote, focus),
                                                              impact["suites"], board, label, env)
@@ -1783,7 +1810,16 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                 if names:
                     say(board, f"- `mutate.py --since {base}` found none (committed earlier): running the "
                                f"{len(names)} mutations of this goal's items\n")
-                    code, out = run_cmd([sys.executable, "-I", "_tools/mutate.py", *names], env=env)
+                    code, out = run_cmd([sys.executable, "-I", "_tools/mutate.py", *names, "--budget",
+                                         str(MUTATE_BUDGET_S), *(["--tests", ",".join(own)] if own else [])], env=env)
+            if label == "mutations":   # criterion 5: SKIPPED is never a pass nor a miss: the goal stays pending
+                left = skipped_store(folder, goal["id"], mutate_skipped(out))
+                rows = re.findall(r"^(?:CAUGHT|MISSED|BROKEN)\s.*$", out, re.M)
+                if left and all(r.startswith("CAUGHT") or STALE_FIND.search(r) for r in rows):
+                    say(board, f"- Check `mutations`: PENDING ({len(left)} SKIPPED (budget) after "
+                               f"{MUTATE_BUDGET_S} s; not accepted, no fix round). Rerun the same command: the next "
+                               f"step runs only these:\n\n```\n" + "\n".join(left) + "\n```\n")
+                    return "paused"
             if code and label == "mutations":   # only stale `find` strings left: warn, the code moved, not the tests
                 rows = re.findall(r"^(?:CAUGHT|MISSED|BROKEN)\s.*$", out, re.M)
                 stale = [r for r in rows if STALE_FIND.search(r)]
@@ -1916,7 +1952,8 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
     if goal["kind"] == "handoff" and not [h for h in scan_handoffs() if h.startswith(spec["version"])]:
         say(board, "\n**Stop:** Patricia's reply came back without the handoff file.\n")
         return "failed"
-    if goal["kind"] != "handoff" and tree_state() == before:   # green only because nothing moved: not built
+    if goal["kind"] != "handoff" and tree_state() == before and not resumed:   # green only because nothing moved
+                                                                  # (a resumed step's build is the earlier step's)
         question = (f"The agents changed no file for {ids} and the checks were already green, so it is not built. "
                     f"Their replies on the board (step {ids}, {now()}) say why; answer by editing the spec item.")
         hold(spec, goal, run, folder.parent / "ledger.json", question)
@@ -1945,7 +1982,7 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
 
 
 def final_suite(spec, run, folder, board, usage):
-    """L39 (c): when a run has built every goal, run every suite (`all --time-scale 6 --skip-x1`), since a step checks
+    """L39 (c): when a run has built every goal, run every suite (FULL_SUITE, sharded), since a step checks
     `unit` and only the windowed suites its impact list names. Red: one round to Quinn for the stale tests, then the
     check again; still red, the run waits for the designer. Returns done, paused or waiting-designer."""
     cmd = [sys.executable, "-I", "_tools/godot_run.py", *FULL_SUITE]

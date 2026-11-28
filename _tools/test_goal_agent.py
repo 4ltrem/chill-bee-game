@@ -209,6 +209,7 @@ class Loop(unittest.TestCase):
         self.calls, self.cmds, self.check_codes, self.budget, self.idle = [], [], [], (True, "allow"), False
         self.turn_caps, self.logs, self.code_idle, self.scope_rows, self.outs = [], [], False, [], []
         self.snapshot, self.diffs = {}, {}                                  # L42: what the step changed, per path
+        self.mut_outs = []                                                  # mutate.py's outputs, in call order
         ga.run_agent = self.fake_agent
         ga.run_cmd = self.fake_cmd
         ga.change_snapshot = lambda: {p: list(v) for p, v in self.snapshot.items()}
@@ -246,6 +247,8 @@ class Loop(unittest.TestCase):
             d = self.tmp / "game" / "reports" / "_runs" / f"2100{len(self.cmds):06d}"
             d.mkdir(parents=True)
             (d / "unit.log").write_text(self.logs.pop(0), encoding="utf-8")
+        if any("mutate.py" in c for c in cmd) and self.mut_outs:
+            return (self.check_codes.pop(0) if self.check_codes else 0), self.mut_outs.pop(0)
         out = self.outs.pop(0) if self.outs and any("godot_run.py" in c for c in cmd) else "FAIL  t_x  broken"
         return (self.check_codes.pop(0) if self.check_codes else 0), out
 
@@ -695,7 +698,7 @@ class Loop(unittest.TestCase):
         self.assertEqual(test_cmd[-8:], ["unit", "start", "play", *ga.ONLY_FLAGS, "--only", "t_old_bar"])   # L40, L41
         self.assertIn("--refresh", test_cmd)   # L48: a step's new class_name or CSV key needs the import rebuilt
         gate = [c for c in self.cmds if any("godot_run.py" in x for x in c) and "--only" not in c]
-        self.assertEqual([c[-4:] for c in gate], [ga.FULL_SUITE])            # L42: no step gate; the run's end, once
+        self.assertEqual([c[-len(ga.FULL_SUITE):] for c in gate], [ga.FULL_SUITE])   # L42: no step gate; the run's end, once
 
     def test_no_impact_no_quinn_call(self):
         (self.tmp / "game" / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
@@ -730,7 +733,8 @@ class Loop(unittest.TestCase):
         self.check_codes = [1, 0]
         self.assertEqual(ga.final_suite(spec, "t", folder, board, []), "done")
         suite = [c for c in self.cmds if any("godot_run.py" in x for x in c)]
-        self.assertEqual([c[-4:] for c in suite], [ga.FULL_SUITE] * 2)
+        self.assertEqual([c[-len(ga.FULL_SUITE):] for c in suite], [ga.FULL_SUITE] * 2)
+        self.assertEqual(suite[0][-2:], ["--shards", "4"])                   # plan-fast-tests G2: the full run is sharded
         self.assertEqual([a for a, _ in self.calls], [ga.QA])
         self.assertIn("Test rules (L39)", self.calls[0][1])
         self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
@@ -766,7 +770,7 @@ class Loop(unittest.TestCase):
         runs = self.godot_cmds()
         only = [c[c.index("--only") + 1] for c in runs if "--only" in c]
         self.assertEqual(only, ["t_frames_scale", "t_x", "t_frames_scale,t_x"])   # round 0, the rerun, round 1
-        self.assertEqual([c[-4:] for c in runs if "--only" not in c], [ga.FULL_SUITE])   # the run's end, once
+        self.assertEqual([c[-len(ga.FULL_SUITE):] for c in runs if "--only" not in c], [ga.FULL_SUITE])   # the run's end, once
         self.assertNotIn("Check `full unit`", board)
         self.assertIn("Check `full suite`: PASS", board)
         self.assertIn("- Tests this round (2): own (1): `t_frames_scale`; last failures (1): `t_x`", board)
@@ -931,6 +935,48 @@ class Loop(unittest.TestCase):
         code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
         self.assertEqual([c for c in self.godot_cmds() if "--only" not in c], [])
         self.assertNotIn("full unit", board)
+
+    def mutate_cmds(self):
+        return [c for c in self.cmds if any("mutate.py" in x for x in c)]
+
+    def test_the_mutation_check_runs_only_the_own_tests_within_the_budget(self):
+        """plan-fast-tests criterion 5: `--tests <own tests>` and `--budget 300`, on the main call and the fallback."""
+        self.written_fixture()
+        (self.tmp / "game" / "tests" / "mutations.json").write_text(json.dumps(
+            [{"name": "9.9 item 3 frames", "expect": ["t_frames_scale"]}]), encoding="utf-8")
+        self.check_codes = [0, 0, 1, 0]                                      # contract, tests, --since none, fallback
+        self.mut_outs = ["mutate: no mutations to run\n", "CAUGHT  9.9 item 3 frames: failed\n"]
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        main, fallback = self.mutate_cmds()
+        for cmd in (main, fallback):
+            self.assertEqual(cmd[cmd.index("--budget") + 1], "300")
+            self.assertEqual(cmd[cmd.index("--tests") + 1], "t_frames_scale")
+        self.assertIn("--since", main)
+        self.assertIn("9.9 item 3 frames", fallback)
+        self.assertIn("Check `mutations`: PASS", board)
+
+    def test_skipped_mutations_leave_the_goal_pending_then_the_next_step_runs_only_them(self):
+        """Criterion 5: SKIPPED (budget) is never a pass and never a miss: no ledger line, no commit, no fix round."""
+        self.written_fixture()
+        self.check_codes = [0, 0, 0]
+        self.mut_outs = ["CAUGHT  a: failed: t_frames_scale\nSKIPPED (budget) b two\n"
+                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n"]
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        self.assertIn("Check `mutations`: PENDING (1 SKIPPED (budget)", board)
+        self.assertIn("result: paused", board)
+        self.assertFalse([p for _, p in self.calls if "fix round" in p])
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        ledger = json.loads((self.tmp / "game" / "reports" / "goal" / "ledger.json").read_text(encoding="utf-8"))
+        self.assertNotIn("T3.1", ledger["9.9-fixture.md"])
+        self.cmds.clear()                                                    # the rerun: only the skipped one
+        self.check_codes = [0, 0, 0]
+        self.mut_outs = ["CAUGHT  b two: failed: t_frames_scale\nmutate: 1 of 1 caught, 0 SKIPPED (budget)\n"]
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        cmd = self.mutate_cmds()[0]
+        self.assertEqual(cmd[3:5], ["b two", "--budget"])
+        self.assertNotIn("--since", cmd)
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertEqual(ga.skipped_store(self.tmp / "game" / "reports" / "goal" / "t", "T3.1"), [])
 
     def test_a_timeout_with_a_failing_test_still_gets_a_fix_round(self):
         self.assertTrue(ga.timed_out(self.TIMEOUT))

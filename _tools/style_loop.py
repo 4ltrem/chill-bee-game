@@ -3,6 +3,7 @@
 
     python -I _tools/style_loop.py SLUG [--request "TEXT"] [--max-rounds 3] [--max-tokens N]
     python -I _tools/style_loop.py SLUG --resume [--max-rounds 3] [--max-tokens N]
+    (either form takes --time-scale X, default 6: CB_TIME_SCALE for the shot run; 1 = real speed)
 
 Generator → Evaluator → Refiner, built like generate.py. Each round:
   1. (from round 2) Bob gets only the open FAIL rows not held for the designer and edits
@@ -61,6 +62,7 @@ WATCHED = ("scenes", "materials", "scripts")  # what the refiners may edit, rela
 UI_SCRIPTS = {f"scripts/{s}.gd" for s in ("farm_ui", "shop_ui", "harvest_ui", "floating_icon", "dev_panel")}
 UI_RULES = {"V10", "V11", "V12"}  # button text contrast, touch targets, fonts: always UI rows
 ROW = re.compile(r"^\|\s*\d+\s*\|")
+TIME_SCALE = 6.0  # CB_TIME_SCALE for style_shots.gd; main() sets it from --time-scale (1 = real speed)
 
 
 class LoopError(Exception):
@@ -74,7 +76,8 @@ def render(game, out):
            "-s", "res://tests/style_shots.gd", "--", f"--out={out}"]
     try:
         with g.live.step("render shots") as s:
-            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
+            proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300,
+                                  env={**os.environ, "CB_TIME_SCALE": f"{TIME_SCALE:g}"})
             s.ok = "COMPLETED" in proc.stdout
     except subprocess.TimeoutExpired:
         raise LoopError("style_shots.gd timed out after 300 s")
@@ -401,7 +404,11 @@ def main(argv=None):
     ap.add_argument("--max-tokens", type=int, default=600_000)
     ap.add_argument("--live", action="store_true", help="let Bob edit the game itself instead of a sandbox copy")
     ap.add_argument("--no-gate", action="store_true", help="skip the test gate after Bob's edits")
+    ap.add_argument("--time-scale", type=float, default=6.0,
+                    help="CB_TIME_SCALE for the style shots (default 6; 1 = real speed)")
     a = ap.parse_args(argv)
+    global TIME_SCALE
+    TIME_SCALE = a.time_scale
     if not re.fullmatch(r"[a-z0-9]+([.-][a-z0-9]+)*", a.slug):
         sys.exit("slug must be <version>-<scene> in kebab-case, e.g. 0.2.1-farm")
     game = (g.ROOT / a.root).resolve()

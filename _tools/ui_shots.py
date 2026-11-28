@@ -2,7 +2,9 @@
 """Capture the standard UI moments of the game in one or more worktrees, for side-by-side comparison.
 
     python -I _tools/ui_shots.py LABEL=WORKTREE [LABEL=WORKTREE ...] [--script game/tests/ui_compare_shots.gd] [--set KEY=VALUE ...]
-                                 [--collect DIR] [--timeout 600]
+                                 [--collect DIR] [--timeout 600] [--time-scale 6]
+
+--time-scale X (default 6) is passed to Godot as CB_TIME_SCALE; 1 runs at real speed.
 
 Each WORKTREE is a checkout's root (the folder holding game/). The moment list lives in one place, the
 MOMENTS list of game/tests/ui_compare_shots.gd. This tool copies that script (from this repository unless
@@ -48,7 +50,7 @@ def out_rel(label):
     return label if "/" in label else f"builds/{label}/ui"
 
 
-def shoot(label, tree, script, timeout, sets=()):
+def shoot(label, tree, script, timeout, sets=(), time_scale=6.0):
     game = os.path.join(tree, "game")
     if not os.path.isfile(os.path.join(game, "project.godot")):
         return f"{label}: no game/project.godot under {tree}"
@@ -61,7 +63,8 @@ def shoot(label, tree, script, timeout, sets=()):
            "-s", "res://tests/ui_compare_shots.gd", "--", label, *sets]
     print(f"ui_shots: {label} ...", file=sys.stderr, flush=True)
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout,
+                              env={**os.environ, "CB_TIME_SCALE": f"{time_scale:g}"})
         log = proc.stdout + proc.stderr
     except subprocess.TimeoutExpired:
         return f"{label}: timed out after {timeout} s"
@@ -92,6 +95,8 @@ def main(argv=None):
     ap.add_argument("--timeout", type=int, default=600)
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="a Design Votes option: config key=value, or Node.prop=value / Node.prop*=value (a scene mock); repeatable")
+    ap.add_argument("--time-scale", type=float, default=6.0,
+                    help="CB_TIME_SCALE for the shot script (default 6; 1 = real speed)")
     a = ap.parse_args(argv)
     if not os.path.isfile(a.script):
         sys.exit(f"ui_shots: no shot script at {a.script}")
@@ -100,7 +105,7 @@ def main(argv=None):
         label, _, tree = t.partition("=")
         if not tree:
             sys.exit(f"ui_shots: expected LABEL=WORKTREE, got {t}")
-        lines.append(shoot(label, os.path.abspath(tree), os.path.abspath(a.script), a.timeout, with_defaults(a.set)))
+        lines.append(shoot(label, os.path.abspath(tree), os.path.abspath(a.script), a.timeout, with_defaults(a.set), a.time_scale))
         if a.collect:
             src = os.path.join(tree, "game", "reports", *out_rel(label).split("/"))
             if os.path.isdir(src):
