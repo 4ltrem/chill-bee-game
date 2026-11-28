@@ -108,6 +108,20 @@ class Registry(unittest.TestCase):
         self.write("test_base.gd", 'extends "res://tests/retired/test_old.gd"\n')
         self.assertEqual(tr.check(self.runner, self.game), ([], []))
 
+    def test_fixed_fps_const_read_one_or_multi_line_and_not_registered(self):   # G3
+        self.assertEqual(tr.fixed_fps_tests(self.runner), [])   # absent: nothing changes
+        one = RUNNER.replace("func _run", 'const FIXED_FPS_TESTS: Array[String] = ["t_two", "t_one"]   # "t_c"\n\nfunc _run')
+        self.write("run_tests.gd", one)
+        self.assertEqual(tr.fixed_fps_tests(self.runner), ["t_two", "t_one"])
+        self.assertEqual(tr.registered_tests(self.runner), ["t_one", "t_two", "t_three"])
+        multi = RUNNER.replace("func _run", 'const FIXED_FPS_TESTS: Array[String] = [\n\t"t_three",   # "t_x"\n\t"t_one",\n]\n\nfunc _run')
+        self.write("run_tests.gd", multi)
+        self.assertEqual(tr.fixed_fps_tests(self.runner), ["t_three", "t_one"])
+        self.assertEqual(tr.check(self.runner, self.game), ([], []))
+        self.write("run_tests.gd", RUNNER.replace("func _run", "const FIXED_FPS_TESTS: Array[String] = []\n\nfunc _run"))
+        self.assertEqual(tr.fixed_fps_tests(self.runner), [])
+        self.assertEqual(tr.fixed_fps_tests(self.runner.with_name("nope.gd")), [])
+
     def test_no_list_raises(self):
         self.write("run_tests.gd", 'extends "res://tests/test_b.gd"\n')
         with self.assertRaises(ValueError):

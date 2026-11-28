@@ -41,14 +41,14 @@ func _timed(start: Callable, done: Callable, timeout: float) -> Dictionary:
 	# before t0 - scene build, shader compile - shows as game time the wall clock never saw: the intermittent x0.25 cell-flight miss, 3.965 s
 	# against 4.056 s +- 0.084 s, 2026-11-05). Waiting one frame first makes the first delta start at t0.
 	await process_frame
-	var t0: int = Time.get_ticks_usec()
+	var t0: int = _real_us()   # real (unscaled) frame time, so the check holds at any run speed
 	start.call()
 	var last: int = t0
 	var worst: float = 0.0
 	var ok: bool = false
-	while float(Time.get_ticks_usec() - t0) / 1.0e6 < timeout:
+	while float(_real_us() - t0) / 1.0e6 < timeout:
 		await process_frame
-		var now: int = Time.get_ticks_usec()
+		var now: int = _real_us()
 		worst = maxf(worst, float(now - last) / 1.0e6)
 		last = now
 		if done.call():
@@ -60,6 +60,7 @@ func _timed(start: Callable, done: Callable, timeout: float) -> Dictionary:
 ## One measurement of a motion at speed n with its nominal duration d game seconds. `kind`: "jar", "lid" or "cell". Wall seconds, or -1.
 func _measure(kind: String, d: float, n: float) -> Dictionary:
 	_set_dev_mode(true)
+	Engine.time_scale = 1.0   # the x1 reference must run at x1, whatever the run's speed
 	var m: Node = await _mk_main()
 	if m == null:
 		return {"secs": -1.0, "frame": 0.0, "ok": false}
@@ -161,6 +162,7 @@ func _speed_now() -> float:
 ## [ and ] step along the seven speeds and stop at the ends (Dev mode on, panel closed); with Dev mode off they do nothing.
 func t_speed_hotkeys() -> void:
 	_set_dev_mode(true)
+	Engine.time_scale = 1.0   # the game starts at x1, whatever the run's speed
 	var m: Node = await _mk_main()
 	if m == null:
 		_fin()
@@ -209,6 +211,7 @@ func _tag_value(tag: Control) -> float:
 ## The "xN" tag is shown at every speed but x1 and reads the speed; at x1 it is hidden.
 func t_speed_tag() -> void:
 	_set_dev_mode(true)
+	Engine.time_scale = 1.0   # the tag is hidden at x1: start there
 	var m: Node = await _mk_main()
 	if m == null:
 		_fin()
@@ -239,6 +242,7 @@ func t_speed_tag() -> void:
 ## "Reset to defaults" sets the speed back to x1 (and the tag goes), from a fast speed and from a slow one.
 func t_speed_reset() -> void:
 	_set_dev_mode(true)
+	Engine.time_scale = 1.0
 	var m: Node = await _mk_main()
 	if m == null:
 		_fin()

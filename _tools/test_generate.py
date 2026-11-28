@@ -975,6 +975,41 @@ class BuildToolsTest(unittest.TestCase):
         self.assertTrue(set(reg) & live_pins <= set(shards[0]))
         self.assertIn("t_journal_csv_every_key_en_and_fr", shards[0])
 
+    def test_godot_run_fixed_fps_tests_get_their_own_shard_and_only_flag(self):   # G3, criterion 8
+        from unittest import mock
+        names = ["t_p", "t_a", "t_s1", "t_b", "t_s2"]
+        shards, fps = self.gr.plan_shards(names, 2, None, {"t_p"}, ["t_s1", "t_s2"])
+        self.assertEqual((shards, fps), ([["t_p", "t_b"], ["t_a"], ["t_s1", "t_s2"]], [None, None, 60]))
+        self.assertEqual(self.gr.plan_shards(names, 2, None, {"t_p"}, []),   # empty or missing const: as before
+                         (self.gr.split_shards(names, 2, None, {"t_p"}), [None, None]))
+        self.assertEqual(self.gr.only_fixed_fps(["t_s1", "t_s2"], ["t_s1", "t_s2", "t_s3"]), (60, None))
+        fps_mix, note = self.gr.only_fixed_fps(["t_s1", "t_a"], ["t_s1"])
+        self.assertIsNone(fps_mix)
+        self.assertIn("1 of 2", note)
+        self.assertEqual(self.gr.only_fixed_fps(["t_a"], ["t_s1"]), (None, None))
+        self.assertEqual(self.gr.only_fixed_fps(["t_s1"], []), (None, None))
+        self.assertEqual(self.gr.only_fixed_fps([], ["t_s1"]), (None, None))
+        with tempfile.TemporaryDirectory() as tmp:   # run_sharded: the extra shard launches with --fixed-fps 60
+            root = Path(tmp, "game")
+            Path(root, "tests").mkdir(parents=True)
+            Path(root, "tests", "run_tests.gd").write_text(
+                'extends SceneTree\n\nconst FIXED_FPS_TESTS: Array[String] = [\n\t"t_s1",\n]\n\nfunc _run():\n'
+                '\tvar tests: Array[String] = [\n\t\t"t_a", "t_b", "t_s1",\n\t]\n', encoding="utf-8")
+            logdir = Path(tmp, "logs")
+            calls = []
+
+            def fake(suite, root_, logdir_, timeout, env=None, log_name=None, sets=(), fixed_fps=None):
+                calls.append((env["CB_ONLY"], env["APPDATA"], fixed_fps))
+                text = "".join(f"PASS  {t}  (1 checks, 1 ms)\n" for t in env["CB_ONLY"].split(","))
+                Path(logdir_, f"{log_name}.log").write_text(text, encoding="utf-8")
+                return {"exit": 0, "errors": [], "noise_dropped": 0, "log": f"{log_name}.log", "status": "PASS"}
+            with mock.patch.object(self.gr, "run_suite", fake), mock.patch.object(self.gr, "progress", lambda m: None):
+                r = self.gr.run_sharded(str(root), str(logdir), 2, env={})
+            self.assertEqual(sorted((c[0], c[2]) for c in calls), [("t_a", None), ("t_b", None), ("t_s1", 60)])
+            self.assertEqual(len({c[1] for c in calls}), 3)   # each shard its own APPDATA
+            self.assertEqual((r["total"]["passed"], r["total"]["failed"]), (3, 0))
+            self.assertIn("RAN 3 of 3", Path(logdir, "unit.log").read_text(encoding="utf-8"))
+
     def test_godot_run_merge_shards_one_log_checkpoint_reads(self):   # criterion 3
         import checkpoint
         a = ("CB_ONLY: running 3 test(s): [t_a, t_b]\nTest speed: x6\nTIME  t_a  10 ms wall\nPASS  t_a  (3 checks, 9 ms)\n"

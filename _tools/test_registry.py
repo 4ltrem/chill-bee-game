@@ -5,7 +5,7 @@
 
 Follows run_tests.gd's `extends` chain (line 4 onward) to collect its test files, then compares every
 `func t_` in them (matched at line start only) with the quoted names in the `tests` array of `_run()`
-(not X1_TESTS). `t_probe_` functions are run only by name with CB_ONLY, so they are never reported.
+(not X1_TESTS or FIXED_FPS_TESTS; fixed_fps_tests() reads the latter). `t_probe_` functions are run only by name with CB_ONLY, so they are never reported.
 Files under game/tests/retired/ and files with no `t_` function are skipped. Exit 1 when a name is
 unlisted or missing. S1 imports registered_tests() and defined_tests(). Standard library only.
 """
@@ -72,6 +72,24 @@ def registered_tests(runner: Path = RUNNER) -> list[str]:
     else:
         raise ValueError(f"{runner}: the tests list never closes")
     return names
+
+
+def const_names(text: str, const: str) -> list[str]:
+    """Pure: the quoted names in a `const <const> ... = [ ... ]` list, one line or several (comments stripped); [] if absent."""
+    m = re.search(r"^const\s+" + re.escape(const) + r"\b[^=\n]*=\s*\[", text, re.M)
+    names: list[str] = []
+    for line in (text[m.end():].splitlines() if m else []):
+        code = line.split("#", 1)[0]
+        end = code.find("]")
+        names += [n for n in QUOTED.findall(code if end < 0 else code[:end]) if n]
+        if end >= 0:
+            break
+    return names
+
+
+def fixed_fps_tests(runner: Path = RUNNER) -> list[str]:
+    """The names in run_tests.gd's FIXED_FPS_TESTS (per-frame samplers; G3 runs them under --fixed-fps 60); [] if absent."""
+    return const_names(_read(runner), "FIXED_FPS_TESTS") if runner.exists() else []
 
 
 def check(runner: Path = RUNNER, game: Path = GAME) -> tuple[list[str], list[str]]:

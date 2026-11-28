@@ -4,6 +4,7 @@ extends "res://tests/test_lids.gd"
 
 # Spec 5: at the spigot the empty jar has no lid, the honey rises over bottling_seconds_per_jar, then the lid goes on.
 func t_jar_fills_then_lid() -> void:
+	Engine.time_scale = 1.0   # samples a 1 s honey rise once per frame: needs 1/60 s frames (FIXED_FPS_TESTS in run_tests.gd); the runner restores the run's scale for the next test
 	_set_cfg("bottling_seconds_per_jar", 1.5)
 	var m: Node = await _mk_main()
 	if m == null:

@@ -14,7 +14,9 @@ plan-fast-tests: unit prints its 10 slowest tests and a SLOW line for each over 
 full unit run writes reports/_runs/test-times.json. --shards N splits the unit suite over N Godot processes (balanced
 by test-times.json, each with its own APPDATA/LOCALAPPDATA user folder) and merges their logs into one unit.log.
 --changed [REF] (default HEAD) runs only the unit tests goal_agent.change_impact maps to the files changed since REF
-(untracked included); a CORE_FILES change, or no mapped test, runs the full suite. --set KEY=VALUE goes after
+(untracked included); a CORE_FILES change, or no mapped test, runs the full suite. G3: run_tests.gd's FIXED_FPS_TESTS
+run as one extra shard at --fixed-fps 60 under --shards; an --only/--changed pick made only of them gets --fixed-fps
+60 (a mix runs without it and prints a NOTE). --set KEY=VALUE goes after
 `--`; run_tests.gd (unit) lays it over the reset config for the whole run and prints "Config overrides (--set)";
 the windowed suites ignore it for now.
 
@@ -97,6 +99,7 @@ TIMES_FILE = "test-times.json"   # in reports/_runs/: {test: ms}, from the newes
 SHARD0_FILES = ("test_dev.gd", "test_replay.gd", "test_journal.gd")   # user://dev_config, the replay file, journal.csv writes
 SHARED_FILE = re.compile(r"journal\.csv|JOURNAL_CSV")   # test_journal.gd rewrites it: its readers stay in shard 0
 FUNC_LINE = re.compile(r"^(?:static\s+)?func\s+(\w+)")
+FIXED_FPS = 60   # G3: run_tests.gd's FIXED_FPS_TESTS (per-frame samplers) run under --fixed-fps 60
 NO_TIME_SCALE = ("snapshot",)   # snapshot_pop.gd stays at its recorded speed (plan-fast-tests, out of scope)
 
 
@@ -273,6 +276,27 @@ def split_shards(names, n, times=None, pins=frozenset()):
     return [sorted(s, key=order.get) for s in shards]
 
 
+def plan_shards(names, n, times=None, pins=frozenset(), fixed=()):
+    """Pure (G3): the shards and each one's --fixed-fps (None = none). FIXED_FPS_TESTS names leave the `n` balanced
+    shards and run as one extra shard at --fixed-fps FIXED_FPS (own APPDATA like the others); no list changes nothing."""
+    fixed = set(fixed)
+    extra = [t for t in names if t in fixed]
+    shards = [s for s in split_shards([t for t in names if t not in fixed], n, times, pins) if s]
+    return shards + ([extra] if extra else []), [None] * len(shards) + ([FIXED_FPS] if extra else [])
+
+
+def only_fixed_fps(picks, fixed):
+    """Pure (G3): (fps, note) for an --only/--changed run. Every pick in FIXED_FPS_TESTS → FIXED_FPS; a mix → None and
+    one note (still correct: those tests set their own time scale, they only run slower); else (None, None)."""
+    hit = [t for t in picks if t in set(fixed)]
+    if not picks or not hit:
+        return None, None
+    if len(hit) == len(picks):
+        return FIXED_FPS, None
+    return None, (f"NOTE: {len(hit)} of {len(picks)} picked tests are in FIXED_FPS_TESTS ({', '.join(hit)}); running "
+                  f"without --fixed-fps {FIXED_FPS} (correct, slower). Run them alone, or with --shards, for speed.")
+
+
 def shard_env(env, shard, home):
     """Pure: one shard's env: its CB_ONLY list and its own user data folder (Windows `user://` and the cache dir live
     under APPDATA/LOCALAPPDATA; XDG_* on Linux), so dev_config and the recorder cache never clash."""
@@ -443,8 +467,9 @@ def run_sharded(root, logdir, n, env=None, sets=(), timeout=None, fixed_fps=None
     texts = {p.name: p.read_text(encoding="utf-8", errors="replace")
              for p in test_registry.chain_files(Path(runner), Path(root))}
     x1 = x1_tests(texts.get("run_tests.gd", ""))
-    shards = [s for s in split_shards(names, n, read_times(root), shard_pins(texts, x1)) if s]
-    progress(f"unit: {len(names)} tests in {len(shards)} shards ({', '.join(str(len(s)) for s in shards)})")
+    shards, fps = plan_shards(names, n, read_times(root), shard_pins(texts, x1), test_registry.fixed_fps_tests(Path(runner)))
+    progress(f"unit: {len(names)} tests in {len(shards)} shards ({', '.join(str(len(s)) for s in shards)})"
+             + (f", the last at --fixed-fps {fps[-1]}" if fps and fps[-1] else ""))
     started = time.time()
 
     def one(i):
@@ -452,7 +477,7 @@ def run_sharded(root, logdir, n, env=None, sets=(), timeout=None, fixed_fps=None
         os.makedirs(home, exist_ok=True)
         e = shard_env(env, shards[i], home)
         return run_suite("unit", root, logdir, suite_timeout("unit", root, timeout, e), env=e, log_name=f"shard-{i}",
-                         sets=sets, fixed_fps=fixed_fps)
+                         sets=sets, fixed_fps=fps[i] or fixed_fps)
     with concurrent.futures.ThreadPoolExecutor(max_workers=len(shards)) as pool:
         parts = list(pool.map(one, range(len(shards))))
     runs = []
@@ -612,6 +637,10 @@ def main(argv=None):
         refresh(root, args.timeout or SUITE_TIMEOUT)
     runner = os.path.join(root, "tests", "run_tests.gd")
     x1 = x1_tests(Path(runner).read_text(encoding="utf-8", errors="replace")) if os.path.isfile(runner) else []
+    picked = [t.strip() for t in ({**os.environ, **(env or {})}).get("CB_ONLY", "").split(",") if t.strip()]
+    unit_fps, note = (None, None) if args.shards > 1 else only_fixed_fps(picked, test_registry.fixed_fps_tests(Path(runner)))
+    if note and args.fixed_fps is None:
+        print(note, flush=True)
     results = []
     for s in start_first(suites):   # L53: start first; an unparsable script skips the rest
         if results and parse_broken(results[0]):
@@ -621,7 +650,7 @@ def main(argv=None):
             results.append(run_sharded(root, logdir, args.shards, env, args.set, args.timeout, args.fixed_fps))
         else:
             results.append(run_suite(s, root, logdir, suite_timeout(s, root, args.timeout, env), env=env, sets=args.set,
-                                     fixed_fps=args.fixed_fps))
+                                     fixed_fps=args.fixed_fps or (unit_fps if s == "unit" else None)))
         partial = ({**os.environ, **(env or {})}).get("CB_ONLY", "").strip()
         if s == "unit" and not partial and results[-1].get("times"):   # a full run: the shard balance's input
             write_times(root, results[-1]["times"])

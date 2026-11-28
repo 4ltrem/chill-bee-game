@@ -435,6 +435,7 @@ func t_dev_actions() -> void:
 	if fast != null:
 		fast.pressed.emit()
 		eq(Engine.time_scale, 5.0, "game speed x5 sets Engine.time_scale")
+	_restore_scale()
 	_fin()
 
 

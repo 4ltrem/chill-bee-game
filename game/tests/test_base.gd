@@ -286,12 +286,31 @@ func _clk_tick() -> void:
 func _gus() -> int:
 	if _wall_clock:
 		return Time.get_ticks_usec()
-	_clk_tick()
-	return int(_clk_us)
+	return int(_game_acc)   # summed frame deltas (already scaled): exact under --fixed-fps, where the wall clock says nothing
 
 
 func _gms() -> int:
 	return _gus() / 1000
+
+
+## Real (unscaled) frame time: every frame's process delta divided by the Engine.time_scale that produced it. It is what the wall clock reads
+## at any run speed, and what a fixed-fps run counts too. Tests that check "k times faster in real time" read this, never Time.get_ticks_usec.
+var _real_acc: float = 0.0
+var _real_scale: float = 1.0
+var _game_acc: float = 0.0
+
+
+## MainLoop virtual, runs once per frame before the process_frame signal. The delta used the scale set BEFORE this frame, which is why the
+## scale is kept from the end of the previous call, not read now (a test that changes the speed in this frame's signal is counted next frame).
+func _process(delta: float) -> bool:
+	_game_acc += delta * 1.0e6
+	_real_acc += delta / maxf(_real_scale, 0.0001) * 1.0e6
+	_real_scale = Engine.time_scale
+	return false
+
+
+func _real_us() -> int:
+	return int(_real_acc)
 
 
 ## Put the run's scale back (for a test that sets its own slow-motion and is done with it).

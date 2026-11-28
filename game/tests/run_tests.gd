@@ -4,16 +4,17 @@
 extends "res://tests/test_probes.gd"
 
 
-# Tests that stay at x1 (they read the wall clock on purpose, own Engine.time_scale through the Dev speed row, or measure wall seconds
-# of a motion at a chosen speed). The ONE place; every other test runs at CB_TIME_SCALE.
-const X1_TESTS: Array[String] = [
-	"t_speed_jar_cycle", "t_speed_lid_lift", "t_speed_cell_flight", "t_speed_hotkeys", "t_speed_tag", "t_speed_reset",
-	"t_camera_pan_follows_time_scale",   # measures the pan in wall seconds at x5 and x0.5
-	"t_dev_actions",                      # presses the Dev speed button and reads Engine.time_scale
-	"t_pop_tween_unchanged",              # samples a 0.18 s tween: too few frames at x6 (0.042 vs 0.04 tolerance)
-	"t_jar_fills_then_lid",               # samples a 1.0 s honey rise per frame: missed at x6
-	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame at time scale 1
-	"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",   # a replay feeds one drag motion per frame: at x6 each frame is 0.1 s of game time
+# Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
+# (2026-11-28): the former X1 tests read game time or `_real_us()` (test_base.gd) and pass at any scale. Kept so CB_SKIP_X1 and old command lines work.
+const X1_TESTS: Array[String] = []
+
+# Per-frame samplers: each sets Engine.time_scale = 1.0 itself (1/60 s of game time per frame) and needs small frames. They run in the
+# `--fixed-fps 60` shard (plan task G3), where frames do not wait, so x1 is faster than real time. Not read by this runner.
+# t_pop_tween_unchanged is NOT here: under fixed 1/60 s steps it misses the pop's peak (1.185 vs 1.3); it sets x1 itself and runs in a normal shard.
+const FIXED_FPS_TESTS: Array[String] = [
+	"t_jar_fills_then_lid",               # samples a 1.0 s honey rise per frame
+	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
+	"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",   # a replay feeds one drag motion per frame
 ]
 
 

@@ -282,6 +282,7 @@ func t_no_crank_during_zoom() -> void:
 # cell's global scale (relative to before the scrape) follows Tween.interpolate_value(1.3, -0.3, t, 0.18, BACK, OUT).
 # The test shows it can fail: three altered pops (peak 1.5, 0.36 s, sine easing) must each miss the tolerance on the same samples.
 func t_pop_tween_unchanged() -> void:
+	Engine.time_scale = 1.0   # samples a 0.18 s tween per frame: 1/60 s frames (FIXED_FPS_TESTS in run_tests.gd); the runner restores the run's scale for the next test
 	var m: Node = await _mk_main()
 	if m == null:
 		_fin()

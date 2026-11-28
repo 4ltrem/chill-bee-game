@@ -239,7 +239,7 @@ func _go_second_stop(speed: float = 1.0, pan_seconds: float = -1.0) -> Dictionar
 		if cam != null:
 			# third value: sim time in microseconds, the sum of each frame's own process delta, which already includes time_scale (wall-clock jitter cannot move it)
 			rec["sim"] = float(rec.get("sim", 0.0)) + root.get_process_delta_time() * 1.0e6
-			(rec["s"] as Array).append([_gus(), _pose(cam), int(rec["sim"]), Time.get_ticks_usec()])   # fourth: real (wall) microseconds
+			(rec["s"] as Array).append([_gus(), _pose(cam), int(rec["sim"]), _real_us()])   # fourth: real (unscaled) microseconds
 	process_frame.connect(cb)
 	var frames_needed: int = _frames_n()   # 0.1.3c: a full bucket does not pan: every frame is finished first (the extra cells go to the pile), then the pan
 	for k in frames_needed:

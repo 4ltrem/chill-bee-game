@@ -18,6 +18,7 @@ func _replay(path: String) -> Object:
 
 
 func t_replay_fill_and_back() -> void:
+	Engine.time_scale = 1.0   # one drag motion per frame: 1/60 s frames (FIXED_FPS_TESTS in run_tests.gd); the runner restores the run's scale for the next test
 	var rec: Dictionary = InputRecorder.load_recording(FIXTURE)
 	ck(not rec.is_empty(), "the fixture loads through InputRecorder.load_recording")
 	ck(InputRecorder.events(rec).size() > 2 * _bucket_cells(), "the fixture holds drag events (%d)" % InputRecorder.events(rec).size())
@@ -46,6 +47,7 @@ func t_replay_fill_and_back() -> void:
 ## The test can fail for the right reason: the same recording without its last two events (Back's press and release) must not end at the
 ## second stop; the camera stays on the first zoom (the bucket filled, the frames were not all done).
 func t_replay_without_back_stays_in_zoom() -> void:
+	Engine.time_scale = 1.0   # as t_replay_fill_and_back
 	var rec: Dictionary = InputRecorder.load_recording(FIXTURE)
 	var evs: Array = InputRecorder.events(rec)
 	var cut: Array = evs.slice(0, evs.size() - 2)

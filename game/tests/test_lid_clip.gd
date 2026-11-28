@@ -65,6 +65,7 @@ func _worst_sink(lid_boxes: Array, body: Array) -> Array:
 ## T14.5: press Back (real mouse events) in the first zoom and sample the lid against every visible hive mesh at every frame of the close.
 # goal T14.5
 func t_lid_close_never_clips_hive() -> void:
+	Engine.time_scale = 1.0   # sampled at every rendered frame at 1/60 s (FIXED_FPS_TESTS in run_tests.gd); the runner restores the run's scale for the next test
 	var z: Dictionary = await _zoom_open_main()
 	if z.is_empty():
 		_fin()
