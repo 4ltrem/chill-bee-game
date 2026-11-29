@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -2961,9 +2961,28 @@ FAIL    unit      14 passed, 1 failed  (godot exit 1, 34 noise lines dropped)  g
 
 2 fix rounds failed on T3.2, T3.3, T3.4: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.2 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.2, T3.3, T3.4 fix-round edits"`.
 
+## Resumed 2026-11-28
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.2 --note freed welcome overlay passed to typed _cc_shown(Node); main session made it Variant + is_instance_valid per Patricia; Rex 11/28: 3/3 PASS (_runs/20261128-234954)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T3.2 (2026-11-28T23:50:20-05:00)
+
+- Change (orchestrator, Process 9): freed welcome overlay passed to typed _cc_shown(Node); main session made it Variant + is_instance_valid per Patricia; Rex 11/28: 3/3 PASS (_runs/20261128-234954)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 275 registered tests match 275 functions
+
 ## Result
 
-Last invocation (2026-11-28T23:49:16-05:00): waiting-designer.
+T3.2 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 275 registered tests match 275 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`
 
