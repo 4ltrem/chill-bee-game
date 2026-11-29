@@ -2908,5 +2908,59 @@
    "t_dev_bottom_slot_button_switches_bar_and_shows_value_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 7 (FIND TO ALIGN): the Shop rows' PreviewTile node is renamed (no tile on any row)",
+  "file": "scenes/main.tscn",
+  "find": "[node name=\"PreviewTile\" type=\"TextureRect\" parent=\"FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox\"]",
+  "replace": "[node name=\"PreviewTileX\" type=\"TextureRect\" parent=\"FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox\"]",
+  "expect": [
+   "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+   "t_preview_tools_first_zoom_row_has_tile_twice",
+   "t_preview_tools_second_stop_rows_have_tiles_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 7 (FIND TO ALIGN): the Shop rows are never given their picture",
+  "file": "scripts/shop_ui.gd",
+  "find": "PreviewTile.fill(row.find_child(\"PreviewTile\", true, false) as Control, id)",
+  "replace": "pass",
+  "expect": [
+   "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+   "t_preview_tools_first_zoom_row_has_tile_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 7 (FIND TO ALIGN): the tile is drawn at a different size than 144 px",
+  "file": "scenes/main.tscn",
+  "find": "custom_minimum_size = Vector2(144, 144)",
+  "replace": "custom_minimum_size = Vector2(100, 100)",
+  "expect": [
+   "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+   "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 7 (FIND TO ALIGN): the quick-buy bar's tile is never filled",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "PreviewTile.fill(_bar.find_child(\"PreviewTile\", true, false) as Control, _next)",
+  "replace": "pass",
+  "expect": [
+   "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 7 (FIND TO ALIGN): the bar's tile keeps the first picture after a purchase (second step and second run)",
+  "file": "scripts/preview_tile.gd",
+  "find": "if str(tile.get_meta(\"preview_id\", \"\")) == upgrade_id:",
+  "replace": "if tile.has_meta(\"preview_id\"):",
+  "expect": [
+   "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice"
+  ],
+  "suite": "unit"
  }
 ]
