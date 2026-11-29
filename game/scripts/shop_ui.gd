@@ -504,4 +504,5 @@ func _refresh() -> void:
 			gate_label.visible = gate != ""
 		if buy != null:
 			buy.disabled = not Economy.can_buy(id)
-			buy.text = ("Thriving" if id == "plant_patch" else "Max") if maxed else "$%d" % Economy.cost(id)
+			var price_fmt: String = "%d $" if TranslationServer.get_locale().begins_with("fr") else "$%d"   # French price order ("%d $", house style), as quick_buy_ui.gd
+			buy.text = ("Thriving" if id == "plant_patch" else "Max") if maxed else price_fmt % Economy.cost(id)
