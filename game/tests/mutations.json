@@ -2776,10 +2776,10 @@
   "suite": "unit"
  },
  {
-  "name": "0.3.2 item 6: bottom_slot defaults to 0 (the bar never shows)",
-  "file": "scripts/game_config.gd",
-  "find": "var bottom_slot: int = 1 ",
-  "replace": "var bottom_slot: int = 0 ",
+  "name": "0.3.2 item 6: the bar shows only for bottom_slot 0 (it never shows with bottom_slot 1)",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "cfg.bottom_slot == 1",
+  "replace": "cfg.bottom_slot == 0",
   "expect": [
    "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
    "t_quickbuy_buy_pays_levels_up_and_shows_next_twice",
