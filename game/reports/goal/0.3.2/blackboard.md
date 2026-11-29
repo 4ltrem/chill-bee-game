@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -3421,14 +3421,170 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 281 registered tests match 281 functions
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 31: scan (2026-11-29T00:44:01-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 0 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.5 item 3 (0.3.1 T6.1): `ForkIcon` has the fork shape and no "H | test | Quinn | partial (built, waits on its tests) | ✓ ledger 0.3.2 |
+
+No score changed.
+
+Next: **T3.6** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T.1.
+
+### Step: T3.6, T.1 (2026-11-29T00:44:01-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.6-quinn.md` (5529 chars)
+- Quinn's step skipped: every line already has its marked test (T3.6: t_gear_top_right_at_least_120_clear_of_skip_pill_and_money, t_victory_waits_for_journal_and_settings_panel_then_shows_twice)
+- Tests this round (2): own (2): `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+
+## Pass 32: scan (2026-11-29T00:49:40-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 0 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.6 item 3 (0.3.1 T7.1): the gear shows on the farm view only, t | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+
+Next: **T6.1** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T6.2, T.1.
+
+### Step: T6.1, T6.2, T.1 (2026-11-29T00:49:40-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T6.1-quinn.md` (6443 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,958,056 tokens, 47 turns, 270 s):
+
+Parse check passes: it printed no errors across the whole test chain, and `test_registry.py` matches 293 registered tests to 293 functions.
+
+**Files changed** (all in `game/tests/`)
+- New: `test_helpers_8.gd` (`_qb_*` shared steps) and `test_quickbuy.gd` (12 tests, each with `# goal T6.1` or `# goal T6.2`).
+- Edited: `test_probes.gd` (`extends` line), `run_tests.gd` (item 6 group comment and 12 names), `mutations.json` (13 mutations).
+
+**Node names used:** `QuickBuy`, `QuickBuyButton`, `QuickBuyPrice` (must be absent), `ShopButton`, `SellIcon`, `HiveCountLabel`, `HintBubble`, `JournalButton`, `PhaseToast`, `SettingsButton`, `VictoryButton`. The name label is the first `Label` under `QuickBuy`.
+
+**Not run:** tests and mutations. Two mutations are real: `bottom_slot` default → 0 in `game_config.gd`, and the Dev button rename.
+
+**Open questions**
+- Item 6: the spec names no node for the bar's name label.
+- The other 11 mutation `find` strings guess the code (`scripts/quick_buy.gd`) and are marked `FIND TO ALIGN`. Fix them once the code exists.
+- Item 6: what happens to a toast already showing when a panel opens?
+- Item 6: does the bar's name carry a level suffix?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 24 (cap 30; CLI num_turns 47); end `success`
+
+- Tests this round (18): own (16): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_not_owned_full_bed_waits`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; calls a helper changed in `tests/test_helpers_8.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/run_tests.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; changed in `tests/test_quickbuy.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 6 failed  (godot exit 1, 70 noise lines dropped)  game/reports/_runs/20261129-005417/unit.log
+    FAIL  t_quickbuy_buy_pays_levels_up_and_shows_next_twice  run 1 buy 1 step after: the bar shows the next upgrade: expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | run 1 buy 2 step after: the bar 
+    FAIL  t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row  step tie: the bar shows the earlier row (Swarm): expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | step cheaper: the bar shows the 
+    FAIL  t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720  step start: a hint bubble shows (got 'hint_spin')  (1254 ms)
+    FAIL  t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr  en: there is no QuickBuyPrice node: expected <null> got QuickBuyPrice:<Label#544621988549> | en: the button reads as the Shop row's Buy: expected [] got ["a QuickBuyPrice no
+    FAIL  t_quickbuy_hidden_under_welcome_and_victory_overlays_twice  run 1 step victory: the bar is hidden under the victory overlay | run 2 step victory: the bar is hidden under the victory overlay  (17583 ms)
+    FAIL  t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left  en step 1 (next=flight): the bar matches the spec: expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | en step end:
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T6.1-fix1-quinn.md` (5286 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (166,143 tokens, 9 turns, 19 s):
+
+I made two edits in `game/tests/test_quickbuy.gd` and changed no game code. I haven't run anything.
+
+**Four tests: game defect, no test change.** The spec (`0.3.2` item 6, designer 2026-11-24) says there is no `QuickBuyPrice` node, and the game still has one.
+- The node is at `game/scenes/main.tscn:869`, and `game/scripts/quick_buy_ui.gd:42` still looks it up.
+- Bob should remove the node and Patricia the lookup and its writes.
+- The four tests are `buy_pays_levels_up…`, `cheaper_later_row_wins…`, `has_no_price_node…` and `shows_lowest_price_row…`.
+- Their first failure message is this node. Other steps in them may still fail afterwards.
+
+**`…clears_shop_journal…_at_720`: test fix.** The test waited for `hint_harvest`, but the hint had already moved on to `hint_spin`. The spec doesn't name a hint step at that point. It now waits for any hint bubble.
+
+**`…hidden_under_welcome_and_victory_overlays`: unclear cause.** The code hides the bar while the overlay is showing, in `_covered()` at `quick_buy_ui.gd:118`.
+- The test may have checked on the same frame the overlay appeared, so I added a 3-frame wait.
+- I also added a `diag:` part to the FAIL message with the bar's visibility, the overlay state and `farm_view_idle`.
+- If it still fails, the next check prints that state.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 9); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (18): own (16): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_not_owned_full_bed_waits`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; calls a helper changed in `tests/test_helpers_8.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/run_tests.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; changed in `tests/test_quickbuy.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; last failures (6): `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      14 passed, 4 failed  (godot exit 1, 70 noise lines dropped)  game/reports/_runs/20261129-005552/unit.log
+    FAIL  t_quickbuy_buy_pays_levels_up_and_shows_next_twice  run 1 buy 1 step after: the bar shows the next upgrade: expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | run 1 buy 2 step after: the bar 
+    FAIL  t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row  step tie: the bar shows the earlier row (Swarm): expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | step cheaper: the bar shows the 
+    FAIL  t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr  en: there is no QuickBuyPrice node: expected <null> got QuickBuyPrice:<Label#545578288925> | en: the button reads as the Shop row's Buy: expected [] got ["a QuickBuyPrice no
+    FAIL  t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left  en step 1 (next=flight): the bar matches the spec: expected [] got ["a QuickBuyPrice node exists (T6.2: the Buy button\'s text is the price)"] | en step end:
+```
+
+#### Fix round 2: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.2/briefs/T6.1-fix2-bob.md` (5239 chars)
+- Budget guard for Bob: override
+
+**Bob** (74,405 tokens, 5 turns, 10 s):
+
+I removed the `QuickBuyPrice` label from `game/scenes/main.tscn`. It was the node under `QuickBuyRow` that all four failing tests reported. I haven't run the tests or a render.
+
+The spec says the Buy button's text is the price, with no separate price label. `QuickBuyButton` already gets its price text from `quick_buy_ui.gd` line 96. That script looks the label up at line 42 and checks for null at line 93, so nothing else needs to change.
+
+No placeholder values changed, and no touch target or font size needed raising.
+
+**Other folders:** none. No scripts or spec changes are needed.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (20): own (16): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_not_owned_full_bed_waits`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; calls a helper changed in `tests/test_helpers_8.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/run_tests.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; changed in `tests/test_quickbuy.gd` (12): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; impacted by `scenes/main.tscn` (via `FarmUI`, `FarmUIRoot`, `QuickBuy`, `QuickBuyButton`, `QuickBuyPrice`) (14): `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_spin_placed_by_scene`, `t_welcome_world_idle_then_play_twice`; last failures (4): `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      18 passed, 2 failed  (godot exit 1, 74 noise lines dropped)  game/reports/_runs/20261129-005717/unit.log
+    FAIL  t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr  fr: the button reads as the Shop row's Buy: expected [] got ["button text \'15 $\' differs from the Shop row\'s Buy text \'$15\'"]  (712 ms)
+    FAIL  t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left  fr step 1 (next=flight): the bar matches the spec: expected [] got ["button text \'15 $\' differs from the Shop row\'s Buy text \'$15\'"] | fr step end: ever
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T6.1, T6.2, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T6.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1, T6.2, T.1 fix-round edits"`.
+
 ## Result
 
-T3.5 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 281 registered tests match 281 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T00:58:35-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -3507,4 +3663,7 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T3.4, T3.5, T3.6 fix 2 | 58,973 | 21,748 | 4 | 12 s |
 | Quinn, T3.5, T3.6, T.1 fix 1 | 130,179 | 27,892 | 8 | 20 s |
 | Quinn, T3.5, T3.6, T.1 fix 2 | 148,347 | 25,660 | 10 | 20 s |
-| **Total** | **24,014,857** | | | |
+| Quinn, T6.1, T6.2, T.1 | 1,958,056 | 115,209 | 47 | 270 s |
+| Quinn, T6.1, T6.2, T.1 fix 1 | 166,143 | 33,480 | 9 | 19 s |
+| Bob, T6.1, T6.2, T.1 fix 2 | 74,405 | 21,180 | 5 | 10 s |
+| **Total** | **26,213,461** | | | |

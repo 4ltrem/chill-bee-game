@@ -566,6 +566,12 @@
   "T3.5": {
    "run": "0.3.2",
    "at": "2026-11-29T00:43:41-05:00"
+  },
+  "T3.6": {
+   "run": "0.3.2",
+   "at": "2026-11-29T00:49:40-05:00",
+   "held": "The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.",
+   "text": "92c96edf9ca6"
   }
  }
 }

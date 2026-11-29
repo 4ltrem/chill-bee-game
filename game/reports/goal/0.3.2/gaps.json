@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T00:25:15-05:00",
+ "at": "2026-11-29T00:49:40-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -1189,10 +1189,16 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.2",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -1212,8 +1218,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T4.1": {
    "kind": "test",
@@ -1463,28 +1471,6 @@
  },
  "order": [
   {
-   "id": "T3.5",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T3.6",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T6.1",
    "score": 5.79,
    "factors": {
@@ -1584,5 +1570,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "T3.6"
+ ]
 }
