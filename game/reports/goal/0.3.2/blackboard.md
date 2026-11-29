@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -4305,9 +4305,28 @@ mutate 5/5: 0.3.2 item 7 (FIND TO ALIGN): the bar's tile keeps the first picture
 
 2 fix rounds failed on T7.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1 fix-round edits"`.
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T7.1 --note hand fix: quick-buy preview loop taps until 3 PNG rows (0aa38f1); size mutation's expect trimmed to the test that checks size (Rex: it fails under the mutation)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T7.1 (2026-11-29T14:50:32-05:00)
+
+- Change (orchestrator, Process 9): hand fix: quick-buy preview loop taps until 3 PNG rows (0aa38f1); size mutation's expect trimmed to the test that checks size (Rex: it fails under the mutation)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 299 registered tests match 299 functions
+
 ## Result
 
-Last invocation (2026-11-29T14:48:30-05:00): waiting-designer.
+T7.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 299 registered tests match 299 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
