@@ -2768,8 +2768,8 @@
  {
   "name": "0.3.2 item 3 T3.6: the shared panel check leaves the Journal panel out (toasts and hint ignore it)",
   "file": "scripts/main.gd",
-  "find": "if bool(node.call(\"is_open\")):",
-  "replace": "if bool(node.call(\"is_open\")) and node.name != &\"JournalPanel\":",
+  "find": "elif node is CanvasItem and (node as CanvasItem).visible:",
+  "replace": "elif node is CanvasItem and (node as CanvasItem).visible and node.name != &\"JournalPanel\":",
   "expect": [
    "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
   ],

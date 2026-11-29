@@ -233,9 +233,9 @@ func _cb_victory_waits(m: Node, button_name: String, panel_name: String) -> void
 	ck(_shown(btn), "%s: %s shows at thriving" % [panel_name, button_name])
 	await _pt_tap(btn)
 	ck(panel.is_visible_in_tree(), "%s step open: the panel opened" % panel_name)
-	await _wait(float(cv("toast_seconds")) + delay + 1.0)
+	await _wait((float(cv("toast_seconds")) + delay) * 2.0 + 3.0)   # long enough that a victory not held by the panel has surely shown
 	ck(panel.is_visible_in_tree(), "%s step wait: the panel is still open" % panel_name)
-	eq(_vic_shown(o), false, "%s step wait: the victory waits while the panel is open" % panel_name)
+	eq(_vic_shown(o), false, "%s step wait: the victory waits while the panel is open; %s" % [panel_name, _vic_diag(o, m)])
 	await _pt_tap(close)
 	ck(not panel.is_visible_in_tree(), "%s step close: the panel closed" % panel_name)
 	var ok: bool = await _until(func() -> bool: return _vic_shown(o), float(cv("toast_seconds")) + delay + 3.0)
