@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T14:55:19-05:00",
+ "at": "2026-11-29T16:11:12-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -206,8 +206,56 @@
     5
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "0.3.2",
@@ -215,7 +263,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -910,6 +958,54 @@
      "result": "PASS"
     },
     {
+     "kind": "test",
+     "name": "t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "4e8bfdd",
      "ok": true
@@ -1539,9 +1635,63 @@
    "depends": [
     "C5"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.2",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1899,17 +2049,6 @@
   }
  },
  "order": [
-  {
-   "id": "T5.1",
-   "score": 3.8,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T8.1",
    "score": 3.8,

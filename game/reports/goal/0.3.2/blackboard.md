@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -4606,14 +4606,147 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 312 registered tests match 312 functions
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 48: scan (2026-11-29T16:11:12-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 10 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 An adversarial QA pass | change | Patricia, Bob | done | 9/9 present: ✓ test t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice, ✓ test t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice, ✓ test t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_tw ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 31/46 present: ✓ test t_hint_steps_follow_state_in_order_twice, ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice (not run),  ... |
+| T5.1 item 5: one test per break found, each failing until fixed;  | test | Quinn | done | 9/9 present: ✓ test t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice, ✓ test t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice, ✓ test t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_tw ... |
+
+No score changed.
+
+Next: **T8.1** (score 3.8: designer feature; cost 0.2 (Quinn)).
+
+### Step: T8.1 (2026-11-29T16:11:12-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T8.1-quinn.md` (5027 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (859,031 tokens, 33 turns, 132 s):
+
+Item 8 tests are written and `test_zoom_hint.gd` passes Godot's `--check-only` with no errors. I did not run any tests or mutations.
+
+**Files changed**
+- New `tests/test_zoom_hint.gd`, extending `test_adversarial.gd`.
+- `run_tests.gd`: now extends `test_zoom_hint.gd`, with the two names registered under the required `# 0.3.2 item 8 (written from …` comment.
+- `mutations.json`: 6 mutations added.
+
+**Tests** (each has `# goal T8.1` above it)
+- `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`
+- `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`
+
+**Nodes used:** `HintLabel`, `BackButton`, `CentrifugeLabel`, `HintBubbleLabel`, `HintBubble`, `Hive`, `Centrifuge`.
+
+**Stale tests:** `test_zoom.gd` and the `test_ui_placement.gd` T8.1 rect check already carry the item 8 change, so I did not touch them.
+
+**Open questions**
+- Item 8: how long must `zoom_all_uncapped` stay shown? I assumed `close_delay_seconds`.
+- Item 8: does `HintLabel` stay hidden when Back is used mid-zoom and the zoom is reopened? I assumed yes.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 17 (cap 30; CLI num_turns 33); end `success`
+
+- Tests this round (2): calls a helper changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/run_tests.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 6 noise lines dropped)  game/reports/_runs/20261129-161334/unit.log
+    FAIL  t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice  show_hint true step before the first turn: the bubble shows hint_crank: expected hint_crank got hint_uncap  (3978 ms)
+    FAIL  t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice  the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=true nudged=false icon_center=(451, 332) rect=[P: (391, 272
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T8.1-fix1-quinn.md` (3505 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (233,689 tokens, 12 turns, 26 s):
+
+I changed two tests in `game/tests/test_zoom_hint.gd`. Nothing was run, and I touched no game code.
+
+1. **`t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`**: this was a test defect.
+   - The first zoom's main scene stayed alive when the seeded second-stop main was created. `_hi_key()` read the old main's bubble, which still said `hint_uncap` (spec item 8).
+   - The test now frees that main with `_cleanup_main(z["m"])` and clears `_hi_cache`, as `t_hint_leaving_shows_step_that_fits_twice` does. It clears the cache again after `_mk_main()`.
+
+2. **`t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`**: the failure message gives no clear cause, so this is a best-guess fix.
+   - The fork icon was clicked off its anchor after Back. That looks like the camera still settling, since the test waited too little.
+   - The Back wait now uses `_zoom_closed(m)`, then waits `_zoom_settle()` plus `zoom_seconds` plus `camera_pan_seconds`, the same wait `_open_zoom` uses after Back from the second stop.
+   - The shared helper already prints a `diag:` part. If it fails again, that diag will show the cause.
+
+There are no `(designer)` questions.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 12); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): calls a helper changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/run_tests.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; last failures (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 10 noise lines dropped)  game/reports/_runs/20261129-161508/unit.log
+    FAIL  t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice  show_hint true step first zoom: the bubble shows hint_uncap (key '') | show_hint true step before the first turn: the bubble shows hint_crank: expected h
+    FAIL  t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice  the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=true nudged=false icon_center=(451, 332) rect=[P: (391, 272
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.2/briefs/T8.1-fix2-patricia.md` (3828 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (173,802 tokens, 11 turns, 24 s):
+
+I've read `harvest_ui.gd`, `hint.gd` and `main.gd`. I changed nothing and ran nothing, so the cause is not found: `diag needed`.
+
+`harvest_ui.gd` already hides `HintLabel` until `zoom_all_uncapped`. `HINT_TEXT` is gone from `scripts/`. Both are as spec item 8 asks.
+
+**Failure 1:** `t_crank_label_…` gets bubble key `''` in the first zoom with `show_hint` true, so `hint_uncap` never shows. `hint.gd` `_current_step` should return UNCAP while capped cells are left and the zoom is opening, rising or working. Nothing in the code shows why it doesn't.
+
+**Failure 2:** `t_zoom_hintlabel_…` reports the fork icon with `visible=false` after Back, at `icon_center=(451, 332)`, with `anchor_ok=true` and `nudged=false`. This reads like a timing or test-flow problem, not item 8.
+
+**Values for Quinn to print:**
+- `HintBubble.state`, `step`, `visible`, `_covered()` and `welcome_active()`
+- `_target_rect(UNCAP)` and `Hive.has_capped_cells()`
+- `main.zoom`
+- `ForkIcon.is_wanted()`, `disabled` and `visible`
+- `main.zoom`, `resume_pending` and `_at_second_stop` after Back
+
+I made no touch-target or font changes and no placeholder edits.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 11); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): calls a helper changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/run_tests.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; changed in `tests/test_zoom_hint.gd` (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`; last failures (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 10 noise lines dropped)  game/reports/_runs/20261129-161654/unit.log
+    FAIL  t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice  show_hint true step first zoom: the bubble shows hint_uncap (key '') | show_hint true step before the first turn: the bubble shows hint_crank: expected h
+    FAIL  t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice  the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=true nudged=false icon_center=(451, 332) rect=[P: (391, 272
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T8.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T8.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T8.1 fix-round edits"`.
+
 ## Result
 
-T5.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 312 registered tests match 312 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T16:18:06-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -4708,4 +4841,7 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T5.1 fix 1 | 300,266 | 46,156 | 14 | 37 s |
 | Bob, T5.1 fix 2 | 33,350 | 18,670 | 2 | 8 s |
 | Quinn, T5.1 fix 3 | 77,741 | 21,145 | 6 | 12 s |
-| **Total** | **31,984,390** | | | |
+| Quinn, T8.1 | 859,031 | 69,238 | 33 | 132 s |
+| Quinn, T8.1 fix 1 | 233,689 | 34,296 | 12 | 26 s |
+| Patricia, T8.1 fix 2 | 173,802 | 38,321 | 11 | 24 s |
+| **Total** | **33,250,912** | | | |
