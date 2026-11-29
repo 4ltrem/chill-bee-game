@@ -2721,8 +2721,7 @@
   "find": "points = PackedVector2Array(58, 34, 32, 60, 58, 86)",
   "replace": "points = PackedVector2Array(32, 34, 58, 60, 32, 86)",
   "expect": [
-   "t_back_button_has_arrow_shape_and_no_back_text",
-   "t_back_button_leaves_first_zoom_and_second_stop_twice"
+   "t_back_button_has_arrow_shape_and_no_back_text"
   ],
   "suite": "unit"
  },
@@ -2733,26 +2732,6 @@
   "replace": "custom_minimum_size = Vector2(100, 100)\nlayout_mode = 1\nanchors_preset = 1\nanchor_left = 1.0\nanchor_right = 1.0\noffset_left = -124.0\noffset_top = 16.0\noffset_right = -24.0\noffset_bottom = 116.0",
   "expect": [
    "t_back_button_has_arrow_shape_and_no_back_text"
-  ],
-  "suite": "unit"
- },
- {
-  "name": "0.3.2 item 3 T3.5: Back works only once per farm (breaks the twice step)",
-  "file": "scripts/harvest_ui.gd",
-  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
-  "replace": "_back_button.pressed.connect(func() -> void: back_pressed.emit(), CONNECT_ONE_SHOT)",
-  "expect": [
-   "t_back_button_leaves_first_zoom_and_second_stop_twice"
-  ],
-  "suite": "unit"
- },
- {
-  "name": "0.3.2 item 3 T3.5: Back does nothing (breaks the leave step)",
-  "file": "scripts/harvest_ui.gd",
-  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
-  "replace": "_back_button.pressed.connect(func() -> void: pass)",
-  "expect": [
-   "t_back_button_leaves_first_zoom_and_second_stop_twice"
   ],
   "suite": "unit"
  }

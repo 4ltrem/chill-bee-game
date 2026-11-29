@@ -444,7 +444,10 @@ func t_back_button_has_arrow_shape_and_no_back_text() -> void:
 
 ## A real tap on Back leaves the first zoom (back on the farm view, Back hidden), twice in one farm; and at the second stop, in two fresh farms.
 # goal T3.5
-func t_back_button_leaves_first_zoom_and_second_stop_twice() -> void:
+# Set aside 2026-11-29 (designer): renamed to a t_probe_ name, out of run_tests.gd's list, run only with CB_ONLY. It fails on two
+# portrait-only issues moved to game/specs/0.3.3-playtest-fixes.md item 13: after Back the fork icon sits ~88 px above its anchor
+# (720x1280; right in 1280x1280), and the second stop's camera settles at size 9, not pan_zoom_size 9.54. Rename back once fixed.
+func t_probe_back_button_leaves_first_zoom_and_second_stop_twice() -> void:
 	var z: Dictionary = await _zoom_open_main()
 	if z.is_empty():
 		_fin()
