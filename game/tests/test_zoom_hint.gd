@@ -72,8 +72,8 @@ func _zh_zoom_run(m: Node, p: Dictionary, tr: Dictionary, label: String) -> void
 
 
 ## T8.1: the first zoom's HintLabel. Start (hidden), leave by Back mid-way and come back (hidden again), uncap all (zoom_all_uncapped), twice.
-# goal T8.1
-func t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> void:
+# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 21.
+func t_probe_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> void:
 	for hint in [false, true]:
 		var z: Dictionary = await _zh_launch(hint)
 		if z.is_empty():
@@ -100,8 +100,8 @@ func t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> void:
 
 ## T8.1: CentrifugeLabel reads only the jar count while cranking, before and after the first turn; the bubble keeps hint_uncap and hint_crank
 ## with show_hint on (and shows no step with it off). Twice: show_hint off, then on.
-# goal T8.1
-func t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice() -> void:
+# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 21.
+func t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice() -> void:
 	for hint in [false, true]:
 		var L: String = "show_hint %s" % str(hint)
 		var z: Dictionary = await _zh_launch(hint)
