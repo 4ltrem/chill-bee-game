@@ -606,5 +606,21 @@
   "turns": 5,
   "seconds": 10,
   "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
+ },
+ {
+  "call": "Quinn, T4.1",
+  "tokens": 180386,
+  "final": 31836,
+  "turns": 14,
+  "seconds": 30,
+  "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
+ },
+ {
+  "call": "Quinn, T4.1 fix 1",
+  "tokens": 92767,
+  "final": 20674,
+  "turns": 6,
+  "seconds": 13,
+  "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
  }
 ]

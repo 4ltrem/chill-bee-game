@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T00:49:40-05:00",
+ "at": "2026-11-29T10:50:47-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -176,8 +176,14 @@
     4
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_gearing_second_crank_late_clock_turns_gears_and_pours",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "8ec9f65",
@@ -185,7 +191,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -254,7 +260,7 @@
     {
      "kind": "node removed",
      "name": "QuickBuyPrice",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node removed",
@@ -265,6 +271,78 @@
      "kind": "dev button",
      "name": "Bottom slot",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_pays_levels_up_and_shows_next_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_greyed_below_price_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_ends_hint",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_under_welcome_and_victory_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_bottom_slot_button_switches_bar_and_shows_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -656,10 +734,93 @@
      "name": "t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
      "ok": false,
      "result": "not run"
+    },
+    {
+     "kind": "test",
+     "name": "t_gearing_second_crank_late_clock_turns_gears_and_pours",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_pays_levels_up_and_shows_next_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_greyed_below_price_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_ends_hint",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_under_welcome_and_victory_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_bottom_slot_button_switches_bar_and_shows_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "4e8bfdd",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -679,8 +840,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T2.1": {
    "kind": "test",
@@ -1235,9 +1398,21 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_gearing_second_crank_late_clock_turns_gears_and_pours",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "7b51e9b",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1258,8 +1433,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T6.1": {
    "kind": "test",
@@ -1273,9 +1450,81 @@
    "depends": [
     "C6"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_pays_levels_up_and_shows_next_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_buy_greyed_below_price_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_patch_from_bar_ends_hint",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_hidden_under_welcome_and_victory_overlays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_bottom_slot_button_switches_bar_and_shows_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.2",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1296,8 +1545,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T6.2": {
    "kind": "test",
@@ -1311,9 +1562,21 @@
    "depends": [
     "C6"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "4e8bfdd",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1334,8 +1597,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T9.1": {
    "kind": "test",
@@ -1353,8 +1618,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T10.1": {
    "kind": "test",
@@ -1469,108 +1736,13 @@
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "T6.1",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T6.2",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T7.1",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 5.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T1.1",
-   "score": 3.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T5.1",
-   "score": 3.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T8.1",
-   "score": 3.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 1.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 1.79,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.21,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": [
-  "T3.6"
+  "T1.1",
+  "T3.6",
+  "T5.1",
+  "T7.1",
+  "T8.1",
+  "T9.1"
  ]
 }

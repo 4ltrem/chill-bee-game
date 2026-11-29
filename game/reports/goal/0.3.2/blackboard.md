@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -3596,14 +3596,450 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 293 registered tests match 293 functions
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 33: scan (2026-11-29T01:00:18-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 1 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (4 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 Bottom slot A: quick-buy, with a Dev switch | change | Patricia, Bob | partial (built, waits on its tests) | 18/21 present: ✓ node JournalButton, ✓ node QuickBuy, ✓ node QuickBuyButton, ✓ node QuickBuyName, ✗ node removed FarmUI, ✓ node removed QuickBuyPrice, ✗ node removed ShopButton, ✗ dev button Bottom slot, ✓ test t_quickbuy_shows_lowest_price_row_name_and_p ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial | 12/28 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T6.1 item 6: with `bottom_slot = 1` the bar shows on the farm vie | test | Quinn | done | 12/12 present: ✓ test t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left, ✓ test t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row, ✓ test t_quickbuy_buy_pays_levels_up_and_shows_next_twice, ✓ test t_quickbuy_buy_greyed_be ... |
+| T6.2 item 6 (2026-11-24): `QuickBuy` has no `QuickBuyPrice` node; | test | Quinn | partial | ✓ test t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr, ✗ ledger not built: its item's tests predate this line |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+
+Next: **T6.2** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T.1.
+
+### Step: T6.2, T.1 (2026-11-29T01:00:18-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T6.2-quinn.md` (5732 chars)
+- Quinn's step skipped: every line already has its marked test (T6.2: t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr)
+- Tests this round (1): own (1): `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 0 of 1 caught, 0 SKIPPED (budget)
+mutate baseline: 3 expected tests, 0 already failing
+mutate 1/1: 0.3.2 item 6: bottom_slot defaults to 0 (the bar never shows) ... MISSED in 5s
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T6.2-fix1-quinn.md` (2977 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (80,628 tokens, 6 turns, 15 s):
+
+The one failing row was the `bottom_slot` mutation, which my tests could never have caught. I fixed it in `game/tests/mutations.json` and ran nothing, as instructed.
+
+**Cause:** the old mutation changed the `bottom_slot` default in `scripts/game_config.gd` from 1 to 0. The quick-buy tests set `bottom_slot` to 1 themselves (`_set_cfg` in `test_helpers_8.gd` and `test_quickbuy.gd`), so the default never reached them.
+
+**Fix:** the mutation now targets the line that decides whether the bar shows. In `scripts/quick_buy_ui.gd` (line 107) it replaces `cfg.bottom_slot == 1` with `cfg.bottom_slot == 0`. With `bottom_slot` 1, the bar then never shows. I renamed it to match. The three expected tests are unchanged and should now fail.
+
+The new find string is untried. If the check still misses, it will be because that line no longer matches.
+
+No game code or spec problem found.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): own (1): `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `4e8bfdd` on `main`
+
+## Pass 34: scan (2026-11-29T01:02:07-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (2 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 13/29 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T6.2 item 6 (2026-11-24): `QuickBuy` has no `QuickBuyPrice` node; | test | Quinn | done | ✓ test t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr, ✓ ledger 4e8bfdd |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+
+Next: **T7.1** (score 5.79: play-test fix; cost 0.21 (Quinn)).
+
+### Step: T7.1 (2026-11-29T01:02:07-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T7.1-quinn.md` (5425 chars)
+- Quinn's step skipped: every line already has its marked test (T7.1: t_phase2_auto_sell_sets_once_toast_once, t_phase2_locked_auto_sell_keeps_phase_1)
+- Tests this round (2): own (2): `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_locked_auto_sell_keeps_phase_1`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+
+## Pass 35: scan (2026-11-29T01:02:37-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T7.1 item 7: every Shop and Tools row has a `PreviewTile` at its  | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+
+Next: **T9.1** (score 5.79: play-test fix; cost 0.21 (Quinn)).
+
+### Step: T9.1 (2026-11-29T01:02:37-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T9.1-quinn.md` (4976 chars)
+- Quinn's step skipped: every line already has its marked test (T9.1: t_zoom_end_farm_pose_then_spin_second_stop_twice)
+- Tests this round (1): own (1): `t_zoom_end_farm_pose_then_spin_second_stop_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+## Pass 36: scan (2026-11-29T01:03:20-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T9.1 item 9: `HabitatCountLabel` reads "10/100"-style text from ` | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T1.1** (score 3.79: designer feature; cost 0.21 (Quinn)).
+
+### Step: T1.1 (2026-11-29T01:03:20-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T1.1-quinn.md` (4230 chars)
+- Quinn's step skipped: every line already has its marked test (T1.1: t_shop_costs_floor_base_growth, t_shop_buy_deducts_and_levels, t_shop_buttons_disabled_unaffordable_maxed_locked, t_shop_rows_order_and_level_text, t_shop_auto_sell_locked_until_delivery_1, t_shop_buy_button_real_click_twice, t_shop_no_row_overlaps_other_controls, t_welcome_off_by_default_in_tests)
+- Tests this round (8): own (8): `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_buy_deducts_and_levels`, `t_shop_costs_floor_base_growth`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_welcome_off_by_default_in_tests`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+
+## Pass 37: scan (2026-11-29T01:03:53-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T1.1 item 1: `t_hint_steps_follow_state_in_order_twice` back in ` | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T5.1** (score 3.79: designer feature; cost 0.21 (Quinn)).
+
+### Step: T5.1 (2026-11-29T01:03:53-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T5.1-quinn.md` (4738 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_delivery_look_groups_by_level, t_delivery_stacks_not_flame_material, t_victory_delay_show_close_once_per_farm, t_victory_waits_for_farm_view)
+- Tests this round (4): own (4): `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`
+- Check `contract`: PASS
+
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `running`).
+Branch `main`: stays on it.
+
+## Pass 38: scan (2026-11-29T01:36:04-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T5.1** (score 3.79: designer feature; cost 0.21 (Quinn)).
+
+### Step: T5.1 (2026-11-29T01:36:04-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T5.1-quinn.md` (4738 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_delivery_look_groups_by_level, t_delivery_stacks_not_flame_material, t_victory_delay_show_close_once_per_farm, t_victory_waits_for_farm_view)
+- Tests this round (4): own (4): `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+
+## Pass 39: scan (2026-11-29T01:36:47-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T5.1 item 5: one test per break found, each failing until fixed;  | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T5.1: item 5: one test per break found, each failing until fixed; the report
+  - Question: The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T8.1** (score 3.79: designer feature; cost 0.21 (Quinn)).
+
+### Step: T8.1 (2026-11-29T01:36:47-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T8.1-quinn.md` (5027 chars)
+- Quinn's step skipped: every line already has its marked test (T8.1: t_journal_csv_every_key_en_and_fr, t_journal_tr_follows_locale, t_journal_panel_text_matches_csv_twice, t_journal_csv_equals_script_output, t_tools_icon_first_zoom_place_and_farm_view_twice, t_tools_icon_second_stop_place_and_farm_view_twice, t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice, t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice, t_tools_sheet_closes_when_zoom_ends_on_its_own_twice, t_tools_leaves_shop_tab_alone_twice, t_tools_shop_layout_zero_never_shows, t_tools_label_and_title_read_outils_in_french)
+- Tests this round (12): own (12): `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`
+- Check `contract`: PASS
+
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `running`).
+Branch `main`: stays on it.
+
+## Pass 40: scan (2026-11-29T10:47:19-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T5.1: item 5: one test per break found, each failing until fixed; the report
+  - Question: The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T8.1** (score 3.79: designer feature; cost 0.21 (Quinn)).
+
+### Step: T8.1 (2026-11-29T10:47:19-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T8.1-quinn.md` (5027 chars)
+- Quinn's step skipped: every line already has its marked test (T8.1: t_journal_csv_every_key_en_and_fr, t_journal_tr_follows_locale, t_journal_panel_text_matches_csv_twice, t_journal_csv_equals_script_output, t_tools_icon_first_zoom_place_and_farm_view_twice, t_tools_icon_second_stop_place_and_farm_view_twice, t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice, t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice, t_tools_sheet_closes_when_zoom_ends_on_its_own_twice, t_tools_leaves_shop_tab_alone_twice, t_tools_shop_layout_zero_never_shows, t_tools_label_and_title_read_outils_in_french)
+- Tests this round (12): own (12): `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item.
+
+## Pass 41: scan (2026-11-29T10:48:24-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 2 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T8.1 item 8: in the first zoom `HintLabel` is hidden while a cell | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T5.1: item 5: one test per break found, each failing until fixed; the report
+  - Question: The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T8.1: item 8: in the first zoom `HintLabel` is hidden while a cell is capped
+  - Question: The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Next: **T4.1** (score 1.79: housekeeping/handoff; cost 0.21 (Quinn)).
+
+### Step: T4.1 (2026-11-29T10:48:24-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T4.1-quinn.md` (4208 chars)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (180,386 tokens, 14 turns, 30 s):
+
+Files changed:
+- `tests/test_gearing.gd`: added `t_gearing_second_crank_late_clock_turns_gears_and_pours`, marked `# goal T4.1`.
+- `tests/run_tests.gd`: registered it under `# 0.3.2 item 4 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_gearing.gd)`.
+- `tests/mutations.json`: one new mutation, "0.3.2 item 4 second crank dead (gears stop once the clock passes 60 s)". It expects the new test.
+
+I ran nothing, not even `--check-only`.
+
+The test cranks twice at max Gearing. Run 2 first calls `advance` by at least 600 s (the larger of `bottling_seconds_per_jar` × 100 and 600), then cranks. Each run asserts that every visible gear turns, that the crank reaches DONE, and that one `jar_bottled` fires per whole jar. Run 2's jar count must match run 1's.
+
+Nodes and helpers used: `Gear1..Gear6`, `Centrifuge`, `_to_cranking`, `_crank_done`, `_bottle_out`.
+
+Open questions: none. A single crank-and-pour has no leave or come-back steps in the spec.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 14); end `success`
+
+- Tests this round (4): own (4): `t_bumble_visitor_toast_journal_unlock_twice`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`; changed in `tests/run_tests.gd` (1): `t_gearing_second_crank_late_clock_turns_gears_and_pours`; changed in `tests/test_gearing.gd` (2): `t_gearing_gears_turn_opposite_twice`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      3 passed, 1 failed  (godot exit 1, 12 noise lines dropped)  game/reports/_runs/20261129-104900/unit.log
+    FAIL  t_gearing_second_crank_late_clock_turns_gears_and_pours  run 1 step finish: the crank ends in DONE: expected 4 got 5 | run 2 step finish: the crank ends in DONE: expected 4 got 5  (595 ms)
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T4.1-fix1-quinn.md` (2780 chars)
+- Budget guard for Quinn: allow (reading 2 min old)
+
+**Quinn** (92,767 tokens, 6 turns, 13 s):
+
+The test was wrong, not the game. I did not run it, as instructed.
+
+The failing assert in `t_gearing_second_crank_late_clock_turns_gears_and_pours` (`game/tests/test_gearing.gd`, the "step finish" line) expected the state to be exactly DONE (4). It got BOTTLING (5) in both runs. `centrifuge.gd` line 3 says "DONE lasts one frame: bottling starts by itself, 0.1.2". By the time `_crank_done` returns, the state has already moved on.
+
+The spec's item 4 only asks that the second crank turns the gears and pours the honey. It does not require the DONE state to be seen. The assert now accepts DONE or BOTTLING and prints the state value if it fails.
+
+The gear-turn and pour asserts in the same test are unchanged, so the mutation 25 check still has what it needs.
+
+Nothing needs a designer decision, and no game code or spec change is needed.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (4): own (4): `t_bumble_visitor_toast_journal_unlock_twice`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`; changed in `tests/run_tests.gd` (1): `t_gearing_second_crank_late_clock_turns_gears_and_pours`; changed in `tests/test_gearing.gd` (2): `t_gearing_gears_turn_opposite_twice`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`; last failures (1): `t_gearing_second_crank_late_clock_turns_gears_and_pours`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `7b51e9b` on `main`
+
+## Pass 42: scan (2026-11-29T10:50:47-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 4 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 The second crank (mutation 25). | change | - | done | ✓ test t_gearing_second_crank_late_clock_turns_gears_and_pours, ✓ ledger 8ec9f65 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 14/30 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T4.1 item 4: a second harvest cranked after the clock has passed  | test | Quinn | done | ✓ test t_gearing_second_crank_late_clock_turns_gears_and_pours, ✓ ledger 7b51e9b |
+
+Nothing left to build.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - Question: The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - Question: The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T5.1: item 5: one test per break found, each failing until fixed; the report
+  - Question: The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T8.1: item 8: in the first zoom `HintLabel` is hidden while a cell is capped
+  - Question: The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - Question: The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+## Waiting for the designer
+
+Every goal left waits on an open question (Process 1):
+
+- T1.1: item 1: `t_hint_steps_follow_state_in_order_twice` back in `run_tests.
+  - The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.
+- T3.6: item 3 (0.3.1 T7.1): the gear shows on the farm view only, top-right, 
+  - The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item.
+- T5.1: item 5: one test per break found, each failing until fixed; the report
+  - The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.
+- T7.1: item 7: every Shop and Tools row has a `PreviewTile` at its left (what
+  - The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.
+- T8.1: item 8: in the first zoom `HintLabel` is hidden while a cell is capped
+  - The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item.
+- T9.1: item 9: `HabitatCountLabel` reads "10/100"-style text from `habitat_he
+  - The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.
+
+Answer each in the spec, or mark it "(answered: ...)" in the handoff, then rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md --note "<the answer>"`.
+
 ## Result
 
-T6.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 293 registered tests match 293 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T10:50:48-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -3685,4 +4121,6 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T6.1, T6.2, T.1 | 1,958,056 | 115,209 | 47 | 270 s |
 | Quinn, T6.1, T6.2, T.1 fix 1 | 166,143 | 33,480 | 9 | 19 s |
 | Bob, T6.1, T6.2, T.1 fix 2 | 74,405 | 21,180 | 5 | 10 s |
-| **Total** | **26,213,461** | | | |
+| Quinn, T4.1 | 180,386 | 31,836 | 14 | 30 s |
+| Quinn, T4.1 fix 1 | 92,767 | 20,674 | 6 | 13 s |
+| **Total** | **26,486,614** | | | |
