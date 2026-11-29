@@ -2646,11 +2646,168 @@ mutate: no mutations to run
 
 2 fix rounds failed on T3.1, T3.2, T3.3, T3.4, T3.5, T3.6: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1, T3.2, T3.3, T3.4, T3.5, T3.6 fix-round edits"`.
 
+## Resumed 2026-11-28
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `waiting-designer`).
+Branch `main`: stays on it.
+
+## Pass 26: scan (2026-11-28T23:23:24-05:00)
+
+Unit results from `game/reports/_runs/20261128-195244/unit.log`. 15 of 43 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+### Order: new or rescored (14 of 14)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T3.1 item 3 (0.3.1 T1.1): the pill has no Button child; | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 2 | T3.2 item 3 (0.3.1 T2.1): buying a patch with the Shop  | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 3 | T3.3 item 3 (0.3.1 T3.1): each tab holds exactly its ro | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 4 | T3.4 item 3 (0.3.1 T5.1): each of the six Dev buttons e | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 5 | T3.5 item 3 (0.3.1 T6.1): `ForkIcon` has the fork shape | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 6 | T3.6 item 3 (0.3.1 T7.1): the gear shows on the farm vi | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 7 | T6.1 item 6: with `bottom_slot = 1` the bar shows on th | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 8 | T6.2 item 6 (2026-11-24): `QuickBuy` has no `QuickBuyPr | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 9 | T7.1 item 7: every Shop and Tools row has a `PreviewTil | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 10 | T9.1 item 9: `HabitatCountLabel` reads "10/100"-style t | 5.78 | 0 | 3 | 0.22 | 1 | play-test fix; cost 0.22 (Quinn) |
+| 11 | T1.1 item 1: `t_hint_steps_follow_state_in_order_twice` | 3.78 | 0 | 2 | 0.22 | 1 | designer feature; cost 0.22 (Quinn) |
+| 12 | T5.1 item 5: one test per break found, each failing unt | 3.78 | 0 | 2 | 0.22 | 1 | designer feature; cost 0.22 (Quinn) |
+| 13 | T8.1 item 8: in the first zoom `HintLabel` is hidden wh | 3.78 | 0 | 2 | 0.22 | 1 | designer feature; cost 0.22 (Quinn) |
+| 14 | T4.1 item 4: a second harvest cranked after the clock h | 1.78 | 0 | 1 | 0.22 | 1 | housekeeping/handoff; cost 0.22 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T3.1** (score 5.78: play-test fix; cost 0.22 (Quinn)), with T3.2, T3.3.
+
+### Step: T3.1, T3.2, T3.3 (2026-11-28T23:23:24-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.1-quinn.md` (5984 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,562,498 tokens, 42 turns, 194 s):
+
+Tests for T3.1, T3.2 and T3.3 are written and registered, but I ran no Godot tests or mutations. The registry check passes (272 tests registered, 272 functions).
+
+**Files changed**
+- `test_carried_b.gd` is new and holds five T3.3 tests. `test_probes.gd` now extends it.
+- `run_tests.gd` has one `# 0.3.2 item 3 (written from … before the code)` group.
+- `mutations.json` has 20 new mutations.
+- `test_carried_a.gd` already held the three T3.1 and three T3.2 tests. I left them as they were.
+- The stale tests in `test_habitat.gd`, `test_journal.gd`, `test_shop.gd` and the other named files were already updated.
+
+**Node names**
+- Pill and Journal icon: `HabitatPill`, `JournalButton`, `SkipIcon`.
+- Toasts: `PhaseToast`, `ToastLabel`, `PatchSlots`.
+- Shop sheet: `ShopButton`, `ShopPanel`, `ShopHeader`, `ShopTitle`, `ShopMoney`, `ShopCloseButton`, `ShopTabs`, `Tab<Name>`, `ShopRows`, `Row_<id>`, `ComingSoonLabel`.
+
+**Open questions**
+- Item 3: does Economy reset also reset the Shop's remembered tab? I tested the first open on Bees once only.
+- The "twice" mutations for the pill and Journal tests are missing, because none is possible with a one-line find. Only the toast, money and dim tests have one.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 25 (cap 30; CLI num_turns 42); end `success`
+
+- Tests this round (18): own (16): `t_fork_head_colour_by_level`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_b.gd` (1): `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`; changed in `tests/run_tests.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_carried_b.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      17 passed, 1 failed  (godot exit 1, 48 noise lines dropped)  game/reports/_runs/20261128-232644/unit.log
+    FAIL  t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice  run 1 step tab Research: it holds exactly its rows: expected [] got ["tab Research shows rows [\"ComingSoonLabel\"]"] | run 1 step tab Refinery: it holds exactly its r
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.1-fix1-quinn.md` (3149 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (94,304 tokens, 5 turns, 9 s):
+
+I fixed the failing test, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`. The fix is untested: I didn't run anything.
+
+**Cause:** the test's own helper `_cb_row_names` in `tests/test_helpers_7.gd` counted `ComingSoonLabel` as a row. `ComingSoonLabel` sits inside `ShopRows`, so the Research and Refinery tabs looked like they held a row. They should hold only the Coming soon line, and `_cb_tab_problems` already checks that line separately. This was a wrong expectation in the test, not a game defect.
+
+**Fix:** `_cb_row_names` now skips `ComingSoonLabel`, as it already skips `RowTemplate`. The Bees and other row tabs are unaffected.
+
+Nothing is needed from the code owners or the designer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (18): own (16): `t_fork_head_colour_by_level`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_b.gd` (1): `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`; calls a helper changed in `tests/test_helpers_7.gd` (2): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`; changed in `tests/run_tests.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_carried_b.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; last failures (1): `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate 8/19: 0.3.2 item 3 T2.1: Reset habitat leaves the queue as it is ... CAUGHT in 18s
+mutate 9/19: 0.3.2 item 3 T2.1: the Phase 2 toast is never queued ... CAUGHT in 16s
+mutate 10/19: 0.3.2 item 3 T2.1: the patch toast is queued the first time only (second run) ... CAUGHT in 13s
+mutate 11/19: 0.3.2 item 3 T3.1: the Shop always reopens on Bees ... CAUGHT in 4s
+mutate 12/19: 0.3.2 item 3 T3.1: Research and Refinery show no Coming soon line ... MISSED in 4s
+mutate 13/19: 0.3.2 item 3 T3.1: the header money does not follow a purchase ... CAUGHT in 2s
+mutate 14/19: 0.3.2 item 3 T3.1: the Shop rows refresh on the first money change only ... CAUGHT in 2s
+mutate 15/19: 0.3.2 item 3 T3.1: the header is hidden on the sheet ... CAUGHT in 2s
+mutate 16/19: 0.3.2 item 3 T3.1: the dim ignores taps ... CAUGHT in 2s
+mutate 17/19: 0.3.2 item 3 T3.1: the dim closes the sheet the first time only (second run) ... CAUGHT in 2s
+mutate 18/19: 0.3.2 item 3 T3.1: the compact panel shows the tabs ... CAUGHT in 2s
+mutate 19/19: 0.3.2 item 3 T3.1: the compact panel leaves out the plant row ... CAUGHT in 2s
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.1-fix2-quinn.md` (2847 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (153,069 tokens, 11 turns, 23 s):
+
+Mutation 12 (T3.1, "Research and Refinery show no Coming soon line") was MISSED. The cause is still unknown, so I added a diagnostic and no fix. Nothing was run.
+
+**What I checked.** The test `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice` in `game/tests/test_carried_b.gd` visits Research and Refinery. It should fail when `ComingSoonLabel` is invisible. `shop_ui.gd` line 401 sets that visibility, and the mutation replaces it with `false`. The test logic and the helper constants (`CB_TAB_ROWS`, `PT_TAB_KEYS`) look correct, so the code doesn't explain the miss.
+
+**What I changed.** I extended the "shows no Coming soon line" message in `_cb_tab_problems` with one `diag:` part. It prints whether the label exists, its `visible`, its `is_visible_in_tree()` and the visible row names. Nothing else changed.
+
+**Next step.** The next mutate run will print that state. One thing it can show is whether the tab tap or the shop open silently ends the test early.
+
+No other rows failed, and I changed nothing outside `tests/`.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 11); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (18): own (16): `t_fork_head_colour_by_level`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_b.gd` (1): `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`; calls a helper changed in `tests/test_helpers_7.gd` (2): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`; changed in `tests/run_tests.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_carried_b.gd` (5): `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; last failures (1): `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate 8/19: 0.3.2 item 3 T2.1: Reset habitat leaves the queue as it is ... CAUGHT in 18s
+mutate 9/19: 0.3.2 item 3 T2.1: the Phase 2 toast is never queued ... CAUGHT in 16s
+mutate 10/19: 0.3.2 item 3 T2.1: the patch toast is queued the first time only (second run) ... CAUGHT in 13s
+mutate 11/19: 0.3.2 item 3 T3.1: the Shop always reopens on Bees ... CAUGHT in 4s
+mutate 12/19: 0.3.2 item 3 T3.1: Research and Refinery show no Coming soon line ... MISSED in 4s
+mutate 13/19: 0.3.2 item 3 T3.1: the header money does not follow a purchase ... CAUGHT in 2s
+mutate 14/19: 0.3.2 item 3 T3.1: the Shop rows refresh on the first money change only ... CAUGHT in 2s
+mutate 15/19: 0.3.2 item 3 T3.1: the header is hidden on the sheet ... CAUGHT in 2s
+mutate 16/19: 0.3.2 item 3 T3.1: the dim ignores taps ... CAUGHT in 2s
+mutate 17/19: 0.3.2 item 3 T3.1: the dim closes the sheet the first time only (second run) ... CAUGHT in 2s
+mutate 18/19: 0.3.2 item 3 T3.1: the compact panel shows the tabs ... CAUGHT in 2s
+mutate 19/19: 0.3.2 item 3 T3.1: the compact panel leaves out the plant row ... CAUGHT in 2s
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.1, T3.2, T3.3: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1, T3.2, T3.3 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-11-26T20:56:02-05:00): waiting-designer.
+Last invocation (2026-11-28T23:40:24-05:00): waiting-designer.
 
-Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`
+Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`
 
 | Call | Total processed | Final context | Turns | Duration |
 |---|---|---|---|---|
@@ -2713,4 +2870,7 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T3.1, T3.2, T3.3, T3.4, T3.5, T3.6 | 3,252,798 | 175,727 | 31 | 313 s |
 | Quinn, T3.1, T3.2, T3.3, T3.4, T3.5, T3.6 fix 1 | 228,007 | 29,732 | 17 | 38 s |
 | Patricia, T3.1, T3.2, T3.3, T3.4, T3.5, T3.6 fix 2 | 198,353 | 29,479 | 14 | 25 s |
-| **Total** | **15,927,826** | | | |
+| Quinn, T3.1, T3.2, T3.3 | 1,562,498 | 96,799 | 42 | 194 s |
+| Quinn, T3.1, T3.2, T3.3 fix 1 | 94,304 | 21,053 | 5 | 9 s |
+| Quinn, T3.1, T3.2, T3.3 fix 2 | 153,069 | 26,014 | 11 | 23 s |
+| **Total** | **17,737,697** | | | |

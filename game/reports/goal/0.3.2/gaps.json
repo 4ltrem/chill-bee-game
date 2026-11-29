@@ -1,8 +1,8 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-26T20:35:39-05:00",
- "unit_log": "game/reports/_runs/20261109-223506/unit.log",
+ "at": "2026-11-28T23:23:24-05:00",
+ "unit_log": "game/reports/_runs/20261128-195244/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -1440,154 +1440,154 @@
  "order": [
   {
    "id": "T3.1",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.2",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.3",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.4",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.5",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.6",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T6.1",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T6.2",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T7.1",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T9.1",
-   "score": 5.79,
+   "score": 5.78,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T1.1",
-   "score": 3.79,
+   "score": 3.78,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T5.1",
-   "score": 3.79,
+   "score": 3.78,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T8.1",
-   "score": 3.79,
+   "score": 3.78,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T4.1",
-   "score": 1.79,
+   "score": 1.78,
    "factors": {
     "unblocks": 0,
     "value": 1,
-    "cost": 0.21,
+    "cost": 0.22,
     "ready": 1,
     "blocked_by": []
    }
