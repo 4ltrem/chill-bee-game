@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1036 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1083 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -80,11 +80,11 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (405 runs)
+**Subagent runs** (419 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 38 | 55,899 | 1,233,827 | 774 s |
+| Patricia (programmer) | post-ICM | 39 | 54,987 | 1,204,065 | 755 s |
 | Bob (builder) | post-ICM | 32 | 56,223 | 828,505 | 280 s |
 | Quinn (qa-build-engineer) | post-ICM | 59 | 72,323 | 1,913,004 | 715 s |
 | claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
@@ -93,17 +93,17 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | general-purpose | post-ICM | 38 | 88,083 | 1,407,860 | 154 s |
 | Terry (progression-tree-expert) | post-ICM | 3 | 67,677 | 874,687 | 278 s |
 | Milo (modeler) | post-ICM | 12 | 86,387 | 836,745 | 238 s |
-| Rex (script-runner) | post-ICM | 200 | 18,039 | 92,263 | 287 s |
+| Rex (script-runner) | post-ICM | 213 | 18,125 | 92,247 | 275 s |
 | Gerard (gameplay-architect) | post-ICM | 4 | 87,999 | 634,712 | 271 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
-| **All** | | **405** | **43,594** | **689,193** | 372 s |
+| **All** | | **419** | **42,790** | **669,194** | 363 s |
 
 **Orchestrator** (103 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 103 | — | 14,652,731 | 9,407 s |
+| Orchestrator (main session) | post-ICM | 103 | — | 14,964,465 | 10,045 s |
 
 **Style loop** (45 runs)
 
@@ -114,15 +114,15 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Patricia | post-ICM | 3 | 23,913 | 114,853 | 23 s |
 | **All** | | **45** | **26,813** | **76,783** | 23 s |
 
-**Goal agent** (367 runs)
+**Goal agent** (400 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 133 | 29,747 | 201,862 | 106 s |
-| Bob (builder) | post-ICM | 74 | 29,136 | 200,308 | 34 s |
-| Quinn (qa-build-engineer) | post-ICM | 139 | 36,159 | 334,181 | 55 s |
+| Patricia (programmer) | post-ICM | 138 | 29,701 | 199,896 | 103 s |
+| Bob (builder) | post-ICM | 76 | 28,893 | 196,455 | 33 s |
+| Quinn (qa-build-engineer) | post-ICM | 165 | 38,392 | 381,384 | 59 s |
 | Doris (doc-auditor) | post-ICM | 21 | — | 262,159 | 41 s |
-| **All** | | **367** | **32,192** | **255,114** | 68 s |
+| **All** | | **400** | **33,323** | **277,375** | 68 s |
 
 **Pick match** (1 run)
 
