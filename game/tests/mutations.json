@@ -2774,5 +2774,129 @@
    "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6: bottom_slot defaults to 0 (the bar never shows)",
+  "file": "scripts/game_config.gd",
+  "find": "var bottom_slot: int = 1 ",
+  "replace": "var bottom_slot: int = 0 ",
+  "expect": [
+   "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
+   "t_quickbuy_buy_pays_levels_up_and_shows_next_twice",
+   "t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN with scripts/quick_buy.gd): the bar picks the highest price, not the lowest",
+  "file": "scripts/quick_buy.gd",
+  "find": "< best_price",
+  "replace": "> best_price",
+  "expect": [
+   "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
+   "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): a tie goes to the later row (<= instead of <)",
+  "file": "scripts/quick_buy.gd",
+  "find": "< best_price",
+  "replace": "<= best_price",
+  "expect": [
+   "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): Buy does not go through the Shop's buy (no money, no level)",
+  "file": "scripts/quick_buy.gd",
+  "find": "economy.buy(",
+  "replace": "economy.can_buy(",
+  "expect": [
+   "t_quickbuy_buy_pays_levels_up_and_shows_next_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): Buy is never greyed",
+  "file": "scripts/quick_buy.gd",
+  "find": "disabled = not ",
+  "replace": "disabled = false and ",
+  "expect": [
+   "t_quickbuy_buy_greyed_below_price_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the bar waits for no toast (patch toast not queued from the bar)",
+  "file": "scripts/quick_buy.gd",
+  "find": "any_panel_open()",
+  "replace": "false",
+  "expect": [
+   "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the planted patch does not end the hint when bought from the bar",
+  "file": "scripts/quick_buy.gd",
+  "find": "hint_done",
+  "replace": "hint_done_off",
+  "expect": [
+   "t_quickbuy_patch_from_bar_ends_hint",
+   "t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the bar stays under the welcome and victory overlays",
+  "file": "scripts/quick_buy.gd",
+  "find": "overlay_up()",
+  "replace": "false",
+  "expect": [
+   "t_quickbuy_hidden_under_welcome_and_victory_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the bar is shown in a zoom",
+  "file": "scripts/quick_buy.gd",
+  "find": "zoom == 0",
+  "replace": "true",
+  "expect": [
+   "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the QuickBuy bar node is missing from the scene",
+  "file": "scenes/main.tscn",
+  "find": "[node name=\"QuickBuy\" ",
+  "replace": "[node name=\"QuickBuyGone\" ",
+  "expect": [
+   "t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the bar shows with shop_layout 0 (the layout test is skipped)",
+  "file": "scripts/quick_buy.gd",
+  "find": "shop_layout == 1",
+  "replace": "true",
+  "expect": [
+   "t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 6 (FIND TO ALIGN): the Dev Bottom slot button does not change the config",
+  "file": "scripts/dev_panel.gd",
+  "find": "\"Bottom slot\"",
+  "replace": "\"Bottom\"",
+  "expect": [
+   "t_dev_bottom_slot_button_switches_bar_and_shows_value_twice"
+  ],
+  "suite": "unit"
  }
 ]

@@ -866,13 +866,6 @@ theme_override_font_sizes/font_size = 28
 text = "Worker Swarm Count"
 autowrap_mode = 3
 
-[node name="QuickBuyPrice" type="Label" parent="FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow"]
-layout_mode = 2
-size_flags_vertical = 4
-mouse_filter = 2
-theme_override_font_sizes/font_size = 28
-text = "$40"
-
 [node name="QuickBuyButton" type="Button" parent="FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow"]
 focus_mode = 0
 custom_minimum_size = Vector2(160, 120)
