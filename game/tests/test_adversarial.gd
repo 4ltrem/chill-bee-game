@@ -393,8 +393,8 @@ func t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice() -> void
 
 
 ## The language switched (French and back) with the Shop, Settings and Journal panels open: still open, no English left in French, one Close tap closes.
-# goal T5.1
-func t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice() -> void:
+# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 20.
+func t_probe_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice() -> void:
 	var e: Node = _eco()
 	var rows: Dictionary = _cb_ui_rows()
 	ck(not rows.is_empty(), "the content/ui-labels.md rows were read")

@@ -355,7 +355,23 @@ func _pop(index: int) -> void:
 
 # --- drag input ---
 
+# 0.3.2 item 5: input stops counting while the app is paused
+var _app_paused: bool = false
+
+
+# 0.3.2 item 5: input stops counting while the app is paused
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		_app_paused = true
+		_dragging = false
+		_held = false
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		_app_paused = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _app_paused:   # 0.3.2 item 5: input stops counting while the app is paused
+		return
 	if not active and _held and ((event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed)):
 		_held = false   # the release of a press that outlived its frame
 		return

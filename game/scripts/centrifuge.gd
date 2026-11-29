@@ -489,7 +489,23 @@ func honey_level_fraction() -> float:
 
 # --- input: crank turns come only through _unhandled_input while CRANKING ---
 
+# 0.3.2 item 5: input stops counting while the app is paused
+var _app_paused: bool = false
+
+
+# 0.3.2 item 5: input stops counting while the app is paused
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_PAUSED:
+		_app_paused = true
+		if holding:
+			set_holding(false)
+	elif what == NOTIFICATION_APPLICATION_RESUMED:
+		_app_paused = false
+
+
 func _unhandled_input(event: InputEvent) -> void:
+	if _app_paused:   # 0.3.2 item 5: input stops counting while the app is paused
+		return
 	if state != State.CRANKING or not crank_enabled or not is_visible_in_tree():
 		return
 	# Touch and mouse are emulated into each other, so one press can arrive as both. A second press while already
