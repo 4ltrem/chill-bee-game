@@ -19,6 +19,9 @@ var size_arg: float = 0.0
 
 
 func _initialize() -> void:
+	var sc: String = OS.get_environment("CB_TIME_SCALE")   # Q4: setup at this scale (unset = 1); the shot waits are frame counts
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--prop="):
 			prop = a.substr(7)

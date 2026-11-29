@@ -25,7 +25,7 @@ measure (r4_measure.gd), snapshot (snapshot_pop.gd), ui (ui_bounds_pixels.gd), t
 the windowed ones open a 720x1280 window. `all` runs every test suite; no suite means `unit start`.
 `start` always runs first when asked for; if a script fails to parse there, the other suites are SKIPPED (L53).
 Shot runs (by name only, not in `all`; PASS = exit 0 + COMPLETED): lid (lid_shots.gd, the hive lid's close shot every
-10% plus per-node penetration, into ROOT/../game/reports/votes/lid-close/<YYYY-MM-DD>/); fixture (make_recording_fixture.gd, rewrites
+10% plus per-node penetration, into ROOT/../game/reports/votes/lid-close/<YYYY-MM-DD>/x<scale>/); style (style_shots.gd, into game/reports/style/_rex/<date>/x<scale>/); fixture (make_recording_fixture.gd, rewrites
 tests/fixtures/recording_fill_and_back.json; PASS = exit 0 + its "wrote" line).
 
 Why: agents used to read Godot's raw output, hundreds of lines a run, much of it engine noise (the
@@ -69,7 +69,9 @@ SUITES = {
     # a suite may set "fixed_fps": 60 (adds Godot's --fixed-fps 60: each frame is 1/60 s of game time, no wall wait);
     # plan-fast-tests Q2/Q4 decide which suites use it, none does yet
     # shot runs: no pass/fail total; PASS = exit 0 + COMPLETED. --out is relative to the checkout root (the folder above game/)
-    "lid": {"script": "res://tests/lid_shots.gd", "headless": False, "shots": True, "args": ["--out=game/reports/votes/lid-close/{date}"]},
+    # {scale} = x<CB_TIME_SCALE> (x1, x6), so runs at two speeds land in two folders for shot_diff.py (plan-fast-tests Q4)
+    "lid": {"script": "res://tests/lid_shots.gd", "headless": False, "shots": True, "args": ["--out=game/reports/votes/lid-close/{date}/{scale}"]},
+    "style": {"script": "res://tests/style_shots.gd", "headless": False, "shots": True, "args": ["--out=res://reports/style/_rex/{date}/{scale}/"]},
     # fixture runs: rewrite a test fixture by driving the game; PASS = exit 0 + the `done` line
     "fixture": {"script": "res://tests/make_recording_fixture.gd", "headless": True, "shots": True, "done": "wrote "},
 }
@@ -120,7 +122,7 @@ def skipped(suite):
             "errors": [], "noise_dropped": 0, "completed": False, "log": "-"}
 
 
-def command(suite, root, sets=(), fixed_fps=None):
+def command(suite, root, sets=(), fixed_fps=None, scale=1.0):
     """`sets`: --set KEY=VALUE config overrides, passed as user args after `--`, as ui_shots.py passes them to
     ui_compare_shots.gd; the suite script applies them (obstacles item 7). `fixed_fps` (--fixed-fps N), else the
     suite's "fixed_fps" key, adds Godot's --fixed-fps. Windowed suites run uncapped (criterion 9), snapshot excepted."""
@@ -140,7 +142,8 @@ def command(suite, root, sets=(), fixed_fps=None):
         cmd += ["-s", spec["script"]]
         if spec.get("args") or sets:
             today = time.strftime("%Y-%m-%d")   # dated shot folders, never a moving "now" (naming review)
-            cmd += ["--"] + [x.replace("{date}", today) for x in spec.get("args", [])] + list(sets)
+            cmd += ["--"] + [x.replace("{date}", today).replace("{scale}", f"x{scale:g}")
+                             for x in spec.get("args", [])] + list(sets)
     else:
         cmd += ["--quit-after", "300"]
     return cmd
@@ -438,8 +441,8 @@ def child_env(suite, env, base=None):
 
 def run_suite(suite, root, logdir, timeout, env=None, log_name=None, sets=(), fixed_fps=None):
     """Run one suite; `env` is merged over os.environ, `log_name` names the log (default: the suite)."""
-    cmd = command(suite, root, sets, fixed_fps)
     full_env = child_env(suite, env)
+    cmd = command(suite, root, sets, fixed_fps, float((full_env or os.environ).get("CB_TIME_SCALE") or 1))
     progress(f"{suite} ...")
     started = time.time()
     with live.step(suite + ("" if not log_name or log_name == suite else f" ({log_name})")) as step:

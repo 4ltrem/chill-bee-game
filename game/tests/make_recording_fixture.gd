@@ -16,9 +16,12 @@ func _gen() -> void:
 	fi = FarmInput.new(self)
 	process_frame.connect(_clk_tick)
 	_portrait()
-	Engine.time_scale = 1.0
+	var sc: String = OS.get_environment("CB_TIME_SCALE")   # Q4: record at this scale (unset = 1); replay.gd reads the same variable
+	_run_scale = maxf(float(sc), 0.01) if sc != "" else 1.0   # test_base resets Engine.time_scale to _run_scale after its slow-motion helpers
+	Engine.time_scale = _run_scale
 	var cfg: GameConfig = GameConfig.live()
 	cfg.base_seconds_per_jar = 0.05
+	preload("res://tests/flow.gd").no_welcome(self)   # the shipped default shows the welcome overlay (world idle, taps eaten) and the hint: both off, as every test run (0.3 item 1, 0.3.1 item 4)
 	GameRng.set_seed(12345)
 	var m: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(m)

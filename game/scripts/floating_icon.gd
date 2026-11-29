@@ -199,8 +199,9 @@ func _blockers() -> Array[Rect2]:
 			rects.append(c.visible_global_rect())
 	_icon_blocker_n = rects.size()
 	for avoid_name in AVOID_NAMES:
-		var c: Control = _avoid_cache.get(avoid_name) as Control
-		if c == null or not is_instance_valid(c):
+		var cached: Variant = _avoid_cache.get(avoid_name)   # may hold a freed control: check before the cast
+		var c: Control = cached as Control if is_instance_valid(cached) else null
+		if c == null:
 			c = get_tree().root.find_child(avoid_name, true, false) as Control
 			_avoid_cache[avoid_name] = c
 		if c != null and c.is_visible_in_tree():

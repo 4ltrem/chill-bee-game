@@ -41,6 +41,7 @@ var out_dir: String = ""
 var manifest: Dictionary = {}
 var risen: int = -1
 var row_i: int = 0
+var base_scale: float = 1.0     # Q4: CB_TIME_SCALE (unset = 1); every moment is in game time, the steps that change the scale return to it
 
 
 func _initialize() -> void:
@@ -111,7 +112,7 @@ func _zoom() -> int:
 
 
 func _finish(code: int) -> void:
-	Engine.time_scale = 1.0
+	Engine.time_scale = 1.0   # the process ends next: leave the engine at the default
 	var f := FileAccess.open(out_dir + "shots.json", FileAccess.WRITE)
 	f.store_string(JSON.stringify(manifest, "\t"))
 	f.close()
@@ -173,6 +174,10 @@ func _run() -> void:
 	# naming review (2026-11-21), same rule as _tools/ui_shots.py out_rel(): a version label is builds/<v>/ui, a label with a slash is the path
 	out_dir = ProjectSettings.globalize_path("res://reports/" + (label if "/" in label else "builds/" + label + "/ui") + "/")
 	DirAccess.make_dir_recursive_absolute(out_dir)
+	var sc: String = OS.get_environment("CB_TIME_SCALE")
+	if sc != "":
+		base_scale = maxf(float(sc), 0.01)
+	Engine.time_scale = base_scale
 	fi = FarmInput.new(self)
 	# shipped defaults without touching the player's user://dev_config.tres: lay default_config.tres over the live config
 	GameConfig.apply_from(GameConfig.live(), GameConfig.fresh_default())
@@ -282,7 +287,7 @@ func _step_zoom_scraping() -> Dictionary:
 
 
 func _step_bucket_full() -> Dictionary:
-	Engine.time_scale = 1.0
+	Engine.time_scale = base_scale
 	await _scrape_until_full()
 	if _state() != FULL:
 		return {"missing": "the bucket never became full", "abort": true}
@@ -332,9 +337,9 @@ func _step_bottling() -> Dictionary:
 
 
 func _step_sell() -> Dictionary:
-	Engine.time_scale = 5.0
+	Engine.time_scale = maxf(5.0, base_scale)
 	await _until(func() -> bool: return _visible("SellIcon"), 60.0)
-	Engine.time_scale = 1.0
+	Engine.time_scale = base_scale
 	await _gwait(2.0)
 	if not _visible("SellIcon"):
 		return {"missing": "the Sell icon never showed"}

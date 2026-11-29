@@ -22,6 +22,9 @@ func _initialize() -> void:
 			out_dir = a.substr(6)
 	if not out_dir.ends_with("/"):
 		out_dir += "/"
+	var sc: String = OS.get_environment("CB_TIME_SCALE")   # Q4: the run goes at this scale (unset = 1); every wait below is in game time
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
 	_run()
 
 
@@ -30,10 +33,15 @@ func _frames(n: int) -> void:
 		await process_frame
 
 
+## Waits `sec` of game time (wall time x Engine.time_scale), so a shot moment is the same at any CB_TIME_SCALE.
 func _wait(sec: float) -> void:
-	var t0: int = Time.get_ticks_msec()
-	while float(Time.get_ticks_msec() - t0) < sec * 1000.0:
+	var left: float = sec
+	var last: int = Time.get_ticks_msec()
+	while left > 0.0:
 		await process_frame
+		var now: int = Time.get_ticks_msec()
+		left -= float(now - last) / 1000.0 * Engine.time_scale
+		last = now
 
 
 func _path(f: String) -> String:

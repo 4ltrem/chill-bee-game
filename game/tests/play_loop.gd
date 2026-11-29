@@ -29,8 +29,23 @@ var tr: Dictionary = {"risen": -1, "raised": [], "lowered": [], "lid": []}
 var P: Dictionary = {}
 
 
+var _g: float = 0.0        # game seconds since start (real frame time x Engine.time_scale), for timeouts and hold times
+var _last_us: int = 0
+
+
 func _initialize() -> void:
+	var sc: String = OS.get_environment("CB_TIME_SCALE")
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
+	_last_us = Time.get_ticks_usec()
+	process_frame.connect(_tick)
 	_run()
+
+
+func _tick() -> void:
+	var now: int = Time.get_ticks_usec()
+	_g += float(now - _last_us) / 1.0e6 * Engine.time_scale
+	_last_us = now
 
 
 # ---------------------------------------------------------------- harness
@@ -64,14 +79,12 @@ func _frames(n: int) -> void:
 
 
 func _wait(sec: float) -> void:
-	var t0: int = Time.get_ticks_msec()
-	while float(Time.get_ticks_msec() - t0) < sec * 1000.0:
-		await process_frame
+	await create_timer(sec).timeout   # game seconds (scaled by Engine.time_scale)
 
 
 func _until(cond: Callable, timeout: float) -> bool:
-	var t0: int = Time.get_ticks_msec()
-	while float(Time.get_ticks_msec() - t0) < timeout * 1000.0:
+	var t0: float = _g
+	while _g - t0 < timeout:
 		if cond.call():
 			return true
 		await process_frame
@@ -255,10 +268,10 @@ func _crank(tag: String, use_hold: bool) -> void:
 	var done_turns: int = int(cen.get("turns_counted"))
 	if use_hold:
 		var expected: float = float(need - done_turns - 1) / rate   # the press counts one turn, then max_tap_rate per second
-		var t0: int = Time.get_ticks_msec()
+		var t0: float = _g
 		_mouse_button_os(spot, true)
 		var finished: bool = await _until(func() -> bool: return int(cen.get("state")) != cranking, expected * 3.0 + 10.0)
-		var held: float = float(Time.get_ticks_msec() - t0) / 1000.0
+		var held: float = _g - t0
 		_mouse_button_os(spot, false)
 		ck(finished, "%s: the hold finished the cranking" % tag)
 		near(held, expected, "%s: real hold time (turns - counted - 1) / max_tap_rate" % tag, 0.4)
@@ -513,10 +526,10 @@ func _run() -> void:
 				var tc0: int = int(cen.get("turns_counted"))   # turns already counted (batch 1: the one click; a reloaded bucket: none)
 				if rnd == 2 and batch == 1:
 					var expected: float = float(need - int(cen.get("turns_counted")) - 1) / float(_cv("max_tap_rate"))
-					var t0: int = Time.get_ticks_msec()
+					var t0: float = _g
 					_mouse_button_os(spot2, true)
 					var fin: bool = await _until(func() -> bool: return int(cen.get("state")) != cranking, expected * 3.0 + 10.0)
-					var held: float = float(Time.get_ticks_msec() - t0) / 1000.0
+					var held: float = _g - t0
 					_mouse_button_os(spot2, false)
 					ck(fin, "%s: the hold finished the cranking" % TB)
 					near(held, expected, "%s: real hold time" % TB, 0.4)

@@ -26,8 +26,23 @@ var _cfg_saved: Dictionary = {}
 var risen: int = -1
 
 
+var _g: float = 0.0        # game seconds since start (real frame time x Engine.time_scale), for the timeouts
+var _last_us: int = 0
+
+
 func _initialize() -> void:
+	var sc: String = OS.get_environment("CB_TIME_SCALE")
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
+	_last_us = Time.get_ticks_usec()
+	process_frame.connect(_tick)
 	_run()
+
+
+func _tick() -> void:
+	var now: int = Time.get_ticks_usec()
+	_g += float(now - _last_us) / 1.0e6 * Engine.time_scale
+	_last_us = now
 
 
 func ck(c: bool, what: String) -> void:
@@ -43,9 +58,7 @@ func _frames(n: int) -> void:
 
 
 func _wait(sec: float) -> void:
-	var t0: int = Time.get_ticks_msec()
-	while float(Time.get_ticks_msec() - t0) < sec * 1000.0:
-		await process_frame
+	await create_timer(sec).timeout   # game seconds (scaled by Engine.time_scale)
 
 
 func _cfg() -> Variant:
@@ -209,8 +222,8 @@ func _run() -> void:
 	await _fps("farm, full hive, fork icon showing", 5.0)
 	await _shot("r4-m0-farm")
 	await fi.click_icon(main.find_child("ForkIcon", true, false) as Control)
-	var t0: int = Time.get_ticks_msec()
-	while risen < 0 and Time.get_ticks_msec() - t0 < 4000:
+	var t0: float = _g
+	while risen < 0 and _g - t0 < 4.0:
 		await process_frame
 	await _wait(float(_cv("zoom_seconds")) + _lid_t() + float(_cv("slide_seconds")) + 0.6)
 	var hc: Node = main.find_child("Honeycomb", true, false)
@@ -246,10 +259,12 @@ func _run() -> void:
 	var rec: Dictionary = {"t0": -1, "wp": Vector3.ZERO}
 	hc.connect("cell_scraped", func(_c: Variant, _v: Variant, wp: Variant) -> void:
 		if int(rec["t0"]) < 0:
+			Engine.time_scale = 1.0   # x1 wrapper: the pop window (0.18-0.30 s) is narrower than one x6 frame; restored after the frame read
 			rec["t0"] = Time.get_ticks_usec()
 			rec["wp"] = wp)
 	var press: Vector2 = cam.unproject_position(target.global_position)
 	var capped_at: Vector2 = cam.unproject_position(other.global_position)
+	var scale_saved: float = Engine.time_scale
 	fi.mouse_button(press, true)
 	while int(rec["t0"]) < 0:
 		await process_frame
@@ -258,6 +273,7 @@ func _run() -> void:
 	var img: Image = await _img()
 	var age: float = float(Time.get_ticks_usec() - int(rec["t0"])) / 1.0e6
 	fi.mouse_button(press, false)
+	Engine.time_scale = scale_saved   # x1 window over: the scrape callback below set it to 1.0
 	_save(img, "r4-m2-capped-vs-uncapped")
 	var best: float = 1.0e9
 	var node: Node3D = null
@@ -310,9 +326,9 @@ func _run() -> void:
 	ck(cicon.is_visible_in_tree(), "Spin shows after Back (bucket full, lid on)")
 	await fi.click_icon(cicon)
 	# 0.2 item 9: Spin from the farm view pans to the second stop first; the crank starts when the pan ends (a press before that counts nothing)
-	var cr_t0: int = Time.get_ticks_msec()
+	var cr_t0: float = _g
 	var cr_state: int = int(cen.get_script().get_script_constant_map()["State"]["CRANKING"])
-	while int(cen.get("state")) != cr_state and Time.get_ticks_msec() - cr_t0 < int((float(_cv("camera_pan_seconds")) + 4.0) * 1000.0):
+	while int(cen.get("state")) != cr_state and _g - cr_t0 < float(_cv("camera_pan_seconds")) + 4.0:
 		await process_frame
 	ck(int(cen.get("state")) == cr_state, "Spin started the crank after the pan to the second stop")
 	await _frames(3)
@@ -331,9 +347,9 @@ func _run() -> void:
 	ck(main.find_child("ContinueButton", true, false) == null, "there is no ContinueButton (0.1.2 change 6)")
 	var bottling: int = int(cen.get("state"))
 	var bstates: Dictionary = cen.get_script().get_script_constant_map()["State"]
-	var bt0: int = Time.get_ticks_msec()
+	var bt0: float = _g
 	# DONE lasts one frame; the 5 frames and the shot above may already have seen the whole bottling (state EMPTY again), so accept both
-	while bottling != int(bstates["BOTTLING"]) and bottling != int(bstates["EMPTY"]) and Time.get_ticks_msec() - bt0 < 5000:
+	while bottling != int(bstates["BOTTLING"]) and bottling != int(bstates["EMPTY"]) and _g - bt0 < 5.0:
 		await process_frame
 		bottling = int(cen.get("state"))
 	ck(bottling == int(bstates["BOTTLING"]) or bottling == int(bstates["EMPTY"]), "bottling started by itself, no input after the extraction (state %s)" % str(bstates.find_key(bottling)))
@@ -342,8 +358,8 @@ func _run() -> void:
 
 
 	# ---- 5. (0.1.1) 60 FPS with a FULL 5-frame bucket melting and a large pile: nothing is capped any more, so every cell is drawn
-	var tw: int = Time.get_ticks_msec()
-	while int(cen.get("state")) != int(cen.get_script().get_script_constant_map()["State"]["EMPTY"]) and Time.get_ticks_msec() - tw < 25000:
+	var tw: float = _g
+	while int(cen.get("state")) != int(cen.get_script().get_script_constant_map()["State"]["EMPTY"]) and _g - tw < 25.0:
 		await process_frame
 	# 0.1.2: when bottling ends the pile loads into the empty bucket by itself (7 cells here, lid goes on). CHEAT (test only, marked): empty the
 	# bucket again so the 5-frame run starts from a known EMPTY centrifuge; the pile keeps its own cells.

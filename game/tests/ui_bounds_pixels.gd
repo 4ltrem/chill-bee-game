@@ -13,6 +13,9 @@ var checks: int = 0
 
 
 func _initialize() -> void:
+	var sc: String = OS.get_environment("CB_TIME_SCALE")
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
 	_run()
 
 

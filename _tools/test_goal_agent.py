@@ -1014,7 +1014,7 @@ class Loop(unittest.TestCase):
         cmd = godot_run.command("unit", "game", ["shop_layout=0", "grid_cols=5"])
         self.assertEqual(cmd[-5:], ["-s", "res://tests/run_tests.gd", "--", "shop_layout=0", "grid_cols=5"])
         self.assertEqual(godot_run.command("lid", "game", ["k=1"])[-3:],
-                         ["--", f"--out=game/reports/votes/lid-close/{time.strftime('%Y-%m-%d')}", "k=1"])   # dated
+                         ["--", f"--out=game/reports/votes/lid-close/{time.strftime('%Y-%m-%d')}/x1", "k=1"])   # dated
         self.assertNotIn("--", godot_run.command("unit", "game"))
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             godot_run.main(["unit", "--set", "shop_layout"])

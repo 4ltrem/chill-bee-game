@@ -11,8 +11,23 @@ var fails: int = 0
 var checks: int = 0
 
 
+var _g: float = 0.0        # game seconds since start (real frame time x Engine.time_scale)
+var _last_us: int = 0
+
+
 func _initialize() -> void:
+	var sc: String = OS.get_environment("CB_TIME_SCALE")
+	if sc != "":
+		Engine.time_scale = maxf(float(sc), 0.01)
+	_last_us = Time.get_ticks_usec()
+	process_frame.connect(_tick)
 	_run()
+
+
+func _tick() -> void:
+	var now: int = Time.get_ticks_usec()
+	_g += float(now - _last_us) / 1.0e6 * Engine.time_scale
+	_last_us = now
 
 
 func ck(cond: bool, msg: String) -> void:
@@ -65,34 +80,30 @@ func _run() -> void:
 	# --- N touch taps spaced past the cap count exactly N turns
 	var c: Node = await _mk()
 	var n: int = 6
-	var gap_ms: int = int((1.0 / rate + 0.08) * 1000.0)
+	var gap_s: float = 1.0 / rate + 0.08   # game seconds
 	for i in n:
 		_touch(true, spot)
 		await process_frame
 		_touch(false, spot)
-		var until: int = Time.get_ticks_msec() + gap_ms
-		while Time.get_ticks_msec() < until:
-			await process_frame
+		await create_timer(gap_s).timeout
 	ck(int(c.get("turns_counted")) == n, "%d touch taps spaced past the cap count exactly %d turns (got %d)" % [n, n, int(c.get("turns_counted"))])
 	_main.queue_free()
 	await process_frame
 	# --- a touch hold of T s counts 1 + T x max_tap_rate turns (+-1 frame), never more
 	c = await _mk()
 	var hold_s: float = 2.0
-	var t0: int = Time.get_ticks_msec()
+	var t0: float = _g
 	_touch(true, spot)
-	while float(Time.get_ticks_msec() - t0) / 1000.0 < hold_s:
+	while _g - t0 < hold_s:
 		await process_frame
-	var held: float = float(Time.get_ticks_msec() - t0) / 1000.0
+	var held: float = _g - t0   # game seconds
 	_touch(false, spot)
 	await process_frame
 	var got: int = int(c.get("turns_counted"))
 	var expect: float = 1.0 + held * rate
 	ck(absf(float(got) - expect) <= 1.5, "touch hold of %.2f s counts about 1 + T x rate = %.1f turns (got %d)" % [held, expect, got])
 	var after_release: int = got
-	var until2: int = Time.get_ticks_msec() + 600
-	while Time.get_ticks_msec() < until2:
-		await process_frame
+	await create_timer(0.6).timeout
 	ck(int(c.get("turns_counted")) == after_release, "releasing the touch stops the counting (%d -> %d)" % [after_release, int(c.get("turns_counted"))])
 	ck(not bool(c.get("holding")), "not holding after release")
 	_main.queue_free()

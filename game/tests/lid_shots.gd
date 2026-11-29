@@ -1,15 +1,18 @@
 # Quinn: what the player SEES when the hive lid closes, shot by shot, plus the numbers behind it. Usage (windowed, 720 x 1280):
 #   Godot --path game --resolution 720x1280 --position 0,0 -s res://tests/lid_shots.gd -- --out=<ABSOLUTE dir>
 # Plays the real game to the hive's first zoom (fork click, as tests/ui_compare_shots.gd), pins a copy of that camera, then presses Back: the
-# close is the game's own (main._start_closing), at Engine.time_scale 1. Saves lid-close-00..100.png (percent of the close = 100 x (1 - lid
+# close is the game's own (main._start_closing); its lid tween is paused and stepped to each percent, so any CB_TIME_SCALE (default 1) gives the same poses. Saves lid-close-00..100.png (percent of the close = 100 x (1 - lid
 # progress)). A second close, started by hive.close_lid() after reopening, is shot from a side camera looking along the hinge axis
-# (lid-side-00..100.png). lid-close.txt lists, per rendered frame of the first close, the lid transform and the OBB penetration of every lid
+# (lid-side-00..100.png). lid-close.txt lists, per 1% step of the first close, the lid transform and the OBB penetration of every lid
 # mesh into every visible geometry node under the hive (MeshInstance3D and each instance of MultiMeshInstance3D), worst per frame, and a
 # per-node summary. Prints COMPLETED and exits 0; exits 1 if a save fails or the close never ran.
 extends SceneTree
 
 const FarmInput := preload("res://tests/farm_input.gd")
-const WORKING: int = 3   # main.gd Zoom.WORKING
+const Flow := preload("res://tests/flow.gd")
+const FROZEN: float = 0.001   # Engine.time_scale while the close is stepped
+var base_scale: float = 1.0
+const WORKING: int = 3 # main.gd Zoom.WORKING
 
 var fi: RefCounted
 var main: Node
@@ -184,37 +187,67 @@ func _look_pinned(src: Camera3D) -> Camera3D:
 	return c
 
 
-## Closes the lid with `closer`, saving 11 shots (prefix-00 .. 100) and, if `log` is set, sampling every frame. Returns the frames seen.
+## Waits `sec` of game time (wall time x Engine.time_scale), so a moment is the same at any CB_TIME_SCALE.
+func _gwait(sec: float) -> void:
+	var left: float = sec
+	var last: int = Time.get_ticks_msec()
+	while left > 0.0:
+		await process_frame
+		var now: int = Time.get_ticks_msec()
+		left -= float(now - last) / 1000.0 * Engine.time_scale
+		last = now
+
+
+## hive.lid_moved handler: pauses the close tween the instant it exists.
+func _hold_close(open: bool, lm: Object, held: Array) -> void:
+	var tw: Tween = lm.get("_tween") as Tween
+	if not open and tw != null:
+		tw.pause()
+		held.append(tw)
+
+
+## Closes the lid with `closer`, saving 11 shots (prefix-00 .. 100) and, if `log` is set, sampling every 1% of the close. Returns the samples taken.
+## The close is a LidMotion tween: the moment hive.lid_moved(false) fires it is paused (same call, so no frame has moved it), then stepped with
+## custom_step to each percent, so the shots and samples are at exactly the same lid poses at any Engine.time_scale (Q4).
 func _close_run(prefix: String, closer: Callable, log: bool) -> int:
 	var body: Array = _boxes_under(hive, lid)
 	var shots: Dictionary = {}
-	var next_k: int = 0
 	var frames: int = 0
 	await RenderingServer.frame_post_draw
 	shots[0] = root.get_texture().get_image()
 	if log:
 		_sample(0.0, body, _lid_boxes())
-	next_k = 1
+	var lm: Object = hive.get("_lid_motion")
+	var held: Array = []   # [the paused tween]
+	hive.connect("lid_moved", _hold_close.bind(lm, held), CONNECT_ONE_SHOT)
 	closer.call()
 	var t0: int = Time.get_ticks_msec()
-	var started: bool = false
-	while Time.get_ticks_msec() - t0 < 15000:
-		await RenderingServer.frame_post_draw
-		frames += 1
-		var pg: float = _progress()
-		var pct: float = (1.0 - pg) * 100.0
-		if log:
-			_sample(pct, _boxes_under(hive, lid), _lid_boxes())
-		if pg < 0.999:
-			started = true
-		while next_k <= 10 and pct >= float(next_k * 10) - 0.001:
-			shots[next_k] = root.get_texture().get_image()
-			next_k += 1
-		if started and pg <= 0.0:
-			break
+	while held.is_empty() and Time.get_ticks_msec() - t0 < 15000:
+		await process_frame
+	if held.is_empty():
+		print("the lid close never started (", prefix, ")")
+		failed = true
+	else:
+		Engine.time_scale = FROZEN   # the rest of the game (zoom exit, HUD) stands still while the lid is stepped: same state at any scale
+		var tween: Tween = held[0]
+		var total: float = LidMotion.total_seconds(lm.get("config") as GameConfig)
+		for pct in range(1, 101):
+			var target: float = 1.0 - float(pct) / 100.0
+			var pg: float = _progress()
+			if pg > target + 0.00001:
+				tween.custom_step((pg - target) * total)
+			frames += 1
+			if log:
+				_sample(float(pct), _boxes_under(hive, lid), _lid_boxes())
+			if pct % 10 == 0 and pct < 100:
+				await RenderingServer.frame_post_draw
+				shots[pct / 10] = root.get_texture().get_image()
+		if _progress() > 0.0:
+			lm.call("apply", 0.0)   # float residue of the last step
 	await _frames(3)
 	await RenderingServer.frame_post_draw
 	shots[10] = root.get_texture().get_image()
+	Engine.time_scale = base_scale
 	for k in 11:
 		if not shots.has(k):
 			print("missing shot ", k)
@@ -238,12 +271,15 @@ func _run() -> void:
 	if not out_dir.ends_with("/"):
 		out_dir += "/"
 	DirAccess.make_dir_recursive_absolute(out_dir)
-	Engine.time_scale = 1.0
+	var sc: String = OS.get_environment("CB_TIME_SCALE")   # Q4: the whole run goes at this scale (unset = 1); the close is stepped, see _close_run
+	base_scale = maxf(float(sc), 0.01) if sc != "" else 1.0
+	Engine.time_scale = base_scale
 	fi = FarmInput.new(self)
 	GameConfig.apply_from(GameConfig.live(), GameConfig.fresh_default())
 	var cfg: Object = GameConfig.live()
 	if "record_from_launch" in cfg:
 		cfg.set("record_from_launch", false)
+	Flow.no_welcome(self)   # the shipped default shows the welcome overlay, which holds the world and eats the fork tap (0.3 item 1)
 	root.get_node("Economy").call("reset")
 	main = (load("res://scenes/main.tscn") as PackedScene).instantiate()
 	root.add_child(main)
@@ -254,13 +290,13 @@ func _run() -> void:
 	var closed_q: Quaternion = lid.quaternion
 	hive.call("fill_now")
 	await _until(func() -> bool: return (main.find_child("ForkIcon", true, false) as CanvasItem).is_visible_in_tree(), 5.0)
-	await _frames(30)
+	await _gwait(0.5)
 	await fi.click_icon(main.find_child("ForkIcon", true, false) as Control)
 	if not await _until(func() -> bool: return int(main.get("zoom")) == WORKING, 15.0):
 		print("the zoom never reached WORKING")
 		quit(1)
 		return
-	await _frames(30)
+	await _gwait(0.5)
 	var pinned: Camera3D = _look_pinned(root.get_viewport().get_camera_3d())
 	await _frames(3)
 	print("lid open, progress ", _progress())
@@ -276,7 +312,7 @@ func _run() -> void:
 		lines.append("  %s: %.4f at %.1f%%" % [k, (node_worst[k] as Array)[0], (node_worst[k] as Array)[1]])
 	if keys.is_empty():
 		lines.append("  no overlap above 0.0005 m with any node")
-	lines.append("frames rendered during the close: %d" % n1)
+	lines.append("samples taken during the close (1%% steps): %d" % n1)
 	var f := FileAccess.open(out_dir + "lid-close.txt", FileAccess.WRITE)
 	if f == null:
 		failed = true
@@ -321,6 +357,5 @@ func _run() -> void:
 		ff.store_string("side camera along hinge axis %s, hinge angle %.1f deg\n" % [str(axw), rad_to_deg(dq.get_angle())])
 		ff.close()
 	pinned.queue_free()
-	Engine.time_scale = 1.0
 	print("COMPLETED" if not failed else "FAILED")
 	quit(1 if failed else 0)
