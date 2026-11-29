@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T14:37:58-05:00",
+ "at": "2026-11-29T14:44:58-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -377,6 +377,36 @@
      "kind": "node",
      "name": "SubViewport",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_first_zoom_row_has_tile_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_second_stop_rows_have_tiles_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
+     "ok": false,
+     "result": "FAIL"
     },
     {
      "kind": "ledger",
@@ -812,6 +842,36 @@
      "name": "t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_first_zoom_row_has_tile_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_second_stop_rows_have_tiles_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
+     "ok": false,
+     "result": "FAIL"
     },
     {
      "kind": "ledger",
@@ -1375,14 +1435,18 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T3.6, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.6, T.1, 2026-11-29T00:49:40-05:00) say why; answer by editing the spec item."
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "9893c39",
+     "ok": true
+    }
    ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "T4.1": {
    "kind": "test",
@@ -1537,8 +1601,39 @@
    "depends": [
     "C7"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_first_zoom_row_has_tile_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_tools_second_stop_rows_have_tiles_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
+     "ok": false,
+     "result": "FAIL"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -1783,7 +1878,5 @@
    }
   }
  ],
- "ambiguous": [
-  "T3.6"
- ]
+ "ambiguous": []
 }

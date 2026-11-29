@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -4197,9 +4197,117 @@ Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.6 --note set as
 - Change (orchestrator, Process 9): set aside 2026-11-29 by designer: its three Settings/French tests are t_probe_ now; restored in 0.3.3 item 20
 - Accepted: checkpoint `9893c39` on `main`
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 44: scan (2026-11-29T14:44:58-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 4 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (4 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 A preview on every upgrade row | change | Patricia, Bob | partial (built, waits on its tests) | 6/8 present: ✓ node PreviewTile, ✗ node SubViewport, ✓ test t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, ✓ test t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice, ✓ test t_preview_tools_first_zoom_row_has_tile_twice,  ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 18/35 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T3.6 item 3 (0.3.1 T7.1): the gear shows on the farm view only, t | test | Quinn | partial (built, waits on its tests) | ✓ ledger 9893c39 |
+| T7.1 item 7: every Shop and Tools row has a `PreviewTile` at its  | test | Quinn | partial | 4/5 present: ✓ test t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, ✓ test t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice, ✓ test t_preview_tools_first_zoom_row_has_tile_twice, ✓ test t_preview_tools_second_stop_rows_ ... |
+
+No score changed.
+
+Next: **T7.1** (score 5.8: play-test fix; cost 0.2 (Quinn)).
+
+### Step: T7.1 (2026-11-29T14:44:58-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T7.1-quinn.md` (5425 chars)
+- Quinn's step skipped: every line already has its marked test (T7.1: t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice, t_preview_tools_first_zoom_row_has_tile_twice, t_preview_tools_second_stop_rows_have_tiles_twice, t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice)
+- Tests this round (5): own (5): `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      4 passed, 1 failed  (godot exit 1, 18 noise lines dropped)  game/reports/_runs/20261129-144504/unit.log
+    FAIL  t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice  run 1 step end: the bar was checked on at least 3 rows with a picture (got 0) | run 2 step end: the bar was checked on at least 3 rows with a picture (got 0)  (1228 m
+```
+
+#### Fix round 1: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.2/briefs/T7.1-fix1-patricia.md` (4222 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (161,211 tokens, 11 turns, 20 s):
+
+Swarm and flight have several levels, so the test's eight iterations run out on rows with no PNG. That is a test-loop and asset problem, not a scripts/ one.
+
+**Cause:** the failure is not in `scripts/`. `preview_tile.gd` and `quick_buy_ui.gd` already hide the tile on a row with no PNG, as spec item 14 says. The 8 PNGs the test needs aren't all there. Only 5 exist in `assets/icons/upgrades/`; `swarm`, `flight` and `auto_sell` are missing, waiting on the Milo vote. `_qb_next()` returns `swarm`, then `flight`, which are both multi-level. The loop in `test_previews.gd:110` runs only `QB_IDS.size()` (8) taps, and every tap buys one more swarm or flight level. It never reaches `heated_fork`, so `png_steps` stays 0.
+
+**Owner:** Quinn, in `game/tests/test_previews.gd:110`. The loop should run until `png_steps >= 3` with a larger cap, or max out swarm and flight first.
+
+I changed nothing. I ran no tests. No placeholders were set.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 8 (cap 15; CLI num_turns 11); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (5): own (5): `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`; last failures (1): `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      4 passed, 1 failed  (godot exit 1, 18 noise lines dropped)  game/reports/_runs/20261129-144602/unit.log
+    FAIL  t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice  run 1 step end: the bar was checked on at least 3 rows with a picture (got 0) | run 2 step end: the bar was checked on at least 3 rows with a picture (got 0)  (1239 m
+```
+
+#### Fix round 2: to Quinn (Patricia put the fault in tests/)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T7.1-fix2-quinn.md` (4885 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (77,758 tokens, 6 turns, 15 s):
+
+I fixed the failing test in `game/tests/test_previews.gd`, in `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`. I did not run it or any other check.
+
+Patricia's cause holds: the loop ran only `QB_IDS.size()` (8) taps. Swarm and flight have several levels and no PNG yet, so every tap was spent on rows with no picture, and `png_steps` stayed 0. Spec item 14 says a row without a PNG shows no tile, so the game is correct and the test expectation was wrong.
+
+Two edits:
+- The loop now runs up to `QB_IDS.size() * 50` taps instead of 8.
+- It breaks once 3 rows with a picture have been checked.
+
+Rows without a PNG still check that the bar hides its tile. The final "at least 3 rows with a picture" check is unchanged.
+
+One risk: if heated_fork never becomes the next row within that cap, the final check still fails, but I can't tell that without a run.
+
+No game files or specs are at fault, and there are no open questions for the designer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (5): own (5): `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`; changed in `tests/test_previews.gd` (1): `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`; last failures (1): `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 9893c39` found none (committed earlier): running the 5 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 4 of 5 caught, 0 SKIPPED (budget)
+mutate baseline: 5 expected tests, 0 already failing
+mutate 1/5: 0.3.2 item 7 (FIND TO ALIGN): the Shop rows' PreviewTile node is renamed (no tile on any row) ... CAUGHT in 19s
+mutate 2/5: 0.3.2 item 7 (FIND TO ALIGN): the Shop rows are never given their picture ... CAUGHT in 6s
+mutate 3/5: 0.3.2 item 7 (FIND TO ALIGN): the tile is drawn at a different size than 144 px ... MISSED in 3s
+mutate 4/5: 0.3.2 item 7 (FIND TO ALIGN): the quick-buy bar's tile is never filled ... CAUGHT in 3s
+mutate 5/5: 0.3.2 item 7 (FIND TO ALIGN): the bar's tile keeps the first picture after a purchase (second step and second run) ... CAUGHT in 3s
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T7.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1 fix-round edits"`.
+
 ## Result
 
-T3.6 accepted with a manual fix (checkpoint `9893c39` on `main`). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T14:48:30-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -4286,4 +4394,6 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T7.1 | 932,347 | 84,098 | 32 | 122 s |
 | Quinn, T7.1 fix 1 | 338,128 | 33,814 | 16 | 37 s |
 | Quinn, T7.1 fix 2 | 229,732 | 34,052 | 14 | 35 s |
-| **Total** | **27,986,821** | | | |
+| Patricia, T7.1 fix 1 | 161,211 | 25,217 | 11 | 20 s |
+| Quinn, T7.1 fix 2 | 77,758 | 21,196 | 6 | 15 s |
+| **Total** | **28,225,790** | | | |

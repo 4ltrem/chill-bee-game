@@ -646,5 +646,21 @@
   "turns": 14,
   "seconds": 35,
   "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
+ },
+ {
+  "call": "Patricia, T7.1 fix 1",
+  "tokens": 161211,
+  "final": 25217,
+  "turns": 11,
+  "seconds": 20,
+  "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
+ },
+ {
+  "call": "Quinn, T7.1 fix 2",
+  "tokens": 77758,
+  "final": 21196,
+  "turns": 6,
+  "seconds": 15,
+  "transcripts": "_meta/sessions/runs/2026-11-29-goal-0.3.2"
  }
 ]
