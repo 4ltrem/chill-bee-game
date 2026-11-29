@@ -4777,9 +4777,43 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3, C6, C7, C8, C10, C11, C14, C17, T.1, T2.1, T2.2, T2.3, T2.4, T2.5, T2.6, T2.7, T2.8, T2.9, T2.10, T2.11, T3.1, T3.2, T3.3, T3.4, T3.5, T3.6, T8.1, T10.1, T11.1, T14.1, T17.1.
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `waiting-tests`).
+Branch `main`: stays on it.
+
+## Pass 50: scan (2026-11-29T16:44:55-05:00)
+
+Unit results from `game/reports/_runs/20261129-163839/unit.log`. 25 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (16 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 The hint walk test hangs. | change | Patricia | done | ✓ node SellIcon, ✓ test t_hint_steps_follow_state_in_order_twice, ✓ test t_hint_shop_only_plant_above_sheet_ends_on_patch, ✓ test t_hint_hidden_under_journal_and_victory_twice, ✓ test t_hint_leaving_shows_step_that_fits_twice, ✓ ledger e34a4c3 |
+| C2 Tests for what the 0.3.1 play-test found. | change | - | partial (built, waits on its tests) | 12/13 present: ✗ node ModalPanel, ✓ node SettingsPanel, ✓ test t_settings_gear_opens_panel_languages_close_dim_twice, ✓ test t_coming_soon_label_visible_translated_contrasts_with_sheet, ✓ test t_tab_text_fits_its_button_english_and_french, ✓ test t_fork_f ... |
+| C17 A loading screen on the web build | change | Patricia | done | ✓ test t_web_preset_uses_custom_shell, ✓ test t_web_shell_is_branded_loader_with_progress, ✓ ledger 0.3.2 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 46/46 present: ✓ test t_hint_steps_follow_state_in_order_twice, ✓ test t_hint_shop_only_plant_above_sheet_ends_on_patch, ✓ test t_hint_hidden_under_journal_and_victory_twice, ✓ test t_hint_leaving_shows_step_that_fits_twice, ✓ test t_web_preset_uses_custo ... |
+| T2.1 item 2 Settings: a real tap on `SettingsButton` opens `Setti | test | Quinn | done | ✓ test t_settings_gear_opens_panel_languages_close_dim_twice, ✓ ledger 1039632 |
+| T2.2 item 2 Coming soon: on Research and Refinery, `ComingSoonLab | test | Quinn | done | ✓ test t_coming_soon_label_visible_translated_contrasts_with_sheet, ✓ ledger 1039632 |
+| T2.3 item 2 tab text: each tab's text fits its button at 28 px, i | test | Quinn | done | ✓ test t_tab_text_fits_its_button_english_and_french, ✓ ledger 1039632 |
+| T2.4 item 2 fork fill: at a full hive `HarvestFill` shows and cov | test | Quinn | done | ✓ test t_fork_fill_covers_whole_circle_at_full_hive, ✓ ledger 1039632 |
+| T2.5 item 2 smooth circles: every FloatingIcon's circle style has | test | Quinn | done | ✓ test t_floating_icon_circles_are_smooth, ✓ ledger 0.3.2 |
+| T2.6 item 2 lid: after bottling with a pile, the lid's visual pro | test | Quinn | done | ✓ test t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice, ✓ ledger 1039632 |
+| T2.7 item 2 paused crank: crank at the second stop, Back, open th | test | Quinn | done | ✓ test t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice, ✓ ledger 1039632 |
+| T2.8 item 2 gear under sheets: with any sheet or panel open, `Set | test | Quinn | done | ✓ test t_gear_hidden_under_every_sheet_and_panel_twice, ✓ ledger 1039632 |
+| T2.9 item 2 gear placement: the gear's rect clears `HabitatPill`  | test | Quinn | done | ✓ test t_gear_clears_pill_and_skip_hidden_in_both_zooms, ✓ ledger 1039632 |
+| T2.10 item 2 Tools dim: `t_tools_second_stop_sheet_gearing_spigot_ | test | Quinn | done | 11/11 present: ✓ test t_settings_gear_opens_panel_languages_close_dim_twice, ✓ test t_coming_soon_label_visible_translated_contrasts_with_sheet, ✓ test t_tab_text_fits_its_button_english_and_french, ✓ test t_fork_fill_covers_whole_circle_at_full_hive, ✓ t ... |
+| T2.11 item 2 Spin size: Spin's drawn circle equals the fork's (88) | test | Quinn | done | ✓ test t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside, ✓ ledger 1039632 |
+| T17.1 item 17: the Web preset's `html/custom_html_shell` names `ga | test | Quinn | done | ✓ test t_web_preset_uses_custom_shell, ✓ test t_web_shell_is_branded_loader_with_progress, ✓ ledger 0.3.2 |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C2, C3, C6, C7, C8, C10, C11, C14, T3.1, T3.2, T3.3, T3.4, T3.5, T3.6, T8.1, T10.1, T11.1, T14.1.
+
 ## Result
 
-Last invocation (2026-11-29T16:38:02-05:00): waiting-tests.
+Last invocation (2026-11-29T16:44:55-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 

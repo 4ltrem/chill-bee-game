@@ -1,8 +1,8 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T16:38:02-05:00",
- "unit_log": "game/reports/_runs/20261129-000004/unit.log",
+ "at": "2026-11-29T16:44:55-05:00",
+ "unit_log": "game/reports/_runs/20261129-163839/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -14,7 +14,7 @@
     1
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -30,20 +30,20 @@
     {
      "kind": "test",
      "name": "t_hint_shop_only_plant_above_sheet_ends_on_patch",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_hint_hidden_under_journal_and_victory_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_hint_leaving_shows_step_that_fits_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -52,7 +52,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -79,62 +79,62 @@
     {
      "kind": "test",
      "name": "t_settings_gear_opens_panel_languages_close_dim_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_coming_soon_label_visible_translated_contrasts_with_sheet",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_tab_text_fits_its_button_english_and_french",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_fork_fill_covers_whole_circle_at_full_hive",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_floating_icon_circles_are_smooth",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_hidden_under_every_sheet_and_panel_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_clears_pill_and_skip_hidden_in_both_zooms",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -672,19 +672,19 @@
     17
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_web_preset_uses_custom_shell",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_web_shell_is_branded_loader_with_progress",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -693,7 +693,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -733,7 +733,7 @@
     "C14",
     "C17"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
@@ -744,92 +744,92 @@
     {
      "kind": "test",
      "name": "t_hint_shop_only_plant_above_sheet_ends_on_patch",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_hint_hidden_under_journal_and_victory_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_hint_leaving_shows_step_that_fits_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_web_preset_uses_custom_shell",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_web_shell_is_branded_loader_with_progress",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_settings_gear_opens_panel_languages_close_dim_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_coming_soon_label_visible_translated_contrasts_with_sheet",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_tab_text_fits_its_button_english_and_french",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_fork_fill_covers_whole_circle_at_full_hive",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_floating_icon_circles_are_smooth",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_hidden_under_every_sheet_and_panel_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_clears_pill_and_skip_hidden_in_both_zooms",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -1012,7 +1012,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1059,13 +1059,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_settings_gear_opens_panel_languages_close_dim_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1074,7 +1074,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1090,13 +1090,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_coming_soon_label_visible_translated_contrasts_with_sheet",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1105,7 +1105,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1121,13 +1121,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_tab_text_fits_its_button_english_and_french",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1136,7 +1136,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1152,13 +1152,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_fork_fill_covers_whole_circle_at_full_hive",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1167,7 +1167,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1183,13 +1183,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_floating_icon_circles_are_smooth",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1198,7 +1198,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1214,13 +1214,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1229,7 +1229,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1245,13 +1245,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1260,7 +1260,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1276,13 +1276,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_gear_hidden_under_every_sheet_and_panel_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1291,7 +1291,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1307,13 +1307,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_gear_clears_pill_and_skip_hidden_in_both_zooms",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1322,7 +1322,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1338,67 +1338,67 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_settings_gear_opens_panel_languages_close_dim_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_coming_soon_label_visible_translated_contrasts_with_sheet",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_tab_text_fits_its_button_english_and_french",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_fork_fill_covers_whole_circle_at_full_hive",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_floating_icon_circles_are_smooth",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_hidden_under_every_sheet_and_panel_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_gear_clears_pill_and_skip_hidden_in_both_zooms",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1407,7 +1407,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1423,13 +1423,13 @@
    "depends": [
     "C2"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -1438,7 +1438,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -2028,19 +2028,19 @@
    "depends": [
     "C17"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_web_preset_uses_custom_shell",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_web_shell_is_branded_loader_with_progress",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -2049,7 +2049,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   }
