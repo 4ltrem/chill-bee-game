@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -3582,9 +3582,28 @@ FAIL    unit      18 passed, 2 failed  (godot exit 1, 74 noise lines dropped)  g
 
 2 fix rounds failed on T6.1, T6.2, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T6.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1, T6.2, T.1 fix-round edits"`.
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T6.1 --note Bob removed QuickBuyPrice; main session made the Shop row's Buy text use the French price order like quick_buy_ui.gd; Rex 11/29: 5/5 quick-buy PASS (_runs/20261129-005929)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T6.1 (2026-11-29T00:59:58-05:00)
+
+- Change (orchestrator, Process 9): Bob removed QuickBuyPrice; main session made the Shop row's Buy text use the French price order like quick_buy_ui.gd; Rex 11/29: 5/5 quick-buy PASS (_runs/20261129-005929)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 293 registered tests match 293 functions
+
 ## Result
 
-Last invocation (2026-11-29T00:58:35-05:00): waiting-designer.
+T6.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 293 registered tests match 293 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
