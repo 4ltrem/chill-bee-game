@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_adversarial.gd"
+extends "res://tests/test_zoom_hint.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -230,6 +230,9 @@ func _run() -> void:
 		# set aside 2026-11-29 as t_probe_adv_locale_switched_... (0.3.3 item 20): English left in French with a panel open
 		"t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice",
 		"t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice",
+		# 0.3.2 item 8 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_zoom_hint.gd)
+		"t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice",
+		"t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
