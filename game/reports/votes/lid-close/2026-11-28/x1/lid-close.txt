@@ -1,0 +1,207 @@
+close   0.0%  progress 1.000  lid origin (-1.029, 0.951, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   1.0%  progress 0.990  lid origin (-1.029, 1.011, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   2.0%  progress 0.980  lid origin (-1.029, 1.069, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   3.0%  progress 0.970  lid origin (-1.029, 1.126, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   4.0%  progress 0.960  lid origin (-1.029, 1.180, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   5.0%  progress 0.950  lid origin (-1.029, 1.232, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   6.0%  progress 0.940  lid origin (-1.029, 1.282, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   7.0%  progress 0.930  lid origin (-1.029, 1.330, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   8.0%  progress 0.920  lid origin (-1.029, 1.376, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close   9.0%  progress 0.910  lid origin (-1.029, 1.421, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  10.0%  progress 0.900  lid origin (-1.029, 1.463, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  11.0%  progress 0.890  lid origin (-1.029, 1.503, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  12.0%  progress 0.880  lid origin (-1.029, 1.541, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  13.0%  progress 0.870  lid origin (-1.029, 1.577, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  14.0%  progress 0.860  lid origin (-1.029, 1.610, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  15.0%  progress 0.850  lid origin (-1.029, 1.642, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  16.0%  progress 0.840  lid origin (-1.029, 1.672, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  17.0%  progress 0.830  lid origin (-1.029, 1.700, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  18.0%  progress 0.820  lid origin (-1.029, 1.726, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  19.0%  progress 0.810  lid origin (-1.029, 1.749, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  20.0%  progress 0.800  lid origin (-1.029, 1.771, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  21.0%  progress 0.790  lid origin (-1.029, 1.791, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  22.0%  progress 0.780  lid origin (-1.029, 1.808, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  23.0%  progress 0.770  lid origin (-1.029, 1.824, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  24.0%  progress 0.760  lid origin (-1.029, 1.837, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  25.0%  progress 0.750  lid origin (-1.029, 1.849, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  26.0%  progress 0.740  lid origin (-1.028, 1.858, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  27.0%  progress 0.730  lid origin (-1.025, 1.866, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  28.0%  progress 0.720  lid origin (-1.020, 1.871, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  29.0%  progress 0.710  lid origin (-1.014, 1.875, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  30.0%  progress 0.700  lid origin (-1.007, 1.876, -2.000)  quat (0.000, 0.000, 0.574, 0.819)
+    worst penetration 0.0000 
+close  31.0%  progress 0.690  lid origin (-0.998, 1.876, -2.000)  quat (0.000, 0.000, 0.560, 0.828)
+    worst penetration 0.0000 
+close  32.0%  progress 0.680  lid origin (-0.988, 1.876, -2.000)  quat (0.000, 0.000, 0.544, 0.839)
+    worst penetration 0.0000 
+close  33.0%  progress 0.670  lid origin (-0.976, 1.876, -2.000)  quat (0.000, 0.000, 0.527, 0.850)
+    worst penetration 0.0000 
+close  34.0%  progress 0.660  lid origin (-0.963, 1.876, -2.000)  quat (0.000, 0.000, 0.511, 0.860)
+    worst penetration 0.0000 
+close  35.0%  progress 0.650  lid origin (-0.948, 1.876, -2.000)  quat (0.000, 0.000, 0.494, 0.870)
+    worst penetration 0.0000 
+close  36.0%  progress 0.640  lid origin (-0.931, 1.876, -2.000)  quat (0.000, 0.000, 0.477, 0.879)
+    worst penetration 0.0000 
+close  37.0%  progress 0.630  lid origin (-0.913, 1.876, -2.000)  quat (0.000, 0.000, 0.460, 0.888)
+    worst penetration 0.0000 
+close  38.0%  progress 0.620  lid origin (-0.894, 1.876, -2.000)  quat (0.000, 0.000, 0.442, 0.897)
+    worst penetration 0.0000 
+close  39.0%  progress 0.610  lid origin (-0.873, 1.876, -2.000)  quat (0.000, 0.000, 0.425, 0.905)
+    worst penetration 0.0000 
+close  40.0%  progress 0.600  lid origin (-0.850, 1.876, -2.000)  quat (0.000, 0.000, 0.407, 0.913)
+    worst penetration 0.0000 
+close  41.0%  progress 0.590  lid origin (-0.826, 1.876, -2.000)  quat (0.000, 0.000, 0.389, 0.921)
+    worst penetration 0.0000 
+close  42.0%  progress 0.580  lid origin (-0.801, 1.876, -2.000)  quat (0.000, 0.000, 0.371, 0.929)
+    worst penetration 0.0000 
+close  43.0%  progress 0.570  lid origin (-0.774, 1.876, -2.000)  quat (0.000, 0.000, 0.353, 0.936)
+    worst penetration 0.0000 
+close  44.0%  progress 0.560  lid origin (-0.745, 1.876, -2.000)  quat (0.000, 0.000, 0.335, 0.942)
+    worst penetration 0.0000 
+close  45.0%  progress 0.550  lid origin (-0.715, 1.876, -2.000)  quat (0.000, 0.000, 0.316, 0.949)
+    worst penetration 0.0000 
+close  46.0%  progress 0.540  lid origin (-0.684, 1.876, -2.000)  quat (0.000, 0.000, 0.298, 0.955)
+    worst penetration 0.0000 
+close  47.0%  progress 0.530  lid origin (-0.651, 1.876, -2.000)  quat (0.000, 0.000, 0.279, 0.960)
+    worst penetration 0.0000 
+close  48.0%  progress 0.520  lid origin (-0.616, 1.876, -2.000)  quat (0.000, 0.000, 0.260, 0.965)
+    worst penetration 0.0000 
+close  49.0%  progress 0.510  lid origin (-0.580, 1.876, -2.000)  quat (0.000, 0.000, 0.242, 0.970)
+    worst penetration 0.0000 
+close  50.0%  progress 0.500  lid origin (-0.543, 1.876, -2.000)  quat (0.000, 0.000, 0.223, 0.975)
+    worst penetration 0.0000 
+close  51.0%  progress 0.490  lid origin (-0.504, 1.876, -2.000)  quat (0.000, 0.000, 0.204, 0.979)
+    worst penetration 0.0000 
+close  52.0%  progress 0.480  lid origin (-0.463, 1.876, -2.000)  quat (0.000, 0.000, 0.185, 0.983)
+    worst penetration 0.0000 
+close  53.0%  progress 0.470  lid origin (-0.421, 1.876, -2.000)  quat (0.000, 0.000, 0.165, 0.986)
+    worst penetration 0.0000 
+close  54.0%  progress 0.460  lid origin (-0.377, 1.876, -2.000)  quat (0.000, 0.000, 0.146, 0.989)
+    worst penetration 0.0000 
+close  55.0%  progress 0.450  lid origin (-0.332, 1.876, -2.000)  quat (0.000, 0.000, 0.127, 0.992)
+    worst penetration 0.0000 
+close  56.0%  progress 0.440  lid origin (-0.286, 1.876, -2.000)  quat (0.000, 0.000, 0.108, 0.994)
+    worst penetration 0.0000 
+close  57.0%  progress 0.430  lid origin (-0.237, 1.876, -2.000)  quat (0.000, 0.000, 0.088, 0.996)
+    worst penetration 0.0000 
+close  58.0%  progress 0.420  lid origin (-0.188, 1.876, -2.000)  quat (0.000, 0.000, 0.069, 0.998)
+    worst penetration 0.0000 
+close  59.0%  progress 0.410  lid origin (-0.137, 1.876, -2.000)  quat (0.000, 0.000, 0.049, 0.999)
+    worst penetration 0.0000 
+close  60.0%  progress 0.400  lid origin (-0.084, 1.876, -2.000)  quat (0.000, 0.000, 0.030, 1.000)
+    worst penetration 0.0000 
+close  61.0%  progress 0.390  lid origin (-0.030, 1.876, -2.000)  quat (0.000, 0.000, 0.010, 1.000)
+    worst penetration 0.0000 
+close  62.0%  progress 0.380  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  63.0%  progress 0.370  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  64.0%  progress 0.360  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  65.0%  progress 0.350  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  66.0%  progress 0.340  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  67.0%  progress 0.330  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  68.0%  progress 0.320  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  69.0%  progress 0.310  lid origin (0.000, 1.876, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  70.0%  progress 0.300  lid origin (0.000, 1.874, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  71.0%  progress 0.290  lid origin (0.000, 1.868, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  72.0%  progress 0.280  lid origin (0.000, 1.857, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  73.0%  progress 0.270  lid origin (0.000, 1.841, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  74.0%  progress 0.260  lid origin (0.000, 1.822, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  75.0%  progress 0.250  lid origin (0.000, 1.798, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  76.0%  progress 0.240  lid origin (0.000, 1.772, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  77.0%  progress 0.230  lid origin (0.000, 1.742, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  78.0%  progress 0.220  lid origin (0.000, 1.710, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  79.0%  progress 0.210  lid origin (0.000, 1.676, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  80.0%  progress 0.200  lid origin (0.000, 1.639, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  81.0%  progress 0.190  lid origin (0.000, 1.601, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  82.0%  progress 0.180  lid origin (0.000, 1.562, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  83.0%  progress 0.170  lid origin (0.000, 1.522, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  84.0%  progress 0.160  lid origin (0.000, 1.481, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  85.0%  progress 0.150  lid origin (0.000, 1.440, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  86.0%  progress 0.140  lid origin (0.000, 1.399, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  87.0%  progress 0.130  lid origin (0.000, 1.359, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  88.0%  progress 0.120  lid origin (0.000, 1.320, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  89.0%  progress 0.110  lid origin (0.000, 1.281, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  90.0%  progress 0.100  lid origin (0.000, 1.245, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  91.0%  progress 0.090  lid origin (0.000, 1.210, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  92.0%  progress 0.080  lid origin (0.000, 1.177, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  93.0%  progress 0.070  lid origin (0.000, 1.147, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  94.0%  progress 0.060  lid origin (0.000, 1.119, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  95.0%  progress 0.050  lid origin (0.000, 1.095, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  96.0%  progress 0.040  lid origin (0.000, 1.075, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  97.0%  progress 0.030  lid origin (0.000, 1.058, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  98.0%  progress 0.020  lid origin (0.000, 1.046, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close  99.0%  progress 0.010  lid origin (0.000, 1.039, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+close 100.0%  progress 0.000  lid origin (0.000, 1.036, -2.000)  quat (0.000, 0.000, 0.000, 1.000)
+    worst penetration 0.0000 
+
+SUMMARY: worst penetration per node over the close (depth in metres, at what percent of the close)
+  no overlap above 0.0005 m with any node
+samples taken during the close (1% steps): 100
+side camera along hinge axis (0, 0, 1), hinge angle 70.0 deg

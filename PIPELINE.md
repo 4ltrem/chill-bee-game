@@ -50,7 +50,7 @@ Mouse or touch both work. The gear icon opens Settings (English / français). Ve
 
 **Cost** (API list prices applied to the transcripts' own token counts by `_tools/run_cost.py`; the plan itself is flat-rate):
 
-- **Total actual run cost: USD 730.25 (CAD 1,036.96)** for the whole project to 2026-11-26 (1.86 billion tokens, mostly cache reads; CAD at 1.42 per USD, mid-November 2026). One actual content run (`guides-run-5`, William and Clara, two rounds): **USD 0.32 (CAD 0.45)** for 186,229 tokens. One goal-agent build of a version's spec: USD 6.51–10.72 (CAD 9.24–15.22).
+- **Total actual run cost: USD 730.25 (CAD 1,036.96)** for the whole project to 2026-11-26 (1.86 billion tokens, mostly cache reads; CAD at 1.42 per USD, mid-November 2026). One actual content run (`guides-run-5`, William and Clara, two rounds): **USD 0.32 (CAD 0.45)** for 186,229 tokens. One goal-agent build of a version's spec: USD 8.44–16.47 (CAD 11.98–23.39).
 - **Most expensive step:** the Opus 5.5 orchestrator session, USD 584 (CAD 829) (80%), about half of it cache reads from re-reading a long context. The costliest single session, building Prototype 0, came to USD 57.78 (CAD 82.05). Within the headless pipeline: Quinn's test fix calls (0.3.1 T4.3: USD 1.72, CAD 2.44).
 - **Sustainability:** yes for a solo developer or small team. About USD 27 (CAD 38) per working day and about USD 80 (CAD 114) per playable version at list prices, and flat-rate on a plan. The agents that build, write and check cost only USD 146 (CAD 207) of the total, so the lever is the orchestrator: Sonnet instead of Opus there would save about USD 290 (CAD 412), and short sessions save more.
 

@@ -13,11 +13,11 @@ Step two of: agree the goal → **plan** → clear the context → run the plan 
 
 ## 1. Start from the agreed goal
 
-Write the goal as a user story ("As the designer, I want … so that …") with numbered acceptance criteria, each one checkable. Anything unclear goes to the designer in AskUserQuestion before planning ([[ask-with-quiz-tool]]); first look it up in the GDD, `_meta/learnings.md`, the decision logs and the handoff ([[look-up-before-asking]]).
+Write the goal as a user story ("As the designer, I want … so that …") with numbered acceptance criteria, each one checkable. Anything unclear goes to the designer in AskUserQuestion before planning ([[ask-with-quiz-tool]]); first look it up in the GDD, `_meta/learnings/_index.md`, the decision logs and the handoff ([[look-up-before-asking]]).
 
 ## 2. Read before you write
 
-Read the code, docs and patterns the change touches: `_tools/CONTEXT.md` (what each script does), `_meta/learnings.md` (what broke before and the check that now prevents it), the affected `CONTEXT.md` files. For each change, find what uses it and what depends on it (Grep the callers, the pre-commit gate in `.githooks/pre-commit`, the tests). Ask the designer when that can't be found.
+Read the code, docs and patterns the change touches: `_tools/CONTEXT.md` (what each script does), `_meta/learnings/_index.md` and only the records that touch the change (what broke before and the check that now prevents it; grep the shelf for the script's name), the affected `CONTEXT.md` files. For each change, find what uses it and what depends on it (Grep the callers, the pre-commit gate in `.githooks/pre-commit`, the tests). Ask the designer when that can't be found.
 
 **Read first** lists files with line numbers and why, exact doc sections, and the existing code to copy (file:line). A new session that has never seen the repo must be able to build from it.
 
@@ -37,7 +37,7 @@ Group tasks into checkpoints that each work on their own, each with a named chec
 - At each checkpoint, launch every parallel task as a subagent in one message. Each brief names its task, its files only, the quality bar ([[edit-lines-only]]: change only the needed lines), a reply of at most 150 words with the files changed and the command result, and forbids git.
 - Only the lead runs the check, commits and updates **Progress**. Commits go on `main` ([[one-folder-rule]]), through the pre-commit gate, never `--no-verify`; stage by path or glob.
 - Godot test, build, mutation and shot runs go to Rex ([[rex-runs-scripts]]) with `--time-scale 6` ([[test-speed-fixes]]); tooling tests (`test_goal_agent.py`, `test_generate.py`, `links.py`, `consistency.py`) the lead runs by path with `python -I`, never inline Python ([[no-inline-python]]).
-- Anything unplanned is written into the plan before anyone builds it. Something that broke gets an L-number in `_meta/learnings.md`.
+- Anything unplanned is written into the plan before anyone builds it. Something that broke gets an L-number record in `_meta/learnings/` (see its `CONTEXT.md`).
 - If the context is half full after a checkpoint, write the next checkpoint into **Progress** and stop for a fresh session.
 
 ## 6. Define the proof (goes into the plan)

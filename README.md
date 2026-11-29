@@ -72,8 +72,8 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 | [game/](game/) | The Godot project: scripts (Patricia), scenes (Bob), tests and reports (Quinn); `game/reports/` holds builds, goal runs, style runs, votes and variants. |
 | [_tools/](_tools/CONTEXT.md) | The workspace scripts: checks, the content, style and goal loops, vote pages, Godot test and build runners, usage hooks, end-of-day helpers. |
 | [operator/](operator/CONTEXT.md) | The operator's contract (Oscar, a Sonnet main session that routes the day's work), the stops it hands off and the job queue (retired 2026-11-23; kept as history). |
-| [_templates/](_templates/) | Blank starters for proposals, content, research briefs, audio lists, run blackboards, decision logs and new agents. |
-| [_meta/learnings.md](_meta/learnings.md) | Everything that broke, how it was noticed, its cause, fix and the check that now prevents it. |
+| [_templates/](_templates/) | Blank starters for proposals, content, research briefs, audio lists, run blackboards, decision logs, learnings and new agents. |
+| [_meta/learnings/](_meta/learnings/CONTEXT.md) | One record per break: how it was noticed, its cause, fix and the check that now prevents it ([index](_meta/learnings/_index.md)). |
 | [_meta/](_meta/) | Workspace records: the roster, run log, learnings, project memories (`memory/`) and each session's decision log (`sessions/`). |
 | [_meta/team.md](_meta/team.md) | The agent roster, each agent's model, and the rules they follow; each has a definition in `.claude/agents/`. |
 | [_meta/agent-runs.md](_meta/agent-runs.md) | Token, tool-call and duration summary of every agent run; the rows are in `agent-runs.csv`. |

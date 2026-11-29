@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-994 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1036 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -80,29 +80,30 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (371 runs)
+**Subagent runs** (405 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
 | Patricia (programmer) | post-ICM | 38 | 55,899 | 1,233,827 | 774 s |
 | Bob (builder) | post-ICM | 32 | 56,223 | 828,505 | 280 s |
-| Quinn (qa-build-engineer) | post-ICM | 54 | 70,977 | 1,888,570 | 692 s |
+| Quinn (qa-build-engineer) | post-ICM | 59 | 72,323 | 1,913,004 | 715 s |
 | claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
 | Martin (hiring-manager) | post-ICM | 11 | 38,769 | 240,795 | 62 s |
 | Ruth (research-assistant) | post-ICM | 2 | 35,684 | 189,386 | 100 s |
-| general-purpose | post-ICM | 28 | 89,626 | 1,468,571 | 162 s |
+| general-purpose | post-ICM | 38 | 88,083 | 1,407,860 | 154 s |
 | Terry (progression-tree-expert) | post-ICM | 3 | 67,677 | 874,687 | 278 s |
 | Milo (modeler) | post-ICM | 12 | 86,387 | 836,745 | 238 s |
-| Rex (script-runner) | post-ICM | 182 | 17,633 | 85,264 | 276 s |
+| Rex (script-runner) | post-ICM | 200 | 18,039 | 92,263 | 287 s |
 | Gerard (gameplay-architect) | post-ICM | 4 | 87,999 | 634,712 | 271 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
-| **All** | | **371** | **42,766** | **677,813** | 370 s |
+| Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
+| **All** | | **405** | **43,594** | **689,193** | 372 s |
 
-**Orchestrator** (95 runs)
+**Orchestrator** (103 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 95 | — | 15,506,234 | 10,046 s |
+| Orchestrator (main session) | post-ICM | 103 | — | 14,652,731 | 9,407 s |
 
 **Style loop** (45 runs)
 

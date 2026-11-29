@@ -25,12 +25,12 @@ The design of a cozy mobile beekeeping idle game, built by one developer directi
 | `gdd-review/`, `gdd-review-v2/` | multi-agent review rounds of past GDD snapshots (read-only history) |
 | [_meta/team.md](_meta/team.md) | the agent roster: roles, models, and the rules every agent follows |
 | [_meta/agent-runs.md](_meta/agent-runs.md) | summary of every agent run (rows in `agent-runs.csv`), the calibration and the daily budget |
-| [_meta/learnings.md](_meta/learnings.md) | everything that broke, how it was noticed, its cause, fix and the check that now prevents it; read before changing a loop |
+| [_meta/learnings/](_meta/learnings/CONTEXT.md) | one record per break: how it was noticed, its cause, fix and the check that now prevents it; read `_index.md` and the matching records before changing a loop |
 | [_meta/memory/](_meta/memory/MEMORY.md) | Claude Code's project memories, shared across machines through git (each machine's `.claude/settings.local.json` points `autoMemoryDirectory` here) |
 | `_meta/sessions/` | one folder per working session: `decisions.md` and the decision page are committed; transcripts stay local (gitignored) |
-| `_templates/` | blank starters: `proposal.md`, `content.md`, `research-brief.md`, `audio-list.md`, `blackboard.md` (the one run-board format every loop script writes), and `agent.md` for a new agent |
+| `_templates/` | blank starters: `proposal.md`, `content.md`, `research-brief.md`, `audio-list.md`, `blackboard.md` (the one run-board format every loop script writes), `learning.md` for a new learnings record, and `agent.md` for a new agent |
 | [_tools/](_tools/CONTEXT.md) | the workspace scripts: checks, content and style loops, vote pages, Godot test/build runners, usage hooks, end-of-day helpers |
-| [operator/](operator/CONTEXT.md) | the retired operator's contract and stops (history; retired 2026-11-23, see `_meta/learnings.md` L55) |
+| [operator/](operator/CONTEXT.md) | the retired operator's contract and stops (history; retired 2026-11-23, see learnings L55) |
 | `.claude/agents/` | runnable agent definitions, one per roster role in [_meta/team.md](_meta/team.md) |
 
 ## Route by task

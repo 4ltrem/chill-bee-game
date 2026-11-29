@@ -43,16 +43,16 @@ PLAYTEST = {
     "0.3.0": (4, "0.3.1-playtest-fixes.md items 1-3 (four findings, L52)"),
     "0.3.1": (7, "play-test fixes 77f8c49 (six) and 6131bfd (one), designer 2026-11-23"),
 }
-# Cause groups from the audit's section 6.1, plus L51 and L52.
+# Cause groups of the audit's section 6.1: chart label -> the `cause:` value in each _meta/learnings/ record.
 CAUSES = {
-    "Pipeline tooling": "L5 L6 L7 L13 L14 L15 L20 L34 L35 L44 L49 L50 L51",
-    "Tests slow, stale or weak": "L4 L16 L17 L19 L39 L40 L41 L42 L47",
-    "Environment": "L24 L36 L37 L38 L45 L48",
-    "Agents outside brief": "L12 L21 L31 L33 L43",
-    "Green checks, wrong result": "L9 L10 L18 L22 L46 L52",
-    "Process and human loop": "L1 L2 L8 L23 L30",
-    "Design canvas": "L25 L26 L27 L28 L29",
-    "Cost blowups": "L3 L11 L32",
+    "Pipeline tooling": "Pipeline tooling bugs (our own scripts and pages)",
+    "Tests slow, stale or weak": "Tests: slow, stale, weak or skipped",
+    "Environment": "Environment and platform",
+    "Agents outside brief": "Agents working outside their brief",
+    "Green checks, wrong result": "Green checks, wrong result",
+    "Process and human loop": "Process and the human loop",
+    "Design canvas": "Design canvas work",
+    "Cost blowups": "Cost blowups",
 }
 GAME = ("game/scripts/", "game/scenes/", "game/tests/", "game/materials/", "game/translations/", "game/project.godot")
 SURFACE, INK, INK2, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
@@ -127,8 +127,13 @@ def mutation_rate():
 
 
 def learnings():
-    text = (ROOT / "_meta" / "learnings.md").read_text(encoding="utf-8")
-    return {m.group(1): date.fromisoformat(m.group(2)) for m in re.finditer(r"^## (L\d+) · (\d{4}-\d\d-\d\d)", text, re.M)}
+    """{id: (date, cause)} from the frontmatter of each _meta/learnings/L*.md record."""
+    out = {}
+    for f in (ROOT / "_meta" / "learnings").glob("L*.md"):
+        text = f.read_text(encoding="utf-8")
+        get = lambda k: re.search(rf"^{k}: \"?(.+?)\"?$", text, re.M).group(1)
+        out[get("id")] = (date.fromisoformat(get("date")), get("cause"))
+    return out
 
 
 # ---------- SVG ----------
@@ -278,11 +283,11 @@ def main():
 
     # 3. learnings per week by cause
     ldates = learnings()
-    cause_of = {l: c for c, ls in CAUSES.items() for l in ls.split()}
-    weeks = sorted({d - timedelta(d.weekday()) for d in ldates.values()})
+    label_of = {long: short for short, long in CAUSES.items()}
+    weeks = sorted({d - timedelta(d.weekday()) for d, _ in ldates.values()})
     lw = {wk: Counter() for wk in weeks}
-    for l, d in ldates.items():
-        lw[d - timedelta(d.weekday())][cause_of.get(l, "Unclassified")] += 1
+    for d, cause in ldates.values():
+        lw[d - timedelta(d.weekday())][label_of.get(cause, "Unclassified")] += 1
     caught, total = mutation_rate()
 
     # 4. goal-agent runs: calls, tokens, agent time, designer stops
@@ -320,7 +325,7 @@ def main():
     (OUT / "charts" / "tests-per-version.svg").write_text(line_chart(
         "Tests and mutations at each version's end", vl,
         [("tests", [v[9] for v in vrows[1:]]), ("mutations", [v[10] for v in vrows[1:]])], lambda v: f"{v:.0f}"), encoding="utf-8")
-    top3 = [c for c, _ in Counter(cause_of[l] for l in ldates if l in cause_of).most_common(3)]
+    top3 = [c for c, _ in Counter(label_of[c] for _, c in ldates.values() if c in label_of).most_common(3)]
     (OUT / "charts" / "learnings-per-week.svg").write_text(stacked_bars(
         "Learnings (breaks written up) per week, top causes", [f"wk {w.strftime('%m-%d')}" for w in weeks],
         [(c, [lw[w][c] for w in weeks]) for c in top3] +

@@ -16,20 +16,20 @@ pre { background: #f3f2ee; padding: 6pt; overflow-wrap: anywhere; white-space: p
 img { max-width: 100%; display: block; margin: 8pt auto; break-inside: avoid; }
 a { color: #1c5cab; text-decoration: none; }
 </style></head><body><h1 id="chill-bee-game-pipeline-audit-and-cost-analysis">Chill Bee Game: pipeline audit and cost analysis</h1>
-<p>Assignment 7, deliverable 3. Data as of 2026-11-22, with the 0.3.1 run (2026-11-23) and the dollar costs (section 3.7) added on 2026-11-26.</p>
-<p>Sources: <code>_meta/agent-runs.md</code> and <code>agent-runs.csv</code> (765 runs), <code>_meta/learnings.md</code> (L1–L52), the agents' own transcripts priced by <code>_tools/run_cost.py</code> (section 3.7), <code>_tools/audit_data.py</code> (every per-version, per-day and per-week number, regenerated with one command into <code>data.md</code>, <code>data/</code> and <code>charts/</code>), <code>GOAL_AGENT.md</code>, <code>STYLE_LOOP.md</code>, <code>CREW.md</code>, <code>game/reports/goal/0.3/blackboard.md</code>, git history.</p>
+<p>Assignment 7, deliverable 3. Data as of 2026-11-26 (the 0.3.2 goal run part-way). Sections that describe one day (the 0.3 run's stops, the test-time table) say so.</p>
+<p>Sources: <code>_meta/agent-runs.md</code> and <code>agent-runs.csv</code> (994 runs), <code>_meta/learnings.md</code> (L1–L60), the agents' own transcripts priced by <code>_tools/run_cost.py</code> (section 3.7), <code>_tools/audit_data.py</code> (every per-version, per-day and per-week number, regenerated with one command into <code>data.md</code>, <code>data/</code> and <code>charts/</code>), <code>GOAL_AGENT.md</code>, <code>STYLE_LOOP.md</code>, <code>CREW.md</code>, <code>game/reports/goal/0.3/blackboard.md</code>, git history.</p>
 <h2 id="0-summary">0. Summary</h2>
-<p>Chill Bee Game is a cozy mobile beekeeping idle game built by one developer who designs and directs, and a crew of AI agents who write the code, scenes, tests, content and documentation. Between 2026-10-14 and 2026-11-22 the pipeline produced the game design document (GDD), seven playable versions (0.1.0 Harvest through 0.3.0, the course build, play-tested and tagged on 2026-11-22), bilingual Bee Journal content, and the tooling that runs it all: 319 commits, 765 logged agent runs, 234 automated tests and 181 mutation checks.</p>
-<p>This audit looks at what that pipeline costs, in tokens and in time, where it fails, and what to change. It draws on the run log (<code>_meta/agent-runs.csv</code>), the 52 failure write-ups in <code>_meta/learnings.md</code>, the three loop write-ups (<code>CREW.md</code>, <code>STYLE_LOOP.md</code>, <code>GOAL_AGENT.md</code>), the 0.3 goal run's board, and git history.</p>
+<p>Chill Bee Game is a cozy mobile beekeeping idle game built by one developer who designs and directs, and a crew of AI agents who write the code, scenes, tests, content and documentation. Between 2026-10-14 and 2026-11-26 the pipeline produced the game design document (GDD), eight playable versions (0.1.0 Harvest through 0.3.1, tagged on 2026-11-23; 0.3.2 is part-built), bilingual Bee Journal content, and the tooling that runs it all: 441 commits, 994 logged agent runs, 249 automated tests and 215 mutation checks at 0.3.1.</p>
+<p>This audit looks at what that pipeline costs, in tokens and in time, where it fails, and what to change. It draws on the run log (<code>_meta/agent-runs.csv</code>), the 60 failure write-ups in <code>_meta/learnings.md</code>, the three loop write-ups (<code>CREW.md</code>, <code>STYLE_LOOP.md</code>, <code>GOAL_AGENT.md</code>), the 0.3 goal run's board, and git history.</p>
 <p><strong>Three findings.</strong></p>
 <ol>
-<li><strong>The orchestrating main session is most of the cost.</strong> The 71 logged main sessions processed about 1.15 billion tokens, roughly 79% of everything logged after the workspace restructure. All the agents together processed about 311 million. Almost all of the main session's tokens are cache reads: every call re-reads a context of 100,000 tokens or more, so the turns spent waiting on and around an agent run often cost more than the run itself.</li>
+<li><strong>The orchestrating main session is most of the cost.</strong> The 95 logged main sessions processed about 1.47 billion tokens, roughly 80% of everything logged after the workspace restructure. All the agents together processed about 362 million. Almost all of the main session's tokens are cache reads: every call re-reads a context of 100,000 tokens or more, so the turns spent waiting on and around an agent run often cost more than the run itself.</li>
 <li><strong>The 5-hour window is the limit that binds, not the weekly one.</strong> In the one batch measured in both, the work took 21% of a 5-hour window but only 3% of the week. Work is limited by how much fits in a sitting, which pushes the pipeline toward runs that can pause and resume.</li>
 <li><strong>As the workspace grew, time, not tokens, became the constraint.</strong> In the week of 2026-11-17, workspace files (tools and docs) grew about seven times faster than game code. On 2026-11-22 the 0.3 goal run stopped for the designer 20 times, and 11 of the first 19 needed no decision. The same day spent about 106 minutes waiting on test and build scripts.</li>
 </ol>
-<p><strong>In dollars.</strong> Priced at API list rates from the transcripts themselves, the whole project to 2026-11-26 would have cost about $730: $584 for the Opus orchestrator, $146 for every agent and loop together. One content run (William and Clara, two rounds) costs about $0.32; one goal-agent run that builds a version's spec costs $6.51–$10.72 (section 3.7).</p>
-<p><strong>What works.</strong> Headless agents given only a slice of the spec cost five to eight times less per call than the same agents run as interactive subagents (Patricia: 161k tokens per goal-agent call against 1.25M per subagent run). Moving script execution to a Haiku runner (Rex, 92k tokens per run) took test runs off the Sonnet agents. Each loop has a script check before its AI critic, so a mechanical failure costs no agent call.</p>
-<p><strong>What to change.</strong> Default every stop the workspace can already answer (built on 2026-11-22: placeholder visuals, style-guide minimums applied automatically, earlier answers carried forward, empty questions ignored). Freeze new tooling near deadlines. Shrink the orchestrator's context: route waiting and upkeep to a cheaper operator session and start a fresh session for each milestone. Measure usage more precisely before trusting any budget figure in this document to better than ±30%.</p>
+<p><strong>In dollars.</strong> Priced at API list rates from the transcripts themselves, the whole project to 2026-11-26 would have cost about $730: $584 for the Opus orchestrator, $146 for every agent and loop together. One content run (William and Clara, two rounds) costs about $0.32; one goal-agent run that builds a version's spec costs $8.44–$16.47 (section 3.7).</p>
+<p><strong>What works.</strong> Headless agents given only a slice of the spec cost four to six times less per call than the same agents run as interactive subagents (Patricia: 202k tokens per goal-agent call against 1.23M per subagent run). Moving script execution to a Haiku runner (Rex, 85k tokens per run) took test runs off the Sonnet agents. Each loop has a script check before its AI critic, so a mechanical failure costs no agent call.</p>
+<p><strong>What to change.</strong> Default every stop the workspace can already answer (built on 2026-11-22: placeholder visuals, style-guide minimums applied automatically, earlier answers carried forward, empty questions ignored). Freeze new tooling near deadlines. Shrink the orchestrator's context: start a fresh session for each job and milestone (a cheaper Sonnet operator session was tried for this and retired, L55). Measure usage more precisely before trusting any budget figure in this document to better than ±30%.</p>
 <h2 id="1-the-pipeline-at-a-glance">1. The pipeline at a glance</h2>
 <h3 id="11-the-design-loop">1.1 The design loop</h3>
 <p>Every change follows one loop, written down in <code>CONTEXT.md</code>:</p>
@@ -145,9 +145,9 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 <tr>
 <td>Oscar</td>
-<td>Operator: routes the day's work, waits, does upkeep</td>
+<td>Operator: routed the day's work, waited, did upkeep (retired 2026-11-23, L55)</td>
 <td>Sonnet</td>
-<td><code>operator/</code></td>
+<td><code>operator/</code> (history)</td>
 </tr>
 </tbody>
 </table>
@@ -234,44 +234,44 @@ a { color: #1c5cab; text-decoration: none; }
 <tbody>
 <tr>
 <td>Orchestrator (main sessions)</td>
-<td>71</td>
-<td>16.2M</td>
-<td>1,152M</td>
-<td>78.7%</td>
+<td>95</td>
+<td>15.5M</td>
+<td>1,474M</td>
+<td>80.3%</td>
 </tr>
 <tr>
 <td>Agent-tool subagents</td>
-<td>295</td>
-<td>819k</td>
-<td>241.5M</td>
-<td>16.5%</td>
+<td>371</td>
+<td>678k</td>
+<td>251.5M</td>
+<td>13.7%</td>
 </tr>
 <tr>
-<td>Goal agent calls (headless)</td>
-<td>246</td>
-<td>226k</td>
-<td>55.6M</td>
-<td>3.8%</td>
+<td>Goal agent calls (headless, incl. spec fact-checks)</td>
+<td>367</td>
+<td>255k</td>
+<td>93.6M</td>
+<td>5.1%</td>
 </tr>
 <tr>
 <td>Content generation</td>
-<td>55</td>
-<td>117k</td>
-<td>6.4M</td>
+<td>62</td>
+<td>111k</td>
+<td>6.9M</td>
 <td>0.4%</td>
 </tr>
 <tr>
 <td>Doc audits (Doris)</td>
-<td>16</td>
-<td>295k</td>
-<td>4.7M</td>
+<td>19</td>
+<td>314k</td>
+<td>6.0M</td>
 <td>0.3%</td>
 </tr>
 <tr>
 <td>Style loop</td>
-<td>34</td>
-<td>83k</td>
-<td>2.8M</td>
+<td>45</td>
+<td>77k</td>
+<td>3.5M</td>
 <td>0.2%</td>
 </tr>
 <tr>
@@ -283,17 +283,17 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 <tr>
 <td><strong>Total</strong></td>
-<td><strong>720</strong></td>
+<td><strong>962</strong></td>
 <td></td>
-<td><strong>≈1,463M</strong></td>
+<td><strong>≈1,836M</strong></td>
 <td></td>
 </tr>
 </tbody>
 </table>
 <p>The 32 pre-ICM runs (design review, cross-examination, Gerard's and Terry's first proposals) logged final context only, so they are left out. A full design review, both rounds with 12 agent runs, used about 586k tokens of final context the first time and 634k the second.</p>
-<p>Two things stand out. The orchestrator is nearly four-fifths of the total. And within the agents, the same roles cost very different amounts depending on how they are run: as interactive subagents (16.5%) or as headless calls with a sliced brief from a script (3.8%, for a similar number of runs).</p>
+<p>Two things stand out. The orchestrator is four-fifths of the total. And within the agents, the same roles cost very different amounts depending on how they are run: as interactive subagents (13.7%) or as headless calls with a sliced brief from a script (5.1%, for a similar number of runs).</p>
 <h3 id="32-where-the-agents-tokens-go">3.2 Where the agents' tokens go</h3>
-<p><strong>Agent-tool subagents</strong> (241.5M):</p>
+<p><strong>Agent-tool subagents</strong> (251.5M):</p>
 <table>
 <thead>
 <tr>
@@ -307,23 +307,23 @@ a { color: #1c5cab; text-decoration: none; }
 <tbody>
 <tr>
 <td>Quinn</td>
-<td>51</td>
-<td>1.98M</td>
-<td>100.9M</td>
+<td>54</td>
+<td>1.89M</td>
+<td>102.0M</td>
 <td>tests, builds and reports; the costliest per run (long Godot runs read in full before Rex existed)</td>
 </tr>
 <tr>
 <td>Patricia</td>
-<td>36</td>
-<td>1.25M</td>
-<td>45.2M</td>
+<td>38</td>
+<td>1.23M</td>
+<td>46.9M</td>
 <td>whole features built in one run (Prototype 0: 716k in 14 min)</td>
 </tr>
 <tr>
 <td>general-purpose</td>
-<td>17</td>
-<td>2.26M</td>
-<td>38.4M</td>
+<td>28</td>
+<td>1.47M</td>
+<td>41.1M</td>
 <td>open-ended research and one-off tasks</td>
 </tr>
 <tr>
@@ -335,9 +335,9 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 <tr>
 <td>Rex</td>
-<td>126</td>
-<td>92k</td>
-<td>11.6M</td>
+<td>182</td>
+<td>85k</td>
+<td>15.5M</td>
 <td>script runs on Haiku</td>
 </tr>
 <tr>
@@ -349,14 +349,14 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 <tr>
 <td>Terry, Gerard, Martin, others</td>
-<td>21</td>
+<td>25</td>
 <td></td>
-<td>8.8M</td>
+<td>9.4M</td>
 <td>proposals, numbers, hires</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Goal agent calls</strong> (55.6M):</p>
+<p><strong>Goal agent calls</strong> (93.6M):</p>
 <table>
 <thead>
 <tr>
@@ -370,40 +370,47 @@ a { color: #1c5cab; text-decoration: none; }
 <tbody>
 <tr>
 <td>Quinn</td>
-<td>91</td>
-<td>316k</td>
-<td>28.7M</td>
-<td>57 s</td>
+<td>139</td>
+<td>334k</td>
+<td>46.5M</td>
+<td>55 s</td>
 </tr>
 <tr>
 <td>Patricia</td>
-<td>102</td>
-<td>161k</td>
-<td>16.4M</td>
-<td>127 s</td>
+<td>133</td>
+<td>202k</td>
+<td>26.8M</td>
+<td>106 s</td>
 </tr>
 <tr>
 <td>Bob</td>
-<td>53</td>
-<td>198k</td>
-<td>10.5M</td>
-<td>35 s</td>
+<td>74</td>
+<td>200k</td>
+<td>14.8M</td>
+<td>34 s</td>
+</tr>
+<tr>
+<td>Doris (spec fact-checks)</td>
+<td>21</td>
+<td>262k</td>
+<td>5.5M</td>
+<td>41 s</td>
 </tr>
 </tbody>
 </table>
-<p>The same three agents cost 1.25M–1.98M per subagent run, but 161k–316k per goal-agent call. The tasks are not identical: a subagent run often built a whole feature, while a goal-agent call builds one goal or one fix. Even allowing for that, the difference is large. It comes from three choices in <code>goal_agent.py</code>: each call gets only its slice of the spec, never the whole document; calls are capped (30 turns for a build, 15 for a fix, after L11 and L33); and agents are told not to run tests, because the script runs them after the call.</p>
-<p><strong>Rex</strong> shows the same effect for script running. Before Rex, Quinn ran his own tests: one such run took 974k tokens over 38 turns (L21), and on 2026-11-04 long suite runs on Quinn's Sonnet took 21% of the plan's usage. Rex's runs average 92k tokens on Haiku.</p>
+<p>The same three agents cost 0.83M–1.89M per subagent run, but 200k–334k per goal-agent call. The tasks are not identical: a subagent run often built a whole feature, while a goal-agent call builds one goal or one fix. Even allowing for that, the difference is large. It comes from three choices in <code>goal_agent.py</code>: each call gets only its slice of the spec, never the whole document; calls are capped (30 turns for a build, 15 for a fix, after L11 and L33); and agents are told not to run tests, because the script runs them after the call.</p>
+<p><strong>Rex</strong> shows the same effect for script running. Before Rex, Quinn ran his own tests: one such run took 974k tokens over 38 turns (L21), and on 2026-11-04 long suite runs on Quinn's Sonnet took 21% of the plan's usage. Rex's runs average 85k tokens on Haiku.</p>
 <h3 id="33-the-orchestrators-share">3.3 The orchestrator's share</h3>
 <p>The orchestrator costs the most because of how calls are billed against context. Each of its calls re-reads the whole conversation, which in a working session is 100,000 tokens or more. On 2026-11-03 the main session stood at about 156.5M tokens processed over 421 calls, 154.4M of them cache reads, against about 11.1M for every post-ICM agent run logged up to then.</p>
 <p>Since 2026-11-03 the log also records the orchestrator's tokens during each agent run: 340k to 8.9M per run, median about 760k. The turns around an agent run (writing the brief, waiting, reading the result) often cost more than the run. The worst case was 8.9M during Patricia's 14-minute build, when the main session kept working while she ran.</p>
 <p>This finding drove three changes:</p>
 <ul>
 <li><strong>A fresh session per milestone</strong> (cost rule 9), so the context restarts small.</li>
-<li><strong>An operator role</strong> (Oscar, <code>claude --agent operator</code>, on Sonnet) for routing, waiting and upkeep. The roster records the reason: the Opus main session was about 83% of logged tokens, and about half of that sat in routing and waiting.</li>
+<li><strong>An operator role</strong> (Oscar, <code>claude --agent operator</code>, on Sonnet) for routing, waiting and upkeep, because the Opus main session was about 83% of logged tokens. It was retired on 2026-11-23 (L55): Oscar stopped at the first real task in every session, because most of the work needed the Opus session, and the cost he was built against comes from session length, not from the model. <code>context_guard.py</code> replaced him: it asks for a fresh session at 50% and 75% of the context window.</li>
 <li><strong>Waiting without spending turns.</strong> The goal agent and other loops run as background scripts, and the session is woken when they finish instead of polling.</li>
 </ul>
 <h3 id="34-the-binding-limit">3.4 The binding limit</h3>
-<p>The 2026-11-04 calibration batch (four runs: Quinn's tests, Patricia, Bob, Quinn's report) took 3% of the weekly limit but 21% of the 5-hour window. That day as a whole ran about 60M agent tokens and 23.5M orchestrator tokens, and moved the weekly bar from 33% to 47%, two days' share in one. Those numbers led directly to the nine cost rules (section 8).</p>
+<p>The 2026-11-04 calibration batch (four runs: Quinn's tests, Patricia, Bob, Quinn's report) took 3% of the weekly limit but 21% of the 5-hour window. That day as a whole ran about 60M agent tokens and 23.5M orchestrator tokens, and moved the weekly bar from 33% to 47%, a full day's share (one-seventh of the week) in one day. Those numbers led directly to the nine cost rules (section 8).</p>
 <p>In practice the 5-hour window decides how much work fits in a sitting. A long goal run can't safely start late in a window. That is why <code>budget_guard.py</code> checks every agent call against the window and the week's pace, and why goal runs pause and resume rather than fail (L3).</p>
 <h3 id="35-did-the-icm-restructure-cut-cost">3.5 Did the ICM restructure cut cost?</h3>
 <p>The evidence is mixed, and this audit can't claim a clean effect:</p>
@@ -441,9 +448,9 @@ a { color: #1c5cab; text-decoration: none; }
 <p>Terry's runs got smaller and Gerard's got larger, but the tasks changed: Gerard's later proposals traced more systems. What the restructure clearly did was make costs attributable. Each agent loads known files, each loop logs its calls, and a brief can be sliced to the section it needs. The large savings came after that, from slicing briefs and from moving work out of agents and into scripts.</p>
 <h3 id="36-over-time">3.6 Over time</h3>
 <p><img alt="Tokens processed per day, by component" src="charts/tokens-per-day.svg" /></p>
-<p>Tokens per day (<code>data/daily.csv</code>), each run on the day it ended. Work came in two blocks: 2026-11-03 to 11-10 (0.1.0 to 0.2.0) and 2026-11-20 to 11-22 (A6, 0.3.0), with almost nothing between while the developer was away. The orchestrator (blue) is the largest part of every busy day. Agent-tool subagents (orange) were large in the first block, when Patricia, Bob and Quinn built whole features as subagents, and small in the second, when the goal agent (aqua) did the building in sliced headless calls. A main session is one row, so a long session lands as one spike: the 170M on 11-03 is the session that ran from 10-31.</p>
+<p>Tokens per day (<code>data/daily.csv</code>), each run on the day it ended. Work came in two blocks: 2026-11-03 to 11-10 (0.1.0 to 0.2.0) and 2026-11-20 to 11-26 (A6, 0.3.0 to 0.3.2), with almost nothing between while the developer was away. The orchestrator (blue) is the largest part of every busy day. Agent-tool subagents (orange) were large in the first block, when Patricia, Bob and Quinn built whole features as subagents, and small in the second, when the goal agent (aqua) did the building in sliced headless calls. A main session is one row, so a long session lands as one spike: the 170M on 11-03 is the session that ran from 10-31.</p>
 <p><img alt="Weekly plan usage" src="charts/weekly-usage.svg" /></p>
-<p>Weekly plan usage, the highest status-line reading each day. Twice the first block nearly used up a week in four days (90% on 11-06, 83% on 11-10); the drops are the weekly resets. In the second block, three days took the week from 8% to 47%, which is why the budget guard held heavy agents on 2026-11-22 (46% used with 21% of the week gone).</p>
+<p>Weekly plan usage, the highest status-line reading each day. Twice the first block nearly used up a week in four days (90% on 11-06, 83% on 11-10); the drops are the weekly resets. In the second block, three days took the week from 8% to 44%, which is why the budget guard held heavy agents on 2026-11-22 (46% used with 21% of the week gone).</p>
 <h3 id="37-what-it-would-cost-in-dollars">3.7 What it would cost in dollars</h3>
 <p>The plan is a flat-rate subscription, so no run was billed by the token. To put a dollar figure on the actual runs, <code>_tools/run_cost.py</code> reads every transcript the pipeline left (the main sessions and their subagents in Claude Code's project folders on both of the developer's machines, synced with Syncthing, and the headless runs in <code>_meta/sessions/runs/</code>), counts each assistant message's <code>usage</code> once, and prices it at the API list price of the model that ran it: Opus 5.5 at $4 input, $20 output and $0.20 cache read per million tokens; Sonnet 5.5 at $2, $10 and $0.10; Haiku 5.5 at $0.10, $0.50 and $0.01. Cache writes are priced at 2x input for 1-hour entries and 1.25x for 5-minute entries, read from each message. The transcripts start on 2026-10-14, so they cover the whole project to 2026-11-26. The per-run results are in <code>data/run-cost.csv</code> and <code>data/session-cost.csv</code>.</p>
 <table>
@@ -515,9 +522,9 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 </tbody>
 </table>
-<p><strong>One actual content run.</strong> The last Bee Journal guides run (<code>2026-11-07-guides-run-5</code>, two rounds of William and Clara on Sonnet 5.5) processed 186,229 tokens: William round 1 $0.10, Clara round 1 $0.11, William round 2 $0.07, Clara round 2 $0.05, <strong>$0.32 in total</strong>. The nine content runs with transcripts cost $0.19–$0.53 each, $3.38 together. A goal-agent run, which builds a whole version's spec, costs $6.51–$10.72 in agent calls (0.3.1: 18.1M tokens, $10.72), plus the orchestrator session that starts and watches it.</p>
+<p><strong>One actual content run.</strong> The last Bee Journal guides run (<code>2026-11-07-guides-run-5</code>, two rounds of William and Clara on Sonnet 5.5) processed 186,229 tokens: William round 1 $0.10, Clara round 1 $0.11, William round 2 $0.07, Clara round 2 $0.05, <strong>$0.32 in total</strong>. The nine content runs with transcripts cost $0.19–$0.53 each, $3.38 together. A goal-agent run, which builds a whole version's spec, costs $8.44–$16.47 in agent calls (0.3: 11.6M tokens, $8.44; 0.3.1: 18.1M, $10.72; 0.1.4: 25.0M over two days, $16.47; <code>run-cost.csv</code> has one row per run per day), plus the orchestrator session that starts and watches it.</p>
 <p><strong>The most expensive step</strong> is the Opus orchestrator: four-fifths of the dollars, as of the tokens (section 3.3). About $299 of its $584 is cache reads alone, the cost of re-reading a long context on every call. The costliest single session (2026-10-31 to 11-03, building Prototype 0) came to $57.78 over 170M tokens. Inside the headless pipeline, the costliest calls are Quinn's test-line fixes: in 0.3.1, T4.3 cost $1.72 (3.1M tokens) and T8.1 $0.95.</p>
-<p><strong>Sustainability for a solo developer or small team.</strong> At list prices the whole course project, from the GDD to 0.3.2, comes to about $730 over 44 days, or about $27 per working day across the 27 days with logged runs, and about $80 per playable version. That is sustainable for a small team on a flat-rate plan, and close to sustainable on the API, with one condition: the orchestrator. The agents and loops that do the building, writing and checking cost about $146 together. Running the main session on Sonnet 5.5 instead of Opus would halve its per-token price and save about $290 at the same token count, and the cuts in section 8 (a fresh session per milestone, waiting without turns) shrink its token count. A team that runs several orchestrators in parallel multiplies the largest line, so it should give each one a narrow job and a short context before adding seats.</p>
+<p><strong>Sustainability for a solo developer or small team.</strong> At list prices the whole course project, from the GDD to 0.3.2, comes to about $730 over 44 days, or about $26 per working day across the 28 days with logged runs, and about $80 per playable version. That is sustainable for a small team on a flat-rate plan, and close to sustainable on the API, with one condition: the orchestrator. The agents and loops that do the building, writing and checking cost about $146 together. Running the main session on Sonnet 5.5 instead of Opus would halve its per-token price and save about $290 at the same token count, and the cuts in section 8 (a fresh session per milestone, waiting without turns) shrink its token count. A team that runs several orchestrators in parallel multiplies the largest line, so it should give each one a narrow job and a short context before adding seats.</p>
 <h2 id="4-cost-per-output">4. Cost per output</h2>
 <h3 id="41-the-goal-agent">4.1 The goal agent</h3>
 <p><strong>The 0.1.4 run</strong> (<code>GOAL_AGENT.md</code>, Assignment 5) built a node handoff, 15 numbered changes and their test lines: 38 goals in three runs.</p>
@@ -613,7 +620,7 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 </tbody>
 </table>
-<p>Agent time is the sum of the calls' own durations; script runs and waiting come on top (section 7.3). Cost per call fell by a third between 0.2 and 0.3 while stops rose from 8 to 20: the run got cheaper per call and more expensive in the designer's attention. That reflects the fixes made in between: a test-impact list instead of a full suite per step (L40–L42), diag lines instead of guessed fixes (L47), and one owner per fix round (L12).</p>
+<p>Agent time is the sum of the calls' own durations; script runs and waiting come on top (section 7.3). Cost per call fell by a third between 0.2 and 0.3 while stops rose from 13 to 20: the run got cheaper per call and more expensive in the designer's attention. That reflects the fixes made in between: a test-impact list instead of a full suite per step (L40–L42), diag lines instead of guessed fixes (L47), and one owner per fix round (L12).</p>
 <p><strong>The 0.3.1 run</strong> (2026-11-23) fixed the 0.3.0 play-test findings and added the first-time hints and the Settings panel: 18 goals in 41 calls, 17M tokens ($10.72 at API prices, section 3.7). Per call it was the dearest run so far, 404k, for two reasons the run's own learning records (L53). Briefs gave no map of the scripts, so the first big calls were mostly searching: Patricia's C4 call took 1.8M tokens and 58 turns, much of it grepping for signals and functions. And a change to <code>main.gd</code> widened the test-impact list to every unit test, so each fix round re-ran about 9 minutes of suites. Both were fixed for 0.3.2 (<code>code_map.py</code> gives each brief an API map, and a round runs the goal's own tests first and the widened list only when those pass), and 0.3.2's first 27 calls averaged 189k. Its 59 calls to 2026-11-26 average 270k: Quinn's batched test lines hit his 30-turn cap, and new test files were never registered in <code>run_tests.gd</code>, so their tests "passed" without running and fix rounds repeated. The run stopped for the designer only 5 times, against 0.3's 20 (section 7.2). The designer closed it by note after the play-test: 4 of its 18 goals passed the scan, and the other 14 lacked tests for six items, which moved to the 0.3.2 spec.</p>
 <h3 id="42-the-content-crew">4.2 The content crew</h3>
 <table>
@@ -827,7 +834,7 @@ a { color: #1c5cab; text-decoration: none; }
 <ul>
 <li><strong>Tokens per line of game code</strong> ranged from about 3k (0.1.1–0.1.2) and 15k (0.1.0, 0.2.0) to 64k (0.1.4), 45k (0.3.0) and 180k (0.2.1). The cheap versions added whole systems (the harvest loop, bottling, the automation upgrades). The dear ones were layout and UI work, where each change is small and each needs renders, votes and play-test rounds, and 0.2.1, whose 13 days went mostly into the workspace (4,663 tool lines against 1,578 game lines: the operator, the naming restructure, the style-loop sandbox).</li>
 <li><strong>Play-test findings follow UI work, not code size.</strong> Per thousand game lines, 0.1.0 and 0.2.0 drew about 0.4 findings each; 0.1.4 drew 2.3 and 0.3.0 drew 2.1. The checks catch logic; what reaches the designer is placement, overlap and visibility. 0.3.0's four findings (L52) were all of that kind: a control that moved, a message hidden under a sheet, a message never wired, and a screen only reachable through another.</li>
-<li><strong>Tests grew every version, mutations faster.</strong> From 78 tests and no mutation checks at 0.1.0 to 234 tests and 181 mutations at 0.3.0. The mutation count passed half the test count at 0.1.4, when every new test started needing a mutation that proves it fails for the right reason (section 6.5).</li>
+<li><strong>Tests grew every version, mutations faster.</strong> From 78 tests and no mutation checks at 0.1.0 to 249 tests and 215 mutations at 0.3.1. The mutation count reached half the test count at 0.1.4 (87 of 178) and passed it at 0.2.0 (136 of 208), after every new test started needing a mutation that proves it fails for the right reason (section 6.5).</li>
 <li><strong>The goal agent made building cheaper per call but not per version.</strong> 0.2.0 (goal agent) cost about the same per game line as 0.1.0 (written by subagents), because its savings went into more checking: 79 calls and 136 mutation checks against 19 calls and none.</li>
 </ul>
 <h2 id="5-stage-by-stage-audit">5. Stage-by-stage audit</h2>
@@ -862,7 +869,7 @@ a { color: #1c5cab; text-decoration: none; }
 <h3 id="53-the-goal-agent">5.3 The goal agent</h3>
 <p><strong>What it does well.</strong> Everything up to "what to build next" is plain Python: parsing the spec, scanning the game for evidence, scoring gaps, ordering goals. It costs no tokens, and it is testable. On 2026-11-22 its own test suite had 73 cases on a fixture game with fake agents. It found 38 of 38 goals done at the end of 0.1.4, it holds a goal with an open question instead of guessing, and it pauses rather than fails on budget and network errors.</p>
 <p>Compared with Claude Code's built-in <code>/goal</code>, which judges a free-text condition with a model, it failed differently. <code>/goal finish 0.1.4</code> was judged unmet 16 times because its condition held steps only the designer could do: a play-test, a web check, an upload (L23). A <code>/goal</code> condition now holds only what an agent can make true, and <code>goal_agent.py</code> runs inside it.</p>
-<p><strong>How it has failed.</strong> The goal agent has the most learnings of any component, about 20 of the 50, in four families:</p>
+<p><strong>How it has failed.</strong> The goal agent has the most learnings of any component, about 25 of the 60, in four families (and L53–L59, from 0.3.1 and 0.3.2, add slow steps, a crash, a missed <strong>Stop:</strong> and unregistered tests):</p>
 <ul>
 <li><strong>False stops</strong> (L42c, L48, L49, L50, and the 2026-11-22 review): a behaviour question filed as a visual vote, two stops on code that was fine because Godot's class cache was stale, a "question" that said there was none, and mutation checks that found "nothing new" because the mutations had been committed earlier. Each one needed the designer to read a board and re-run a command.</li>
 <li><strong>Misrouted fix rounds</strong> (L12, L42b, L47): two owners fixing the same failure; two rounds sent to Patricia while she said both times the fault was in Quinn's new test; two rounds of guessing at failures whose cause was in the tests. The fixes: one owner per round, a reply that blames the tests routes the next round to Quinn, and a one-line <code>diag:</code> in the failure message instead of a guess.</li>
@@ -870,7 +877,7 @@ a { color: #1c5cab; text-decoration: none; }
 <li><strong>Overreach and slow gates</strong> (L11, L19, L33, L40–L42): a fix round of 36 turns and 777k tokens; Bob running 47 turns and 1.09M tokens on a step and rebuilding the honey cell; three Quinn rounds (about 800k tokens) on a test that never ran; full test suites per round. The fixes were turn caps, sliced briefs, style rows limited to the files a step changed, and test-impact lists.</li>
 </ul>
 <p><strong>Cost.</strong> About 625k tokens per finished goal on 0.1.4; 163k per call on 0.3.</p>
-<p><strong>Designer involvement.</strong> On 0.1.4, five steps were accepted by hand after their fix rounds ran out, each a test or spec line that pinned the old layout or a bug in the agent's own mutation check. On 0.3, 19 stops in one day (section 7.2).</p>
+<p><strong>Designer involvement.</strong> On 0.1.4, five steps were accepted by hand after their fix rounds ran out, each a test or spec line that pinned the old layout or a bug in the agent's own mutation check. On 0.3, 20 stops in one day (section 7.2).</p>
 <h3 id="54-scripts-and-tests">5.4 Scripts and tests</h3>
 <p><strong>What it does well.</strong> Every Godot run goes through repository scripts (<code>godot_run.py</code>, <code>build.py</code>, <code>mutate.py</code>, <code>ui_shots.py</code>) that print short summaries, and every script run goes through Rex. Agents read counts and first error lines, never raw Godot logs. Mutation testing checks the tests themselves: L16 found a placement test that passed only because of the order in which icons updated, and the mutation now proves the test fails when it should.</p>
 <p><strong>How it has failed.</strong> Test time is this pipeline's slowest resource, and its history shows each speed-up being outgrown:</p>
@@ -916,10 +923,10 @@ a { color: #1c5cab; text-decoration: none; }
 <li><strong>Environment</strong> (L37, L38, L45, L48). Godot's path was hard-coded to one machine; a missing import cache failed the first render on the laptop; removing a worktree followed a Windows junction and emptied the repository's Godot folder; a stale class cache stopped the goal agent twice. A one-developer, two-machine setup proved more fragile than any single agent.</li>
 </ul>
 <h3 id="55-docs-and-upkeep">5.5 Docs and upkeep</h3>
-<p><strong>What it does well.</strong> The end-of-day routine exports the session, logs decisions, rebuilds the decision timeline page, runs the checks (<code>consistency.py</code>, <code>links.py</code>) and commits. Doris (16 audits, about 295k tokens each) reads the day's diff and reports doc statements the changes made untrue. Generated sections, like this audit's source tables in <code>_meta/agent-runs.md</code>, are rebuilt by script and never edited by hand.</p>
+<p><strong>What it does well.</strong> The end-of-day routine exports the session, logs decisions, rebuilds the decision timeline page, runs the checks (<code>consistency.py</code>, <code>links.py</code>) and commits. Doris (19 audits, about 314k tokens each) reads the day's diff and reports doc statements the changes made untrue. Generated sections, like this audit's source tables in <code>_meta/agent-runs.md</code>, are rebuilt by script and never edited by hand.</p>
 <p><strong>How it has failed.</strong> The checks verify that what a doc says is true, not that it says enough. README.md's map of the repository fell 12 days behind, missing the A5 and A6 write-ups, the style guide and five folders, and no check saw it, because an untouched README contradicts nothing (L46). A map-coverage check now fails the commit when a top-level file has no row. The README's TBD list is still not checked against the GDD.</p>
-<h2 id="6-failure-audit-learnings-l1l52">6. Failure audit: learnings L1–L52</h2>
-<p><code>_meta/learnings.md</code> holds one entry per break: what broke, how it was noticed, the cause, the fix, and the check that now prevents it. Appendix A lists all 52. This section looks at them together.</p>
+<h2 id="6-failure-audit-learnings-l1l60">6. Failure audit: learnings L1–L60</h2>
+<p><code>_meta/learnings.md</code> holds one entry per break: what broke, how it was noticed, the cause, the fix, and the check that now prevents it. Appendix A lists all 60. This section looks at them together.</p>
 <h3 id="61-by-cause">6.1 By cause</h3>
 <table>
 <thead>
@@ -932,18 +939,18 @@ a { color: #1c5cab; text-decoration: none; }
 <tbody>
 <tr>
 <td>Pipeline tooling bugs (our own scripts and pages)</td>
-<td>L5, L6, L7, L13, L14, L15, L20, L34, L35, L44, L49, L50, L51</td>
-<td>13</td>
+<td>L5, L6, L7, L13, L14, L15, L20, L34, L35, L44, L49, L50, L51, L54, L56, L57</td>
+<td>16</td>
 </tr>
 <tr>
 <td>Tests: slow, stale, weak or skipped</td>
-<td>L4, L16, L17, L19, L39, L40, L41, L42, L47</td>
-<td>9</td>
+<td>L4, L16, L17, L19, L39, L40, L41, L42, L47, L53</td>
+<td>10</td>
 </tr>
 <tr>
 <td>Environment and platform</td>
-<td>L24, L36, L37, L38, L45, L48</td>
-<td>6</td>
+<td>L24, L36, L37, L38, L45, L48, L58, L60</td>
+<td>8</td>
 </tr>
 <tr>
 <td>Agents working outside their brief</td>
@@ -952,13 +959,13 @@ a { color: #1c5cab; text-decoration: none; }
 </tr>
 <tr>
 <td>Green checks, wrong result</td>
-<td>L9, L10, L18, L22, L46, L52</td>
-<td>6</td>
+<td>L9, L10, L18, L22, L46, L52, L59</td>
+<td>7</td>
 </tr>
 <tr>
 <td>Process and the human loop</td>
-<td>L1, L2, L8, L23, L30</td>
-<td>5</td>
+<td>L1, L2, L8, L23, L30, L55</td>
+<td>6</td>
 </tr>
 <tr>
 <td>Design canvas work</td>
@@ -984,15 +991,15 @@ a { color: #1c5cab; text-decoration: none; }
 <tbody>
 <tr>
 <td>The designer (play-test, reading a board, watching renders, using a page)</td>
-<td>25</td>
+<td>28</td>
 </tr>
 <tr>
 <td>A check or script (Rex's report, a test, the console, a tool refusal)</td>
-<td>11</td>
+<td>13</td>
 </tr>
 <tr>
 <td>The orchestrator or operator reading a board or a diff</td>
-<td>12</td>
+<td>15</td>
 </tr>
 <tr>
 <td>Not recorded</td>
@@ -1003,10 +1010,10 @@ a { color: #1c5cab; text-decoration: none; }
 <p>About half were first noticed by the designer, and they are the expensive half: models wrong with every check green (L9), a fix logged with no code change (L18), the style refiner breaking the game (L43), the README 12 days stale (L46). These are failures where the check passed and the result was wrong, so only someone looking at the actual result could see them. Several led to new "look" checks (pick match, fail-first tests, map coverage), but the designer's eye remains the last check for anything visual.</p>
 <p>Time to detection varied from minutes (a refused publish, L27) to days: a day for uncommitted fix-round edits (L1), 12 days for the README (L46), and two versions for the red play suite (L39). The long ones share a cause: something nobody ran or read regularly.</p>
 <h3 id="63-how-well-they-are-prevented">6.3 How well they are prevented</h3>
-<p>37 of the 52 end in a check in code (L52's in part: three of its six checks are built, three wait for budget): a test in <code>test_goal_agent.py</code> or <code>test_generate.py</code>, a guard in <code>guard_shell.py</code>, a gate in a loop script, or a refusal in a page builder. The other 15 rest on a written rule or are still open:</p>
+<p>42 of the 60 end in a check in code (L52's in part: three of its six checks are built, three wait for budget): a test in <code>test_goal_agent.py</code> or <code>test_generate.py</code>, a guard in <code>guard_shell.py</code>, a gate in a loop script, or a refusal in a page builder. The other 18 rest on a written rule or are still open:</p>
 <ul>
-<li><strong>written rules (11):</strong> L2 (one working folder), L8 (the end-of-day trigger phrase), L10 (check spec numbers against the pick), L17 (fast test flags), L23 (what a <code>/goal</code> condition may hold), L25, L26, L27 and L29 (the canvas working rules in <code>UI_DESIGN.md</code>), L30 (stopping under <code>/goal</code>), L31 (the modeler's parts convention);</li>
-<li><strong>still open (4):</strong> L28 (a canvas binding not yet confirmed), L36 and L37 (not checked by script), L38 (no import refresh before the first render).</li>
+<li><strong>written rules (12):</strong> L2 (one working folder), L8 (the end-of-day trigger phrase), L10 (check spec numbers against the pick), L17 (fast test flags), L23 (what a <code>/goal</code> condition may hold), L25, L26, L27 and L29 (the canvas working rules in <code>UI_DESIGN.md</code>), L30 (stopping under <code>/goal</code>), L31 (the modeler's parts convention), L58 (check a CLI flag against <code>godot --help</code> before a plan names it);</li>
+<li><strong>still open (6):</strong> L28 (a canvas binding not yet confirmed), L36 and L37 (not checked by script), L38 (no import refresh before the first render), L57 (goal_agent reads no <strong>Stop:</strong> in a spec item), L59 (nothing checks that a new test is registered in <code>run_tests.gd</code>).</li>
 </ul>
 <p>The canvas rules are rules by nature: they govern how the orchestrator edits a page the designer is editing at the same time, which no script sees. L17 shows the cost of a rule kept only in memory: fast test settings approved on 2026-11-06 were missed on 2026-11-08 because the orchestrator briefed Rex with the plain command. The settings are now command-line flags (L36), but the fast mode is still not the default.</p>
 <h3 id="64-patterns">6.4 Patterns</h3>
@@ -1069,11 +1076,23 @@ a { color: #1c5cab; text-decoration: none; }
 <td>0</td>
 <td>17</td>
 </tr>
+<tr>
+<td>2026-11-23 (to 11-26)</td>
+<td>3</td>
+<td>1</td>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>8</td>
+</tr>
 </tbody>
 </table>
-<p>Breaks did not fall off as the workspace matured: 24, then 11 in a quiet week, then 17. What changed is their kind. The first week's were spread across every cause; the last week's were mostly the pipeline's own tests and environment (the Godot folder loss, stale caches, the test gate timing out), the cost of a larger machine.</p>
+<p>Breaks did not fall off as the workspace matured: 24, then 11 in a quiet week, then 17, then 8 in the last four days. What changed is their kind. The first week's were spread across every cause; the last week's were mostly the pipeline's own tests and environment (the Godot folder loss, stale caches, the test gate timing out), the cost of a larger machine.</p>
 <p><strong>Mutation testing.</strong> Every new test must fail when the code it guards is broken on purpose (<code>mutate.py</code>, <code>tests/mutations.json</code>). Across every logged run in the goal boards and build reports, 46 of 69 mutations were caught on the first try (67%). Each of the other 23 was a test that would have passed on broken code, so it went back to Quinn; the last 0.3 example was four weak tests fixed in <code>830416b</code> (the French Play text, the victory on the farm view, <code>show_welcome</code> off, Play's raw key). One mutation in three, at its first run, found a test that did not test what it claimed.</p>
-<p><strong>Escapes to the play-test.</strong> The designer found 34 problems across the six versions with itemised findings (section 4.5), every one in a build whose suites were green. A few were logic the tests didn't cover (0.1.4: some jars never reached the truck; harvested frames went back down full). Most were things a person sees: placement, overlap, a control that moves, a message hidden or never shown, a screen hard to reach. That is the gap the 2026-11-22 checks aim at (L52): a signal check (a message nothing listens for now fails the commit), a lint that pairs any full-screen item with anything timed, and a test rule that "shows" means seen, not just visible.</p>
+<p><strong>Escapes to the play-test.</strong> The designer found 41 problems across the seven versions with itemised findings (section 4.5), every one in a build whose suites were green. A few were logic the tests didn't cover (0.1.4: some jars never reached the truck; harvested frames went back down full). Most were things a person sees: placement, overlap, a control that moves, a message hidden or never shown, a screen hard to reach. That is the gap the 2026-11-22 checks aim at (L52): a signal check (a message nothing listens for now fails the commit), a lint that pairs any full-screen item with anything timed, and a test rule that "shows" means seen, not just visible.</p>
 <h2 id="7-where-the-time-went">7. Where the time went</h2>
 <p>Tokens limit how much fits in a sitting. Time limits how much gets built before a deadline, and by late November time was the tighter constraint. Three things took it: the workspace itself, stops for the designer, and waiting on scripts.</p>
 <h3 id="71-building-the-workspace-against-building-the-game">7.1 Building the workspace against building the game</h3>
@@ -1115,7 +1134,7 @@ a { color: #1c5cab; text-decoration: none; }
 </tbody>
 </table>
 <p><img alt="Commits per day: game code vs workspace only" src="charts/commits-per-day.svg" /></p>
-<p>Commits per day, each counted once: blue if it touched game code (<code>game/scripts</code>, <code>scenes</code>, <code>tests</code>, <code>materials</code>, <code>translations</code>), orange if it touched only the workspace. In the first block about half the commits touched the game; on 2026-11-22, the busiest day (59 commits), 17 did. Per version (section 4.5), tool lines passed game lines in 0.2.1 (4,663 against 1,578), the first time since the design phase.</p>
+<p>Commits per day, each counted once: blue if it touched game code (<code>game/scripts</code>, <code>scenes</code>, <code>tests</code>, <code>materials</code>, <code>translations</code>), orange if it touched only the workspace. In the first block about half the commits touched the game; on 2026-11-22 (60 commits) 17 did, and on 2026-11-23, the busiest day (68 commits), 21 did. Per version (section 4.5), tool lines passed game lines in 0.2.1 (4,663 against 1,578), the first time since the design phase.</p>
 <p>Lines are a rough measure: scene files are verbose, and one line of a loop script can save hours. The pattern is still clear. The one week the game grew fastest, 2026-11-03, came before most of the current machinery existed: the shell guard, the goal agent's routing and evidence rules, the style loop's sandbox, mutation checks per step, usage logging per run. Since then each failure in section 6 added a check, and each check added code, briefing text and run time. The workspace did what it was built to do, preventing repeat failures, at a growing cost in time.</p>
 <h3 id="72-stops-for-the-designer">7.2 Stops for the designer</h3>
 <p>The 0.3 goal run on 2026-11-22 stopped for the designer 20 times; the table classifies the first 19, written up while the run was live. Each stop needs the designer to read the board, decide, and re-run the agent with a note. Each also costs orchestrator turns to diagnose. Classified by what was actually needed:</p>
@@ -1149,7 +1168,7 @@ a { color: #1c5cab; text-decoration: none; }
 <p>The underlying rule, recorded as the designer's feedback: never ask the designer something the workspace already answers.</p>
 <p>The next run measured the change. The 0.3.1 goal run (2026-11-23) stopped for the designer 5 times, and all 5 were of the third kind: two fix rounds had failed on a goal (C1, C7, C8, T4.3, T8.1) and its tests still failed, so someone had to debug, change the test or accept the goal by note. None was a question the workspace could have answered. The cost of a stop moved from the designer's attention to debugging, which is where it belongs.</p>
 <h3 id="73-waiting-on-scripts">7.3 Waiting on scripts</h3>
-<p>On 2026-11-22, 20 Rex runs took about 106 minutes in total, a few minutes to over 30 for a full suite or a mutation run. The goal agent's own checks (a test-impact run per step, one full suite at the end) add more. Section 5.4 traces how each speed-up was outgrown as the suite grew from about 110 to about 230 tests. Two habits help most: briefing Rex with <code>--only &lt;tests&gt; --time-scale 6</code> while iterating, and running the full suite only at checkpoints.</p>
+<p>On 2026-11-22, 20 Rex runs took about 106 minutes in total, a few minutes to over 30 for a full suite or a mutation run. The goal agent's own checks (a test-impact run per step, one full suite at the end) add more. Section 5.4 traces how each speed-up was outgrown as the suite grew from about 110 to about 250 tests. Two habits help most: briefing Rex with <code>--only &lt;tests&gt; --time-scale 6</code> while iterating, and running the full suite only at checkpoints.</p>
 <h3 id="74-the-designers-time">7.4 The designer's time</h3>
 <p>The designer's time is the scarcest resource in the pipeline, because the designer is also the last check for anything visual (section 6.2), the only one who can decide a design question, and the one who plays every build. Each design choice protects that time:</p>
 <ul>
@@ -1172,7 +1191,7 @@ a { color: #1c5cab; text-decoration: none; }
 <tr>
 <td>1</td>
 <td>Test suites run through <code>godot_run.py</code>, so agents read summaries, not raw Godot logs</td>
-<td>with rule 10: Quinn's own test runs (974k, 38 turns, L21) replaced by Rex runs at about 92k</td>
+<td>with Rex: Quinn's own test runs (974k, 38 turns, L21) replaced by Rex runs at about 85k</td>
 </tr>
 <tr>
 <td>2</td>
@@ -1192,7 +1211,7 @@ a { color: #1c5cab; text-decoration: none; }
 <tr>
 <td>5</td>
 <td>Briefs name only the spec sections needed</td>
-<td>goal-agent calls at 161k–316k against 1.25M–1.98M per subagent run (section 3.2)</td>
+<td>goal-agent calls at 200k–334k against 0.83M–1.89M per subagent run (section 3.2)</td>
 </tr>
 <tr>
 <td>6</td>
@@ -1229,7 +1248,7 @@ a { color: #1c5cab; text-decoration: none; }
 <tr>
 <td>Rex, a Haiku script runner, for every Godot run (guard rule 7)</td>
 <td>L21; Quinn's suite runs took 21% of usage on 2026-11-04</td>
-<td>126 runs at about 92k. Priced from transcripts (section 3.7): three of Quinn's test-and-report runs on Sonnet took 1.16M–9.06M tokens, $0.64–$2.41, $1.50 on average; Rex's 122 priced runs took 10.7M tokens and $0.44 in all, under half a cent each</td>
+<td>182 logged runs at about 85k. Priced from transcripts (section 3.7): three of Quinn's test-and-report runs on Sonnet took 1.16M–9.06M tokens, $0.64–$2.41, $1.50 on average; Rex's 122 priced runs took 10.7M tokens and $0.44 in all, under half a cent each</td>
 </tr>
 <tr>
 <td>Turn caps: 30 per build call, 15 per fix call</td>
@@ -1254,23 +1273,23 @@ a { color: #1c5cab; text-decoration: none; }
 <tr>
 <td>An operator session on Sonnet for routing and waiting</td>
 <td>the main session at about 83% of tokens</td>
-<td>not yet measured: the roster's Phase 5 compares it with Opus sessions</td>
+<td>retired 2026-11-23 before it could be measured (L55); replaced by <code>context_guard.py</code> and one job per session (<code>/next</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>Two cautions. First, most of these cuts have no clean before-and-after measurement, because the task changed at the same time. The strongest evidence is structural: the same agents cost five to eight times less per call when briefed by a script. Second, the largest cost, the orchestrator, is the least reduced. Rules 7, 8 and 9 and the operator role target it, but its share was still about 79% of everything logged.</p>
+<p>Two cautions. First, most of these cuts have no clean before-and-after measurement, because the task changed at the same time. The strongest evidence is structural: the same agents cost four to six times less per call when briefed by a script. Second, the largest cost, the orchestrator, is the least reduced. Rules 7, 8 and 9 and the context guard target it, but its share was still about 80% of everything logged.</p>
 <h2 id="9-recommendations">9. Recommendations</h2>
 <p>In order of expected effect, with the deadline in mind:</p>
 <ol>
 <li><strong>Freeze tooling until 2026-11-29.</strong> No new loops, guards or log columns unless something breaks. New ideas go to the backlog. The last full week grew workspace files seven times faster than the game.</li>
 <li><strong>Default before stopping, everywhere.</strong> The 2026-11-22 changes should be measured on the next goal run: count stops by kind, as in section 7.2. Any new stop kind that needed no decision becomes a default.</li>
-<li><strong>Shrink the orchestrator.</strong> Use the operator session for routing and waiting, start a fresh session at each milestone, and keep long reads (logs, boards, diffs) in subagents that return a summary. Measure the operator against Opus sessions as Phase 5 of the roster plans.</li>
+<li><strong>Shrink the orchestrator.</strong> One job per session (<code>/next</code>), a fresh session when <code>context_guard.py</code> warns and at each milestone, and long reads (logs, boards, diffs) kept in subagents that return a summary. Measure the session lengths this gives against the 83% baseline.</li>
 <li><strong>Keep test time bounded.</strong> Brief Rex with <code>--only</code> and <code>--time-scale 6</code> while iterating; one full suite per checkpoint; move copied test flows onto shared helpers as tests are touched (L39), so a behaviour change breaks one helper instead of eleven tests.</li>
-<li><strong>Turn written rules into checks.</strong> Of the 15 learnings still resting on a rule or open (section 6.3), L17, L36, L37 and L38 have obvious script checks: fast test flags as the default, a scan for machine paths in tracked files, and an import refresh before the first render.</li>
+<li><strong>Turn written rules into checks.</strong> Of the 18 learnings still resting on a rule or open (section 6.3), L17, L36, L37, L38, L57 and L59 have obvious script checks: fast test flags as the default, a scan for machine paths in tracked files, an import refresh before the first render, a goal_agent stop on a spec's <strong>Stop:</strong>, and a check that every new test is registered in <code>run_tests.gd</code>.</li>
 <li><strong>Measure usage better.</strong> Calibrate on large batches that move the weekly bar by several points, using the total processed measure, and record which measure each budget figure uses. Until then, treat every budget figure here as ±30%.</li>
 <li><strong>Keep the designer's eye as the last visual check, and make it cheap.</strong> Lettered variants, a stop summary that names the file holding the answer, and play-test lists generated from placeholder visuals.</li>
 </ol>
-<h2 id="appendix-a-learnings-l1l52">Appendix A. Learnings L1–L52</h2>
+<h2 id="appendix-a-learnings-l1l60">Appendix A. Learnings L1–L60</h2>
 <p>Noticed by: <strong>D</strong> the designer, <strong>C</strong> a check or script, <strong>O</strong> the orchestrator or operator, <strong>—</strong> not recorded. Prevention: <strong>Code</strong> (a test, guard or gate), <strong>Rule</strong> (written rule), <strong>Open</strong>.</p>
 <table>
 <thead>
@@ -1646,6 +1665,62 @@ a { color: #1c5cab; text-decoration: none; }
 <td>0.3.0 green, four problems found in play-test</td>
 <td>D</td>
 <td>Code (part): signal check, cover lint, "seen" rule</td>
+</tr>
+<tr>
+<td>L53</td>
+<td>11-23</td>
+<td>0.3.1 goal steps took 30–60 min, about 10% agent work</td>
+<td>D</td>
+<td>Code: own tests first, parse error skips the rest</td>
+</tr>
+<tr>
+<td>L54</td>
+<td>11-23</td>
+<td>Fix round 2 went to the owner who couldn't fix it</td>
+<td>O</td>
+<td>Code: owner named in replies, shots skip the welcome</td>
+</tr>
+<tr>
+<td>L55</td>
+<td>11-23</td>
+<td>Oscar stopped at the first real task every session</td>
+<td>D</td>
+<td>Code: operator retired, context guard</td>
+</tr>
+<tr>
+<td>L56</td>
+<td>11-23</td>
+<td>The 0.3.2 run crashed on a change with no agent to brief</td>
+<td>C</td>
+<td>Code: empty plan recorded as built</td>
+</tr>
+<tr>
+<td>L57</td>
+<td>11-24</td>
+<td>C7 committed green past the spec's vote <strong>Stop:</strong></td>
+<td>O</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>L58</td>
+<td>11-26</td>
+<td><code>model_snap.py</code>'s import pass hung on Godot 4.2.1</td>
+<td>D</td>
+<td>Rule: check flags against <code>godot --help</code></td>
+</tr>
+<tr>
+<td>L59</td>
+<td>11-26</td>
+<td>New 0.3.2 test files never ran, so their goals "passed"</td>
+<td>O</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>L60</td>
+<td>11-26</td>
+<td>The doc gate was off on the second machine</td>
+<td>C</td>
+<td>Code: <code>end_of_day.py prep</code> refuses</td>
 </tr>
 </tbody>
 </table>
