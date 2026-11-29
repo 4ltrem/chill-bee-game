@@ -5,12 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 5c77a6f2-f6b5-4ff0-a169-8eabbf24bafe
-  modified: 2026-11-29T00:59:26.683Z
+  modified: 2026-11-29T03:54:24.601Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
-**Newest (2026-11-28 late): fast-tests plan DONE** (`status: done`): CP5 docs `83b56c3`, proofs + whole build `40bf250` (unit 267/267 sharded in 2 min 30 s, every windowed suite green at x6; every breaking edit caught, criterion 8's wall clock only under `--fixed-fps`). Checkpoint command is now in [[test-speed-fixes]]. Not pushed (CP1-CP5). The learnings shelf (`_meta/learnings/`, L59 now `prevention: code`, L61) is still uncommitted: commit it at end of day. **NEXT:** resume the 0.3.2 goal run (see step 3 below; lock absent), or the A7 designer steps (due 11/29). Open from the plan: gear flake, 2 hint-walk mutation MISSes, stale `t_hive_lid_open_path` mutation, lid-side x6 diff ≈2.0.
+**Newest (2026-11-28, pre-run cleanup):** `cc77630` committed + pushed (learnings shelf, A7 audit/README/PIPELINE, proof shots); icon `.import` UID churn reverted, stray `game/game/` probe logs removed; tree clean, CP1-CP5 now pushed. **NEXT:** budget guard, then resume the 0.3.2 run.
+
+**Earlier (2026-11-28 late): fast-tests plan DONE** (`status: done`): CP5 docs `83b56c3`, proofs + whole build `40bf250` (unit 267/267 sharded in 2 min 30 s, every windowed suite green at x6; every breaking edit caught, criterion 8's wall clock only under `--fixed-fps`). Checkpoint command is now in [[test-speed-fixes]]. Not pushed (CP1-CP5). The learnings shelf (`_meta/learnings/`, L59 now `prevention: code`, L61) is still uncommitted: commit it at end of day. **NEXT:** resume the 0.3.2 goal run (see step 3 below; lock absent), or the A7 designer steps (due 11/29). Open from the plan: gear flake, 2 hint-walk mutation MISSes, stale `t_hive_lid_open_path` mutation, lid-side x6 diff ≈2.0.
 
 **Earlier (2026-11-28 night):** CP4 committed `691cf97`: windowed suites at x6 (play 142→29 s, measure 71→27 s), shot scripts + fixture + replay at x6, all x1/x6 shot diffs ≤2 (lid-side ≈1.97, near the limit), `godot_run.py style` suite + `{scale}` shot folders, `shot_diff.py`, lid_shots welcome fix, `floating_icon.gd` freed-cast fix. Open from Q3: `_fps` checks stay wall-time. The plan's Progress has a stale "(old) NEXT: CP4" line to drop. CP1 `92dc0e0`, CP2 `2a790b9`, CP3 `023a7df` + `d052cf1` committed (not pushed): registry check in pre-commit, strict CB_ONLY, `py_tests.py`, Quinn batch cap 3, mutate `--tests/--budget`, godot_run timing/`--shards`/`--changed`/`--fixed-fps`, X1 list empty (13 tests to game time), full sharded unit 267/267 in 152 s (was 606 s serial). Designer: hint-walk limit 90 s. L61 written (hang), uncommitted with the learnings shelf. Open: gear flake `t_gear_hidden_under_every_sheet_and_panel_twice` (3 of 6 sharded runs), 2 mutation MISSes on `t_hint_waits_for_play_then_starts_twice`, stale mutation for `t_hive_lid_open_path`, `lid_shots.gd` fails at x1 before the plan; G2 risk: SKIPPED mutations pause the goal run. Lock check before CP4; 0.3.2 goal run stays paused until CP4 is done.
 

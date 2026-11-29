@@ -27,7 +27,7 @@ Mouse or touch both work. The gear icon opens Settings (English / français). Ve
 | **Game** | Chill Bee Game: a cozy beekeeping idle game. Harvest honey by hand (uncap, spin, bottle, sell), then automate the farm step by step while planting habitat for wild bees. |
 | **Playable link** | https://4ltrem.itch.io/chill-bee-game (web, Godot HTML5 export) |
 | **Pipeline repository** | https://github.com/4ltrem/chill-bee-game (this repo: agents in `.claude/agents/`, loop scripts in `_tools/`) |
-| **Pipeline run video** | *to be added* |
+| **Pipeline run video** | [Part 1](https://youtu.be/ItEqp7JEdIE) · [Part 2](https://youtu.be/2UvmFT0TZbU) (unlisted) |
 | **Target engine** | Godot 4.2.1 (GDScript) |
 | **Full audit** | [`_meta/drafts/a7/audit.pdf`](_meta/drafts/a7/audit.pdf): pipeline audit and cost analysis, more than 20 pages |
 
