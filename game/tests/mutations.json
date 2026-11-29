@@ -1130,6 +1130,16 @@
   "suite": "unit"
  },
  {
+  "name": "0.3.2 item 4 second crank dead (gears stop once the clock passes 60 s)",
+  "file": "scripts/centrifuge.gd",
+  "find": "gear.rotate_y(speed * delta)",
+  "replace": "gear.rotate_y(speed * delta * (1.0 if _clock < 60.0 else 0.0))",
+  "expect": [
+   "t_gearing_second_crank_late_clock_turns_gears_and_pours"
+  ],
+  "suite": "unit"
+ },
+ {
   "name": "0.2 item 4 turns cut is 10% per level",
   "file": "scripts/centrifuge.gd",
   "find": "return maxf(1.0 - config.gearing_cut_per_level * float(gearing_level()), 0.0)",

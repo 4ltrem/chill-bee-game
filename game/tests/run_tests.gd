@@ -202,6 +202,8 @@ func _run() -> void:
 		# set aside 2026-11-29 as t_probe_ (0.3.3 item 20): the French switch, untranslated-label and Settings/Journal panel tests
 		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
 		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
+		# 0.3.2 item 4 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_gearing.gd)
+		"t_gearing_second_crank_late_clock_turns_gears_and_pours",
 		# 0.3.2 item 6 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_quickbuy.gd, helpers in test_helpers_8.gd)
 		"t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left", "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row",
 		"t_quickbuy_buy_pays_levels_up_and_shows_next_twice", "t_quickbuy_buy_greyed_below_price_twice",

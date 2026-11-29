@@ -96,6 +96,49 @@ func t_gearing_gears_turn_opposite_twice() -> void:
 	_fin()
 
 
+## Spec 0.3.2 item 4: a harvest cranked after the clock has passed the first minutes turns the gears AND pours its jars (kills "second crank dead").
+# goal T4.1
+func t_gearing_second_crank_late_clock_turns_gears_and_pours() -> void:
+	var max_l: int = int(cv("gearing_max_level"))
+	var minutes: float = maxf(float(cv("bottling_seconds_per_jar")) * 100.0, 600.0)   # ten minutes or more: past any first-minutes cut-off
+	var results: Array = []
+	for run in 2:
+		var tag: String = "run %d" % (run + 1)
+		_gearing_level(max_l)
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		_to_cranking(c)
+		if run == 1:
+			c.call("advance", minutes)
+			ck(float(c.get("_clock")) >= minutes, "%s step clock: the clock is past the first minutes (%.1f s)" % [tag, float(c.get("_clock"))])
+		var before: Array = []
+		for i in range(1, max_l + 2):
+			before.append((_gear(c as Node, i) as Node3D).transform.basis)
+		ck(c.call("tap"), "%s step start: the first tap counts" % tag)
+		for k in 6:
+			c.call("_process", 1.0 / 60.0)
+		var turned: int = 0
+		for i in range(1, max_l + 2):
+			if absf(_turn_y(before[i - 1], (_gear(c as Node, i) as Node3D).transform.basis)) > 0.0001:
+				turned += 1
+		eq(turned, max_l + 1, "%s step crank: every visible gear turned" % tag)
+		_crank_done(c)
+		# centrifuge.gd header: "DONE lasts one frame: bottling starts by itself (0.1.2)", so the crank is over once the state is DONE or already BOTTLING.
+		var end_state: int = int(c.get("state"))
+		ck(end_state == _st(c, "DONE") or end_state == _st(c, "BOTTLING"), "%s step finish: the crank ends in DONE (or BOTTLING, DONE lasts one frame): state %d" % [tag, end_state])
+		var out: Dictionary = _bottle_out(c)
+		var jars: int = int(floorf(_jars_of(_bucket_cells()) + 0.000001))
+		ck(jars > 0, "%s: the bucket holds at least one jar (config)" % tag)
+		eq((out["bottled"] as Array).size(), jars, "%s step pour: the honey pours, one jar_bottled per whole jar" % tag)
+		results.append((out["bottled"] as Array).size())
+		_free_scene_of(c as Node)
+	eq(results[1], results[0], "run 2 pours the same number of jars as run 1")
+	_eco().call("reset")
+	_fin()
+
+
 ## Gearing 0..max: the turns needed are ceil(base x (1 - cut x level)), at least 1; level 2 is ceil(base x 0.70); real taps need exactly that many.
 # goal T4.2
 func t_gearing_turns_by_level() -> void:
