@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T14:44:58-05:00",
+ "at": "2026-11-29T14:55:19-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -24,8 +24,8 @@
     {
      "kind": "test",
      "name": "t_hint_steps_follow_state_in_order_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -405,8 +405,8 @@
     {
      "kind": "test",
      "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -463,7 +463,7 @@
     9
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -491,13 +491,31 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_glyph_is_petals_around_a_centre_not_one_circle",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "0174378",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -672,8 +690,8 @@
     {
      "kind": "test",
      "name": "t_hint_steps_follow_state_in_order_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -870,8 +888,26 @@
     {
      "kind": "test",
      "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_glyph_is_petals_around_a_centre_not_one_circle",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -896,9 +932,21 @@
    "depends": [
     "C1"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_hint_steps_follow_state_in_order_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "95b7921",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1601,7 +1649,7 @@
    "depends": [
     "C7"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
@@ -1630,11 +1678,16 @@
     {
      "kind": "test",
      "name": "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.2",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1701,9 +1754,33 @@
    "depends": [
     "C9"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_glyph_is_petals_around_a_centre_not_one_circle",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "7d77a55",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1822,39 +1899,6 @@
   }
  },
  "order": [
-  {
-   "id": "T7.1",
-   "score": 5.8,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 5.8,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T1.1",
-   "score": 3.8,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T5.1",
    "score": 3.8,

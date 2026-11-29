@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -4319,14 +4319,282 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 299 registered tests match 299 functions
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 45: scan (2026-11-29T14:50:56-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 5 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 A preview on every upgrade row | change | Patricia, Bob | partial (built, waits on its tests) | 7/8 present: ✓ node PreviewTile, ✗ node SubViewport, ✓ test t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, ✓ test t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice, ✓ test t_preview_tools_first_zoom_row_has_tile_twice,  ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 19/35 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T7.1 item 7: every Shop and Tools row has a `PreviewTile` at its  | test | Quinn | done | 6/6 present: ✓ test t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, ✓ test t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice, ✓ test t_preview_tools_first_zoom_row_has_tile_twice, ✓ test t_preview_tools_second_stop_rows_ ... |
+
+No score changed.
+
+Next: **T9.1** (score 5.8: play-test fix; cost 0.2 (Quinn)).
+
+### Step: T9.1 (2026-11-29T14:50:56-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T9.1-quinn.md` (4976 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (496,338 tokens, 23 turns, 67 s):
+
+Parse check is clean. I wrote the T9.1 tests but ran none of them, as instructed.
+
+**Files changed**
+- New `game/tests/test_habitat_bar.gd`. It extends `test_previews.gd`.
+- `tests/run_tests.gd` now extends `test_habitat_bar.gd`. It also registers three tests under the `# 0.3.2 item 9 …` comment.
+- `tests/mutations.json` gets two mutations, both on `habitat_pill.gd`.
+
+**Tests, each with `# goal T9.1`**
+- `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice` covers the label and fill at start, after "+1 patch (free)", at thriving and past it.
+- `t_habitat_glyph_is_petals_around_a_centre_not_one_circle`
+- `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`
+
+**Nodes used:** `HabitatPill`, `HabitatIcon`, `HabitatTrack`, `HabitatFill`, `HabitatCountLabel`, `SettingsButton`, `SkipIcon`, `MoneyLabel`.
+
+**Gaps**
+- The glyph and pill-clearance tests have no mutation. I found no safe single-line scene mutation for them.
+- The existing pill tests were not re-run.
+
+**Open questions:** none. The spec leaves nothing to guess, since the pill is display-only.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 13 (cap 30; CLI num_turns 23); end `success`
+
+- Tests this round (3): calls a helper changed in `tests/test_habitat_bar.gd` (1): `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`; changed in `tests/run_tests.gd` (3): `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_glyph_is_petals_around_a_centre_not_one_circle`; changed in `tests/test_habitat_bar.gd` (3): `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_glyph_is_petals_around_a_centre_not_one_circle`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `7d77a55` on `main`
+
+## Pass 46: scan (2026-11-29T14:52:59-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 7 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C9 Habitat Health you can see | change | Patricia, Bob | done | 9/9 present: ✓ node HabitatCountLabel, ✓ node HabitatFill, ✓ node HabitatIcon, ✓ node HabitatPill, ✓ node HabitatTrack, ✓ test t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice, ✓ test t_habitat_glyph_is_petals_around_a_centre_not ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 22/38 present: ✗ test t_hint_steps_follow_state_in_order_twice (not run), ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice ( ... |
+| T9.1 item 9: `HabitatCountLabel` reads "10/100"-style text from ` | test | Quinn | done | ✓ test t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice, ✓ test t_habitat_glyph_is_petals_around_a_centre_not_one_circle, ✓ test t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice, ✓ ledger 7d77a55 |
+
+No score changed.
+
+Next: **T1.1** (score 3.8: designer feature; cost 0.2 (Quinn)).
+
+### Step: T1.1 (2026-11-29T14:52:59-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T1.1-quinn.md` (4230 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (81,820 tokens, 8 turns, 15 s):
+
+T1.1 was already mostly done in the tree. The test is back in `run_tests.gd`, and its mutations were already in `mutations.json`. I ran nothing, so nothing is verified.
+
+**Files changed**
+- `tests/run_tests.gd`: the group comment now starts `# 0.3.2 item 1 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code)`.
+- `tests/test_hint.gd`: added `# goal T1.1` above `t_hint_steps_follow_state_in_order_twice`.
+
+**Cause, from the code**
+The helper was at fault, not the game. `_hi_walk` cranked only the first load. A bucket larger than one load bottles, reloads from the pile and returns to CRANKING, so the walk waited for `SellIcon` that never appeared. The existing C1 comment in `test_helpers_4.gd` says the walk now cranks every load and stops once Sell shows. I did not run it to confirm.
+
+**Node names**
+`Centrifuge`, `SellIcon`.
+
+**Mutations**
+I added no new ones. The three existing ones (steps out of order, state carried across the second farm, bubble covers its target) already expect this test to fail.
+
+**Open questions**
+None.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 8); end `success`
+
+- Tests this round (2): own (1): `t_hint_steps_follow_state_in_order_twice`; changed in `tests/test_hint.gd` (1): `t_hint_skip_ends_for_good_twice`
+- No test reads `tests/run_tests.gd`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- Green: checkpoint `95b7921` on `main`
+
+## Pass 47: scan (2026-11-29T14:55:19-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 8 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 The hint walk test hangs. | change | Patricia | partial (built, waits on its tests) | ✓ node SellIcon, ✓ test t_hint_steps_follow_state_in_order_twice, ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice (not run), ✓ ledger e34a4c3 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial (built, waits on its tests) | 23/38 present: ✓ test t_hint_steps_follow_state_in_order_twice, ✗ test t_hint_shop_only_plant_above_sheet_ends_on_patch (not run), ✗ test t_hint_hidden_under_journal_and_victory_twice (not run), ✗ test t_hint_leaving_shows_step_that_fits_twice (not run),  ... |
+| T1.1 item 1: `t_hint_steps_follow_state_in_order_twice` back in ` | test | Quinn | done | ✓ test t_hint_steps_follow_state_in_order_twice, ✓ ledger 95b7921 |
+
+No score changed.
+
+Next: **T5.1** (score 3.8: designer feature; cost 0.2 (Quinn)).
+
+### Step: T5.1 (2026-11-29T14:55:19-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T5.1-quinn.md` (4738 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (2,769,085 tokens, 31 turns, 335 s):
+
+(stopped at the 30-turn cap before a reply)
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 30 (cap 30; CLI num_turns 31); end `error_max_turns`
+
+- Tests this round (11): calls a helper changed in `tests/test_helpers_10.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; changed in `tests/run_tests.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; changed in `tests/test_adversarial.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      8 passed, 3 failed  (godot exit 1, 92 noise lines dropped)  game/reports/_runs/20261129-150102/unit.log
+    FAIL  t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice  hint false step uncapping: drags while the app is paused uncap nothing: expected 47 got 42 | hint false step crank: taps while the app is paused count no turn: expecte
+    FAIL  t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice  hint false, one frame step Spin: the camera is at the second stop: expected [] got ["hint false, one frame step Spin: at_second_stop but the 
+    FAIL  t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice  hint false, ShopPanel step French: no English text left: expected [] got ["CentrifugeLabel reads the English \'Honey: 0 / 10\' (farm_honey)
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T5.1-fix1-quinn.md` (4249 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (300,266 tokens, 14 turns, 37 s):
+
+I changed two tests. The third is a game defect, so I left it alone. Nothing was run.
+
+- **`t_adv_double_tap_tools_back_spin…`** (test bug, fixed):
+  - The test checked the camera pose as soon as `at_second_stop` turned true, which happens when the pan starts. That is why it saw sizes of 16–17.
+  - It now calls `_adv_settle()` before the pose check, in `test_adversarial.gd`.
+- **`t_adv_locale_switched…`** (test bug, fixed):
+  - The failure list was mostly labels in closed panels, which only refresh when they open (`modal_panel.gd:84`). The spec requires visible labels to update at once.
+  - `_cb_english_in_french` in `test_helpers_7.gd` now takes `shown_only` (default false), and this test passes true.
+  - The failure message now carries `diag: locale …`. Visible farm labels such as `CentrifugeLabel` may still show English, in which case that is a game defect for the next round.
+- **`t_adv_app_pause_at_uncapping…`** (game defect, test unchanged):
+  - Drags while paused uncap cells (47 → 42), and taps while paused count turns (2 → 5).
+  - The spec says input stops counting on `NOTIFICATION_APPLICATION_PAUSED` (`game/CONTEXT.md` rule 2).
+  - No script in `game/scripts/` handles that notification. Patricia should add the pause handling in `main.gd` and `centrifuge.gd`.
+  - The lambda-instance errors in the log are unexplained and I left them.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 14); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (12): calls a helper changed in `tests/test_helpers_10.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; calls a helper changed in `tests/test_helpers_7.gd` (2): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice`; changed in `tests/run_tests.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; changed in `tests/test_adversarial.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; last failures (3): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      no total line  (godot exit 1, 94 noise lines dropped)  game/reports/_runs/20261129-150803/unit.log
+    FAIL  t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice  hint false step uncapping: drags while the app is paused uncap nothing: expected 47 got 42 | hint false step crank: taps while the app is paused count no turn: expecte
+    FAIL  t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice  hint false, ShopPanel step French: no English text left (diag: locale fr): expected [] got ["ShopTitle reads the English \'Shop\' (shop_tit
+    FAIL  t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice  run 1 step farm view: no listed label reads English in French: expected [] got ["CentrifugeLabel reads the English \'Honey: 0 / 10\' (farm_honey) in Fr
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+```
+
+#### Fix round 2: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.2/briefs/T5.1-fix2-bob.md` (4571 chars)
+- Budget guard for Bob: override
+
+**Bob** (33,350 tokens, 2 turns, 8 s):
+
+Nothing changed. The failures aren't in `scenes/` or `materials/`.
+
+- **French failures** (ShopTitle, CentrifugeLabel, and the other labels reading English): the cause is the stale compiled translations. `game/translations/journal.fr.translation` and `journal.en.translation` date from Nov 26. `journal.csv` was edited later and has `shop_title` and `farm_honey`, but the compiled files lack them. Godot therefore returns the English key text. This also matches the earlier blackboard diagnosis (`game/reports/goal/0.3.2/blackboard.md:3218`). The fix is to rebuild the translation import with `python -I _tools/godot_run.py unit start --refresh`. The goal agent should run this.
+- **Pause failure** (`t_adv_app_pause…`, expected 47 got 42, with no total line): this looks like a script problem. The log shows lambda-on-null-instance errors, which come from Patricia's folder (`scripts/`). I can't name a file or line from here, so the next round should go to Patricia. Add `diag needed` for the pause handler path: print which node is freed when the lambda fires.
+
+Placeholders changed: none. Touch targets and fonts raised to the STYLE_GUIDE minimums: none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 2 (cap 15; CLI num_turns 2); end `success`
+
+- Bob changed nothing and named Patricia's folder: one more fix round goes there (L54)
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (12): calls a helper changed in `tests/test_helpers_10.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; calls a helper changed in `tests/test_helpers_7.gd` (2): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice`; changed in `tests/run_tests.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; changed in `tests/test_adversarial.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; last failures (3): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      no total line  (godot exit 1, 94 noise lines dropped)  game/reports/_runs/20261129-151510/unit.log
+    FAIL  t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice  hint false step uncapping: drags while the app is paused uncap nothing: expected 47 got 42 | hint false step crank: taps while the app is paused count no turn: expecte
+    FAIL  t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice  hint false, ShopPanel step French: no English text left (diag: locale fr): expected [] got ["ShopTitle reads the English \'Shop\' (shop_tit
+    FAIL  t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice  run 1 step farm view: no listed label reads English in French: expected [] got ["CentrifugeLabel reads the English \'Honey: 0 / 10\' (farm_honey) in Fr
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+```
+
+#### Fix round 3: to Quinn (Bob put the fault in tests/)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T5.1-fix3-quinn.md` (5428 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (77,741 tokens, 6 turns, 12 s):
+
+Nothing changed in `tests/`. I ran no tests.
+
+1. **`t_adv_app_pause_at_uncapping…` (expected 47, got 42):** the game breaks the spec here.
+   - `game/scripts/` has no `_notification`, `NOTIFICATION_APPLICATION_PAUSED` or `RESUMED` handler anywhere.
+   - Drags sent after the pause notification still uncap cells (47 → 42).
+   - The test matches spec item 5 and `game/CONTEXT.md` rule 2: "input stops counting".
+   - The next round goes to Patricia. Proposed fix: add a pause flag in the input handlers of the honeycomb, crank and scrape scripts. Set it on `NOTIFICATION_APPLICATION_PAUSED`, clear it on `RESUMED`, and drop player input while it is set. Anything automatic keeps running.
+   - I did not add a `diag:` part, because the cause is clear.
+   - The lambda-on-null errors are not from this test. I could not trace them to a file or line from here.
+
+2. **The two French failures (`t_adv_locale…`, `t_probe_no_listed_label…`):** this matches Bob's diagnosis.
+   - `game/translations/journal.*.translation` is older than `journal.csv`, so `shop_title` and `farm_honey` are missing from the compiled files.
+   - No test change is needed.
+   - The goal agent should run `python -I _tools/godot_run.py unit start --refresh` and then recheck.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (12): calls a helper changed in `tests/test_helpers_10.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; calls a helper changed in `tests/test_helpers_7.gd` (2): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice`; changed in `tests/run_tests.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; changed in `tests/test_adversarial.gd` (11): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`; last failures (3): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      no total line  (godot exit 1, 94 noise lines dropped)  game/reports/_runs/20261129-152221/unit.log
+    FAIL  t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice  hint false step uncapping: drags while the app is paused uncap nothing: expected 47 got 42 | hint false step crank: taps while the app is paused count no turn: expecte
+    FAIL  t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice  hint false, ShopPanel step French: no English text left (diag: locale fr): expected [] got ["ShopTitle reads the English \'Shop\' (shop_tit
+    FAIL  t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice  run 1 step farm view: no listed label reads English in French: expected [] got ["CentrifugeLabel reads the English \'Honey: 0 / 10\' (farm_honey) in Fr
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T5.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T5.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T5.1 fix-round edits"`.
+
 ## Result
 
-T7.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 299 registered tests match 299 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T15:29:16-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -4415,4 +4683,10 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T7.1 fix 2 | 229,732 | 34,052 | 14 | 35 s |
 | Patricia, T7.1 fix 1 | 161,211 | 25,217 | 11 | 20 s |
 | Quinn, T7.1 fix 2 | 77,758 | 21,196 | 6 | 15 s |
-| **Total** | **28,225,790** | | | |
+| Quinn, T9.1 | 496,338 | 47,974 | 23 | 67 s |
+| Quinn, T1.1 | 81,820 | 24,334 | 8 | 15 s |
+| Quinn, T5.1 | 2,769,085 | 138,730 | 31 | 335 s |
+| Quinn, T5.1 fix 1 | 300,266 | 46,156 | 14 | 37 s |
+| Bob, T5.1 fix 2 | 33,350 | 18,670 | 2 | 8 s |
+| Quinn, T5.1 fix 3 | 77,741 | 21,145 | 6 | 12 s |
+| **Total** | **31,984,390** | | | |
