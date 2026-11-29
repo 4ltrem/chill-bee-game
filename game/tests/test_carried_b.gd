@@ -129,6 +129,7 @@ func t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab() -> void:
 					items.append([rn, r.get_global_rect()])
 		else:
 			var soon: Control = m.find_child("ComingSoonLabel", true, false) as Control
+			ck(soon != null and soon.is_visible_in_tree(), "tab %s: ComingSoonLabel shows" % key)
 			if soon != null:
 				items.append(["ComingSoonLabel", soon.get_global_rect()])
 		for i in items.size():
