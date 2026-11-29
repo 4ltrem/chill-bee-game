@@ -100,6 +100,7 @@ func t_hint_skip_ends_for_good_twice() -> void:
 ## Run 1 is the real-input walk (fork, drags, Spin, crank taps); run 2 starts seeded at the second stop (_seed_second_stop), so it shows and
 ## is compared from hint_crank on (the steps before it are run 1's alone; the seed shows no hint_harvest, hint_uncap or hint_spin).
 # goal T4.3
+# goal T1.1
 func t_hint_steps_follow_state_in_order_twice() -> void:
 	var runs: Array = []
 	for run in [1, 2]:
