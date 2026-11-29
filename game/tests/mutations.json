@@ -2534,5 +2534,105 @@
    "t_shop_compact_layout_lists_all_eight_rows_no_tabs"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Show welcome does nothing",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\tmain.call(\"show_welcome\")",
+  "replace": "\t\tpass",
+  "expect": [
+   "t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Show welcome works only once",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\tmain.call(\"show_welcome\")",
+  "replace": "\t\tif not main.has_meta(\"qw\"):\n\t\t\tmain.set_meta(\"qw\", true)\n\t\t\tmain.call(\"show_welcome\")",
+  "expect": [
+   "t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Show victory does nothing",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\toverlay.show_now()",
+  "replace": "\t\tpass",
+  "expect": [
+   "t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: +1 patch plants two",
+  "file": "scripts/dev_panel.gd",
+  "find": "func _plant_one_patch() -> void:\n\tEconomy.set_level(\"plant_patch\", Economy.level(\"plant_patch\") + 1)",
+  "replace": "func _plant_one_patch() -> void:\n\tEconomy.set_level(\"plant_patch\", Economy.level(\"plant_patch\") + 2)",
+  "expect": [
+   "t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: +1 patch works only once",
+  "file": "scripts/dev_panel.gd",
+  "find": "func _plant_one_patch() -> void:\n\tEconomy.set_level(\"plant_patch\", Economy.level(\"plant_patch\") + 1)",
+  "replace": "func _plant_one_patch() -> void:\n\tif has_meta(\"qp\"):\n\t\treturn\n\tset_meta(\"qp\", true)\n\tEconomy.set_level(\"plant_patch\", Economy.level(\"plant_patch\") + 1)",
+  "expect": [
+   "t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Health to thriving goes all the way",
+  "file": "scripts/dev_panel.gd",
+  "find": "var target: int = Economy.config.habitat_thriving - Economy.config.habitat_health_per_patch",
+  "replace": "var target: int = Economy.config.habitat_thriving",
+  "expect": [
+   "t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Reset habitat leaves the toast queue",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\t\tnode.call(\"clear_toasts\")",
+  "replace": "\t\t\tpass",
+  "expect": [
+   "t_dev_reset_habitat_and_unlock_journal_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Reset habitat leaves the Health",
+  "file": "scripts/dev_panel.gd",
+  "find": "func reset_habitat() -> void:\n\tEconomy.reset_habitat()",
+  "replace": "func reset_habitat() -> void:\n\tpass",
+  "expect": [
+   "t_dev_reset_habitat_and_unlock_journal_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Unlock Journal does nothing",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\t\tnode.call(\"unlock\")",
+  "replace": "\t\t\tpass",
+  "expect": [
+   "t_dev_reset_habitat_and_unlock_journal_buttons_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.4: Unlock Journal works only once",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\t\tnode.call(\"unlock\")",
+  "replace": "\t\t\tif not has_meta(\"qj\"):\n\t\t\t\tset_meta(\"qj\", true)\n\t\t\t\tnode.call(\"unlock\")",
+  "expect": [
+   "t_dev_reset_habitat_and_unlock_journal_buttons_twice"
+  ],
+  "suite": "unit"
  }
 ]

@@ -190,6 +190,10 @@ func _run() -> void:
 		"t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice",
 		"t_last_patch_shows_only_bumble_toast_after_close_victory_after_it",
 		"t_phase2_toast_shows_and_reset_habitat_empties_queue",
+		# 0.3.1 T5.1 (test_carried_c.gd; goal T3.4)
+		"t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice",
+		"t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice",
+		"t_dev_reset_habitat_and_unlock_journal_buttons_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
