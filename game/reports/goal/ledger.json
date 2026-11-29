@@ -587,36 +587,6 @@
    "at": "2026-11-29T01:01:59-05:00",
    "commit": "4e8bfdd"
   },
-  "T7.1": {
-   "run": "0.3.2",
-   "at": "2026-11-29T01:02:36-05:00",
-   "held": "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item.",
-   "text": "cf52e74b9fd0"
-  },
-  "T9.1": {
-   "run": "0.3.2",
-   "at": "2026-11-29T01:03:20-05:00",
-   "held": "The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item.",
-   "text": "0092ebee779b"
-  },
-  "T1.1": {
-   "run": "0.3.2",
-   "at": "2026-11-29T01:03:53-05:00",
-   "held": "The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item.",
-   "text": "d930ec69fd48"
-  },
-  "T5.1": {
-   "run": "0.3.2",
-   "at": "2026-11-29T01:36:47-05:00",
-   "held": "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item.",
-   "text": "8d2183c65ce0"
-  },
-  "T8.1": {
-   "run": "0.3.2",
-   "at": "2026-11-29T10:48:23-05:00",
-   "held": "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item.",
-   "text": "406bf591f738"
-  },
   "T4.1": {
    "run": "0.3.2",
    "at": "2026-11-29T10:50:34-05:00",

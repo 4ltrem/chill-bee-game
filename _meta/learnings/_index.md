@@ -62,3 +62,4 @@
 - [L59 · New 0.3.2 test files never ran, so their goals "passed"](L59-new-0-3-2-test-files-never.md) - New 0.3.2 test files never ran, so their goals "passed" (Code: test_registry.py in pre-commit, strict CB_ONLY)
 - [L60 · The doc gate was off on this machine](L60-the-doc-gate-was-off-on-this.md) - The doc gate was off on the second machine (Code: `end_of_day.py prep` refuses)
 - [L61 · A seeded hint walk hung the whole unit run with no output](L61-a-seeded-hint-walk-hung-the-whole-unit.md) - One test's endless wait hung the unit run silently (Open: no per-test watchdog in run_tests.gd; a hang still costs the whole suite timeout)
+- [L62 · Old specs' goal marks skipped 0.3.2's new test lines](L62-old-specs-goal-marks-skipped-new-test-lines.md) - Bare goal marks from older specs made five 0.3.2 test lines look done (Code: goal_agent.py bare_mark_is_new() counts a bare `# goal <id>` mark only if git blame dates it after the spec's first commit)

@@ -1468,13 +1468,38 @@ def marked_tests(goal_id, version=None):
     across specs (0.2 and 0.3 both have T6.1), so a `# goal <version> <id>` mark for this spec's version wins over
     bare `# goal <id>` marks."""
     tail = r"\b.*\n(?:[ \t]*#(?![ \t]*goal\b).*\n)*[ \t]*func\s+(t_\w+)"
-    texts = [f.read_text(encoding="utf-8", errors="replace") for f in sorted((ROOT / "game" / "tests").glob("*.gd"))]
+    files = sorted((ROOT / "game" / "tests").glob("*.gd"))
+    texts = [f.read_text(encoding="utf-8", errors="replace") for f in files]
     if version:
         out = [t for x in texts for t in re.findall(rf"^\s*#\s*goal\s+{re.escape(version)}\s+{re.escape(goal_id)}{tail}",
                                                     x, re.M)]
         if out:
             return out
-    return [t for x in texts for t in re.findall(rf"^\s*#\s*goal\s+{re.escape(goal_id)}{tail}", x, re.M)]
+    out = []
+    for f, x in zip(files, texts):   # L62: a bare mark counts only when written after this spec arrived (0.1's T1.1 is not 0.3.2's)
+        for m in re.finditer(rf"^\s*#\s*goal\s+{re.escape(goal_id)}{tail}", x, re.M):
+            if not version or bare_mark_is_new(f, x.count("\n", 0, m.start()) + 1, version):
+                out.append(m.group(1))
+    return out
+
+
+_SPEC_BASE = {}
+
+
+def bare_mark_is_new(path, lineno, version):
+    """L62: True when line `lineno` of `path` is uncommitted or was committed after this version's spec file was first
+    added; old specs reuse the same goal ids (T1.1, T7.1 ...), so their bare `# goal <id>` marks must not count."""
+    if version not in _SPEC_BASE:
+        specs = sorted((ROOT / "game" / "specs").glob(f"{version}-*.md"))
+        added = git("log", "--diff-filter=A", "--format=%H", "--", str(specs[0].relative_to(ROOT)))[1].split() if specs else []
+        _SPEC_BASE[version] = added[-1] if added else None
+    base = _SPEC_BASE[version]
+    if base is None:   # no committed spec to compare with: keep the old behaviour
+        return True
+    sha = (git("blame", "--porcelain", "-L", f"{lineno},{lineno}", "--", str(Path(path).relative_to(ROOT)))[1].split() or ["0"])[0]
+    if set(sha) <= {"0"}:   # not committed yet: written in this run
+        return True
+    return run_cmd(["git", "merge-base", "--is-ancestor", base, sha])[0] == 0
 
 
 def red_tests(partial=False):
