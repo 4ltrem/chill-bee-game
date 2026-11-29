@@ -20,8 +20,8 @@ func _cc_buttons(m: Node) -> Dictionary:
 
 
 ## A CanvasLayer has no is_visible_in_tree(): use its own `visible`, else the CanvasItem answer.
-func _cc_shown(n: Node) -> bool:
-	if n == null:
+func _cc_shown(n: Variant) -> bool:   # Variant: a tap can free the overlay before the check (freed Node fails a typed arg)
+	if n == null or not is_instance_valid(n):
 		return false
 	if n is CanvasLayer:
 		return (n as CanvasLayer).visible
