@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T16:11:12-05:00",
+ "at": "2026-11-29T16:38:02-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -1885,10 +1885,16 @@
    "depends": [
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.2",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -2048,18 +2054,6 @@
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "T8.1",
-   "score": 3.8,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": []
 }
