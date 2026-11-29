@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -3276,9 +3276,28 @@ FAIL    unit      11 passed, 4 failed  (godot exit 1, 46 noise lines dropped)  g
 
 2 fix rounds failed on T3.4, T3.5, T3.6: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.4 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.4, T3.5, T3.6 fix-round edits"`.
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.4 --note designer 11/29: T3.6's three Settings/French tests set aside as t_probe_ (gear tap not opening Settings under the toast; labels English right after set_locale), findings and restore in 0.3.3 item 20` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T3.4 (2026-11-29T00:24:55-05:00)
+
+- Change (orchestrator, Process 9): designer 11/29: T3.6's three Settings/French tests set aside as t_probe_ (gear tap not opening Settings under the toast; labels English right after set_locale), findings and restore in 0.3.3 item 20
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 281 registered tests match 281 functions
+
 ## Result
 
-Last invocation (2026-11-29T00:15:58-05:00): waiting-designer.
+T3.4 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 281 registered tests match 281 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
