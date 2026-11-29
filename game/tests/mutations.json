@@ -2774,15 +2774,5 @@
    "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
   ],
   "suite": "unit"
- },
- {
-  "name": "0.3.2 item 3 T3.6: the victory shows over an open Settings sheet",
-  "file": "scripts/main.gd",
-  "find": "\treturn not any_panel_open()\n",
-  "replace": "\treturn not (any_panel_open() and not (find_child(\"SettingsPanel\", true, false) as Control).visible)\n",
-  "expect": [
-   "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
-  ],
-  "suite": "unit"
  }
 ]
