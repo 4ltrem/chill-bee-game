@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -3290,14 +3290,126 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 281 registered tests match 281 functions
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 30: scan (2026-11-29T00:25:15-05:00)
+
+Unit results from `game/reports/_runs/20261129-000004/unit.log`. 0 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.4 item 3 (0.3.1 T5.1): each of the six Dev buttons exists in t | test | Quinn | partial (built, waits on its tests) | ✓ ledger 0.3.2 |
+
+No score changed.
+
+Next: **T3.5** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T3.6, T.1.
+
+### Step: T3.5, T3.6, T.1 (2026-11-29T00:25:15-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.5-quinn.md` (6009 chars)
+- Quinn's step skipped: every line already has its marked test (T3.5: t_fork_icon_has_fork_shape_and_no_harvest_text, t_harvest_fill_rises_with_hive_and_stays_behind_fork, t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text, t_back_button_has_arrow_shape_and_no_back_text, T3.6: t_gear_top_right_at_least_120_clear_of_skip_pill_and_money, t_victory_waits_for_journal_and_settings_panel_then_shows_twice)
+- Tests this round (6): own (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate 4/15: 0.3.2 item 3 T3.5: the fork drawn under HarvestFill ... CAUGHT in 2s
+mutate 5/15: 0.3.2 item 3 T3.5: the 'Spin' word left on the centrifuge icon ... CAUGHT in 2s
+mutate 6/15: 0.3.2 item 3 T3.5: the drop's fill is a square ... CAUGHT in 2s
+mutate 7/15: 0.3.2 item 3 T3.5: the drop's outline is a square ... CAUGHT in 2s
+mutate 8/15: 0.3.2 item 3 T3.5: the 'Back' word left on the back button ... CAUGHT in 5s
+mutate 9/15: 0.3.2 item 3 T3.5: the back arrow points right ... CAUGHT in 5s
+mutate 10/15: 0.3.2 item 3 T3.5: the back button's touch rect shrinks to 100 px ... CAUGHT in 5s
+mutate 11/15: 0.3.2 item 3 T3.6: the gear's touch rect shrinks to 100 px ... CAUGHT in 2s
+mutate 12/15: 0.3.2 item 3 T3.6: the gear sits on the left edge ... CAUGHT in 2s
+mutate 13/15: 0.3.2 item 3 T3.6: the shared panel check leaves the Settings panel out (toasts and hint ignore it) ... CAUGHT in 38s
+mutate 14/15: 0.3.2 item 3 T3.6: the shared panel check leaves the Journal panel out (toasts and hint ignore it) ... MISSED in 70s
+mutate 15/15: 0.3.2 item 3 T3.6: the victory shows over an open Settings sheet ... MISSED in 70s
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.5-fix1-quinn.md` (2873 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (130,179 tokens, 8 turns, 20 s):
+
+Fixed in `game/tests/test_helpers_7.gd`, nothing run: the T3.6 test probably waits too short, which is why mutations 14 and 15 were MISSED.
+
+**Why I think so:** `_cb_victory_waits` waited only `toast_seconds + delay + 1`. If the bumble toast and the victory delay run in sequence after thriving, the victory may not have shown yet in that window. A victory the panel failed to hold would then still look held.
+
+**Change:** the wait is now `(toast_seconds + delay) * 2 + 3`. The "victory waits while the panel is open" message now ends with `_vic_diag(o, m)`, so it prints `_queued`, `_wait` and `farm_view_idle()`. No other value changed.
+
+If mutations 14 and 15 are still MISSED on the next check, that `diag:` output shows which gate holds the victory. I did not touch `mutations.json`, `scripts/` or the spec.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`; calls a helper changed in `tests/test_helpers_7.gd` (1): `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate 3/15: 0.3.2 item 3 T3.5: HarvestFill stays at half height whatever the hive holds ... CAUGHT in 2s
+mutate 4/15: 0.3.2 item 3 T3.5: the fork drawn under HarvestFill ... CAUGHT in 2s
+mutate 5/15: 0.3.2 item 3 T3.5: the 'Spin' word left on the centrifuge icon ... CAUGHT in 2s
+mutate 6/15: 0.3.2 item 3 T3.5: the drop's fill is a square ... CAUGHT in 2s
+mutate 7/15: 0.3.2 item 3 T3.5: the drop's outline is a square ... CAUGHT in 2s
+mutate 8/15: 0.3.2 item 3 T3.5: the 'Back' word left on the back button ... CAUGHT in 5s
+mutate 9/15: 0.3.2 item 3 T3.5: the back arrow points right ... CAUGHT in 5s
+mutate 10/15: 0.3.2 item 3 T3.5: the back button's touch rect shrinks to 100 px ... CAUGHT in 5s
+mutate 11/15: 0.3.2 item 3 T3.6: the gear's touch rect shrinks to 100 px ... CAUGHT in 2s
+mutate 12/15: 0.3.2 item 3 T3.6: the gear sits on the left edge ... CAUGHT in 2s
+mutate 13/15: 0.3.2 item 3 T3.6: the shared panel check leaves the Settings panel out (toasts and hint ignore it) ... CAUGHT in 78s
+mutate 14/15: 0.3.2 item 3 T3.6: the shared panel check leaves the Journal panel out (toasts and hint ignore it) ... MISSED in 110s
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.5-fix2-quinn.md` (2883 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (148,347 tokens, 10 turns, 20 s):
+
+Mutation 14 (T3.6, Journal panel left out of the shared panel check) was MISSED. The cause was in my mutation, not in the test, and I've fixed it. I haven't run anything.
+
+**Cause:** `game/tests/mutations.json` replaced the `is_open` line in `main.gd`'s `any_panel_open()`. `JournalPanel` is a plain PanelContainer with no `is_open` method, so the check reaches it through the `elif … visible` line instead. The mutation never touched the Journal's path.
+
+**Fix:** I pointed the mutation's `find` and `replace` at that `elif` line, adding `and node.name != &"JournalPanel"`. The expected failing test is unchanged: `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`.
+
+**Not touched:** the test and the other mutations, including the Settings one, which was CAUGHT. Nothing is wrong in `scripts/` or the spec. Mutation 14 needs re-running.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 10); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`; calls a helper changed in `tests/test_helpers_7.gd` (1): `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 0 of 1 caught, 0 SKIPPED (budget)
+mutate baseline: 1 expected tests, 0 already failing
+mutate 1/1: 0.3.2 item 3 T3.6: the victory shows over an open Settings sheet ... MISSED in 110s
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.5, T3.6, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.5 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.5, T3.6, T.1 fix-round edits"`.
+
 ## Result
 
-T3.4 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 281 registered tests match 281 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-29T00:42:49-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
@@ -3374,4 +3486,6 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T3.4, T3.5, T3.6 | 1,583,123 | 98,520 | 31 | 217 s |
 | Patricia, T3.4, T3.5, T3.6 fix 1 | 202,123 | 24,477 | 12 | 26 s |
 | Quinn, T3.4, T3.5, T3.6 fix 2 | 58,973 | 21,748 | 4 | 12 s |
-| **Total** | **23,736,331** | | | |
+| Quinn, T3.5, T3.6, T.1 fix 1 | 130,179 | 27,892 | 8 | 20 s |
+| Quinn, T3.5, T3.6, T.1 fix 2 | 148,347 | 25,660 | 10 | 20 s |
+| **Total** | **24,014,857** | | | |
