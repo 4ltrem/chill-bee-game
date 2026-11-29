@@ -1,4 +1,4 @@
-extends "res://tests/test_carried_c.gd"
+extends "res://tests/test_carried_d.gd"
 
 # Quinn: plan-fast-tests R2. Two probes, NOT in run_tests.gd's registered list: run only by name, e.g. CB_ONLY=t_probe_fixed_fps
 # (run_tests.gd lets a `t_probe_` name that exists as a function through; every other unregistered name is UNKNOWN).

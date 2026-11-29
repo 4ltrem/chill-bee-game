@@ -197,6 +197,12 @@ func _run() -> void:
 		# 0.3.1 T6.1 (test_carried_c.gd; goal T3.5)
 		"t_fork_icon_has_fork_shape_and_no_harvest_text", "t_harvest_fill_rises_with_hive_and_stays_behind_fork",
 		"t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text", "t_back_button_has_arrow_shape_and_no_back_text",
+		# 0.3.1 T7.1 (test_carried_d.gd; goal T3.6)
+		"t_gear_top_right_at_least_120_clear_of_skip_pill_and_money",
+		"t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
+		"t_no_listed_label_reads_english_in_french_language_names_untranslated_twice",
+		"t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
+		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
 		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all

@@ -209,7 +209,7 @@ func _check_panel(m: Node, button_name: String, panel_name: String) -> void:
 		_cb_rich()
 		_eco().call("buy", "plant_patch")   # queues toast_patch_planted while the panel is up
 		await _wait(float(cv("toast_seconds")) * 0.5)
-		eq(_cb_toast_text(m), "", "%s step open: the toast waits while the panel is open" % L)
+		eq(_cb_toast_text(m), "", "%s step open: the toast waits while the panel is open | diag: panel_visible=%s hint_key='%s' tr_toast='%s' toast_text='%s'" % [L, str(panel.is_visible_in_tree()), _hi_key(), waiting, _cb_toast_text(m)])
 		eq(_hi_key(), "", "%s step open: the hint bubble hides while the panel is open" % L)
 		await _pt_tap(close)
 		ck(not panel.is_visible_in_tree(), "%s step Close: a real tap on Close closes the panel" % L)
@@ -243,3 +243,67 @@ func _cb_victory_waits(m: Node, button_name: String, panel_name: String) -> void
 	if ok and o.has_method("close"):
 		o.call("close")
 	_eco().call("reset")
+
+
+const CB_ROW_KEYS: Dictionary = {   # 0.3.1 item 3 Tree map: Shop row node -> its content/ui-labels.md key
+	"Row_swarm": "shop_row_swarm", "Row_flight": "shop_row_endurance", "Row_heated_fork": "shop_row_fork", "Row_gearing": "shop_row_gearing",
+	"Row_spigot_flow": "shop_row_spigot", "Row_faster_delivery": "shop_row_delivery", "Row_auto_sell": "shop_row_autosell",
+	"Row_plant_patch": "shop_row_patch",
+}
+
+
+## The rows of the CSV block of content/ui-labels.md (the designer-approved text, never retyped here): {key: {"en": text, "fr": text}}.
+func _cb_ui_rows() -> Dictionary:
+	var path: String = ProjectSettings.globalize_path("res://").path_join("../content/ui-labels.md").simplify_path()
+	var out: Dictionary = {}
+	var f: FileAccess = FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		return out
+	var fenced: bool = false
+	while not f.eof_reached():
+		var line: String = f.get_line()
+		if line.begins_with("```"):
+			fenced = not fenced
+			continue
+		if not fenced or not line.contains(",\""):
+			continue
+		var i: int = line.find(",")
+		var cells: PackedStringArray = line.substr(i + 1).trim_prefix("\"").trim_suffix("\"").split("\",\"")
+		if cells.size() == 2:
+			out[line.substr(0, i)] = {"en": cells[0], "fr": cells[1]}
+	return out
+
+
+## Labels and buttons under the scene whose text reads the English of a listed key although the key differs in French
+## ("Bees: 20" in French is a label that skipped tr()). The Dev panel and the two language names are left out. -> problems, [] when none.
+func _cb_english_in_french(m: Node, rows: Dictionary) -> Array:
+	var out: Array = []
+	var dev: Node = _find_dev_panel(m)
+	for n in m.find_children("*", "Control", true, false):
+		if not (n is Label or n is Button):
+			continue
+		if dev != null and (n == dev or dev.is_ancestor_of(n)):
+			continue
+		if n.name == &"LangEnglishButton" or n.name == &"LangFrenchButton":
+			continue
+		var text: String = String(n.get("text"))
+		if text.strip_edges() == "":
+			continue
+		for key in rows:
+			var en: String = String(rows[key]["en"])
+			var fr: String = String(rows[key]["fr"])
+			if en != fr and _cb_fmt_matches(text, en) and not _cb_fmt_matches(text, fr):
+				out.append("%s reads the English '%s' (%s) in French" % [n.name, text, key])
+	return out
+
+
+## Does the named Shop row hold a label whose text carries `key` in the language `lang`?
+func _cb_row_reads(m: Node, row_name: String, key: String, lang: String) -> bool:
+	var row: Node = m.find_child(row_name, true, false)
+	if row == null:
+		return false
+	var want: String = _cb_tr(key, lang)
+	for n in row.find_children("*", "Control", true, false):
+		if (n is Label or n is Button) and String(n.get("text")).find(want) >= 0:
+			return true
+	return false

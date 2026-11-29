@@ -120,14 +120,9 @@ func _bottle_out(c: Object, step: float = 0.05) -> Dictionary:
 	return {"bottled": bottled, "done": done_args}
 
 
-## A named node of a main instance. "HintLabel" exists twice since 0.3.1 item 4 (the HintBubble's line under FarmUIRoot, and the zoom
-## instruction under HarvestUI): the tests mean the zoom instruction, so it is looked up under HarvestUI.
-## 0.3.1 item 7: "the hint bubble's `HintLabel` becomes `HintBubbleLabel` (the zoom's instruction keeps `HintLabel`)": the name is now
-## unique, and this lookup stays correct either way (kept so it also works before the rename lands).
+## A named node of a main instance. 0.3.1 item 7 renamed the hint bubble's line to `HintBubbleLabel` (the zoom's instruction keeps `HintLabel`),
+## so every name is unique and the old HintLabel special case (spec 0.3.2 item 3, T3.6: stale) is gone.
 func _node(m: Node, nm: String) -> Node:
-	if nm == "HintLabel":
-		var hu: Node = m.find_child("HarvestUI", true, false)
-		return hu.find_child(nm, true, false) if hu != null else null
 	return m.find_child(nm, true, false)
 
 
@@ -208,7 +203,7 @@ func _open_zoom(m: Node, p: Dictionary, tr: Dictionary) -> bool:
 		var nudged1: bool = _nudged_clear(p["ForkIcon"] as Control)
 		on_anchor = await fi.click_icon(p["ForkIcon"] as Control)
 		# 0.1.4 spec item 2: "clamped inside the screen with a 16 px margin and nudged clear" (re-open after Back, T3.5)
-		ck(on_anchor or nudged1, "the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=%s nudged=%s" % [str((p["ForkIcon"] as Control).get("_anchor_ok")), str(nudged1)])
+		ck(on_anchor or nudged1, "the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=%s nudged=%s" % [str((p["ForkIcon"] as Control).get("_anchor_ok")), str(nudged1)] + " icon_center=%s rect=%s visible=%s viewport=%s" % [str((p["ForkIcon"] as Control).get_global_rect().get_center()), str((p["ForkIcon"] as Control).get_global_rect()), str((p["ForkIcon"] as Control).is_visible_in_tree()), str(root.get_viewport().get_visible_rect().size)])
 	var raised: bool = await _until(func() -> bool: return int(tr["risen"]) >= 0, 3.0)
 	await _wait(_zoom_settle())
 	return raised
