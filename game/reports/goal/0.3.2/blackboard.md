@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -2975,14 +2975,143 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 275 registered tests match 275 functions
 
+## Resumed 2026-11-28
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 28: scan (2026-11-28T23:50:40-05:00)
+
+Unit results from `game/reports/_runs/20261128-195244/unit.log`. 15 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.2 item 3 (0.3.1 T2.1): buying a patch with the Shop open shows | test | Quinn | partial (built, waits on its tests) | ✓ ledger 0.3.2 |
+
+No score changed.
+
+Next: **T3.3** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T3.4, T3.5.
+
+### Step: T3.3, T3.4, T3.5 (2026-11-28T23:50:40-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.3-quinn.md` (6036 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (2,503,706 tokens, 54 turns, 269 s):
+
+I wrote the five T3.5 tests, registered them and added mutations for them. Nothing has been run. `--check-only` parses `test_carried_c.gd` clean, and `test_registry.py` reports 280 registered tests matching 280 functions.
+
+T3.3 and T3.4 already had tests from earlier goals, so I left them alone.
+
+**Files changed**
+- `game/tests/test_carried_c.gd`: the five T3.5 tests, each with `# goal T3.5` above it, plus `_ci_*` shape helpers.
+- `game/tests/run_tests.gd`: the five names under `# 0.3.1 T6.1 (test_carried_c.gd; goal T3.5)`, inside the item 3 group.
+- `game/tests/mutations.json`: 12 mutations.
+
+**Nodes used**
+- `ForkIcon`, `HarvestFill`, `CentrifugeIcon`, `BackButton`, `Hive`, `Centrifuge`.
+- Shapes are judged by geometry of the visible `Line2D`/`Polygon2D` descendants, not by node name.
+
+**Open questions**
+- Item 6: does the hint's "points at the fork" need a visible tail on the circle? No test written.
+- Item 6: the spec doesn't say whether `farm_back` should show as a tooltip in French. No test written.
+
+**Deviation:** I read `main.tscn` to write the mutation find strings, and my notes name its glyph nodes.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 30 (cap 30; CLI num_turns 54); end `success`
+
+- Tests this round (13): own (13): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; changed in `tests/run_tests.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; changed in `tests/test_carried_c.gd` (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 28 noise lines dropped)  game/reports/_runs/20261128-235516/unit.log
+    FAIL  t_back_button_leaves_first_zoom_and_second_stop_twice  the fork icon sits at its anchor's projected position (click went there) | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame ros
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.3-fix1-quinn.md` (3149 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (76,299 tokens, 5 turns, 11 s):
+
+I changed one line in `tests/test_helpers_1.gd`, in the shared `_open_zoom` helper. I did not run anything.
+
+**Failing test:** `t_back_button_leaves_first_zoom_and_second_stop_twice`. The `the fork icon sits at its anchor's projected position` check failed. The `frame 0 done: the next frame rose` messages are also in the failure output, but they were cut off, so I did not look at them.
+
+**Likely cause (not confirmed):** run 2 re-opens the zoom after Back through the helper's farm-view branch. That branch demanded the exact anchor position. The second-stop branch already accepts "nudged clear of another control", which is the 0.1.4 spec item 2 rule: "clamped inside the screen with a 16 px margin and nudged clear".
+
+**Fix:** the farm-view branch now also passes when the icon was nudged clear. I added a `diag:` part to the FAIL message that prints `_anchor_ok` and the nudged flag, so the next check shows the state if it still fails.
+
+**Left alone:** the `frame 0 done` failures. If they stay red after this change, the next round should look at them.
+
+No open design questions, and no game-code defect found.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (83): own (13): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; calls a helper changed in `tests/test_helpers_1.gd` (72): `t_back_after_one_frame`, `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_fixed_top_right`, `t_back_keeps_half_frame`, `t_buttons_at_anchor_or_clamped`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_cell_width_at_zoom`, `t_centrifuge_label_on_centrifuge`, `t_combs_visible_in_hive`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_fork_head_colour_by_level`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_fork_returns_to_icon_twice`, `t_fork_shows_while_cranking_and_state_table`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_harvest_hidden_at_second_stop`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_icons_above_props`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_lid_close_never_clips_hive`, `t_no_crank_during_zoom`, `t_no_spin_first_zoom_without_motor`, `t_pan_after_all_frames_uncapped`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_resume_pending_pile_loads_while_zoom_open`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_skip_icon_farm_view_only`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`; changed in `tests/run_tests.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; changed in `tests/test_carried_c.gd` (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; last failures (1): `t_back_button_leaves_first_zoom_and_second_stop_twice`; suite `measure` (calls a helper changed in `tests/test_helpers_1.gd`); suite `play` (calls a helper changed in `tests/test_helpers_1.gd`); suite `snapshot` (calls a helper changed in `tests/test_helpers_1.gd`); suite `touch` (calls a helper changed in `tests/test_helpers_1.gd`); suite `ui` (calls a helper changed in `tests/test_helpers_1.gd`)
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Tests first: the 13 own, written or last-failed tests alone; the other 70 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 28 noise lines dropped)  game/reports/_runs/20261128-235628/unit.log
+    FAIL  t_back_button_leaves_first_zoom_and_second_stop_twice  the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=true nudged=false | frame 0 done: the next frame rose | frame 0 don
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.2/briefs/T3.3-fix2-patricia.md` (3435 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (152,118 tokens, 8 turns, 17 s):
+
+I'm still working the failing row. I've read the test, `click_icon` and `floating_icon.gd`, and I changed nothing.
+
+**Result: `diag needed`.**
+
+The check at `test_helpers_1.gd:211` fails when `fi.click_icon` returns false and `_nudged_clear` is false. The diag line shows `anchor_ok=true nudged=false`. So `click_icon` found the fork's projected point (anchor plus `screen_offset`) more than 6 px outside the icon's rect.
+
+`harvest_anchor_offset` is -40, well inside the icon's 60 px half-size, so the offset alone doesn't explain it. I can't tell from the code whether the cause is the camera still settling after Back, the screen clamp, or `place()` running after the tap. I won't guess a fix in `floating_icon.gd` or `main.gd`.
+
+Quinn should print these values just before `click_icon` on run 2 of the first-zoom loop (in `_open_zoom`, else branch):
+- `cam.size` and `cam.global_position`
+- `fork.get_global_rect()`
+- `cam.unproject_position(anchor.global_position) + screen_offset`
+- `_config_offset()` and `fork.visible`
+- the viewport size
+
+No placeholders changed.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (83): own (13): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; calls a helper changed in `tests/test_helpers_1.gd` (72): `t_back_after_one_frame`, `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_fixed_top_right`, `t_back_keeps_half_frame`, `t_buttons_at_anchor_or_clamped`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_cell_width_at_zoom`, `t_centrifuge_label_on_centrifuge`, `t_combs_visible_in_hive`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_fork_head_colour_by_level`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_fork_returns_to_icon_twice`, `t_fork_shows_while_cranking_and_state_table`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_harvest_hidden_at_second_stop`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_icons_above_props`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_lid_close_never_clips_hive`, `t_no_crank_during_zoom`, `t_no_spin_first_zoom_without_motor`, `t_pan_after_all_frames_uncapped`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_resume_pending_pile_loads_while_zoom_open`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_skip_icon_farm_view_only`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`; changed in `tests/run_tests.gd` (5): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; changed in `tests/test_carried_c.gd` (6): `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`; last failures (1): `t_back_button_leaves_first_zoom_and_second_stop_twice`; suite `measure` (calls a helper changed in `tests/test_helpers_1.gd`); suite `play` (calls a helper changed in `tests/test_helpers_1.gd`); suite `snapshot` (calls a helper changed in `tests/test_helpers_1.gd`); suite `touch` (calls a helper changed in `tests/test_helpers_1.gd`); suite `ui` (calls a helper changed in `tests/test_helpers_1.gd`)
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Tests first: the 13 own, written or last-failed tests alone; the other 70 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 28 noise lines dropped)  game/reports/_runs/20261128-235745/unit.log
+    FAIL  t_back_button_leaves_first_zoom_and_second_stop_twice  the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=true nudged=false | frame 0 done: the next frame rose | frame 0 don
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.3, T3.4, T3.5: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.3 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.3, T3.4, T3.5 fix-round edits"`.
+
 ## Result
 
-T3.2 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 275 registered tests match 275 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-28T23:58:39-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`
 
@@ -3053,4 +3182,7 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T3.2, T3.3, T3.4 | 1,279,700 | 71,053 | 44 | 113 s |
 | Quinn, T3.2, T3.3, T3.4 fix 1 | 93,813 | 21,129 | 8 | 14 s |
 | Patricia, T3.2, T3.3, T3.4 fix 2 | 48,779 | 17,927 | 3 | 7 s |
-| **Total** | **19,159,989** | | | |
+| Quinn, T3.3, T3.4, T3.5 | 2,503,706 | 120,466 | 54 | 269 s |
+| Quinn, T3.3, T3.4, T3.5 fix 1 | 76,299 | 21,941 | 5 | 11 s |
+| Patricia, T3.3, T3.4, T3.5 fix 2 | 152,118 | 36,531 | 8 | 17 s |
+| **Total** | **21,892,112** | | | |
