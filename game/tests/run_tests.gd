@@ -194,6 +194,10 @@ func _run() -> void:
 		"t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice",
 		"t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice",
 		"t_dev_reset_habitat_and_unlock_journal_buttons_twice",
+		# 0.3.1 T6.1 (test_carried_c.gd; goal T3.5)
+		"t_fork_icon_has_fork_shape_and_no_harvest_text", "t_harvest_fill_rises_with_hive_and_stays_behind_fork",
+		"t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text", "t_back_button_has_arrow_shape_and_no_back_text",
+		"t_back_button_leaves_first_zoom_and_second_stop_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

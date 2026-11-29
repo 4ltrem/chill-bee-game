@@ -205,8 +205,10 @@ func _open_zoom(m: Node, p: Dictionary, tr: Dictionary) -> bool:
 		# 0.1.4 spec item 2: "the button is clamped inside the screen with a 16 px margin and nudged clear" (orchestrator fix, goal run 0.1.4 C2)
 		ck(on_anchor or nudged, "back on the farm view the fork icon sits at its anchor's projected position, or was nudged clear of another control (click went there)")
 	else:
+		var nudged1: bool = _nudged_clear(p["ForkIcon"] as Control)
 		on_anchor = await fi.click_icon(p["ForkIcon"] as Control)
-		ck(on_anchor, "the fork icon sits at its anchor's projected position (click went there)")
+		# 0.1.4 spec item 2: "clamped inside the screen with a 16 px margin and nudged clear" (re-open after Back, T3.5)
+		ck(on_anchor or nudged1, "the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=%s nudged=%s" % [str((p["ForkIcon"] as Control).get("_anchor_ok")), str(nudged1)])
 	var raised: bool = await _until(func() -> bool: return int(tr["risen"]) >= 0, 3.0)
 	await _wait(_zoom_settle())
 	return raised
