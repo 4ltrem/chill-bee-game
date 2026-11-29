@@ -107,7 +107,9 @@ func t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice() -> voi
 		await _frames(3)
 		_qb_money(1000000000)
 		var png_steps: int = 0
-		for i in QB_IDS.size():
+		# Swarm and flight have several levels and no PNG yet (spec item 14: no tile), so run until 3 rows with a picture were checked, capped
+		var max_taps: int = QB_IDS.size() * 50
+		for i in max_taps:
 			var L: String = "run %d buy %d" % [run, i + 1]
 			await _frames(3)
 			if png_steps >= 3 and not _qb_shown(m):
@@ -134,6 +136,8 @@ func t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice() -> voi
 			var want: PackedByteArray = _pv_bytes(_pv_tile(m.find_child("Row_" + n, true, false)))
 			ck(not want.is_empty() and _pv_bytes(tile) == want, "%s step before: the bar shows the picture of the %s row" % [L, n])
 			await _pt_tap(_qb_btn(m))
+			if png_steps >= 3:
+				break
 		ck(png_steps >= 3, "run %d step end: the bar was checked on at least 3 rows with a picture (got %d)" % [run, png_steps])
 		await _frames(3)
 	e.call("reset")
