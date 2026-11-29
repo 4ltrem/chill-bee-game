@@ -152,7 +152,7 @@ func _cb_row_names(m: Node) -> Array:
 	if holder == null:
 		return out
 	for c in holder.get_children():
-		if c is Control and c.name != &"RowTemplate" and (c as Control).is_visible_in_tree():
+		if c is Control and c.name != &"RowTemplate" and c.name != &"ComingSoonLabel" and (c as Control).is_visible_in_tree():
 			out.append(String(c.name))
 	return out
 

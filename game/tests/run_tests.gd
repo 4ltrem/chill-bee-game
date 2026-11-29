@@ -177,6 +177,11 @@ func _run() -> void:
 		"t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside",
 		"t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice",
 		"t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice",
+		# 0.3.2 item 3 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_carried_a.gd, test_carried_b.gd)
+		# 0.3.1 T3.1 (test_carried_b.gd; goal T3.3)
+		"t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice", "t_shop_header_money_follows_purchase_twice",
+		"t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab", "t_shop_tap_on_dim_strip_above_sheet_closes_it_twice",
+		"t_shop_compact_layout_lists_all_eight_rows_no_tabs",
 		# 0.3.1 T1.1 (test_carried_a.gd; goal T3.1)
 		"t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice",
 		"t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice",

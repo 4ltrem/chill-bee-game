@@ -2340,5 +2340,199 @@
    "t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T1.1: the pill stays shown at the second stop",
+  "file": "scripts/main.gd",
+  "find": "pill.visible = on_farm and not _at_second_stop",
+  "replace": "pill.visible = on_farm",
+  "expect": [
+   "t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T1.1: the Journal icon shows in the zooms too",
+  "file": "scripts/journal_ui.gd",
+  "find": "_open_button.visible = unlocked and farm_view",
+  "replace": "_open_button.visible = unlocked",
+  "expect": [
+   "t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T1.1: the Journal icon is moved onto the ShopButton",
+  "file": "scenes/main.tscn",
+  "find": "offset_left = -136.0\noffset_top = -248.0\noffset_right = -16.0\noffset_bottom = -128.0",
+  "replace": "offset_left = -136.0\noffset_top = -148.0\noffset_right = -16.0\noffset_bottom = -28.0",
+  "expect": [
+   "t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: toasts ignore the open Shop (show under the dim)",
+  "file": "scripts/farm_ui.gd",
+  "find": "return not bool(_toast_main.call(\"farm_view_idle\")) or bool(_toast_main.call(\"any_panel_open\"))",
+  "replace": "return false",
+  "expect": [
+   "t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice",
+   "t_last_patch_shows_only_bumble_toast_after_close_victory_after_it",
+   "t_phase2_toast_shows_and_reset_habitat_empties_queue"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: a toast shows only half of toast_seconds",
+  "file": "scripts/farm_ui.gd",
+  "find": "_toast_left = Economy.config.toast_seconds",
+  "replace": "_toast_left = Economy.config.toast_seconds * 0.5",
+  "expect": [
+   "t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: the patch toast is never queued",
+  "file": "scripts/farm_ui.gd",
+  "find": "if _bumble_frame == Engine.get_process_frames():",
+  "replace": "if true:",
+  "expect": [
+   "t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: the planting that reaches thriving queues the patch toast too",
+  "file": "scripts/farm_ui.gd",
+  "find": "if _bumble_frame == Engine.get_process_frames():",
+  "replace": "if false:",
+  "expect": [
+   "t_last_patch_shows_only_bumble_toast_after_close_victory_after_it"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: Reset habitat leaves the queue as it is",
+  "file": "scripts/farm_ui.gd",
+  "find": "_toast_queue.clear()",
+  "replace": "pass",
+  "expect": [
+   "t_phase2_toast_shows_and_reset_habitat_empties_queue"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: the Phase 2 toast is never queued",
+  "file": "scripts/farm_ui.gd",
+  "find": "enqueue_toast(PHASE_KEY)",
+  "replace": "pass",
+  "expect": [
+   "t_phase2_toast_shows_and_reset_habitat_empties_queue"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T2.1: the patch toast is queued the first time only (second run)",
+  "file": "scripts/farm_ui.gd",
+  "find": "_toast_queue.append(key)",
+  "replace": "if key != \"toast_patch_planted\" or int(Engine.get_meta(\"mq_n\", 0)) < 1:\n\t\t_toast_queue.append(key)\n\tif key == \"toast_patch_planted\":\n\t\tEngine.set_meta(\"mq_n\", int(Engine.get_meta(\"mq_n\", 0)) + 1)",
+  "expect": [
+   "t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the Shop always reopens on Bees",
+  "file": "scripts/shop_ui.gd",
+  "find": "_tab = t   # Tools mode never changes the remembered tab",
+  "replace": "_tab = \"bees\"   # mutated",
+  "expect": [
+   "t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice",
+   "t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: Research and Refinery show no Coming soon line",
+  "file": "scripts/shop_ui.gd",
+  "find": "_coming_soon.visible = sheet and not tools and not TAB_OF.values().has(_tab)",
+  "replace": "_coming_soon.visible = false",
+  "expect": [
+   "t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice",
+   "t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the header money does not follow a purchase",
+  "file": "scripts/shop_ui.gd",
+  "find": "_money_label.text = \"$%d\" % Economy.money   # header money follows purchases",
+  "replace": "pass   # mutated",
+  "expect": [
+   "t_shop_header_money_follows_purchase_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the Shop rows refresh on the first money change only",
+  "file": "scripts/shop_ui.gd",
+  "find": "Economy.money_changed.connect(func(_m: int) -> void: _refresh())",
+  "replace": "Economy.money_changed.connect(func(_m: int) -> void:\n\t\tif int(Engine.get_meta(\"mq2\", 0)) < 1:\n\t\t\tEngine.set_meta(\"mq2\", 1)\n\t\t\t_refresh())",
+  "expect": [
+   "t_shop_header_money_follows_purchase_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the header is hidden on the sheet",
+  "file": "scripts/shop_ui.gd",
+  "find": "_header.visible = sheet",
+  "replace": "_header.visible = false",
+  "expect": [
+   "t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the dim ignores taps",
+  "file": "scripts/shop_ui.gd",
+  "find": "_dim.mouse_filter = Control.MOUSE_FILTER_STOP",
+  "replace": "_dim.mouse_filter = Control.MOUSE_FILTER_IGNORE",
+  "expect": [
+   "t_shop_tap_on_dim_strip_above_sheet_closes_it_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the dim closes the sheet the first time only (second run)",
+  "file": "scripts/shop_ui.gd",
+  "find": "if (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):",
+  "replace": "if int(Engine.get_meta(\"dq\", 0)) >= 1:\n\t\t\t\treturn\n\t\t\tEngine.set_meta(\"dq\", int(Engine.get_meta(\"dq\", 0)) + 1)\n\t\t\tif (e is InputEventMouseButton and e.pressed) or (e is InputEventScreenTouch and e.pressed):",
+  "expect": [
+   "t_shop_tap_on_dim_strip_above_sheet_closes_it_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the compact panel shows the tabs",
+  "file": "scripts/shop_ui.gd",
+  "find": "_tabs_row.visible = sheet and not tools",
+  "replace": "_tabs_row.visible = not tools",
+  "expect": [
+   "t_shop_compact_layout_lists_all_eight_rows_no_tabs"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 3 T3.1: the compact panel leaves out the plant row",
+  "file": "scripts/shop_ui.gd",
+  "find": "((not sheet) or TAB_OF.get(id, \"\") == _tab)",
+  "replace": "((not sheet and TAB_OF.get(id, \"\") != \"habitat\") or TAB_OF.get(id, \"\") == _tab)",
+  "expect": [
+   "t_shop_compact_layout_lists_all_eight_rows_no_tabs"
+  ],
+  "suite": "unit"
  }
 ]
