@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_previews.gd"
+extends "res://tests/test_habitat_bar.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -215,6 +215,9 @@ func _run() -> void:
 			"t_preview_every_shop_row_has_tile_at_left_in_build_style_twice", "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice",
 			"t_preview_tools_first_zoom_row_has_tile_twice", "t_preview_tools_second_stop_rows_have_tiles_twice",
 			"t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice",
+			# 0.3.2 item 9 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_habitat_bar.gd)
+			"t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice", "t_habitat_glyph_is_petals_around_a_centre_not_one_circle",
+			"t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

@@ -2961,5 +2961,25 @@
    "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 9: the count label reads thriving/health",
+  "file": "scripts/habitat_pill.gd",
+  "find": "\"%d/%d\" % [Economy.habitat_health, thriving]",
+  "replace": "\"%d/%d\" % [thriving, Economy.habitat_health]",
+  "expect": [
+   "t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 9: the fill is half its share of the track",
+  "file": "scripts/habitat_pill.gd",
+  "find": "float(Economy.habitat_health) / float(thriving), 0.0, 1.0)",
+  "replace": "float(Economy.habitat_health) / float(thriving) * 0.5, 0.0, 1.0)",
+  "expect": [
+   "t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice"
+  ],
+  "suite": "unit"
  }
 ]
