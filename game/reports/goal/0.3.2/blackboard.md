@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -4744,9 +4744,28 @@ FAIL    unit      0 passed, 2 failed  (godot exit 1, 10 noise lines dropped)  ga
 
 2 fix rounds failed on T8.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T8.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T8.1 fix-round edits"`.
 
+## Resumed 2026-11-29
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T8.1 --note set aside 2026-11-29 by designer: both tests t_probe_, six mutations out; 0.3.3 item 21` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T8.1 (2026-11-29T16:37:41-05:00)
+
+- Change (orchestrator, Process 9): set aside 2026-11-29 by designer: both tests t_probe_, six mutations out; 0.3.3 item 21
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 312 registered tests match 312 functions
+
 ## Result
 
-Last invocation (2026-11-29T16:18:06-05:00): waiting-designer.
+T8.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 125 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 312 registered tests match 312 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`, `_meta/sessions/runs/2026-11-29-goal-0.3.2/`
 
