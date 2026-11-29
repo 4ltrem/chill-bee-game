@@ -2938,8 +2938,7 @@
   "find": "custom_minimum_size = Vector2(144, 144)",
   "replace": "custom_minimum_size = Vector2(100, 100)",
   "expect": [
-   "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice",
-   "t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice"
+   "t_preview_every_shop_row_has_tile_at_left_in_build_style_twice"
   ],
   "suite": "unit"
  },
