@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_habitat_bar.gd"
+extends "res://tests/test_adversarial.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -218,6 +218,18 @@ func _run() -> void:
 			# 0.3.2 item 9 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_habitat_bar.gd)
 			"t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice", "t_habitat_glyph_is_petals_around_a_centre_not_one_circle",
 			"t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice",
+		# 0.3.2 item 5 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_adversarial.gd, helpers in test_helpers_10.gd)
+		"t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice",
+		"t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice",
+		"t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice",
+		"t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice",
+		"t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice",
+		"t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice",
+		"t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice",
+		"t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice",
+		"t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice",
+		"t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice",
+		"t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

@@ -276,11 +276,13 @@ func _cb_ui_rows() -> Dictionary:
 
 ## Labels and buttons under the scene whose text reads the English of a listed key although the key differs in French
 ## ("Bees: 20" in French is a label that skipped tr()). The Dev panel and the two language names are left out. -> problems, [] when none.
-func _cb_english_in_french(m: Node, rows: Dictionary) -> Array:
+func _cb_english_in_french(m: Node, rows: Dictionary, shown_only: bool = false) -> Array:
 	var out: Array = []
 	var dev: Node = _find_dev_panel(m)
 	for n in m.find_children("*", "Control", true, false):
 		if not (n is Label or n is Button):
+			continue
+		if shown_only and not (n as Control).is_visible_in_tree():
 			continue
 		if dev != null and (n == dev or dev.is_ancestor_of(n)):
 			continue
