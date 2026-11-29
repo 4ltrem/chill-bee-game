@@ -3,7 +3,7 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
@@ -2817,14 +2817,153 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 272 registered tests match 272 functions
 
+## Resumed 2026-11-28
+
+Command: `goal_agent.py 0.3.2-tests-and-quick-buy.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 27: scan (2026-11-28T23:43:58-05:00)
+
+Unit results from `game/reports/_runs/20261128-195244/unit.log`. 15 of 43 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 43)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.1 item 3 (0.3.1 T1.1): the pill has no Button child; it shows  | test | Quinn | partial (built, waits on its tests) | ✓ ledger 0.3.2 |
+
+### Order: new or rescored (13 of 13)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T3.2 item 3 (0.3.1 T2.1): buying a patch with the Shop  | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 2 | T3.3 item 3 (0.3.1 T3.1): each tab holds exactly its ro | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 3 | T3.4 item 3 (0.3.1 T5.1): each of the six Dev buttons e | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 4 | T3.5 item 3 (0.3.1 T6.1): `ForkIcon` has the fork shape | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 5 | T3.6 item 3 (0.3.1 T7.1): the gear shows on the farm vi | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 6 | T6.1 item 6: with `bottom_slot = 1` the bar shows on th | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 7 | T6.2 item 6 (2026-11-24): `QuickBuy` has no `QuickBuyPr | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 8 | T7.1 item 7: every Shop and Tools row has a `PreviewTil | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 9 | T9.1 item 9: `HabitatCountLabel` reads "10/100"-style t | 5.79 | 0 | 3 | 0.21 | 1 | play-test fix; cost 0.21 (Quinn) |
+| 10 | T1.1 item 1: `t_hint_steps_follow_state_in_order_twice` | 3.79 | 0 | 2 | 0.21 | 1 | designer feature; cost 0.21 (Quinn) |
+| 11 | T5.1 item 5: one test per break found, each failing unt | 3.79 | 0 | 2 | 0.21 | 1 | designer feature; cost 0.21 (Quinn) |
+| 12 | T8.1 item 8: in the first zoom `HintLabel` is hidden wh | 3.79 | 0 | 2 | 0.21 | 1 | designer feature; cost 0.21 (Quinn) |
+| 13 | T4.1 item 4: a second harvest cranked after the clock h | 1.79 | 0 | 1 | 0.21 | 1 | housekeeping/handoff; cost 0.21 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T3.2** (score 5.79: play-test fix; cost 0.21 (Quinn)), with T3.3, T3.4.
+
+### Step: T3.2, T3.3, T3.4 (2026-11-28T23:43:58-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.2-quinn.md` (5870 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,279,700 tokens, 44 turns, 113 s):
+
+I wrote the T3.4 tests and registered them; the T3.2 and T3.3 tests were already in the repo from an earlier pass. I ran no tests or mutations. The parse check of `run_tests.gd` was clean, and `test_registry.py` passes (275 tests registered, 275 functions).
+
+**Files changed**
+- `tests/test_carried_c.gd` (new)
+- `tests/test_probes.gd` (one `extends` line)
+- `tests/run_tests.gd`
+- `tests/mutations.json`: 10 mutations, in two groups:
+  - **T3.2/T3.3:** none added, they already have mutations.
+  - **T3.4:** one per behaviour, plus a "works only once" mutation for Show welcome, +1 patch and Unlock Journal.
+
+**New tests, all marked `# goal T3.4`**
+- `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`
+- `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`
+- `t_dev_reset_habitat_and_unlock_journal_buttons_twice`
+
+**Node names:** `PatchSlots`, `JournalButton`, `VictoryOverlay`, `VictoryButton`, `WelcomeOverlay`, `Row_plant_patch`, `ShopButton`. I find the Dev buttons by their text, since the spec gives no node names.
+
+**Open questions**
+- Item 3: should Dev buttons be pressed by real input? I emit `pressed`, because the panel is a developer tool.
+- Item 3: does "Show victory" show the overlay at once, or only after the toast queue and the victory delay? The test waits up to both.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 25 (cap 30; CLI num_turns 44); end `success`
+
+- Tests this round (15): own (13): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_head_colour_by_level`, `t_fork_prop_follows_drag_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/run_tests.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      14 passed, 1 failed  (godot exit 1, 34 noise lines dropped)  game/reports/_runs/20261128-234558/unit.log
+    FAIL  t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice  test stopped before its final line (script error or missing method; see the engine error above)  (501 ms)
+    SCRIPT ERROR: Invalid call. Nonexistent function 'is_visible_in_tree' in base 'CanvasLayer (WelcomeOverlay)'.
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.2/briefs/T3.2-fix1-quinn.md` (3205 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (93,813 tokens, 8 turns, 14 s):
+
+I fixed the one failing test. I haven't run anything.
+
+- **Cause:** `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice` called `is_visible_in_tree()` on the welcome overlay. That overlay is a `CanvasLayer`, which has no such method, so the test hit a script error. The cause is in the test, not in the game or the spec.
+- **Fix:** In `game/tests/test_carried_c.gd` I added a helper, `_cc_shown(n)`. It reads `visible` for a `CanvasLayer` and uses `is_visible_in_tree()` for any other `CanvasItem`. The three welcome-overlay checks now call it.
+- **Not checked:** `_wl_buttons(w)` may also call `is_visible_in_tree()` on the overlay's children. Those children are Controls, so it should work, but I didn't open it.
+
+No game code is involved and there are no `(designer)` questions.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (15): own (13): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_head_colour_by_level`, `t_fork_prop_follows_drag_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/run_tests.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; last failures (1): `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      14 passed, 1 failed  (godot exit 1, 34 noise lines dropped)  game/reports/_runs/20261128-234713/unit.log
+    FAIL  t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice  test stopped before its final line (script error or missing method; see the engine error above)  (525 ms)
+    SCRIPT ERROR: Invalid type in function '_cc_shown' in base 'SceneTree (run_tests.gd)'. The Object-derived class of argument 1 (previously freed) is not a subclass of the expected argument class.
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.2/briefs/T3.2-fix2-patricia.md` (3576 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (48,779 tokens, 3 turns, 7 s):
+
+Nothing changed: the cause is in `tests/`, not `scripts/`.
+
+**Cause:** `game/tests/test_carried_c.gd` line 66 calls `_cc_shown(w)` after the real tap on the welcome button. That tap frees the overlay, so `w` is a freed object. `_cc_shown(n: Node)` is typed, so Godot raises "previously freed" before the `n == null` check runs. The game's behaviour (the overlay closes itself) is correct.
+
+**Fix for the next round (Quinn):**
+- Test line 66: use `not is_instance_valid(w) or not _cc_shown(w) or _wl_overlay(m) == null`.
+- Or loosen the signature to `_cc_shown(n: Variant)` and return false when `not is_instance_valid(n)`. Line 24 would then also need `is_instance_valid`.
+
+Neither line is mine, so I made no edits and no placeholders changed.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 3); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (15): own (13): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_fork_head_colour_by_level`, `t_fork_prop_follows_drag_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_header_money_follows_purchase_twice`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`; calls a helper changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/run_tests.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_carried_c.gd` (3): `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`; changed in `tests/test_probes.gd` (2): `t_probe_fixed_fps`, `t_probe_user_dir`; last failures (1): `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      14 passed, 1 failed  (godot exit 1, 34 noise lines dropped)  game/reports/_runs/20261128-234822/unit.log
+    FAIL  t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice  test stopped before its final line (script error or missing method; see the engine error above)  (524 ms)
+    SCRIPT ERROR: Invalid type in function '_cc_shown' in base 'SceneTree (run_tests.gd)'. The Object-derived class of argument 1 (previously freed) is not a subclass of the expected argument class.
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.2, T3.3, T3.4: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.2-tests-and-quick-buy.md --accept T3.2 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.2, T3.3, T3.4 fix-round edits"`.
+
 ## Result
 
-T3.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 125 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 272 registered tests match 272 functions). Rerun `goal_agent.py 0.3.2-tests-and-quick-buy.md` to build the rest.
+Last invocation (2026-11-28T23:49:16-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/2026-11-24-goal-0.3.2/`, `_meta/sessions/runs/2026-11-26-goal-0.3.2/`, `_meta/sessions/runs/2026-11-28-goal-0.3.2/`
 
@@ -2892,4 +3031,7 @@ Transcripts: `_meta/sessions/runs/2026-11-23-goal-0.3.2/`, `_meta/sessions/runs/
 | Quinn, T3.1, T3.2, T3.3 | 1,562,498 | 96,799 | 42 | 194 s |
 | Quinn, T3.1, T3.2, T3.3 fix 1 | 94,304 | 21,053 | 5 | 9 s |
 | Quinn, T3.1, T3.2, T3.3 fix 2 | 153,069 | 26,014 | 11 | 23 s |
-| **Total** | **17,737,697** | | | |
+| Quinn, T3.2, T3.3, T3.4 | 1,279,700 | 71,053 | 44 | 113 s |
+| Quinn, T3.2, T3.3, T3.4 fix 1 | 93,813 | 21,129 | 8 | 14 s |
+| Patricia, T3.2, T3.3, T3.4 fix 2 | 48,779 | 17,927 | 3 | 7 s |
+| **Total** | **19,159,989** | | | |
