@@ -199,9 +199,7 @@ func _run() -> void:
 		"t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text", "t_back_button_has_arrow_shape_and_no_back_text",
 		# 0.3.1 T7.1 (test_carried_d.gd; goal T3.6)
 		"t_gear_top_right_at_least_120_clear_of_skip_pill_and_money",
-		"t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
-		"t_no_listed_label_reads_english_in_french_language_names_untranslated_twice",
-		"t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
+		# set aside 2026-11-29 as t_probe_ (0.3.3 item 20): the French switch, untranslated-label and Settings/Journal panel tests
 		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
 		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
 	]

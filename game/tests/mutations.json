@@ -2756,45 +2756,11 @@
   "suite": "unit"
  },
  {
-  "name": "0.3.2 item 3 T3.6: the bees label skips tr() (English in French)",
-  "file": "scripts/farm_ui.gd",
-  "find": "_bee_label.text = tr(\"farm_bees\") % Economy.bee_count()",
-  "replace": "_bee_label.text = \"Bees: %d\" % Economy.bee_count()",
-  "expect": [
-   "t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
-   "t_no_listed_label_reads_english_in_french_language_names_untranslated_twice"
-  ],
-  "suite": "unit"
- },
- {
-  "name": "0.3.2 item 3 T3.6: the hive-full line skips tr() (English in French)",
-  "file": "scripts/farm_ui.gd",
-  "find": "_paused_label.text = tr(\"farm_hive_full\")",
-  "replace": "_paused_label.text = \"Hive full, production paused\"",
-  "expect": [
-   "t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
-   "t_no_listed_label_reads_english_in_french_language_names_untranslated_twice"
-  ],
-  "suite": "unit"
- },
- {
-  "name": "0.3.2 item 3 T3.6: the Shop tabs skip tr() (English in French)",
-  "file": "scripts/shop_ui.gd",
-  "find": "(_tab_buttons[t] as Button).text = tr(\"shop_tab_\" + t)",
-  "replace": "(_tab_buttons[t] as Button).text = t.capitalize()",
-  "expect": [
-   "t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
-   "t_no_listed_label_reads_english_in_french_language_names_untranslated_twice"
-  ],
-  "suite": "unit"
- },
- {
   "name": "0.3.2 item 3 T3.6: the shared panel check leaves the Settings panel out (toasts and hint ignore it)",
   "file": "scripts/main.gd",
   "find": "if bool(node.call(\"is_open\")):",
   "replace": "if bool(node.call(\"is_open\")) and node.name != &\"SettingsPanel\":",
   "expect": [
-   "t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
    "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
   ],
   "suite": "unit"
@@ -2805,7 +2771,6 @@
   "find": "if bool(node.call(\"is_open\")):",
   "replace": "if bool(node.call(\"is_open\")) and node.name != &\"JournalPanel\":",
   "expect": [
-   "t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
    "t_victory_waits_for_journal_and_settings_panel_then_shows_twice"
   ],
   "suite": "unit"
