@@ -1,7 +1,7 @@
 {
  "spec": "0.3.2-tests-and-quick-buy.md",
  "version": "0.3.2",
- "at": "2026-11-29T10:50:47-05:00",
+ "at": "2026-11-29T14:37:58-05:00",
  "unit_log": "game/reports/_runs/20261129-000004/unit.log",
  "goals": {
   "C1": {
@@ -840,10 +840,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T1.1 and the checks were already green, so it is not built. Their replies on the board (step T1.1, 2026-11-29T01:03:53-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T2.1": {
    "kind": "test",
@@ -1433,10 +1431,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-11-29T01:36:47-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T6.1": {
    "kind": "test",
@@ -1545,10 +1541,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-11-29T01:02:36-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T6.2": {
    "kind": "test",
@@ -1597,10 +1591,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-11-29T10:48:23-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T9.1": {
    "kind": "test",
@@ -1618,10 +1610,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T9.1 and the checks were already green, so it is not built. Their replies on the board (step T9.1, 2026-11-29T01:03:20-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T10.1": {
    "kind": "test",
@@ -1736,13 +1726,64 @@
    "ambiguous": false
   }
  },
- "order": [],
+ "order": [
+  {
+   "id": "T7.1",
+   "score": 5.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T9.1",
+   "score": 5.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T1.1",
+   "score": 3.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 3.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 3.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  }
+ ],
  "ambiguous": [
-  "T1.1",
-  "T3.6",
-  "T5.1",
-  "T7.1",
-  "T8.1",
-  "T9.1"
+  "T3.6"
  ]
 }
