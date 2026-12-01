@@ -4,7 +4,7 @@
     python -I _tools/compare_page.py round SHOTS_DIR ROUND.json SPEC.json PREVIOUS_PAGE.html OUT.html
     python -I _tools/compare_page.py votes SHOTS_DIR SHOTS.json PREVIOUS_PAGE.html OUT.html
     python -I _tools/compare_page.py variants SHOTS_DIR OUT.html [--title T] [--checks CHECKS.json]
-    python -I _tools/compare_page.py add PAGE.html OUT.html --h1 H1 [--stop BLACKBOARD ROW --prefix P --option A=DIR ... --ref DIR --shot NAME] [--variants DIR PREFIX TITLE --checks CHECKS.json] [--versions PREFIX TITLE --version LABEL=PNG[=CAPTION] ...]
+    python -I _tools/compare_page.py add PAGE.html OUT.html --h1 H1 [--stop BLACKBOARD ROW --prefix P --option A=DIR ... --ref DIR --shot NAME] [--variants DIR PREFIX TITLE --checks CHECKS.json] [--versions PREFIX TITLE --version LABEL=PNG[=CAPTION] ...] [--audio DIR PREFIX TITLE --audio-notes NOTES.json]
     python -I _tools/compare_page.py stop  BLACKBOARD.md --row N --option A=DIR --option B=DIR --ref DIR --shot NAME --out OUT.html
 
 page:  SPEC.json {title, eyebrow, h1, brief, min_px, options:[{letter,title,shot,extra_shots:[[label,path]],px,on:[...],cut:[...],change}],
@@ -420,6 +420,9 @@ def cmd_add(page_path, out, sections, h1, brief, title=None):
     if dups:  # a shared id makes one card's buttons toggle another's
         sys.exit("duplicate vote ids, nothing written: " + ", ".join(dups))
     open(out, "w", encoding="utf-8").write(new)
+    if AUDIO_FILES:  # publish these beside the page: Artifact `files` = this map
+        json.dump(AUDIO_FILES, open(out + ".files.json", "w", encoding="utf-8"), indent=1)
+        print(f"{len(AUDIO_FILES)} audio file(s): publish with files from {out}.files.json")
 
 
 def stop_section(blackboard, row, options, ref, shot, prefix):
@@ -460,6 +463,38 @@ def versions_section(prefix, title, versions, text=""):
     return {"eyebrow": "Versions side by side &middot; <code>_tools/ui_shots.py</code>", "h2": title, "wide": True,
             "text": text or "Each sheet shows the same moments in one version. Click a sheet to see it full size. "
                             "Vote yes on the version that places things right, and say in the note which moment.", "cards": cards}
+
+
+AUDIO_TYPES = {".ogg": "audio/ogg", ".wav": "audio/wav", ".mp3": "audio/mpeg"}
+
+
+AUDIO_FILES = {}  # published path -> source file, for the Artifact publish's `files` (written next to OUT as OUT.files.json)
+
+
+def audio_card(sid, title, path, src, lines=(), meta=None):
+    """vote_card with an audio player in place of the shot (designer, 2026-11-30: audio choices vote too).
+    src: the file's published path beside the page; audio is not inlined, as base64 it would push the page past 16 MB."""
+    sid = re.sub(r"[^A-Za-z0-9_\-.~:@+]+", "-", sid).strip("-")
+    meta = dict(meta or {}, file=os.path.basename(path))
+    AUDIO_FILES[src] = path.replace("\\", "/")
+    body = "".join(f'<p class="small">{l}</p>' for l in lines)
+    return (f'<article class="card" data-id="{esc(sid)}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
+            f'<header><h2>{esc(title)}</h2></header><audio controls preload="none" src="{src}" style="width:100%"></audio>{body}'
+            f'<div class="votes" role="group" aria-label="Vote for {esc(sid)}">'
+            + "".join(f'<button type="button" data-v="{v}" aria-pressed="false">{v}</button>' for v in ("yes", "maybe", "no"))
+            + f'</div><textarea aria-label="Note for {esc(sid)}" placeholder="Note (optional)" rows="1"></textarea></article>')
+
+
+def audio_section(folder, prefix, title, notes=None):
+    """One card per sound file in folder (A_x.ogg, B_y.wav ...), at most 9. notes: JSON {file: line} (source, licence, why)."""
+    files = sorted(f for f in os.listdir(folder) if os.path.splitext(f)[1].lower() in AUDIO_TYPES)[:9]
+    if not files:
+        sys.exit(f"--audio {folder}: no .ogg, .wav or .mp3 files")
+    notes = json.load(open(notes, encoding="utf-8")) if notes else {}
+    cards = [audio_card(f"{prefix}-{os.path.splitext(f)[0]}", os.path.splitext(f)[0], os.path.join(folder, f),
+                        f"audio/{prefix}/{f}", [esc(notes[f])] if f in notes else [], meta={"question": prefix}) for f in files]
+    return {"eyebrow": "Sound candidates (Andrew) &middot; all CC0", "h2": title,
+            "text": "Play each one, then vote yes on the one to use (or no on all of them, with a note).", "cards": cards}
 
 
 class StopAction(argparse.Action):
@@ -509,6 +544,9 @@ def main(argv):
     s.add_argument("--versions", nargs=2, metavar=("PREFIX", "TITLE"), help="a versions section; with --version")
     s.add_argument("--version", action="append", default=[], metavar="LABEL=PNG[=CAPTION]")
     s.add_argument("--versions-text", default="")
+    s.add_argument("--audio", nargs=3, metavar=("DIR", "PREFIX", "TITLE"), action="append", default=[],
+                   help="a sound vote: one player card per audio file in DIR")
+    s.add_argument("--audio-notes", action="append", default=[], help="JSON {file: line} per --audio, in order")
     s = sub.add_parser("variants")
     s.add_argument("shots_dir")
     s.add_argument("out")
@@ -534,6 +572,8 @@ def main(argv):
                 sys.exit(f"--stop {st['row']}: needs its own --option, --ref, --shot and --prefix after it")
         secs = [stop_section(st["bb"], int(st["row"]), st["option"], st["ref"], st["shot"], st["prefix"]) for st in a.stops]
         secs += [variants_section(d, pre, t, a.checks[n] if n < len(a.checks) else None) for n, (d, pre, t) in enumerate(a.variants)]
+        secs += [audio_section(d, pre, t, a.audio_notes[n] if n < len(a.audio_notes) else None)
+                 for n, (d, pre, t) in enumerate(a.audio)]
         if a.versions:
             vs = [(v.split("=", 2) + [""])[:3] for v in a.version]
             secs.insert(0, versions_section(a.versions[0], a.versions[1], vs, a.versions_text))

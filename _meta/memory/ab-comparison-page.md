@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: feedback
   originSessionId: e0d1da16-c10b-4153-9084-bbcd654fdb0b
-  modified: 2026-11-22T04:51:24.888Z
+  modified: 2026-12-01T02:56:36.615Z
 ---
 
 Any creative A/B test (layout, framing, colour or token, look options; any choice with two or more acceptable answers)
@@ -26,6 +26,11 @@ offset, a margin, a size: e.g. 0.1.4's frame scale 1.35× vs a wider hive, or th
 Design Votes, built with the existing scripts (`ui_shots.py` / `model_shots.py` to render the values, then
 `compare_page.py add --versions` or `--option`). "It's hard for me as a human to decide without a visual." Never ask the
 designer to pick a visual number from text alone; a question in chat or a blackboard stop links the section.
+
+**Every asset or variation choice, audio included** (designer, 2026-11-30, on Andrew's SFX shortlist): when the designer
+marks some picks and leaves others, the moments not picked (rejected, "unsure", gaps) go on Design Votes as a section with
+the candidates side by side (audio: a player per candidate, `compare_page.py add --audio`). Same rule for any choice of
+assets or variations; never leave the alternates only in a markdown table.
 
 **Contact sheets too small** (designer, 2026-11-07): when a section shows the combined sheet (`contact_sheet.py`, all
 shots tiled in one image), it must take more space: full content width, and click-to-enlarge, or the shots shown as

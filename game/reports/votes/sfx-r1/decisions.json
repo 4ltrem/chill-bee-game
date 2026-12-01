@@ -1,0 +1,31 @@
+{
+ "read": "2026-11-30, Design Votes v30, section 'Sound effects, round 1' (24 votes)",
+ "picked": {
+  "truck-start": "A_freesound-500193-diesel-start.ogg",
+  "jar-clink": "C_kenney-impactGlass_medium_000.ogg"
+ },
+ "maybe": {
+  "buy-upgrade": "A_kenney-jingles-PIZZI00.ogg: getting close",
+  "hint-appear": "B_kenney-confirmation_002.ogg: right track but too digital; keep for later or another action",
+  "patch-plant": "B_freesound-151229-grassy-footstep.ogg: right idea (sounds like planting) but too weak, needs to be louder",
+  "bee-hum": "A_freesound-400169-bee-swarm.ogg: too loud; should be louder near the hive and almost silent in farm view (distance-based volume)"
+ },
+ "all_no": {
+  "truck-drive-off": "A too loud; B muffled; C duplicate of truck-start C; D V8 loved but doesn't fit",
+  "sale-coins": "A ending sound; B sounds fake; C nope",
+  "honey-pour": "the stand-in (honey stir) rejected"
+ },
+ "keep_for_later": ["patch-plant C_opengameart-magical_1.ogg (likes it, doesn't fit planting)", "hint-appear B_kenney-confirmation_002.ogg (another action)"],
+ "rejected_notes": {
+  "truck-start": "B muffled/low bitrate; C a van passing by; D V8 loved but too intense, people talking in it",
+  "buy-upgrade": "B and C sound like deny sounds",
+  "hint-appear": "A depressing",
+  "patch-plant": "A sounds like a menu up/down select"
+ },
+ "rules_for_round_2": [
+  "never suggest the same file in two sections",
+  "no muffled or low-bitrate files: the Freesound lq previews are a likely cause, so get the full-quality original or skip it",
+  "cozy, soft and not intense; no voices in the background"
+ ],
+ "round_2_needed": ["truck-drive-off", "sale-coins", "buy-upgrade", "hint-appear", "patch-plant (louder rustle; the held-back felix.blume grass rustle is a candidate)", "honey-pour", "bee-hum (optional: A may do with distance-based volume)"]
+}

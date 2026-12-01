@@ -17,6 +17,7 @@ One job: turn applied designs into a running Godot game. Godot 4.2.1 (standard b
 | `reports/votes/` | the orchestrator (`_tools/compare_page.py`, `ui_shots.py` with a `votes/<id>/<option>` label, `godot_run.py lid`) | `<vote-id>/<option>/` candidates of each Design Votes question, with its `vote.html`, `spec.json` and `decisions.json`; `design-votes-db/` the page's saved votes |
 | `reports/variants/` | `_tools/model_shots.py`, `pick_match.py` | `<prop>/round-N/` Milo's variant shots, `checks.json` and `vote.html`; `<prop>/pick-match/` the live prop beside the pick |
 | `reports/_runs/` | `godot_run.py`, `mutate.py` (gitignored) | raw logs only |
+| `reports/playtest-<version>/` | `_tools/window_shot.ps1` | the designer's play-test shots |
 
 Naming (designer, 2026-11-21): `round` is a design or critic round, `run` a re-run of a tool (`run-N/`, never an `-rN` suffix); versions keep their dots (`0.2.1`); dates are `YYYY-MM-DD`; no `now`/`before` folders, use the version or the date.
 

@@ -1,14 +1,14 @@
 - [Flower patch follow-up](flower-patch-followup.md) — DONE 11/6 on milestone/0.1 (3b6fdf1) except Bob's shots
 - [Pending approvals](pending-approvals.md) — onboarding-script, biome-intros re-approval (T6 revise); three content follow-ups
 - [End-of-day routine](end-of-day-routine.md) — "end of work day" runs the end-of-day skill; only milestone-branch checkpoint commits mid-session
-- [Future TBD](future-tbd.md) — backlog: episodic memory upgrade, dream skill, transcript sync, learnings file, live view of headless agents (built 11/21: live.py, watch.py, side pane), A3 grader's next steps (content into Godot strings, cap-stop summary), /goal wrapping goal_agent.py, A4 grader's next steps (built 11/17 and 11/20), Godot 4.7.2 upgrade (after the 11/29 final), a UI agent (Patricia fixes UI rows until then), tests that survive feature changes (L39)
+- [Future TBD](future-tbd.md) — backlog: episodic memory upgrade, dream skill, transcript sync, learnings file, live view of headless agents (built 11/21: live.py, watch.py, side pane), A3 grader's next steps (content into Godot strings, cap-stop summary), /goal wrapping goal_agent.py, A4 grader's next steps (built 11/17 and 11/20), A6 grader's next steps (gate re-run, script rows before Vera; before the next style run), Godot 4.7.2 upgrade (after the 11/29 final), a UI agent (Patricia fixes UI rows until then), tests that survive feature changes (L39)
 - [Guide playtest](guide-playtest.md) — later: playtest Melli, Pip, Lady Aura and Miel; needs signature lines first
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
 - [0.1.3 play-test](playtest-0-1-3.md) — 11/6: UI broken (Back inconsistent, Spin/Harvest move, x5 tag overlaps); noted, not fixing yet
-- [Session handoff](session-handoff.md) — read first: 0.3.2 closed by hand 11/29 (suite green, set-asides in 0.3.3 items 13/20-22); next = 0.3.2 play-test, then 0.3.3 run
+- [Session handoff](session-handoff.md) — read first: 0.3.2 play-tested 11/30 (0.3.3 items 23-28), juice pass applied, SFX votes read; next = itch decision, 0.3.3 fact-check + run, SFX round 2
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
 - [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), final and A7 both 11/29
-- [A/B comparison page](ab-comparison-page.md) — every creative A/B choice AND every numerical visual change (scale, offset, size) becomes a new section of the one Design Votes artifact, built by script; never a new artifact or browser tab
+- [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one Design Votes artifact, built by script; never a new artifact or browser tab
 - [Cost rules](cost-rules.md) — 9 approved token cuts: godot_run/build/mutate scripts, split tests, sliced briefs, 150-word replies, fresh session per milestone
 - [Edit lines only](edit-lines-only.md) — change only the needed lines with Edit; no whole-file rewrite scripts
 - [itch upload rule](itch-upload-rule.md) — itch only at a new milestone number (0.2.0, 0.3.0), or when the build is an assignment demo (0.1.4 = A5)

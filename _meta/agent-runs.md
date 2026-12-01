@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1083 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1089 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -66,11 +66,11 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Ruth | post-ICM | 2 | — | 266,270 | 116 s |
 | **All** | | **62** | **25,643** | **111,153** | 85 s |
 
-**Doc audits** (19 runs)
+**Doc audits** (20 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Doris | post-ICM | 19 | 52,371 | 314,175 | 39 s |
+| Doris | post-ICM | 20 | 53,084 | 309,611 | 38 s |
 
 **Probes** (2 runs)
 
@@ -80,7 +80,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (419 runs)
+**Subagent runs** (423 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
@@ -93,17 +93,18 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | general-purpose | post-ICM | 38 | 88,083 | 1,407,860 | 154 s |
 | Terry (progression-tree-expert) | post-ICM | 3 | 67,677 | 874,687 | 278 s |
 | Milo (modeler) | post-ICM | 12 | 86,387 | 836,745 | 238 s |
-| Rex (script-runner) | post-ICM | 213 | 18,125 | 92,247 | 275 s |
-| Gerard (gameplay-architect) | post-ICM | 4 | 87,999 | 634,712 | 271 s |
+| Rex (script-runner) | post-ICM | 214 | 18,119 | 92,036 | 274 s |
+| Gerard (gameplay-architect) | post-ICM | 5 | 85,059 | 619,829 | 258 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
-| **All** | | **419** | **42,790** | **669,194** | 363 s |
+| Andrew (audiophile) | post-ICM | 2 | 119,404 | 2,802,755 | 489 s |
+| **All** | | **423** | **43,163** | **677,553** | 362 s |
 
-**Orchestrator** (103 runs)
+**Orchestrator** (104 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 103 | — | 14,964,465 | 10,045 s |
+| Orchestrator (main session) | post-ICM | 104 | — | 14,947,437 | 10,052 s |
 
 **Style loop** (45 runs)
 

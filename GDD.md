@@ -206,6 +206,7 @@ A guide character walks new players through their first session. Six candidate g
 ### 8. Accessibility
 * **Hold Instead of Tapping:** Holding the centrifuge crank (or the screen around it) ramps it up to the fastest tap rate, so no harvest step needs rapid tapping. It is built in for every player, so there is no separate toggle.
 * **Haptics & Sound Toggles:** Vibration, sound effects, and music can each be turned on or off.
+* **Reduce Motion:** A Settings switch turns off particles, idle motion (swaying, bobbing) and confetti, while keeping the cues that carry information (e.g., a cell's scale-pop when it uncaps, a bar moving to its new value).
 * **Colour-Blind Support:** Information never relies on colour alone (e.g., capped and uncapped cells also differ in shape or texture, and each icon has its own shape).
 * **Text Size & One-Handed Play:** Adjustable text size, and all UI reachable with one thumb.
 
@@ -229,6 +230,7 @@ A guide character walks new players through their first session. Six candidate g
 * **Art Style:** Minimalist 3D low-poly with vibrant pastel greens, oversized sunflowers, glowing clover patches, and clean isometric terrain chunks that fit together like floating diorama pieces.
 * **Bees & Characters:** Chunky, rounded low-poly bee models with exaggerated cute features, translucent wings with shimmer, and tiny pollen backpack canisters.
 * **Tone & Audio:** Playful, whimsical, and cozy. Relaxed ukulele and acoustic background music paired with tactile popping sound effects for cell uncapping.
+* **Motion & Particles:** Small, chunky particles and tweens answer each beat of the loop: wax flakes and honey droplets on uncapping, honey streams on the centrifuge glass, the pour and the jar's landing, the truck bobbing up and down with puffs of exhaust smoke as it drives off to sell a load, coins (2D UI icons in the UI gold colours) flying to the money counter on a sale, button and icon pops, petals when a patch grows, and confetti at victory; idle flower sway only if the frame budget allows. Effects never delay a step or change a timing, honey stays the only glow, particles keep the 0.05-unit minimum size, and every count and duration is a tunable value. Feel is judged by play-testing and the 60 FPS budget, not by a style-guide rule.
 
 ### Progression Tiers & Biomes
 Biomes are stages within a single run, played in order. A biome's Habitat Synergy threshold (enough flowers for its bees to pollinate and make honey from) unlocks the next biome. Earlier biomes keep producing at full rate and can still be expanded and upgraded, so production stacks across biomes. A reset starts a new pocket world in Sunny Meadow. Each biome:

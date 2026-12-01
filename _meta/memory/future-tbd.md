@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 472d224a-a84f-4a66-bfff-00b669226a91
-  modified: 2026-11-22T06:26:13.795Z
+  modified: 2026-12-01T01:17:15.556Z
 ---
 
 TBD items the designer named on 2026-11-01, not started:
@@ -66,6 +66,11 @@ TBD items the designer named on 2026-11-01, not started:
    as `_tools/voice_check.py` (run by generate.py each round). (a) BUILT 2026-11-20: `_tools/source_cache.py`
    (Ruth's quotes by URL + date in Clara's prompt, no re-fetch), placeholder cells and check 5 by script; no
    Haiku pass (see MILESTONES.md Open). The content-run gate is lifted.
+
+9b. **Assignment 6 grader's next steps** (feedback received 2026-11-30). SCHEDULED by the designer 2026-11-30:
+   both built BEFORE the next `style_loop.py` run (MILESTONES.md Open). If asked to start a style run first, build
+   these first or say so. (a) The test gate re-runs a new failure once before undoing a turn. (b) style_check.py's
+   blocking rows go to Bob/Patricia and are re-measured before Vera is called.
 
 10. **Godot 4.2.1 -> 4.7.2 upgrade** (designer, 2026-11-17: assessed by a subagent, "add it to future-tbd").
     NOT before the final deadline (11/29; moved from 11/24 on 2026-11-22); do it on a branch right after a milestone. Assessment (subagent, not yet

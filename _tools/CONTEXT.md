@@ -16,13 +16,14 @@ Run them with `python -I _tools/<name>.py` (except `contact_sheet.py`, which nee
 | Style loop | `style_check.py` | measures the script rules of `STYLE_GUIDE.md` |
 | Style loop | `style_loop.py` | runs the visual style loop (Bob → `style_check.py` + Vera → Bob) |
 | Style loop | `style_critic_check.py` | checks both evaluators against `fixtures/style/` |
-| Votes | `compare_page.py` | builds the A/B comparison and vote pages (`add --versions` for a versions vote) |
+| Votes | `compare_page.py` | builds the A/B comparison and vote pages (`add --versions` for a versions vote; `add --audio` for a sound vote: a player per file, and `OUT.files.json` to publish beside the page) |
 | Votes | `model_shots.py` | renders a prop's variants and builds their vote page |
 | Votes | `model_snap.py` | shoots any scene in a dummy scene (farm camera angle and light, fitted, transparent or flat background) to a square PNG, with `--set`/`--call` for an upgrade's state and `--fit` for a part; `--recipe upgrades` writes the upgrade icons to `game/assets/icons/upgrades/` (Rex runs it) |
 | Votes | `gear_train.py` | generates the Centrifuge Gearing gear train (Gear1 under the crank, the rest on a ring concentric with the lid, unique tooth counts) into a centrifuge variant; refuses overhangs and overlaps |
 | Votes | `compose_variant.py` | builds a new round's variant from seen ones (graft, drop, material, move on node paths), no agent; Milo only for new shapes |
 | Votes | `pick_match.py` | renders a live prop beside the designer's picked variant (one load, `model_shots.gd --scenes`) and has Vera judge only the match; goal_agent runs it on every spec item naming a pick (`--no-agent` renders only) |
 | Votes | `ui_shots.py` | shoots the same UI moments (`game/tests/ui_compare_shots.gd`) in several worktrees for a versions vote |
+| Shots | `window_shot.ps1` | screenshots one running window (default the Windows build) into `game/reports/playtest-0.3.2/` for play-test notes |
 | Godot | `godot_run.py` | runs the Godot test suites and prints a short summary (`--set KEY=VALUE` passes config overrides after `--`, as `ui_shots.py` does; only unit reads them, so `--set` with another suite is refused); `--time-scale 6` on every suite and shot run but snapshot; `--shards N` runs unit in N processes plus one `--fixed-fps 60` shard for `FIXED_FPS_TESTS`, and merges one log; `--changed [REF]` runs only the tests the changed files impact; `--fixed-fps N`; prints the 10 slowest tests and SLOW warnings, writes `test-times.json`; the `style` suite shoots `style_shots.gd`, and shot folders take `x<scale>` |
 | Godot | `test_registry.py` | checks every `func t_` in the test files is in `run_tests.gd`'s list and every listed name has a function (L59; pre-commit gate) |
 | Godot | `shot_diff.py` | compares two shot folders (mean pixel difference per PNG, `--limit 2`); proves an x6 shot run matches x1 |
