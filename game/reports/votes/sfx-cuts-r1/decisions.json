@@ -1,0 +1,26 @@
+{
+ "read": "2026-12-02, Design Votes v33, section 'Sound cuts, round 1' (35 votes; raw in design-votes-db/votes/sfxcut-*.json)",
+ "picked": {
+  "hint-appear": "all 6 (A-F): 'I like all of these, can use one per hint, each has a variation' -> one variant per hint",
+  "patch-plant": "all 8 dig cuts (A-H): 'I like all the dig noises just needs a thump to signal the flower was planted, probably needs another sound hunt run' -> random dig + a planted thump still to find",
+  "meadow-bed": "A seam preview OK: 'would be periodic, can't have this loop too much, it'll get repetitive' -> the bed must not loop constantly"
+ },
+ "maybe": {
+  "sale-coins": "all 7 drops (A-G), no note",
+  "bee-hum": "B steady 4 s, farm level (-9 dB): 'needs more bees, maybe an overlap?' -> layer several offset hums"
+ },
+ "all_no": {
+  "honey-pour": "rate 0.85 / 0.7 / 0.6 all no; C: 'needs to be further modified, even slower'",
+  "truck-drive-off": "all 4 pull-away cuts no, no note",
+  "crank-loop": "A seam preview and B whole loop x4: 'sounds muffled' (the approved crank file itself, not only the seam)"
+ },
+ "next": [
+  "honey pour: slower than rate 0.6 (0.5 / 0.4, or atempo slow-down with pitch down)",
+  "patch plant: Andrew hunt for a planted thump; game plays a random dig then the thump",
+  "bee hum: overlap 2-3 offset copies of the farm-level cut",
+  "meadow bed: play periodically (gaps between plays), not a constant loop",
+  "crank loop: replacement or re-check of the source (approved earlier, now heard as muffled)",
+  "truck drive-off: no cut works; new source or drop the moment",
+  "sale coins: maybe on all 7; confirm with the designer before copying"
+ ]
+}
