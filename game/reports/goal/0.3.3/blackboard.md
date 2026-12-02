@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -747,11 +747,163 @@ Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C19 --note b
 - Change (orchestrator, Process 9): by hand: spigot/ReachRing (Patricia) + ReachRing draws Honeycomb.uncap_box; uncap_cell_margin 0 (designer play-test); zoom ends hint_habitat; drag helpers aim the tines; replay tests set aside; unit 310/310, play 246/246, snapshot 12/12, measure 19/19
 - Accepted: checkpoint `87cb1ce` on `main`
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C23,C24,C25,C26,C27,C28,C20,C21,C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 5: scan (2026-12-02T01:38:00-05:00)
+
+Unit results from `game/reports/_runs/20261201-233953/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C19 A wider spigot per level, and icons that show the next level | change | Patricia | partial (built, waits on its tests) | ✓ node PreviewTile, ✓ node ReachRing, ✓ dev button Show UI bounds, ✓ ledger 87cb1ce |
+
+No score changed.
+
+Next: **C23** (score 9.0: 1 goal(s) wait on it; play-test fix; cost 0.0 ()).
+
+### Step: C23 (2026-12-02T01:38:01-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C23-quinn.md` (5162 chars)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (57,882 tokens, 4 turns, 9 s):
+
+No files changed. None of the listed tests expects something that item 23 replaces.
+
+- **What I checked:** I searched `game/tests/` for draw-order asserts (`z_index`, `layer`, `move_child`, `get_index`).
+  - `test_carried_c.gd` `_ci_under`/`_ci_z` and `test_helpers_4.gd` `_hi_order` are generic z, canvas-layer and tree-order helpers. They hard-code no HUD-versus-popup order.
+  - `mutations.json` mentions `ForkGlyph z_index = -1` and `DRAW_Z`. Both are about the fork glyph and a draw constant, not popup order.
+- **Everything else on the list:** it only reads the nodes (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `fork_icon`, `dev_button`, `dev_panel`). Item 23 changes draw order, not names, flow or values, so those stay as they are.
+- **Node names used:** none.
+- **Open question for the contract test:** it can reuse `_ci_under` and `_hi_order`. Patricia and Bob should say whether popups are fixed by a CanvasLayer or by z_index. The test needs to compare layer first, then z, then tree order.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 4); end `success`
+
+- Tests this round (64): own (64): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_show_ui_bounds`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_012`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_resume_pending_pile_loads_while_zoom_open`, `t_second_stop_fork_icon_tap`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_reset`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_shop_layout_zero_never_shows`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_welcome_shows_title_and_play_only`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Flaky: `t_gear_hidden_under_every_sheet_and_panel_twice` failed, then passed alone on one rerun; no fix round for them
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C23 and the checks were already green, so it is not built. Their replies on the board (step C23, 2026-12-02T01:44:57-05:00) say why; answer by editing the spec item.
+
+## Pass 6: scan (2026-12-02T01:44:58-05:00)
+
+Unit results from `game/reports/_runs/20261201-233953/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C23 Popups and menus always draw over the HUD | change | - | partial AMBIGUOUS | ✓ node ForkIcon, ✓ node JournalPanel, ✓ node SettingsPanel, ✓ node ShopPanel, ✓ node SummaryModal, ✓ node VictoryOverlay, ✓ node WelcomeOverlay, ✗ dev button Prix du pot |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C23: Popups and menus always draw over the HUD
+  - Question: The agents changed no file for C23 and the checks were already green, so it is not built. Their replies on the board (step C23, 2026-12-02T01:44:57-05:00) say why; answer by editing the spec item.
+
+Next: **C24** (score 9.0: 1 goal(s) wait on it; play-test fix; cost 0.0 ()).
+
+### Step: C24 (2026-12-02T01:44:59-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C24-quinn.md` (3466 chars)
+- Budget guard for Quinn: allow (reading 10 min old)
+
+**Quinn** (118,918 tokens, 6 turns, 14 s):
+
+Files changed: `game/tests/test_hint.gd`, one line in `t_hint_texts_match_content`. It now expects the step keys plus two extra rows (`hint_skip` and the new `hint_next`) in `content/first-time-hint.md`. The spec line is quoted beside it. I didn't run any tests.
+
+Everything else is left as is:
+- `HintSkipButton`, `_hi_skip_btn`, `_hi_problems` and `_hi_covers` still compare against `tr("hint_skip")`, so the new "Skip all" text needs no edit.
+- The Skip-ends-for-good tests (`t_hint_skip_ends_for_good_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`) keep their expectations: Skip all behaves as Skip does today.
+- `_hi_dismiss_habitat` taps the bubble label. Spec 24 says `hint_habitat` ends on Next "too", so a tap on the bubble should still work.
+
+Node names used: `HintSkipButton`, `HintBubble`, `HintBubbleLabel`.
+
+Open questions:
+- The spec doesn't name the Next button's node. I assume `HintNextButton`; the contract tests will need that name.
+- Does Skip all keep the node name `HintSkipButton`?
+- Does the 120 px Skip-target minimum (V11) still apply to the smaller Skip all?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 6); end `success`
+
+- Tests this round (6): own (6): `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_texts_match_content`, `t_hint_waits_for_play_then_starts_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`; changed in `tests/test_hint.gd` (1): `t_hint_texts_match_content`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 1 failed  (godot exit 1, 22 noise lines dropped)  game/reports/_runs/20261202-014522/unit.log
+    FAIL  t_hint_texts_match_content  content/first-time-hint.md holds every step (HINT_KEYS), hint_skip and hint_next (got 10)  (15 ms)
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C24-fix1-quinn.md` (2902 chars)
+- Budget guard for Quinn: allow (reading 13 min old)
+
+**Quinn** (58,436 tokens, 3 turns, 13 s):
+
+Content file hasn't been updated yet (no `hint_next` row): that's Patricia's work in `content/`, not in my folder. The test expectation (9 steps + skip + next = 11, got 10) is correct per spec item 24.
+
+**Finding (not a test fault):** `t_hint_texts_match_content` fails because `content/first-time-hint.md` has no `hint_next` row yet. It still has `hint_skip` as "Skip"/"Passer" (lines 28, 42, 60). The spec (item 24) requires a `hint_next` row (EN "Next" / FR "Suivant") and `hint_skip` changed to "Skip all" / "Tout passer", in the tables and the CSV block. The translations CSV in `game/` will need the same two changes, or the per-key checks fail next.
+
+Owner: Patricia (`content/first-time-hint.md`, then the translations CSV). I changed nothing in `tests/`, and I didn't run anything.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 3); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (6): `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_texts_match_content`, `t_hint_waits_for_play_then_starts_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`; changed in `tests/test_hint.gd` (1): `t_hint_texts_match_content`; last failures (1): `t_hint_texts_match_content`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 1 failed  (godot exit 1, 22 noise lines dropped)  game/reports/_runs/20261202-014750/unit.log
+    FAIL  t_hint_texts_match_content  content/first-time-hint.md holds every step (HINT_KEYS), hint_skip and hint_next (got 10)  (11 ms)
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C24-fix2-quinn.md` (2902 chars)
+- Budget guard for Quinn: allow (reading 15 min old)
+
+**Quinn** (54,430 tokens, 5 turns, 14 s):
+
+`t_hint_texts_match_content` is a finding against the content, not a test to change. I did not edit anything, and I did not run any tests.
+
+- **Cause:** `content/first-time-hint.md` has no `hint_next` row yet. It holds 9 step rows plus `hint_skip`, which is the "got 10" in the failure.
+- **Test:** it expects `HINT_KEYS.size() + 2`, as spec item 24 requires. The comment beside that check already quotes the spec line.
+- **Also not updated:** the `hint_skip` row still reads "Skip" / "Passer". The spec changes it to "Skip all" / "Tout passer".
+- **Owner:** Patricia, in `content/first-time-hint.md`.
+- **Proposed fix:** add `hint_next,"Next","Suivant"` and set `hint_skip,"Skip all","Tout passer"`. Change both the tables and the CSV block, and mark the rows as placeholder. Also add the same two keys to the translations CSV.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (6): `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_texts_match_content`, `t_hint_waits_for_play_then_starts_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`; changed in `tests/test_hint.gd` (1): `t_hint_texts_match_content`; last failures (1): `t_hint_texts_match_content`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 1 failed  (godot exit 1, 22 noise lines dropped)  game/reports/_runs/20261202-015032/unit.log
+    FAIL  t_hint_texts_match_content  content/first-time-hint.md holds every step (HINT_KEYS), hint_skip and hint_next (got 10)  (9 ms)
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on C24: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C24 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C24 fix-round edits"`.
+
 ## Result
 
-C19 accepted with a manual fix (checkpoint `87cb1ce` on `main`). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+Last invocation (2026-12-02T01:52:43-05:00): waiting-designer.
 
-Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`
+Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
 | Call | Total processed | Final context | Turns | Duration |
 |---|---|---|---|---|
@@ -776,4 +928,8 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`
 | Patricia, C19 fix 1 | 70,202 | 19,141 | 4 | 9 s |
 | Quinn, C19 fix 2 | 34,636 | 18,719 | 2 | 6 s |
 | Patricia, C19 fix 2 | 68,373 | 18,520 | 5 | 11 s |
-| **Total** | **4,027,634** | | | |
+| Quinn, C23 | 57,882 | 21,927 | 4 | 9 s |
+| Quinn, C24 | 118,918 | 29,480 | 6 | 14 s |
+| Quinn, C24 fix 1 | 58,436 | 22,141 | 3 | 13 s |
+| Quinn, C24 fix 2 | 54,430 | 21,425 | 5 | 14 s |
+| **Total** | **4,317,300** | | | |
