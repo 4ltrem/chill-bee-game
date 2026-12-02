@@ -5,7 +5,7 @@
 - [Guide playtest](guide-playtest.md) — later: playtest Melli, Pip, Lady Aura and Miel; needs signature lines first
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
 - [0.1.3 play-test](playtest-0-1-3.md) — 11/6: UI broken (Back inconsistent, Spin/Harvest move, x5 tag overlaps); noted, not fixing yet
-- [Session handoff](session-handoff.md) — read first: 0.3.2 play-tested 11/30 (0.3.3 items 23-28), juice pass applied, SFX votes read; next = itch decision, 0.3.3 fact-check + run, SFX round 2
+- [Session handoff](session-handoff.md) — read first: SFX cuts on Design Votes v33 awaiting votes (then revise 0.3.4 audio spec); 0.3.3 goal run; demo 12/2
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
 - [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), final and A7 both 11/29
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one Design Votes artifact, built by script; never a new artifact or browser tab

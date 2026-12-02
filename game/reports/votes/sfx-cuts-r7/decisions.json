@@ -1,0 +1,7 @@
+{
+ "read": "2026-12-02, Design Votes v42, section 'Sound cuts, round 7' (8 votes; raw in design-votes-db/votes/sfxcut7-*.json)",
+ "yes": {"crank-loop": "A (part 1, slowest), B (part 2), C (part 3), D (part 4, steady whirr); no notes"},
+ "no": {"crank-loop": "E, F (parts 5, 6), G, H (2000 Hz filtered)"},
+ "decided": "designer 12/2 (AskUserQuestion): Gearing levels 0-5 need 6 crank speeds = ONE base loop rendered at 6 tempos with pitch kept (placeholder x1.0/1.15/1.3/1.5/1.75/2.0)",
+ "open": "four loops got yes; the designer picks the one base loop (or all four at the 6 tempos) next session"
+}
