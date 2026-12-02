@@ -16,7 +16,8 @@ Run them with `python -I _tools/<name>.py` (except `contact_sheet.py`, which nee
 | Style loop | `style_check.py` | measures the script rules of `STYLE_GUIDE.md` |
 | Style loop | `style_loop.py` | runs the visual style loop (Bob → `style_check.py` + Vera → Bob) |
 | Style loop | `style_critic_check.py` | checks both evaluators against `fixtures/style/` |
-| Votes | `compare_page.py` | builds the A/B comparison and vote pages (`add --versions` for a versions vote; `add --audio` for a sound vote: a player per file, and `OUT.files.json` to publish beside the page) |
+| Votes | `compare_page.py` | builds the A/B comparison and vote pages (`add --versions` for a versions vote; `add --audio` for a sound vote: a player per file, and `OUT.files.json` to publish beside the page; `--audio-images` puts each file's waveform SVG above its player) |
+| Audio | `sfx_cuts.py` | measures sound files with ffmpeg (`analyze`: loudness envelope, onsets, silences, loop seams, waveform SVGs, `report.md`) and renders the audition cuts of a recipe file (`render _tools/sfx_recipes.json`: trims, slices, tempo, rate, gain, fades, loops, as lettered OGGs with `notes.json` for `compare_page.py add --audio`); tests in `test_sfx_cuts.py` |
 | Votes | `model_shots.py` | renders a prop's variants and builds their vote page |
 | Votes | `model_snap.py` | shoots any scene in a dummy scene (farm camera angle and light, fitted, transparent or flat background) to a square PNG, with `--set`/`--call` for an upgrade's state and `--fit` for a part; `--recipe upgrades` writes the upgrade icons to `game/assets/icons/upgrades/` (Rex runs it) |
 | Votes | `gear_train.py` | generates the Centrifuge Gearing gear train (Gear1 under the crank, the rest on a ring concentric with the lid, unique tooth counts) into a centrifuge variant; refuses overhangs and overlaps |
