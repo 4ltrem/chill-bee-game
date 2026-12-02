@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-01T21:07:17-05:00",
+ "at": "2026-12-01T21:26:52-05:00",
  "unit_log": "game/reports/_runs/20261129-163839/unit.log",
  "goals": {
   "C12": {
@@ -106,10 +106,15 @@
      "kind": "node",
      "name": "HabitatPill",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "5e1642c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -659,17 +664,6 @@
   }
  },
  "order": [
-  {
-   "id": "C16",
-   "score": 11.76,
-   "factors": {
-    "unblocks": 2,
-    "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "C17",
    "score": 11.76,
