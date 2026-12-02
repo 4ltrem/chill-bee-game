@@ -314,6 +314,8 @@ func _covered() -> bool:
 		return true
 	if bool(_main.call("any_panel_open", true)):
 		return true
+	if int(_main.get("zoom")) == MainScript.Zoom.CLOSE_DELAY:
+		return true   # item 8/21: the zoom's HintLabel (zoom_all_uncapped) shows now; the bubble stays off it
 	var victory: VictoryOverlay = _find("VictoryOverlay") as VictoryOverlay
 	return victory != null and victory.is_showing()
 

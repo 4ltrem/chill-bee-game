@@ -232,7 +232,9 @@ func _run() -> void:
 		"t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice",
 		"t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice",
 		# 0.3.2 item 8 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_zoom_hint.gd)
-		# set aside 2026-11-29 as t_probe_ (0.3.3 item 21): the two 0.3.2 item 8 zoom-hint tests (no bubble with show_hint on; fork hidden after Back)
+		# goal T8.1 (restored from t_probe_, 0.3.3 item 21): the two 0.3.2 item 8 zoom-hint tests (no bubble with show_hint on; fork hidden after Back)
+		"t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice",
+		"t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

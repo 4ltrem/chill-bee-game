@@ -14,6 +14,22 @@ func _zh_launch(hint: bool) -> Dictionary:
 	return await _zoom_open_main()
 
 
+## 0.3.3 item 21 diagnostic: one DIAG line with the bubble's state, step, _covered(), welcome_active(), the fork's is_wanted()/disabled and main.zoom/resume_pending.
+func _zh_diag(m: Node, tag: String) -> String:
+	var hb: Node = _hi_n("HintBubble")
+	var fk: Node = _hi_n("ForkIcon")
+	var s: String = "DIAG %s: HintBubble state=%s step=%s covered=%s welcome_active=%s | ForkIcon wanted=%s disabled=%s visible=%s | main.zoom=%s resume_pending=%s" % [
+		tag,
+		str(hb.get("state")) if hb != null else "n/a", str(hb.get("step")) if hb != null else "n/a",
+		str(hb.call("_covered")) if hb != null and hb.has_method("_covered") else "n/a",
+		str(m.call("welcome_active")) if m != null and m.has_method("welcome_active") else "n/a",
+		str(fk.call("is_wanted")) if fk != null and fk.has_method("is_wanted") else "n/a",
+		str(fk.get("disabled")) if fk != null else "n/a", str((fk as CanvasItem).is_visible_in_tree()) if fk is CanvasItem else "n/a",
+		str(m.get("zoom")) if m != null else "n/a", str(m.get("resume_pending")) if m != null else "n/a"]
+	print(s)
+	return s
+
+
 ## Names of the drawn Controls that draw over `c`'s centre (a dim, a sheet, an overlay): "seen" only when none.
 func _zh_covers(c: Control) -> Array:
 	var out: Array = []
@@ -72,8 +88,8 @@ func _zh_zoom_run(m: Node, p: Dictionary, tr: Dictionary, label: String) -> void
 
 
 ## T8.1: the first zoom's HintLabel. Start (hidden), leave by Back mid-way and come back (hidden again), uncap all (zoom_all_uncapped), twice.
-# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 21.
-func t_probe_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> void:
+# goal T8.1
+func t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> void:
 	for hint in [false, true]:
 		var z: Dictionary = await _zh_launch(hint)
 		if z.is_empty():
@@ -92,16 +108,18 @@ func t_probe_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice() -> vo
 		await _wait(_zoom_settle() + float(cv("zoom_seconds")) + float(cv("camera_pan_seconds")))
 		ck(not _shown(p["HintLabel"]), "%s step Back: HintLabel is hidden on the farm view" % L)
 		var raised: bool = await _open_zoom(m, p, tr)
-		ck(raised, "%s step come back: the fork opens the zoom again" % L)
+		ck(raised, "%s step come back: the fork opens the zoom again | %s" % [L, _zh_diag(m, "%s after Back" % L)])
 		ck(not _shown(p["HintLabel"]), "%s step come back: HintLabel is hidden again at the second start" % L)
 		await _zh_zoom_run(m, p, tr, L)
+		_cleanup_main(m)
+		_hi_cache.clear()
 	_fin()
 
 
 ## T8.1: CentrifugeLabel reads only the jar count while cranking, before and after the first turn; the bubble keeps hint_uncap and hint_crank
 ## with show_hint on (and shows no step with it off). Twice: show_hint off, then on.
-# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 21.
-func t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice() -> void:
+# goal T8.1
+func t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice() -> void:
 	for hint in [false, true]:
 		var L: String = "show_hint %s" % str(hint)
 		var z: Dictionary = await _zh_launch(hint)
@@ -109,7 +127,8 @@ func t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_c
 			_fin()
 			return
 		if hint:
-			ck(await _hi_wait_key("hint_uncap", 12.0), "%s step first zoom: the bubble shows hint_uncap (key '%s')" % [L, _hi_key()])
+			var got: bool = await _hi_wait_key("hint_uncap", 12.0)
+			ck(got, "%s step first zoom: the bubble shows hint_uncap (key '%s') | %s" % [L, _hi_key(), _zh_diag(z["m"], "%s first zoom" % L)])
 		else:
 			eq(_hi_key(), "", "%s step first zoom: no bubble with show_hint off" % L)
 		# the first zoom's main is freed before the seeded one, else its bubble (hint_uncap) is the one _hi_key reads (as t_hint_leaving_shows_step_that_fits_twice does)
@@ -141,4 +160,6 @@ func t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_c
 		var jars2: String = TranslationServer.translate("farm_honey") % [floori(float(cen.get("jars_extracted")) + 1.0e-6), floori(float(cen.get("jars_total")) + 1.0e-6)]
 		eq(lab.text, jars2, "%s step after the first turn: CentrifugeLabel reads only the jar count" % L)
 		ck(not lab.text.contains("\n") and lab.get_line_count() == 1, "%s step after the first turn: no second line (%d lines)" % [L, lab.get_line_count()])
+		_cleanup_main(m)
+		_hi_cache.clear()
 	_fin()
