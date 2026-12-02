@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -738,9 +738,18 @@ FAIL    snapshot  11 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  ga
 
 2 fix rounds failed on C19: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C19 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C19 fix-round edits"`.
 
+## Resumed 2026-12-01
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C19 --note by hand: spigot/ReachRing (Patricia) + ReachRing draws Honeycomb.uncap_box; uncap_cell_margin 0 (designer play-test); zoom ends hint_habitat; drag helpers aim the tines; replay tests set aside; unit 310/310, play 246/246, snapshot 12/12, measure 19/19` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C19 (2026-12-01T23:45:19-05:00)
+
+- Change (orchestrator, Process 9): by hand: spigot/ReachRing (Patricia) + ReachRing draws Honeycomb.uncap_box; uncap_cell_margin 0 (designer play-test); zoom ends hint_habitat; drag helpers aim the tines; replay tests set aside; unit 310/310, play 246/246, snapshot 12/12, measure 19/19
+- Accepted: checkpoint `87cb1ce` on `main`
+
 ## Result
 
-Last invocation (2026-12-01T22:08:23-05:00): waiting-designer.
+C19 accepted with a manual fix (checkpoint `87cb1ce` on `main`). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`
 
