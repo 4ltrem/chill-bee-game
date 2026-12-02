@@ -71,6 +71,8 @@ static func launch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: 
 		tween.tween_interval(delay)
 	tween.tween_callback(cell.show)
 	tween.tween_method(func(t: float) -> void:
+		if not is_instance_valid(cell):
+			return
 		cell.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t))
 		cell.scale = Vector3.ONE * lerpf(from_scale, to_scale, t), 0.0, 1.0, maxf(seconds, 0.001))
 	tween.tween_callback(func() -> void:

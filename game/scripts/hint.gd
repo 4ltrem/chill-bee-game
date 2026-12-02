@@ -164,12 +164,15 @@ func step_key() -> String:
 
 
 ## 0.3.3 item 16: a tap on the bubble ends hint_habitat (the Skip button ends the whole walk).
-func _gui_input(event: InputEvent) -> void:
+## C20: read in _input and never accepted, so the bubble never takes a tap meant for a button under it (the Settings gear).
+func _unhandled_input(event: InputEvent) -> void:
 	if step != Step.HABITAT or not visible:
 		return
-	if (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+	var pos: Vector2 = Vector2.INF
+	if event is InputEventMouseButton and event.pressed:   # touch arrives as an emulated mouse click, which a button consumes
+		pos = (event as InputEventMouseButton).position
+	if pos != Vector2.INF and get_global_rect().has_point(pos):
 		_habitat_done = true
-		accept_event()
 
 
 ## The glow: a border-only honey panel (top level, laid over HabitatPill's rect each frame), pulsing its alpha.
@@ -248,8 +251,7 @@ func _process(delta: float) -> void:
 			_habitat_done = true
 	_glow_t += delta
 	_update_glow(next == Step.HABITAT, target, cfg)
-	# the scene's bubble ignores the mouse; hint_habitat takes the tap that ends it
-	mouse_filter = Control.MOUSE_FILTER_STOP if next == Step.HABITAT else Control.MOUSE_FILTER_IGNORE
+	mouse_filter = Control.MOUSE_FILTER_IGNORE   # hint_habitat's ending tap is read in _input, so buttons under the bubble still get taps
 
 
 func _notification(what: int) -> void:

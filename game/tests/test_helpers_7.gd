@@ -197,7 +197,13 @@ func _check_panel(m: Node, button_name: String, panel_name: String) -> void:
 	if btn == null or panel == null or close == null:
 		return
 	ck(bool(cv("show_hint")), "%s: the hint is on, so 'the hint hides' can be seen" % panel_name)
-	var waiting: String = TranslationServer.translate("toast_patch_planted")
+	var waiting: String = TranslationServer.translate("toast_phase2")
+	var ui: Node = m.find_child("PhaseToast", true, false)
+	while ui != null and not ui.has_method("enqueue_toast"):
+		ui = ui.get_parent()
+	ck(ui != null, "%s: the farm UI with the toast queue is found" % panel_name)
+	if ui == null:
+		return
 	for rn in [1, 2]:
 		var L: String = "%s round %d" % [panel_name, rn]
 		ck(await _until(func() -> bool: return _cb_toast_text(m) == "", float(cv("toast_seconds")) * 3.0 + float(cv("victory_delay_seconds")) + 4.0), "%s step start: no toast is showing" % L)
@@ -207,7 +213,7 @@ func _check_panel(m: Node, button_name: String, panel_name: String) -> void:
 		await _pt_tap(btn)
 		ck(panel.is_visible_in_tree(), "%s step open: a real tap on %s opens the panel" % [L, button_name])
 		_cb_rich()
-		_eco().call("buy", "plant_patch")   # queues toast_patch_planted while the panel is up
+		ui.call("enqueue_toast", "toast_phase2")   # queues a toast while the panel is up, without planting (planting ends the hint walk for good, hint.gd PLANT_ID)
 		await _wait(float(cv("toast_seconds")) * 0.5)
 		eq(_cb_toast_text(m), "", "%s step open: the toast waits while the panel is open | diag: panel_visible=%s hint_key='%s' tr_toast='%s' toast_text='%s'" % [L, str(panel.is_visible_in_tree()), _hi_key(), waiting, _cb_toast_text(m)])
 		eq(_hi_key(), "", "%s step open: the hint bubble hides while the panel is open" % L)

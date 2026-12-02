@@ -113,10 +113,9 @@ func _refresh_static_texts() -> void:
 		_summary_ok.text = tr("summary_ok")
 	_refresh_bees()
 	_refresh_centrifuge()
-	if _summary != null and _summary.visible:
-		show_summary(_summary_last.x, _summary_last.y, _summary_last.z)
-	if _phase_toast_label != null and _toast_showing != "":
-		_phase_toast_label.text = tr(_toast_showing)
+	_write_summary_texts()   # C20: also while hidden, so no scene English is left
+	if _phase_toast_label != null:
+		_phase_toast_label.text = tr(_toast_showing if _toast_showing != "" else PHASE_KEY)
 
 
 func _notification(what: int) -> void:
@@ -288,8 +287,6 @@ func _write_summary_texts() -> void:
 		_summary_value.text = tr("summary_price") % per_jar
 	if _summary_total != null:
 		_summary_total.text = tr("summary_total") % total
-	if _summary != null:
-		_summary.visible = true
 
 
 func _on_summary_ok() -> void:

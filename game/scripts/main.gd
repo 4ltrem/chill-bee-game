@@ -265,8 +265,7 @@ func _refresh_icons() -> void:
 	if _sell_icon != null:
 		var can_sell: bool = on_farm and _truck.can_sell()
 		_sell_icon.set_wanted(can_sell)
-		if can_sell:
-			_sell_icon.text = tr("farm_sell") % _truck.load_value()
+		_sell_icon.text = tr("farm_sell") % _truck.load_value()   # C20: always in the current language, shown or not
 
 
 func _on_centrifuge_state(state_now: int) -> void:
