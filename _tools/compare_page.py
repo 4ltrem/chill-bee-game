@@ -482,7 +482,9 @@ def audio_card(sid, title, path, src, lines=(), meta=None, image=None):
     fig = ""
     if image and os.path.isfile(image):
         uri = "data:image/svg+xml;base64," + b64(image).split(",", 1)[1]
-        fig = f'<figure><img src="{uri}" alt="waveform of {esc(title)}"></figure>'
+        # its own wide shape and no click-to-zoom: the shot rule (9:16, lightbox) stretched it (designer, 2026-12-02)
+        fig = (f'<figure><img style="aspect-ratio:auto;height:auto;pointer-events:none" src="{uri}" '
+               f'alt="waveform of {esc(title)}"></figure>')
     return (f'<article class="card" data-id="{esc(sid)}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
             f'<header><h2>{esc(title)}</h2></header>{fig}<audio controls preload="none" src="{src}" style="width:100%"></audio>{body}'
             f'<div class="votes" role="group" aria-label="Vote for {esc(sid)}">'
@@ -502,7 +504,9 @@ def audio_section(folder, prefix, title, notes=None, images=None):
                         image=os.path.join(images, os.path.splitext(f)[0] + ".svg") if images else None) for f in files]
     eyebrow = "Sound cuts (measured) &middot; all CC0" if images else "Sound candidates (Andrew) &middot; all CC0"
     return {"eyebrow": eyebrow, "h2": title,
-            "text": "Play each one, then vote yes on the one to use (or no on all of them, with a note).", "cards": cards}
+            "text": "Play each one, then vote yes on the one to use (or no on all of them, with a note)."
+                    + (" Waveforms are for reading only (nothing to select): level over time; ticks = where a sound"
+                       " starts; shaded = silence." if images else ""), "cards": cards}
 
 
 class StopAction(argparse.Action):
