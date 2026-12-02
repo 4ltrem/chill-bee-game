@@ -384,6 +384,8 @@ func _build_header_and_tabs(box: Node) -> void:
 func _update_tab_texts() -> void:
 	for t: String in _tab_buttons:
 		(_tab_buttons[t] as Button).text = tr("shop_tab_" + t)
+	if _shop_button != null:
+		_shop_button.text = tr("shop_title")
 	if _coming_soon != null:
 		_coming_soon.text = tr("shop_coming_soon")
 	if _money_label != null:
