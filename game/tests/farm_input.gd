@@ -139,8 +139,46 @@ func rows(hc: Node, cam: Camera3D, _row_gap: float = 11.0) -> Array:
 	return out
 
 
-## Real mouse drag along one row: press on the first cell, one motion event per frame, release at the last.
-func drag_row(row: Array) -> void:
+## 0.3.3 item 15 (designer, 2026-12-01): "the fork follows the cursor with no lag, and a cell uncaps when its centre lies inside
+## Honeycomb.uncap_box()", and UncapFork.follow() puts the fork's ORIGIN at the drag point, so the tines' box sits off the pointer.
+## A player puts the tines over the cells, so a drag aims the BOX, not the pointer: this returns the screen shift to add to every
+## point of a path (whose first point is where the box should sit) so the box centre lands on that point. The box centre's offset
+## from the fork origin (honeycomb-local x/z) does not depend on where the fork is, so it is read without pressing. (0, 0) when the
+## scene has no Honeycomb or no fork head (unit scenes without props): the old pointer rule is then the only one there is.
+func aim_offset(first: Vector2) -> Vector2:
+	var cam: Camera3D = root.get_viewport().get_camera_3d()
+	var hc: Node3D = root.find_child("Honeycomb", true, false) as Node3D
+	var fork: Node3D = root.find_child("UncapFork", true, false) as Node3D
+	if cam == null or hc == null or fork == null or not hc.has_method("uncap_box"):
+		return Vector2.ZERO
+	var box: Rect2 = hc.call("uncap_box")
+	if box.size == Vector2.ZERO:
+		return Vector2.ZERO
+	var plane_y: float = float(hc.call("cell_plane_y"))
+	var plane := Plane(hc.global_basis.y.normalized(), hc.to_global(Vector3(0.0, plane_y, 0.0)))
+	var hit: Variant = plane.intersects_ray(cam.project_ray_origin(first), cam.project_ray_normal(first))
+	if hit == null:
+		return Vector2.ZERO
+	var target: Vector3 = hc.to_local(hit as Vector3)
+	var fork_local: Vector3 = hc.to_local(fork.global_position)
+	var d := Vector2(box.get_center().x - fork_local.x, box.get_center().y - fork_local.z)
+	var origin: Vector3 = hc.to_global(Vector3(target.x - d.x, plane_y, target.z - d.y))
+	return cam.unproject_position(origin) - first
+
+
+## `row` shifted so the uncap box (not the pointer) travels over its cells.
+func aimed(row: Array) -> Array:
+	var shift: Vector2 = aim_offset(row[0])
+	var out: Array = []
+	for p in row:
+		out.append((p as Vector2) + shift)
+	return out
+
+
+## Real mouse drag along one row: press with the uncap box on the first cell (see aim_offset), one motion event per frame, release at
+## the last. The press is held one frame before the first motion so the fork is in place (nothing uncaps while it travels out).
+func drag_row(row_cells: Array) -> void:
+	var row: Array = aimed(row_cells)
 	var first: Vector2 = row[0]
 	var last: Vector2 = row[row.size() - 1]
 	mouse_button(first, true)
@@ -154,7 +192,8 @@ func drag_row(row: Array) -> void:
 
 
 ## The same drag as a finger (ScreenTouch + ScreenDrag through Input, like a phone).
-func drag_row_touch(row: Array) -> void:
+func drag_row_touch(row_cells: Array) -> void:
+	var row: Array = aimed(row_cells)   # the box over the cells, as in drag_row
 	var first: Vector2 = row[0] * to_window()
 	var last: Vector2 = row[row.size() - 1] * to_window()
 	var down := InputEventScreenTouch.new()

@@ -400,6 +400,7 @@ func _drag_last_frame_held(m: Node, p: Dictionary, tr: Dictionary) -> Dictionary
 			pts.append(v as Vector2)
 	if pts.is_empty():
 		return {"ok": false, "hold": Vector2.ZERO}
+	pts.assign(fi.aimed(pts))   # 0.3.3 item 15: the uncap box, not the pointer, goes over the cells
 	fi.mouse_button(pts[0], true)
 	await process_frame
 	var at: Vector2 = pts[0]

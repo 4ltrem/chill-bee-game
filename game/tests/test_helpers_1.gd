@@ -395,7 +395,7 @@ func _scrape_back_in_pop(to_pile: bool) -> void:
 	if body == null:
 		_fin()
 		return
-	var at: Vector2 = cam.unproject_position(body.global_position)
+	var at: Vector2 = fi.aimed([cam.unproject_position(body.global_position)])[0]   # 0.3.3 item 15: the uncap box over cell 7
 	_clk_tick()
 	Engine.time_scale = 0.1
 	var t0: int = _gms()
