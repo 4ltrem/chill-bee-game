@@ -1,11 +1,7 @@
 {
- "audio/sfxcut3-bee-hum/A_long10s-2-bees-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/A_long10s-2-bees-x2.ogg",
- "audio/sfxcut3-bee-hum/B_long10s-3-bees-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/B_long10s-3-bees-x2.ogg",
- "audio/sfxcut3-bee-hum/C_long10s-3-bees-wide-pitch-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/C_long10s-3-bees-wide-pitch-x2.ogg",
- "audio/sfxcut3-honey-pour/A_rate0-4-lowpass2500.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/A_rate0-4-lowpass2500.ogg",
- "audio/sfxcut3-honey-pour/B_rate0-4-lowpass1500.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/B_rate0-4-lowpass1500.ogg",
- "audio/sfxcut3-honey-pour/C_rate0-35.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/C_rate0-35.ogg",
- "audio/sfxcut3-honey-pour/D_rate0-35-lowpass2000.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/D_rate0-35-lowpass2000.ogg",
- "audio/sfxcut3-honey-pour/E_rate0-3-lowpass2000.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/E_rate0-3-lowpass2000.ogg",
- "audio/sfxcut3-honey-pour/F_rate0-3-lowpass1200.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/F_rate0-3-lowpass1200.ogg"
+ "audio/sfxcut4-honey-pour/A_rate0-25-lowpass1200.ogg": "audio/sfx-harvest-loop/cuts-r4/honey_pour/A_rate0-25-lowpass1200.ogg",
+ "audio/sfxcut4-honey-pour/B_rate0-25-lowpass900.ogg": "audio/sfx-harvest-loop/cuts-r4/honey_pour/B_rate0-25-lowpass900.ogg",
+ "audio/sfxcut4-honey-pour/C_rate0-2-lowpass1200.ogg": "audio/sfx-harvest-loop/cuts-r4/honey_pour/C_rate0-2-lowpass1200.ogg",
+ "audio/sfxcut4-honey-pour/D_rate0-2-lowpass900.ogg": "audio/sfx-harvest-loop/cuts-r4/honey_pour/D_rate0-2-lowpass900.ogg",
+ "audio/sfxcut4-honey-pour/E_rate0-3-lowpass1200-tempo0-7.ogg": "audio/sfx-harvest-loop/cuts-r4/honey_pour/E_rate0-3-lowpass1200-tempo0-7.ogg"
 }

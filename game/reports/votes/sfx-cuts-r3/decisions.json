@@ -1,0 +1,17 @@
+{
+ "read": "2026-12-02, Design Votes v36, section 'Sound cuts, round 3' (9 votes; raw in design-votes-db/votes/sfxcut3-*.json)",
+ "picked": {
+  "bee-hum": "A (2 bees) and B (3 bees), long 10.4 s loop; A note: 'needs to match the bees on screen more or less' -> the game mixes more bee layers as more bees are on screen (2-bee mix for few, 3-bee for many); C (wide pitch) no"
+ },
+ "maybe": {
+  "honey-pour": "B rate 0.4 + low-pass 1500 Hz: 'a lot better'; F rate 0.3 + low-pass 1200 Hz: 'getting there, needs to be slower, should be like big viscous gulps'"
+ },
+ "all_no": {},
+ "no": {
+  "honey-pour": "A rate 0.4 + 2500 Hz ('better'), C rate 0.35 unfiltered, D rate 0.35 + 2000 Hz, E rate 0.3 + 2000 Hz"
+ },
+ "reading": [
+  "pour: duller wins (1500/1200 Hz beat 2000/2500 Hz), slower wins; next = rate 0.25/0.2 with 1000-1200 Hz",
+  "'big viscous gulps' are discrete glugs; a continuous water pour may not get there by slowing alone (fallback: glug Foley in Andrew's hunt)"
+ ]
+}

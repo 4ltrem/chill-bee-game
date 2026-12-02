@@ -1,0 +1,12 @@
+{
+  "honey_pour": {
+    "source": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "rate0.25-lowpass1200", "start": 8.0, "length": 2.5, "rate": 0.25, "lowpass": 1200, "fade_in": 0.05, "fade_out": 0.6},
+      {"letter": "B", "desc": "rate0.25-lowpass900", "start": 8.0, "length": 2.5, "rate": 0.25, "lowpass": 900, "fade_in": 0.05, "fade_out": 0.6},
+      {"letter": "C", "desc": "rate0.2-lowpass1200", "start": 8.0, "length": 2.0, "rate": 0.2, "lowpass": 1200, "fade_in": 0.05, "fade_out": 0.6},
+      {"letter": "D", "desc": "rate0.2-lowpass900", "start": 8.0, "length": 2.0, "rate": 0.2, "lowpass": 900, "fade_in": 0.05, "fade_out": 0.6},
+      {"letter": "E", "desc": "rate0.3-lowpass1200-tempo0.7", "start": 8.0, "length": 2.5, "rate": 0.3, "tempo": 0.7, "lowpass": 1200, "fade_in": 0.05, "fade_out": 0.6}
+    ]
+  }
+}
