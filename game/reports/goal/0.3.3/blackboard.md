@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -1794,9 +1794,28 @@ Fix round 2 on C28 raised a question the spec does not answer, about how the gam
 |---|---|---|
 | 1 | Quinn | (designer) The pop check is 0.0003 over its 0.012 tolerance because of frame timing near t=0. A: raise the tolerance to 0.015. B: skip samples before t=0.01 s. |
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C28 --note pop check skips t<0.01 s, tolerance 0.012 kept (option B)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C28 (2026-12-02T13:59:00-05:00)
+
+- Change (orchestrator, Process 9): pop check skips t<0.01 s, tolerance 0.012 kept (option B)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 135 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 310 registered tests match 310 functions
+
 ## Result
 
-Last invocation (2026-12-02T04:13:55-05:00): waiting-designer.
+C28 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 135 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 310 registered tests match 310 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
