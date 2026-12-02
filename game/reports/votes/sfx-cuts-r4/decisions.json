@@ -1,0 +1,10 @@
+{
+ "read": "2026-12-02, Design Votes v37, section 'Sound cuts, round 4' (5 votes; raw in design-votes-db/votes/sfxcut4-*.json)",
+ "all_no": {
+  "honey-pour": "A-E (rate 0.25/0.2 at 1200/900 Hz, 0.3 + tempo 0.7) all no; designer: 'none of those worked'"
+ },
+ "reading": [
+  "the slow-water pour is at its limit: slowing and dulling it never gives 'big viscous gulps'",
+  "pour goes to Andrew's next hunt as glug Foley (thick liquid glugging from a bottle or jar, syrup, oil); round 3 B (0.4 @1500 Hz) stays the fallback placeholder"
+ ]
+}
