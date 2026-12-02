@@ -59,6 +59,7 @@ var _bar: Node3D
 var _bar_home: Vector3 = Vector3.ZERO
 var _slide: Tween
 var _fork: UncapFork   # found lazily by name; its head footprint decides what uncaps (0.3.3 item 15)
+var last_footprint: Rect2 = Rect2()   # the head footprint (honeycomb-local x/z) the last uncap_footprint() used; tests read it
 var _dragging: bool = false  # the fork is shown (drag_point fired since the last drag_ended)
 var _held: bool = false       # the press is still down: it keeps uncapping across frame changes
 var _last_pos: Vector2 = Vector2.ZERO
@@ -378,6 +379,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if not active or not is_visible_in_tree():
 		return
+	if _panel_open():   # 0.3.3 item 15: an open sheet or panel blocks the fork (the footprint uncaps beyond the ray's hit)
+		if _held and ((event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed)):
+			_held = false
+			_dragging = false
+			drag_ended.emit()
+		return
 	if event is InputEventScreenTouch:
 		_dragging = event.pressed
 		_held = event.pressed
@@ -401,6 +408,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseMotion:
 		if _held and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 			_sweep(event.position)
+
+
+## main.gd any_panel_open() (Shop or Tools sheet, Journal, Settings); false with no main above (unit scenes).
+func _panel_open() -> bool:
+	var n: Node = get_parent()
+	while n != null and not n.has_method("any_panel_open"):
+		n = n.get_parent()
+	return n != null and bool(n.call("any_panel_open"))
 
 
 func _sweep(to: Vector2) -> void:
@@ -458,6 +473,7 @@ func uncap_footprint() -> bool:
 	var rect: Rect2 = _fork.head_footprint(global_transform.affine_inverse())
 	if rect.size == Vector2.ZERO:
 		return false
+	last_footprint = rect
 	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
 	var half: Vector2 = rect.size * 0.5 * grow + Vector2(cell_radius, cell_radius)
 	var centre: Vector2 = rect.get_center()

@@ -67,7 +67,7 @@ func _fork_one_point(s: Dictionary, cell: int) -> void:
 	# and uncaps, then read where the head is (the footprint), then release.
 	await _until(func() -> bool: return (s["scraped"] as Array).size() > 0, 3.0)
 	await _frames(2)
-	s["foot"] = _fork_footprint(s)
+	s["foot"] = (s["hc"] as Node).get("last_footprint")   # the footprint the uncap used: the head moves on after it, so a later read drifts
 	fi.mouse_button(pt, false)
 	await _frames(3)
 
@@ -125,7 +125,8 @@ func t_fork_reach_by_level() -> void:
 		var hit: int = _fork_mid_cell(s)
 		await _fork_one_point(s, hit)
 		var table: Array = _fork_expected(s, hit, level)   # needs the footprint read during the press
-		results["w%d" % level] = (s["foot"] as Rect2).size.x
+		# the reach footprint: the head's drawn width grown by reach_radius() / uncap_radius (the head mesh itself keeps its size)
+		results["w%d" % level] = (s["foot"] as Rect2).size.x * float((s["hc"] as Node).call("reach_radius")) / maxf(float(cv("uncap_radius")), 0.001)
 		var got: Array = []
 		for r in (s["scraped"] as Array):
 			got.append(int(r[0]))
