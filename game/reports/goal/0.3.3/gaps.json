@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T17:50:12-05:00",
+ "at": "2026-12-02T18:32:33-05:00",
  "unit_log": "game/reports/_runs/20261202-041455/unit.log",
  "goals": {
   "C12": {
@@ -77,8 +77,14 @@
     15
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_fork_uncaps_under_head_not_pointer_heated_one_widens",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "0.3.3",
@@ -86,7 +92,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -100,12 +106,18 @@
     16
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "HabitatPill",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -114,7 +126,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -290,10 +302,16 @@
     21
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -320,8 +338,10 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C23": {
    "kind": "change",
@@ -595,8 +615,21 @@
     "C27",
     "C28"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_fork_uncaps_under_head_not_pointer_heated_one_widens",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -652,9 +685,21 @@
    "depends": [
     "C15"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_fork_uncaps_under_head_not_pointer_heated_one_widens",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "49702b1",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -671,9 +716,21 @@
    "depends": [
     "C16"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "079eb71",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -739,31 +796,31 @@
  "order": [
   {
    "id": "C17",
-   "score": 11.76,
+   "score": 8.77,
    "factors": {
-    "unblocks": 2,
+    "unblocks": 1,
     "value": 3,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C18",
-   "score": 11.76,
+   "score": 8.77,
    "factors": {
-    "unblocks": 2,
+    "unblocks": 1,
     "value": 3,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C12",
-   "score": 11.52,
+   "score": 8.52,
    "factors": {
-    "unblocks": 2,
+    "unblocks": 1,
     "value": 3,
     "cost": 0.48,
     "ready": 1,
@@ -772,33 +829,11 @@
   },
   {
    "id": "C13",
-   "score": 11.52,
+   "score": 8.52,
    "factors": {
-    "unblocks": 2,
+    "unblocks": 1,
     "value": 3,
     "cost": 0.48,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C22",
-   "score": 7.0,
-   "factors": {
-    "unblocks": 1,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C21",
-   "score": 6.76,
-   "factors": {
-    "unblocks": 1,
-    "value": 2,
-    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
@@ -816,28 +851,6 @@
   },
   {
    "id": "T13.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T15.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T16.1",
    "score": 5.82,
    "factors": {
     "unblocks": 0,
@@ -870,20 +883,6 @@
    }
   },
   {
-   "id": "T.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C17",
-     "C21"
-    ]
-   }
-  },
-  {
    "id": "T17.1",
    "score": 0.0,
    "factors": {
@@ -897,5 +896,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C22"
+ ]
 }

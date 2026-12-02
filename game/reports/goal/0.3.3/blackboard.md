@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2147,14 +2147,313 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 316 registered tests match 316 functions
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 16: scan (2026-12-02T18:21:38-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C21 The zoom-hint tests set aside from 0.3.2 | change | Patricia | partial (built, waits on its tests) | ✓ ledger 0.3.3 |
+
+### Order: new or rescored (3 of 13)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | C17 Frame rate on the web build | 11.77 | 2 | 3 | 0.23 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.23 (Patricia) |
+| 2 | C18 The quick-buy label says what the upgrade does | 11.77 | 2 | 3 | 0.23 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.23 (Patricia) |
+| 12 | T.1 every test run sets `show_hint = false` except the | 0.0 | 0 | 1 | 0.18 | 0 | waits on C17 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C22** (score 7.0: 1 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C22 (2026-12-02T18:21:39-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C22-quinn.md` (3662 chars)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (16,038 tokens, 1 turns, 6 s):
+
+I changed no files. Item 22 only adds tests and fixes the goal scan. It doesn't change any flow step, node name or value that the listed tests expect, so none of them has an expectation this change replaces.
+
+- **Files changed:** none.
+- **Node names used:** none. The names on your list (`ShopCloseButton`, `PreviewTile`, and the `run_tests` references) are only read, not renamed or removed.
+- **Not done:** I wrote no new tests, as instructed. The T10.1, T11.1 and T14.1 tests with their `# goal 0.3.2 <id>` marks come from the contract lines. They will need shared helpers (`test_helpers_*.gd`) rather than inline steps, and they will need to be registered in `run_tests.gd`.
+- **Open questions:** none.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 1 (cap 30; CLI num_turns 1); end `success`
+
+- Tests this round (9): own (9): `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_jar_fills_then_lid`, `t_lid_close_never_clips_hive`, `t_pop_tween_unchanged`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_tools_leaves_shop_tab_alone_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+## Pass 17: scan (2026-12-02T18:23:34-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C22 The 0.3.2 test lines that never got a 0.3.2 test | change | - | partial AMBIGUOUS | ✓ node PreviewTile, ✓ node ShopCloseButton |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **T15.1** (score 5.82: play-test fix; cost 0.18 (Quinn)).
+
+### Step: T15.1 (2026-12-02T18:23:34-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T15.1-quinn.md` (4596 chars)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (347,896 tokens, 18 turns, 52 s):
+
+I wrote the item 15 test, but nothing has run. The Godot parse check didn't happen because `godot` isn't on the PATH here.
+
+**Files changed**
+- `game/tests/test_fork.gd`: added `t_fork_uncaps_under_head_not_pointer_heated_one_widens` under `# goal T15.1`, plus the helpers `_fork_pick` and `_fork_probe`. The file is now about 450 lines, over the 400 target.
+- `game/tests/run_tests.gd`: registered the test under the `# 0.3.3 item 15 (written from game/specs/0.3.3-playtest-fixes.md before the code)` comment.
+- `game/tests/mutations.json`: two mutations on `honeycomb.gd`. One also uncaps the pointer's cell. The other removes the Heated growth from the uncap box.
+
+**Node names:** `UncapFork`, `Head`, `Honeycomb`. The test also reads `Honeycomb.last_footprint` and `reach_radius()`.
+
+**Open questions**
+- Item 15: what happens to the fork's uncapping on Back or app pause mid-drag? I wrote no sequence test for it.
+- Item 15: is `last_footprint` the head's drawn rect, or the grown box? I treated it as the drawn rect.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 10 (cap 30; CLI num_turns 18); end `success`
+
+- Tests this round (2): own (1): `t_fork_uncaps_under_head_not_pointer_heated_one_widens`; calls a helper changed in `tests/test_fork.gd` (1): `t_fork_uncaps_under_head_not_pointer_heated_one_widens`; changed in `tests/run_tests.gd` (1): `t_fork_uncaps_under_head_not_pointer_heated_one_widens`; changed in `tests/test_fork.gd` (2): `t_fork_head_colour_by_level`, `t_fork_uncaps_under_head_not_pointer_heated_one_widens`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS with a warning (1 stale `find` strings in `game/tests/mutations.json`; refresh them at the next Quinn step)
+
+```
+BROKEN  0.3.3 item 15: the fork also uncaps the cell under the pointer, outside the head's footprint: `find` occurs 0 times in scripts/honeycomb.gd
+```
+- Green: checkpoint `49702b1` on `main`
+
+## Pass 18: scan (2026-12-02T18:26:27-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 3 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C15 The fork uncaps under its tines, not under the pointer | change | Patricia | done | ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens, ✓ ledger 0.3.3 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens |
+| T15.1 item 15: a drag with the fork head over a capped cell away f | test | Quinn | done | ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens, ✓ ledger 49702b1 |
+
+### Order: new or rescored (4 of 10)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | C17 Frame rate on the web build | 8.77 | 1 | 3 | 0.23 | 1 | 1 goal(s) wait on it; play-test fix; cost 0.23 (Patricia) |
+| 2 | C18 The quick-buy label says what the upgrade does | 8.77 | 1 | 3 | 0.23 | 1 | 1 goal(s) wait on it; play-test fix; cost 0.23 (Patricia) |
+| 3 | C12 What each upgrade does, on its row | 8.52 | 1 | 3 | 0.48 | 1 | 1 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob) |
+| 4 | C13 The fork comes out of the Harvest circle and goes  | 8.52 | 1 | 3 | 0.48 | 1 | 1 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **T16.1** (score 5.82: play-test fix; cost 0.18 (Quinn)).
+
+### Step: T16.1 (2026-12-02T18:26:27-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T16.1-quinn.md` (5435 chars)
+- Budget guard for Quinn: allow (reading 6 min old)
+
+**Quinn** (318,824 tokens, 17 turns, 55 s):
+
+I wrote one new test for T16.1. I did not run it or parse-check it, so it is unverified.
+
+**Files changed**
+- `tests/test_hint.gd`: new `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice` (`# goal T16.1`), plus helpers `_hi_play` and `_hi_glow_shows`. It covers:
+  - the pointer and glow after Play;
+  - a tap on the bubble;
+  - the timeout within ±0.2 s, with `hint_habitat_seconds` read from the config;
+  - the Shop open past that time;
+  - Skip;
+  - `show_hint` off.
+  
+  It runs everything twice.
+- `tests/run_tests.gd`: registered under the `# 0.3.3 item 16 (written from …)` comment.
+- `tests/mutations.json`: two mutations, one on the Shop leave step and one on the twice step.
+
+`t_hint_steps_follow_state_in_order_twice` and the Play test already contained the `hint_habitat` step, so I left them as they were.
+
+**Nodes used:** `HabitatPill`, `HintBubble`, `HintBubbleLabel`, `HintSkipButton`, `ShopCloseButton`. The glow is found by the pattern `*Glow*`, because the spec gives it no name.
+
+**Open questions**
+- Item 16: what is the glow's node name?
+- Item 16: what happens to `hint_habitat` on app pause or when the pill is hidden in a zoom? I wrote no test for either.
+- Item 16: is the glow's colour and pulse checked? I left it out because the spec gives no number.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 8 (cap 30; CLI num_turns 17); end `success`
+
+- Tests this round (2): own (1): `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`; calls a helper changed in `tests/test_hint.gd` (1): `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`; changed in `tests/run_tests.gd` (1): `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`; changed in `tests/test_hint.gd` (2): `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_hidden_under_journal_and_victory_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `079eb71` on `main`
+
+## Pass 19: scan (2026-12-02T18:32:33-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 5 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C16 A hint for the Habitat bar | change | Patricia | done | ✓ node HabitatPill, ✓ test t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice, ✓ ledger 5e1642c |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens, ✓ test t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice |
+| T16.1 item 16: when the welcome overlay closes the bubble shows `t | test | Quinn | done | ✓ test t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice, ✓ ledger 079eb71 |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **T19.1** (score 5.82: play-test fix; cost 0.18 (Quinn)).
+
+### Step: T19.1 (2026-12-02T18:32:33-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T19.1-quinn.md` (6519 chars)
+- Budget guard for Quinn: allow (reading 12 min old)
+
+**Quinn** (1,733,290 tokens, 34 turns, 238 s):
+
+I wrote five tests for T19.1 and registered them in `run_tests.gd`. The parse check is clean and `test_registry.py` reports 323 of 323 matched. I ran no tests or mutations.
+
+**Files**
+- New `tests/test_helpers_11.gd` (shared steps) and `tests/test_reach.gd` (the tests), each with `# goal T19.1` above every test.
+- `run_tests.gd`: the `extends` line now points to `test_reach.gd`, and the five tests sit under the `# 0.3.3 item 19 (written from …)` comment.
+- `mutations.json`: 8 mutations added.
+
+**Node names used:** `Spigot`, `SpigotJar` (via `spigot_position`), `UncapFork`, `ReachRing`, `PreviewTile`, `Row_<id>`, `QuickBuy`.
+
+**Open questions**
+- Item 19: is the ring's "radius" the uncap box's half-extents? I compare its half-width and half-depth to the head footprint grown by `reach_radius / uncap_radius`, plus the cell margin.
+- Item 19: is the jar's "under its tip" tolerance 10 % of the Spigot's length, and which end is the tip?
+- Item 19: is the `ReachRing` shown while no drag is on? I test only its visible flag then, and "seen" only while the fork is out.
+- Item 19: do `<id>_<level>.png` icons use the Economy ids (`gearing_3.png`)? `preview_tile.gd` maps the Gearing row to `centrifuge_gearing`.
+
+The icon tests fail until the recipe has written the per-level icons.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 24 (cap 30; CLI num_turns 34); end `success`
+
+- Tests this round (5): calls a helper changed in `tests/test_helpers_11.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/run_tests.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/test_reach.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 3 failed  (godot exit 1, 26 noise lines dropped)  game/reports/_runs/20261202-183639/unit.log
+    FAIL  t_quickbuy_preview_shows_icon_of_level_buy_gives_twice  run 1 buy 9 (spigot_flow at level 0) step before: the bar shows spigot_flow_1.png | run 1 buy 12 (gearing at level 0) step before: the bar shows gearing_1.png | run 1 buy 13 (spi
+    FAIL  t_spigot_widens_per_level_and_jar_lands_under_tip_twice  run 1 Spigot Flow 0 step landing: the jar lands under the Spigot (jar (0, 0.1152, 0.96), spigot box [P: (-0.0768, 0.1152, 0.576), S: (0.1536, 0.1536, 0.32)]) | run 1 Spigot Flow
+    FAIL  t_upgrade_rows_show_next_level_icon_plant_patch_single_twice  icon present: spigot_flow_1.png (levels 1 to max) | icon present: spigot_flow_2.png (levels 1 to max) | icon present: spigot_flow_3.png (levels 1 to max) | icon present: sp
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T19.1-fix1-quinn.md` (5265 chars)
+- Budget guard for Quinn: allow (reading 17 min old)
+
+**Quinn** (305,941 tokens, 17 turns, 40 s):
+
+Fixed one test; the other two fail because the per-level icons don't exist yet. That isn't a test defect, so I changed nothing for them. I ran nothing, as instructed.
+
+**`t_spigot_widens_per_level_and_jar_lands_under_tip_twice` (my test's expectation was wrong; fixed in `test_reach.gd`).**
+- The old check wanted the jar inside the Spigot's box plus 10% slack. The log shows the jar at z 0.96 and the tip at z 0.896, and that already happens at level 0, where nothing changed.
+- Spec 19 says "its tip still at the bucket wall; the jar still lands under it". The test now checks that:
+  - the jar's x is inside the widened Spigot;
+  - the tip's z end is the same at every level as at level 0;
+  - the jar lands at the same spot at every level as at level 0.
+
+**`t_upgrade_rows_show_next_level_icon_plant_patch_single_twice` and `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice` (no test change).**
+- `game/assets/icons/upgrades/` holds only the single `<id>.png` files, with no `spigot_flow_N.png`, `gearing_N.png`, `faster_delivery_N.png` or `heated_fork_N.png`.
+- Spec 19 says the main session adds the recipe rows and Rex runs `model_snap.py --recipe upgrades`. Both tests should pass once that has run.
+
+**Lambda error.** `cell_flight.gd:80` calls a lambda on a freed instance. That is game code (Patricia), not in my folder.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 10 (cap 15; CLI num_turns 17); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (5): calls a helper changed in `tests/test_helpers_11.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/run_tests.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/test_reach.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; last failures (3): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      3 passed, 2 failed  (godot exit 1, 26 noise lines dropped)  game/reports/_runs/20261202-183827/unit.log
+    FAIL  t_quickbuy_preview_shows_icon_of_level_buy_gives_twice  run 1 buy 9 (spigot_flow at level 0) step before: the bar shows spigot_flow_1.png | run 1 buy 12 (gearing at level 0) step before: the bar shows gearing_1.png | run 1 buy 13 (spi
+    FAIL  t_upgrade_rows_show_next_level_icon_plant_patch_single_twice  icon present: spigot_flow_1.png (levels 1 to max) | icon present: spigot_flow_2.png (levels 1 to max) | icon present: spigot_flow_3.png (levels 1 to max) | icon present: sp
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/T19.1-fix2-patricia.md` (5142 chars)
+- Budget guard for Patricia: allow (reading 19 min old)
+
+**Patricia** (55,944 tokens, 5 turns, 12 s):
+
+The failing rows are the per-level icon PNGs, and those don't exist yet.
+
+- `game/assets/icons/upgrades/` holds only `spigot_flow.png`. It has no `spigot_flow_1.png` through `_N.png`, and I found no other `<id>_<level>.png` files.
+- Per the spec, `model_snap.py --recipe upgrades` writes those per-level icons. The main session adds the recipe rows and Rex runs it, so this is tooling, not `scripts/`.
+- `preview_tile.gd` `icon_path` already picks `<id>_<min(level+1, max)>.png` when it exists. Otherwise it falls back to `<id>.png`. The "bar shows spigot_flow_1.png" failures are consistent with the bar still showing the fallback.
+
+I changed nothing in `scripts/`. I made no touch-target or font changes and no placeholder changes.
+
+Next step: add the per-level recipe rows to `model_snap.py`, with the `*_level_override` hooks, and run the recipe. Then rerun the two tests. If they still fail with the PNGs present, ask Quinn for a diag of the bar tile's texture path against `_rc_icon`.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (5): calls a helper changed in `tests/test_helpers_11.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/run_tests.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; changed in `tests/test_reach.gd` (5): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; last failures (2): `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      3 passed, 2 failed  (godot exit 1, 26 noise lines dropped)  game/reports/_runs/20261202-183945/unit.log
+    FAIL  t_quickbuy_preview_shows_icon_of_level_buy_gives_twice  run 1 buy 9 (spigot_flow at level 0) step before: the bar shows spigot_flow_1.png | run 1 buy 12 (gearing at level 0) step before: the bar shows gearing_1.png | run 1 buy 13 (spi
+    FAIL  t_upgrade_rows_show_next_level_icon_plant_patch_single_twice  icon present: spigot_flow_1.png (levels 1 to max) | icon present: spigot_flow_2.png (levels 1 to max) | icon present: spigot_flow_3.png (levels 1 to max) | icon present: sp
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T19.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept T19.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T19.1 fix-round edits"`.
+
 ## Result
 
-C21 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 136 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 316 registered tests match 316 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+Last invocation (2026-12-02T18:40:42-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
@@ -2219,4 +2518,10 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/
 | Patricia, C20 fix 2 | 537,229 | 49,878 | 16 | 53 s |
 | Quinn, C21 | 60,116 | 24,306 | 4 | 11 s |
 | Patricia, C21 | 546,860 | 69,881 | 16 | 38 s |
-| **Total** | **10,601,975** | | | |
+| Quinn, C22 | 16,038 | 16,038 | 1 | 6 s |
+| Quinn, T15.1 | 347,896 | 43,777 | 18 | 52 s |
+| Quinn, T16.1 | 318,824 | 54,234 | 17 | 55 s |
+| Quinn, T19.1 | 1,733,290 | 96,233 | 34 | 238 s |
+| Quinn, T19.1 fix 1 | 305,941 | 41,259 | 17 | 40 s |
+| Patricia, T19.1 fix 2 | 55,944 | 22,949 | 5 | 12 s |
+| **Total** | **13,379,908** | | | |
