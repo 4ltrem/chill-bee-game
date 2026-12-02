@@ -308,6 +308,8 @@ func _process(d: float) -> void:
 	# the pop's own parameters, read off the cell's Mesh at every sample: scale 1.3 -> 1 over 0.18 s with TRANS_BACK / EASE_OUT
 	var worst_a: float = 0.0
 	for s in samples:
+		if float(s["t"]) < 0.01:   # designer 2026-12-02 (C28, option B): frame timing near t = 0 is noise; keep the 0.012 tolerance after it
+			continue
 		var x: float = clampf(float(s["t"]) / 0.18, 0.0, 1.0) - 1.0
 		var back_out: float = x * x * ((1.70158 + 1.0) * x + 1.70158) + 1.0
 		worst_a = maxf(worst_a, absf(float(s["sc"]) - (1.3 + (1.0 - 1.3) * back_out)))
