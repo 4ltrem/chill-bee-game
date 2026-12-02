@@ -434,7 +434,8 @@ func _hud_root() -> Node:   # item 23: the Shop button is HUD, so it stays on Fa
 ## Item 23: sheet, dim and Journal go under PopupLayer (layer 60) when the scene has it; otherwise FarmUIRoot as before.
 func _sheet_root() -> Node:
 	if is_inside_tree():
-		var popup: Node = get_tree().root.find_child("PopupLayer", true, false)
+		var scope: Node = owner if owner != null and owner.is_inside_tree() else get_tree().root   # own scene first: a second main in the tree must not take the sheet
+		var popup: Node = scope.find_child("PopupLayer", true, false)
 		if popup != null:
 			return popup
 	return _hud_root()
