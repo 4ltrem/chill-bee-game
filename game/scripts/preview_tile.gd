@@ -14,14 +14,24 @@ const FILES: Dictionary = {   # Economy upgrade id -> preview file (spec item 7 
 }
 
 
-## Draws `upgrade_id`'s model into `tile` once. Safe to call again: the same id is a no-op, a new id re-renders once.
-static func fill(tile: Control, upgrade_id: String) -> void:
+## 0.3.3 item 19: the icon Buy would give: <id>_<min(level + 1, max)>.png when it exists (max level: the max icon), else <id>.png.
+static func icon_path(upgrade_id: String, level: int, max_level: int) -> String:
+	if max_level > 0:
+		var leveled: String = DIR + upgrade_id + "_" + str(mini(level + 1, max_level)) + ".png"
+		if ResourceLoader.exists(leveled):
+			return leveled
+	return DIR + upgrade_id + ".png"
+
+
+## Draws `upgrade_id`'s model into `tile` once. Safe to call again: the same icon is a no-op, a new id or level re-renders once.
+## `level` and `max_level` (the Economy's) pick the per-level icon; max_level 0 keeps the single <id>.png.
+static func fill(tile: Control, upgrade_id: String, level: int = 0, max_level: int = 0) -> void:
 	if tile == null or not FILES.has(upgrade_id):
 		return
-	if str(tile.get_meta("preview_id", "")) == upgrade_id:
+	var path: String = icon_path(upgrade_id, level, max_level)
+	if str(tile.get_meta("preview_id", "")) == path:
 		return
-	var path: String = DIR + upgrade_id + ".png"
-	tile.set_meta("preview_id", upgrade_id)
+	tile.set_meta("preview_id", path)
 	var image: TextureRect = tile.find_child(IMAGE, false, false) as TextureRect
 	if not ResourceLoader.exists(path):
 		# no PNG yet (swarm, flight, auto_sell wait for the Milo vote): no white square

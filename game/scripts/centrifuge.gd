@@ -276,6 +276,25 @@ func ramp_seconds() -> float:
 var spigot_level_override: int = -1
 
 
+var _spigot: MeshInstance3D
+var _spigot_basis: Basis = Basis.IDENTITY
+var _spigot_level_drawn: int = -1
+
+
+## 0.3.3 item 19: the Spigot's radius grows with its level: local x and z scale 1 + spigot_widen_per_level x level (the pipe's
+## length is local y, so its tip stays at the wall). Redraws only when the level changes.
+func update_spigot_width() -> void:
+	if _spigot == null:
+		return
+	var level: int = spigot_level_override if spigot_level_override >= 0 else UpgradeLevel.of("spigot_flow")
+	level = clampi(level, 0, config.spigot_flow_max_level)
+	if level == _spigot_level_drawn:
+		return
+	_spigot_level_drawn = level
+	var f: float = 1.0 + config.spigot_widen_per_level * float(level)
+	_spigot.transform.basis = _spigot_basis * Basis.from_scale(Vector3(f, 1.0, f))
+
+
 ## 0.2 item 12: share of the bottling time that remains, 1 - spigot_flow_cut_per_level x level (level clamped to the max).
 func spigot_multiplier() -> float:
 	var level: int = spigot_level_override if spigot_level_override >= 0 else UpgradeLevel.of("spigot_flow")
@@ -542,6 +561,10 @@ func _ready() -> void:
 	_honey_bottom = find_child("HoneyBottom", true, false) as Node3D
 	_honey_top = find_child("HoneyTop", true, false) as Node3D
 	_spigot_jar = find_child("SpigotJar", true, false) as Node3D
+	_spigot = find_child("Spigot", true, false) as MeshInstance3D
+	if _spigot != null:
+		_spigot_basis = _spigot.transform.basis
+	update_spigot_width()
 	for g in GEAR_TEETH.size():
 		var gear_name: String = "Gear" + str(g + 1)   # built first: contract_check reads a literal find_child name, and Bob's Lid/Gears holds Gear1..Gear6
 		var gear: Node3D = find_child(gear_name, true, false) as Node3D
@@ -600,6 +623,7 @@ func _process(delta: float) -> void:
 		if _crank != null and not lid_open:
 			_crank.rotate_y(spin_speed * delta)   # 0.2 item 11: the lid stays still; only the Crank turns about its own pivot
 	_update_gears(delta)
+	update_spigot_width()
 	_update_heap()
 	_update_honey_level()
 	_update_spigot_jar(delta)

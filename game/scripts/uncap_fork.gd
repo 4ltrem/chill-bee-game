@@ -14,6 +14,17 @@ var config: GameConfig = GameConfig.live()
 ## Test hook: a level >= 0 replaces the Economy's Heated Fork level.
 var heated_level_override: int = -1
 
+## 0.3.3 item 19: show the ReachRing (the icon recipe sets it; the Dev panel's "Show UI bounds" also shows it).
+@export var show_reach: bool = false:
+	set(value):
+		show_reach = value
+		update_reach_ring()
+## PLACEHOLDER ring colour (designer confirms at the 0.3.3 play-test).
+@export var reach_color: Color = Color(1.0, 0.85, 0.2, 0.35)
+
+var _ui_bounds_on: bool = false
+var _reach_ring: MeshInstance3D
+var _comb: Honeycomb
 var _head_material: StandardMaterial3D
 var _head_meshes: Array[MeshInstance3D] = []
 var _steel: Color
@@ -40,6 +51,51 @@ func _ready() -> void:
 	if _head_material != null:
 		_steel = _head_material.albedo_color
 		_head_material.emission_enabled = false
+	update_reach_ring()
+
+
+## Dev panel's "Show UI bounds" on/off: shows the ring while the fork is out.
+func set_ui_bounds(on: bool) -> void:
+	_ui_bounds_on = on
+	update_reach_ring()
+
+
+## 0.3.3 item 19: the ReachRing, a flat translucent ring under the head, radius = the real reach (Honeycomb.reach_for_level x cell pitch
+## x the comb's scale), lying in the comb's plane. Hidden unless show_reach or UI bounds.
+func update_reach_ring() -> void:
+	if not is_inside_tree():
+		return
+	var want: bool = show_reach or _ui_bounds_on
+	if _reach_ring == null:
+		if not want:
+			return
+		_reach_ring = MeshInstance3D.new()
+		_reach_ring.name = "ReachRing"
+		var torus := TorusMesh.new()
+		torus.inner_radius = 0.94
+		torus.outer_radius = 1.0
+		torus.rings = 48
+		torus.ring_segments = 6
+		_reach_ring.mesh = torus
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat.albedo_color = reach_color
+		_reach_ring.material_override = mat
+		_reach_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(_reach_ring)
+	_reach_ring.visible = want
+	if not want:
+		return
+	if _comb == null or not is_instance_valid(_comb):
+		_comb = get_tree().root.find_child("Honeycomb", true, false) as Honeycomb
+	var pitch: float = _comb.cell_pitch if _comb != null else Honeycomb.DEFAULT_CELL_PITCH
+	var comb_scale: float = _comb.global_transform.basis.get_scale().x if _comb != null else 1.0
+	var radius: float = Honeycomb.reach_for_level(config, heated_level()) * pitch * comb_scale
+	var flat: Vector3 = Vector3(radius, radius * 0.1, radius)   # squashed along the ring's axis: a flat ring
+	var axes: Basis = _comb.global_transform.basis.orthonormalized() if _comb != null else Basis.IDENTITY
+	_reach_ring.global_basis = axes * Basis.from_scale(flat)
 
 
 ## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.
@@ -77,6 +133,7 @@ func follow(world_position: Vector3) -> void:
 		_dragging = true
 		_pulse_t = 0.0
 		visible = true
+		update_reach_ring()   # the level may have changed since the last drag
 	global_position = world_position
 
 

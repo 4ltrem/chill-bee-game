@@ -26,8 +26,13 @@ func _pv_texture(tile: Control) -> Texture2D:
 
 
 ## Whether the row's upgrade (Row_<id>) has its snapshot PNG (spec item 14: assets/icons/upgrades/<id>.png).
+# spec 0.3.3 item 19: "`model_snap.py --recipe upgrades` writes one icon per level, `<id>_<level>.png` (levels 1 to max) ... An upgrade whose look doesn't
+# change (Plant wildflower patch) keeps the single `<id>.png`." So a row has a PNG when `<id>.png` or `<id>_1.png` exists.
 func _pv_has_png(row: Node) -> bool:
-	return row != null and ResourceLoader.exists("res://assets/icons/upgrades/%s.png" % String(row.name).trim_prefix("Row_"))
+	if row == null:
+		return false
+	var id: String = String(row.name).trim_prefix("Row_")
+	return ResourceLoader.exists("res://assets/icons/upgrades/%s.png" % id) or ResourceLoader.exists("res://assets/icons/upgrades/%s_1.png" % id)
 
 
 func _pv_bytes(tile: Control) -> PackedByteArray:

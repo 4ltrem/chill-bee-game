@@ -488,6 +488,8 @@ func _refresh() -> void:
 		var r: Dictionary = _rows[id]
 		var lv: int = Economy.level(id)
 		var maxed: bool = Economy.is_maxed(id)
+		if _row_nodes.has(id):   # 0.3.3 item 19: the preview shows the level Buy would give (the max icon at max level)
+			PreviewTile.fill((_row_nodes[id] as Node).find_child("PreviewTile", true, false) as Control, id, lv, Economy.max_level(id))
 		var gate: String = Economy.gate_text(id)
 		var level_label: Label = r["level"]
 		var gate_label: Label = r["gate"]

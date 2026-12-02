@@ -488,8 +488,14 @@ func uncap_footprint() -> bool:
 
 ## 0.2 item 3: fork reach in cell pitches: uncap_radius x (1 + heated_fork_radius_bonus_per_level x Heated Fork level).
 func reach_radius() -> float:
-	var level: int = clampi(UpgradeLevel.of("heated_fork") if heated_level_override < 0 else heated_level_override, 0, config.heated_fork_max_level)
-	return config.uncap_radius * (1.0 + config.heated_fork_radius_bonus_per_level * float(level))
+	var level: int = UpgradeLevel.of("heated_fork") if heated_level_override < 0 else heated_level_override
+	return reach_for_level(config, level)
+
+
+## The reach (cell pitches) at a Heated Fork level; UncapFork's ReachRing uses it too (0.3.3 item 19), so the ring is the real reach.
+static func reach_for_level(cfg: GameConfig, level: int) -> float:
+	var lv: int = clampi(level, 0, cfg.heated_fork_max_level)
+	return cfg.uncap_radius * (1.0 + cfg.heated_fork_radius_bonus_per_level * float(lv))
 
 
 ## Uncaps the hit cell and every capped cell whose centre is within reach_radius() of it. Returns the number uncapped.

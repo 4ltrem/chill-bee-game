@@ -188,6 +188,9 @@ func set_ui_bounds(on: bool) -> void:
 	if not on and _bounds != null:
 		_bounds.queue_free()   # a hidden CanvasLayer's Control child still counts as visible in the tree
 		_bounds = null
+	var fork: UncapFork = get_tree().root.find_child("UncapFork", true, false) as UncapFork if is_inside_tree() else null
+	if fork != null:
+		fork.set_ui_bounds(on)   # 0.3.3 item 19: the fork's ReachRing shows while UI bounds are on
 
 
 func ui_bounds_shown() -> bool:
