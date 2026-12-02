@@ -1,8 +1,8 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T03:41:06-05:00",
- "unit_log": "game/reports/_runs/20261202-030100/unit.log",
+ "at": "2026-12-02T14:01:43-05:00",
+ "unit_log": "game/reports/_runs/20261202-041455/unit.log",
  "goals": {
   "C12": {
    "kind": "change",
@@ -530,16 +530,21 @@
     28
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "dev button",
      "name": "slow on purpose",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -729,55 +734,44 @@
  "order": [
   {
    "id": "C17",
-   "score": 11.77,
+   "score": 11.76,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.23,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C18",
-   "score": 11.77,
+   "score": 11.76,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.23,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C12",
-   "score": 11.52,
+   "score": 11.51,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.48,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C13",
-   "score": 11.52,
+   "score": 11.51,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.48,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C28",
-   "score": 8.77,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.23,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
@@ -795,88 +789,88 @@
   },
   {
    "id": "C20",
-   "score": 6.77,
+   "score": 6.76,
    "factors": {
     "unblocks": 1,
     "value": 2,
-    "cost": 0.23,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C21",
-   "score": 6.77,
+   "score": 6.76,
    "factors": {
     "unblocks": 1,
     "value": 2,
-    "cost": 0.23,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T12.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T13.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T15.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T16.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T18.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T19.1",
-   "score": 5.82,
+   "score": 5.81,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 1,
     "blocked_by": []
    }
@@ -887,12 +881,11 @@
    "factors": {
     "unblocks": 0,
     "value": 1,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 0,
     "blocked_by": [
      "C17",
-     "C21",
-     "C28"
+     "C21"
     ]
    }
   },
@@ -902,7 +895,7 @@
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.18,
+    "cost": 0.19,
     "ready": 0,
     "blocked_by": [
      "C17"
