@@ -16,6 +16,7 @@ One bubble, one line, one step at a time. Each line is a gentle nudge in the imp
 
 | key | points at | en | chars |
 |---|---|---|---|
+| hint_habitat | the Habitat bar (`HabitatPill`), first step (0.3.3 item 16) | The meadow is fading. Fill the Habitat bar to bring the wild bees back! | 73 (over the 40 cap: approved as written, designer, 2026-12-01) |
 | hint_wait | the hive count | Bees are filling the hive. Hang tight! | 38 |
 | hint_harvest | the fork icon over the full hive | Tap the fork to harvest the hive! | 33 |
 | hint_uncap | the comb (first zoom) | Swipe across the comb to uncap cells | 36 |
@@ -29,6 +30,7 @@ One bubble, one line, one step at a time. Each line is a gentle nudge in the imp
 Translation CSV rows (key, en, fr):
 
 ```
+hint_habitat,"The meadow is fading. Fill the Habitat bar to bring the wild bees back!","La prairie se fane. Remplissez la jauge d'habitat pour ramener les abeilles sauvages!"
 hint_wait,"Bees are filling the hive. Hang tight!","La ruche se remplit. Patience!"
 hint_harvest,"Tap the fork to harvest the hive!","Touchez la fourche pour récolter!"
 hint_uncap,"Swipe across the comb to uncap cells","Glissez pour désoperculer les alvéoles"
@@ -46,6 +48,7 @@ Vouvoiement, comme le reste de l'interface. Pas d'espace avant « ! » (usage qu
 
 | clé | pointe vers | fr | car. |
 |---|---|---|---|
+| hint_habitat | la jauge d'habitat (`HabitatPill`), première étape | La prairie se fane. Remplissez la jauge d'habitat pour ramener les abeilles sauvages! | 85 |
 | hint_wait | le compteur de la ruche | La ruche se remplit. Patience! | 30 |
 | hint_harvest | l'icône de fourche sur la ruche pleine | Touchez la fourche pour récolter! | 33 |
 | hint_uncap | le rayon (premier zoom) | Glissez pour désoperculer les alvéoles | 38 |
