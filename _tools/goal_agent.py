@@ -1638,11 +1638,28 @@ def fresh_green_full():
     return log
 
 
+def play_only_flaky(output, env, board):
+    """Designer, 2026-12-01: when `play` is the only failing suite and no unit test failed, rerun `play` once; green
+    means a flake (0.3.3 C17 round 1: "3 jars bottled (expected 3, got 2)" in a step that changed no file), no fix round."""
+    bad = re.findall(r"^\s*(?:FAIL|TIMEOUT)\s+(\w+)\s", output, re.M)
+    if not bad or set(bad) != {"play"}:
+        return False
+    code, _ = run_cmd([sys.executable, "-I", "_tools/godot_run.py", "play", *ONLY_FLAGS], env=env)
+    if code == 0:
+        say(board, "- Flaky: the `play` suite failed, then passed on one rerun; no fix round\n")
+    return code == 0
+
+
+# Designer, 2026-12-01: unit tests that failed and then passed with no change; even as a goal's own test, a failure is
+# rerun alone once before any fix round (the handoff's gear flake; 0.3.3 C17 round 2).
+KNOWN_FLAKY = {"t_gear_hidden_under_every_sheet_and_panel_twice"}
+
+
 def rerun_flaky(output, own, board):
     """Item 11: the failing tests that are not the goal's own, rerun alone once. Those that pass are logged as flaky and
     get no fix round (T11.1: two timing tests cost 2 fix rounds). Returns the flaky names."""
     names, whole = failing_tests(output)
-    others = [t for t in names if t not in own]
+    others = [t for t in names if t not in own or t in KNOWN_FLAKY]
     if not whole or not others:
         return set()
     code, out = run_cmd([sys.executable, "-I", "_tools/godot_run.py", "unit", "--only", ",".join(others), *ONLY_FLAGS])
@@ -1872,6 +1889,8 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                     prev_failed = set(names)
                     if failing_tests(out)[1] and not names:
                         code = 0   # every failure was flaky
+                    elif not names and play_only_flaky(out, env, board):
+                        code = 0   # the play suite alone failed and passed on one rerun
             if code and label == "style":
                 now_files = file_states()
                 text = style_report(out, {p for p, h in now_files.items() if start_files.get(p) != h})
