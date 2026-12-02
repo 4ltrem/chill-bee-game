@@ -1,0 +1,18 @@
+{
+ "read": "2026-12-01, Design Votes v31, section 'Sound effects, round 2' (15 votes)",
+ "picked": {
+  "bee-hum": "A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: yes, would need to be faint"
+ },
+ "maybe": {
+  "truck-drive-off": "A_bigsoundbank-0499-small-tractor.ogg: would need to be adjusted",
+  "sale-coins": "A_bigsoundbank-0194-coins-pot-6s.mp3: too slow, wants several coins dropped into a satchel or something; B_opengameart-syncopika-coinsounds011015.ogg: maybe",
+  "hint-appear": "C_opengameart-railkill-kalimba-two-notes.wav: close, can be used if adjusted"
+ },
+ "all_no": {
+  "buy-upgrade": "A PIZZA07, B STEEL00, C PIZZA01 (round 1's PIZZI00 maybe still stands)",
+  "patch-plant": "A dry grass, B wind in tall grass (round 1's B grassy footstep maybe, louder, still stands)",
+  "honey-pour": "the slime stand-in"
+ },
+ "rejected_files": ["B_opengameart-car1-5s.wav", "C_opengameart-jalastram-3-coins.ogg", "A_kenney-jingles-PIZZA07.ogg", "B_kenney-jingles-STEEL00.ogg", "C_kenney-jingles-PIZZA01.ogg", "A_github-instrument-tones-kalimba-Cs4.ogg", "B_github-instrument-tones-marimba-G3.ogg", "A_freesound-146436-dry-grass-trim42s.mp3", "B_bigsoundbank-0908-wind-tall-grass-trim22s.mp3", "A_opengameart-rubberduck-slime_09.ogg"],
+ "still_open": ["buy-upgrade (best: round 1 A PIZZI00, maybe)", "patch-plant (best: round 1 B, maybe, louder)", "honey-pour (nothing)", "sale-coins (maybes; wants quicker coins into a satchel)"]
+}

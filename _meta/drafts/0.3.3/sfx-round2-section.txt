@@ -1,0 +1,63 @@
+## Vote round 2 candidates
+Moments from the designer's round-2 list (2026-12-01): drive-off, sale coins, buy upgrade, hint, patch planting, honey pour, bee hum (optional). Files are in `audio/sfx-harvest-loop/vote-r2/<moment>/`. Rules kept: no file in two sections; no round-1 file repeated (none of the round-1 files, kept or rejected, is used here); no Freesound lq preview. Nothing was listened to: each "why" comes from the page description, the file header or the bitrate. Durations come from the page where it gives one, the cut length for trimmed files, and otherwise an estimate from size and bitrate (marked "est."). Every file is under 1 MB.
+
+**Freesound note:** the only Freesound file here (felix.blume 146436) comes from its hq MP3 preview, because the original WAV needs a login. Its licence was read on the sound page (CC0). **Trims:** the BigSoundBank MP3s and the 146436 preview were cut to a byte budget at a frame boundary, from the start of the file, with no fade, so a cut end may click. The car WAV was cut to its first 5 s.
+
+### truck drive-off (small, cute putter pulling away)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg` | https://bigsoundbank.com/small-tractor-s0499.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 0:23 | A small tractor engine: it drives toward the mic, makes a U-turn and drives away. That is the drive-off itself, not a revving engine. Check it is not the same recording as the rejected Freesound 156828 (no link between them is known). |
+| B | `truck-drive-off/B_opengameart-car1-5s.wav` | https://opengameart.org/content/car-1-1 | Yaroslav_Novikov | CC0 (OGA "License(s): CC0") | 5.0 s (cut from the start; original about 2.85 MB WAV) | A moving car, not a putter. Weaker fit: it may be too sporty or too loud for a cozy truck. |
+
+*Gap:* no small putter or drive-away with a CC0 licence was found beyond A.
+
+### sale coins (several coins landing in a cash box or jar)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `sale-coins/A_bigsoundbank-0194-coins-pot-6s.mp3` | https://bigsoundbank.com/detail-0194-coins-2.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 6.3 s (cut from 0:43; description: "45 coins falling into a small terracotta pot") | Real coins landing in a container: the closest to coins going into a jar. The first 6 s is the drop, so it is not a long ending. |
+| B | `sale-coins/B_opengameart-syncopika-coinsounds011015.ogg` | https://opengameart.org/content/coin-sounds | syncopika | CC0 (OGA "License(s): CC0") | est. 19 s (383 KB, about 159 kbps) | "Some coin sounds I recorded today with real coins", tagged coins, jingling, bank: a real recording with a small cluster of coins. |
+| C | `sale-coins/C_opengameart-jalastram-3-coins.ogg` | https://opengameart.org/content/coins-sounds | jalastram (Jesús Lastra) | **CC-BY 3.0** (OGA "License(s): CC-BY 3.0"; needs credit, see flags) | est. 1.3 s (53 KB) | Coins recorded on a condenser microphone: a real, dry set of coins, a short one. Only if A and B are too busy. |
+
+### buy upgrade (fuller, warm; near the PIZZI00 pizzicato)
+Kenney Music Jingles (OGA pack, 17 cues in 5 groups). The round-1 PIZZI names match this pack's PIZZA files by size (PIZZI00 is 10.4 KB, like PIZZA00), so the new picks are other pizzicato files and one steel-pan cue. No SAX file and no PIZZI05 (both rejected) is used.
+
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `buy-upgrade/A_kenney-jingles-PIZZA07.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (OGA "License(s): CC0"; the zip's license.txt "License (CC0)") | est. size 19 KB | The largest pizzicato cue in the set (19 KB, against 10 KB for PIZZI00): a fuller plucked phrase in the same warm family. |
+| B | `buy-upgrade/B_kenney-jingles-STEEL00.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (as above) | est. size 16 KB | Steel-pan cue: warm, rounder and not digital. A different timbre from the pizzicato, so it can be compared with it. |
+| C | `buy-upgrade/C_kenney-jingles-PIZZA01.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (as above) | est. size 17 KB | The next pizzicato cue after PIZZI00: the nearest sibling of the one the designer said was "getting close". |
+
+### hint appear (soft, organic, not digital)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `hint-appear/A_github-instrument-tones-kalimba-Cs4.ogg` | https://github.com/Goodboycat/instrument-tones (file `kalimba/Cs4.ogg`) | Goodboycat (repo); recording from the Versilian Community Sample Library (VCSL) | CC0-1.0 (repo index.json row: "licence": "CC0-1.0"; the repo's MIT code licence does not cover the samples) | 3.1 s | A single kalimba note: plucked, wooden and soft. |
+| B | `hint-appear/B_github-instrument-tones-marimba-G3.ogg` | https://github.com/Goodboycat/instrument-tones (file `marimba/G3.ogg`) | Goodboycat (repo); VCSL marimba | CC0-1.0 (index.json row) | 4.0 s (faded) | A lower marimba note: warmer and rounder than the kalimba, still wooden. |
+| C | `hint-appear/C_opengameart-railkill-kalimba-two-notes.wav` | https://opengameart.org/content/kalimba-two-notes | railkill | CC0 (OGA "License(s): CC0") | est. 0.9 s (162 KB WAV, stereo, 16-bit) | Two plucked kalimba notes: a clear, organic "something new" cue, the same instrument family as A. |
+
+### patch planting (louder soil or grass rustle)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `patch-plant/A_freesound-146436-dry-grass-trim42s.mp3` | https://freesound.org/people/felix.blume/sounds/146436/ | felix.blume | CC0 (sound page: "Creative Commons 0") | 42.5 s cut from 3:00 (hq MP3 preview, about 170 kbps, 900 KB) | Dry grass rustling in the wind: the louder rustle the designer asked for. It is the held-back file from round 1, now under 1 MB. Trim it to the first seconds of the rustle in Godot. |
+| B | `patch-plant/B_bigsoundbank-0908-wind-tall-grass-trim22s.mp3` | https://bigsoundbank.com/wind-in-tall-grass-s0908.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 22.5 s cut from 1:26 | Wind moving through tall grass: a soft, long grass bed rather than a planting hit. A weaker fit; use only as a background under a sparkle. |
+
+*Gap:* no CC0 soil-digging or planting hit was found on BigSoundBank (its "soil" and "dirt" searches gave nothing usable).
+
+### honey pour (thick, slow liquid)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `honey-pour/A_opengameart-rubberduck-slime_09.ogg` | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | rubberduck | CC0 (OGA "License(s): CC0") | est. 0.5 s (33 KB) | A slime squelch from the pack: thick and viscous, the nearest to a slow goo. **Not a pour**: it is a stand-in, and the designer may reject it as round 1 rejected the honey stir. |
+
+*Gap:* no CC0 honey or thick pour was found. The BigSoundBank, OGA and Freesound searches gave only paid or unlicensed honey pours.
+
+### bee hum loop (optional)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3` | https://bigsoundbank.com/bumblebee-against-a-window-s0797.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 22.5 s cut from 1:46 | A bumblebee buzzing against a window: a steady, soft buzz. **Not a loop** (loop point untested), and likely loud close up, so it may only fit at a distance-based volume. |
+
+*Gap:* no CC0 soft bee loop was found. The directory.audio bee collection (20 CC0 bee recordings, including a 6:54 bee colony) gives only 96 kbps previews, with a login for the originals, so it is excluded under the no-low-bitrate rule.
+
+### Licence flags for Connie (round 2)
+- **CC-BY 3.0, attribution needed in the credits:** `sale-coins/C_opengameart-jalastram-3-coins.ogg` (jalastram, "Coins sounds", https://opengameart.org/content/coins-sounds). Not needed if this file is not picked. Credit line if picked: "Coins sounds by jalastram (Jesús Lastra), CC-BY 3.0, https://opengameart.org/content/coins-sounds".
+- **CC0** (no attribution required; commercial use allowed): every other pick: BigSoundBank (page "CC0 (public domain)"), Kenney Music Jingles (OGA; zip license.txt), OGA syncopika, railkill, rubberduck and Yaroslav_Novikov, the Goodboycat instrument-tones rows (`CC0-1.0`, from VCSL), and Freesound felix.blume 146436 (CC0 on the sound page).
+- **Unclear or excluded:** directory.audio items say "Creative Commons 0" on the page but give only 96 kbps previews, so none are used. The BigSoundBank licence page itself returned 403, so each BigSoundBank licence was taken from its sound page.
+- **Possible overlap to check:** the BigSoundBank small tractor (0499) may or may not be the same recording as Freesound 156828 (rejected in round 1); its uploader is not named on the page.

@@ -121,6 +121,13 @@ No CC0 honey or liquid-pour sound was confirmed in this run. The Freesound honey
 ## Vote round 1 candidates
 The moments the designer did not pick (2026-11-30) go on the Design Votes page, one section per moment. Files are in `audio/sfx-harvest-loop/vote-r1/<moment>/`, named by letter, source and format. Kenney packs come from kenney.nl (each zip has a CC0 License.txt). Freesound originals need a login, so the Freesound files are the **lq OGG previews** (30 s at most); durations below are the originals'. Kenney and OGA OGG durations were not measured, so the size is given. Nothing was listened to; each "why" comes from the sound's name or description. The 1 MB cap was lifted for the two V8 recordings only.
 
+**Designer's verdicts (votes read 2026-11-30, `game/reports/votes/sfx-r1/decisions.json`):**
+- Picked: truck start **A** (diesel); jar clink **C** (impactGlass medium).
+- Maybe: buy upgrade A (getting close); hint B (right track, too digital; keep for another action); patch B (right idea, too weak, needs louder); bee hum A (too loud; distance-based volume: loud near the hive, near-silent in farm view).
+- All no: truck drive-off (A too loud, B muffled, C duplicate, D V8 loved but doesn't fit); sale coins (A an ending sound, B fake, C no); honey pour (stand-in rejected).
+- Keep for later: patch C (magical_1, another action), hint B.
+- Round 2: drive-off, sale coins, buy upgrade, hint, patch (louder rustle), honey pour, bee hum (optional). Rules: no file in two sections; no muffled or low-bitrate files (full-quality originals or skip); cozy, soft, not intense, no voices.
+
 ### jar clink
 | Letter | File | URL | Author | Licence as read | Duration | Why |
 |---|---|---|---|---|---|---|
@@ -194,3 +201,117 @@ No CC0 pour found: Freesound 421184 and 20219 show no CC0 licence; the OGA water
 - Kenney packs, Freesound picks (CC0 on each sound page; lq previews, not originals) and OGA magical_1: CC0, no attribution needed.
 - V8 rows: CC0 field recordings; no make or GM name in any file name or row (trademark).
 - Not used: OGA `racing-car-engine-sound-loops` (a comment mentions an attribution licence); `motor-sound-effect` and `waterflow-sound` (MP3 only); Freesound 274460 and 61261 (not CC0); 144454 (CC-BY 3.0).
+
+## Vote round 2 candidates
+Moments from the designer's round-2 list (2026-12-01): drive-off, sale coins, buy upgrade, hint, patch planting, honey pour, bee hum (optional). Files are in `audio/sfx-harvest-loop/vote-r2/<moment>/`. Rules kept: no file in two sections; no round-1 file repeated (none of the round-1 files, kept or rejected, is used here); no Freesound lq preview. Nothing was listened to: each "why" comes from the page description, the file header or the bitrate. Durations come from the page where it gives one, the cut length for trimmed files, and otherwise an estimate from size and bitrate (marked "est."). Every file is under 1 MB.
+
+**Freesound note:** the only Freesound file here (felix.blume 146436) comes from its hq MP3 preview, because the original WAV needs a login. Its licence was read on the sound page (CC0). **Trims:** the BigSoundBank MP3s and the 146436 preview were cut to a byte budget at a frame boundary, from the start of the file, with no fade, so a cut end may click. The car WAV was cut to its first 5 s.
+
+**Designer's verdicts (votes read 2026-12-01, `game/reports/votes/sfx-r2/decisions.json`):** bee hum A yes (played faint). Maybe: drive-off A (needs adjusting), hint C (close, adjust), coins A (too slow: wants several coins dropped into a satchel) and coins B. All no: buy upgrade, patch planting, honey pour. Best so far where round 2 found nothing: buy upgrade round 1 A, patch round 1 B (louder).
+
+### truck drive-off (small, cute putter pulling away)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg` | https://bigsoundbank.com/small-tractor-s0499.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 0:23 | A small tractor engine: it drives toward the mic, makes a U-turn and drives away. That is the drive-off itself, not a revving engine. Check it is not the same recording as the rejected Freesound 156828 (no link between them is known). |
+| B | `truck-drive-off/B_opengameart-car1-5s.wav` | https://opengameart.org/content/car-1-1 | Yaroslav_Novikov | CC0 (OGA "License(s): CC0") | 5.0 s (cut from the start; original about 2.85 MB WAV) | A moving car, not a putter. Weaker fit: it may be too sporty or too loud for a cozy truck. |
+
+*Gap:* no small putter or drive-away with a CC0 licence was found beyond A.
+
+### sale coins (several coins landing in a cash box or jar)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `sale-coins/A_bigsoundbank-0194-coins-pot-6s.mp3` | https://bigsoundbank.com/detail-0194-coins-2.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 6.3 s (cut from 0:43; description: "45 coins falling into a small terracotta pot") | Real coins landing in a container: the closest to coins going into a jar. The first 6 s is the drop, so it is not a long ending. |
+| B | `sale-coins/B_opengameart-syncopika-coinsounds011015.ogg` | https://opengameart.org/content/coin-sounds | syncopika | CC0 (OGA "License(s): CC0") | est. 19 s (383 KB, about 159 kbps) | "Some coin sounds I recorded today with real coins", tagged coins, jingling, bank: a real recording with a small cluster of coins. |
+| C | `sale-coins/C_opengameart-jalastram-3-coins.ogg` | https://opengameart.org/content/coins-sounds | jalastram (Jesús Lastra) | **CC-BY 3.0** (OGA "License(s): CC-BY 3.0"; needs credit, see flags) | est. 1.3 s (53 KB) | Coins recorded on a condenser microphone: a real, dry set of coins, a short one. Only if A and B are too busy. |
+
+### buy upgrade (fuller, warm; near the PIZZI00 pizzicato)
+Kenney Music Jingles (OGA pack, 17 cues in 5 groups). The round-1 PIZZI names match this pack's PIZZA files by size (PIZZI00 is 10.4 KB, like PIZZA00), so the new picks are other pizzicato files and one steel-pan cue. No SAX file and no PIZZI05 (both rejected) is used.
+
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `buy-upgrade/A_kenney-jingles-PIZZA07.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (OGA "License(s): CC0"; the zip's license.txt "License (CC0)") | est. size 19 KB | The largest pizzicato cue in the set (19 KB, against 10 KB for PIZZI00): a fuller plucked phrase in the same warm family. |
+| B | `buy-upgrade/B_kenney-jingles-STEEL00.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (as above) | est. size 16 KB | Steel-pan cue: warm, rounder and not digital. A different timbre from the pizzicato, so it can be compared with it. |
+| C | `buy-upgrade/C_kenney-jingles-PIZZA01.ogg` | https://opengameart.org/content/85-short-music-jingles | Kenney | CC0 (as above) | est. size 17 KB | The next pizzicato cue after PIZZI00: the nearest sibling of the one the designer said was "getting close". |
+
+### hint appear (soft, organic, not digital)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `hint-appear/A_github-instrument-tones-kalimba-Cs4.ogg` | https://github.com/Goodboycat/instrument-tones (file `kalimba/Cs4.ogg`) | Goodboycat (repo); recording from the Versilian Community Sample Library (VCSL) | CC0-1.0 (repo index.json row: "licence": "CC0-1.0"; the repo's MIT code licence does not cover the samples) | 3.1 s | A single kalimba note: plucked, wooden and soft. |
+| B | `hint-appear/B_github-instrument-tones-marimba-G3.ogg` | https://github.com/Goodboycat/instrument-tones (file `marimba/G3.ogg`) | Goodboycat (repo); VCSL marimba | CC0-1.0 (index.json row) | 4.0 s (faded) | A lower marimba note: warmer and rounder than the kalimba, still wooden. |
+| C | `hint-appear/C_opengameart-railkill-kalimba-two-notes.wav` | https://opengameart.org/content/kalimba-two-notes | railkill | CC0 (OGA "License(s): CC0") | est. 0.9 s (162 KB WAV, stereo, 16-bit) | Two plucked kalimba notes: a clear, organic "something new" cue, the same instrument family as A. |
+
+### patch planting (louder soil or grass rustle)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `patch-plant/A_freesound-146436-dry-grass-trim42s.mp3` | https://freesound.org/people/felix.blume/sounds/146436/ | felix.blume | CC0 (sound page: "Creative Commons 0") | 42.5 s cut from 3:00 (hq MP3 preview, about 170 kbps, 900 KB) | Dry grass rustling in the wind: the louder rustle the designer asked for. It is the held-back file from round 1, now under 1 MB. Trim it to the first seconds of the rustle in Godot. |
+| B | `patch-plant/B_bigsoundbank-0908-wind-tall-grass-trim22s.mp3` | https://bigsoundbank.com/wind-in-tall-grass-s0908.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 22.5 s cut from 1:26 | Wind moving through tall grass: a soft, long grass bed rather than a planting hit. A weaker fit; use only as a background under a sparkle. |
+
+*Gap:* no CC0 soil-digging or planting hit was found on BigSoundBank (its "soil" and "dirt" searches gave nothing usable).
+
+### honey pour (thick, slow liquid)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `honey-pour/A_opengameart-rubberduck-slime_09.ogg` | https://opengameart.org/content/40-cc0-water-splash-slime-sfx | rubberduck | CC0 (OGA "License(s): CC0") | est. 0.5 s (33 KB) | A slime squelch from the pack: thick and viscous, the nearest to a slow goo. **Not a pour**: it is a stand-in, and the designer may reject it as round 1 rejected the honey stir. |
+
+*Gap:* no CC0 honey or thick pour was found. The BigSoundBank, OGA and Freesound searches gave only paid or unlicensed honey pours.
+
+### bee hum loop (optional)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3` | https://bigsoundbank.com/bumblebee-against-a-window-s0797.html | BigSoundBank (no person named) | CC0 (public domain), "Free and royalty-free" (page) | 22.5 s cut from 1:46 | A bumblebee buzzing against a window: a steady, soft buzz. **Not a loop** (loop point untested), and likely loud close up, so it may only fit at a distance-based volume. |
+
+*Gap:* no CC0 soft bee loop was found. The directory.audio bee collection (20 CC0 bee recordings, including a 6:54 bee colony) gives only 96 kbps previews, with a login for the originals, so it is excluded under the no-low-bitrate rule.
+
+### Licence flags for Connie (round 2)
+- **CC-BY 3.0, attribution needed in the credits:** `sale-coins/C_opengameart-jalastram-3-coins.ogg` (jalastram, "Coins sounds", https://opengameart.org/content/coins-sounds). Not needed if this file is not picked. Credit line if picked: "Coins sounds by jalastram (Jesús Lastra), CC-BY 3.0, https://opengameart.org/content/coins-sounds".
+- **CC0** (no attribution required; commercial use allowed): every other pick: BigSoundBank (page "CC0 (public domain)"), Kenney Music Jingles (OGA; zip license.txt), OGA syncopika, railkill, rubberduck and Yaroslav_Novikov, the Goodboycat instrument-tones rows (`CC0-1.0`, from VCSL), and Freesound felix.blume 146436 (CC0 on the sound page).
+- **Unclear or excluded:** directory.audio items say "Creative Commons 0" on the page but give only 96 kbps previews, so none are used. The BigSoundBank licence page itself returned 403, so each BigSoundBank licence was taken from its sound page.
+- **Possible overlap to check:** the BigSoundBank small tractor (0499) may or may not be the same recording as Freesound 156828 (rejected in round 1); its uploader is not named on the page.
+
+## Vote round 3 candidates
+Moments from the designer's round-3 list (2026-12-01): sale coins, honey pour, buy upgrade, patch planting. Files are in `audio/sfx-harvest-loop/vote-r3/<moment>/`. Rules kept: no file in two sections; no round-1 or round-2 file reused; no Freesound lq preview (every Freesound file is the hq MP3 preview, the originals need a login); every file under 1 MB. All picks are CC0. Nothing was listened to: each "why" comes from the sound's page description, its length and its size. Under the Foley rule (designer's addition), each row says what the sound really is. Votes are on Design Votes, section "Sound effects, round 3" (`game/reports/votes/sfx-r3/notes.json`).
+
+**Trims:** two files were over 1 MB and were cut from the start to a 900,000-byte budget at no frame boundary, with no fade, so the end may click: `honey-pour/A` (olive oil canister, the opening of the canister comes first) and `patch-plant/C` (trowel in stoney dirt). Everything else is whole. No pitch shift was done (no audio tool in the run).
+
+**Designer's verdicts (votes read 2026-12-01, `game/reports/votes/sfx-r3/decisions.json`):** picked sale coins A (cut into sections, a random one per sale) and patch planting A (adjust: too slow). Maybe: coins C, honey pour B (try pitching down and slowing), patch B. All no: buy upgrade (celesta too long); round 1's PIZZI00 maybe stays the best.
+
+### sale-coins (several coins into a satchel or bag; quick)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `sale-coins/A_freesound-439221-bag-of-coins-drop.mp3` | https://freesound.org/people/abramovichalex/sounds/439221/ | abramovichalex | CC0 (sound page: "Creative Commons 0") | 8.6 s | Real coins dropped into a bag ("drop bag of coins"): the closest match to coins falling into a satchel. The burst is at the start. |
+| B | `sale-coins/B_freesound-336580-coins-in-cloth-09.mp3` | https://freesound.org/people/Anthousai/sounds/336580/ | Anthousai | CC0 (sound page) | 1.3 s | Coins dropped onto a bowl covered with a folded blanket: a soft, muffled cloth burst, as quick as the brief asks. Foley: coins into cloth, a bag in all but name. |
+| C | `sale-coins/C_freesound-336574-coins-in-cloth-02.mp3` | https://freesound.org/people/Anthousai/sounds/336574/ | Anthousai | CC0 (sound page) | 1.2 s | A second cloth take from the same pack: a shorter, softer cluster of coins. |
+
+Note: the Anthousai pack page shows no licence, so each take's own sound page was read (all three say "Creative Commons 0").
+
+### honey pour (thick, slow liquid; no slime, no stir)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `honey-pour/A_freesound-264455-olive-oil-canister-pour-trim.mp3` | https://freesound.org/people/PhilllChabbb/sounds/264455/ | PhilllChabbb | CC0 (sound page) | original 56.9 s; cut to 900 KB from the start | Foley: olive oil poured from a canister into a glass bottle. Oil is thicker than water, so it is nearer a slow honey drizzle. The canister opening comes first, so the pour may sit late in the clip. |
+| B | `honey-pour/B_freesound-423488-slow-water-pour.mp3` | https://freesound.org/people/swordofkings128/sounds/423488/ | swordofkings128 | CC0 (sound page) | 17.4 s | Foley: water poured slowly from a cup into a bowl. Thin, not thick; may need pitching down in Godot. |
+| C | `honey-pour/C_freesound-432349-liquid-into-ice-glass.mp3` | https://freesound.org/people/ericlichtenberg/sounds/432349/ | ericlichtenberg | CC0 (sound page) | 17.9 s | Foley: a liquid poured into a glass filled with ice. The ice clinks make it busy; the weakest of the three. |
+
+*Gap:* no CC0 honey or syrup was found on Freesound or OpenGameArt. The freesoundsite.com "Thick Syrup Flow" pack and the Sonilo honey drizzle were not used (third-party terms; Sonilo requires credit).
+
+### buy upgrade (warm, cozy purchase cue; acoustic, not Kenney jingles)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `buy-upgrade/A_freesound-879801-celesta-chime-descending.mp3` | https://freesound.org/people/Qvantor/sounds/879801/ | Qvantor | CC0 (sound page; pack: "CC0: free for any use, no credit needed") | 2.0 s | A celesta: a soft keyboard-bell sound with a descending run. Acoustic and warm, a "ka-ching" with no cash register. |
+| B | `buy-upgrade/B_freesound-879799-music-box-chime.mp3` | https://freesound.org/people/Qvantor/sounds/879799/ | Qvantor | CC0 (sound page; pack as above) | 2.9 s | A music box chime: a small, cozy tinkle, warmer than the Kenney pizzicato. |
+| C | `buy-upgrade/C_opengameart-childs-xylophone-1.ogg` | https://opengameart.org/content/childrens-xylophone | AntumDeluge (per search snippet; the page was not fetched) | CC0 (OGA "License(s): CC0") | OGG 8.5 KB, length not measured | A toy xylophone: a swipe across the keys and a few notes. Friendly, but more playful than cozy. |
+
+*Gap:* no CC0 short ukulele or marimba phrase was found. Round 1's PIZZI00 (maybe) is unchanged.
+
+### patch planting (soft but clearly audible soil hit; louder than a footstep; not wind or grass)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `patch-plant/A_freesound-696531-potting-soil-trowel.mp3` | https://freesound.org/people/dhallcomposer/sounds/696531/ | dhallcomposer | CC0 (sound page) | 18.5 s | Foley: a hand digging into a bag of potting soil, a soft shuffle of dirt: the real planting texture. |
+| B | `patch-plant/B_freesound-382642-flour-bag-counter.mp3` | https://freesound.org/people/bbrocer/sounds/382642/ | bbrocer | CC0 (sound page) | 6.2 s | Foley: a bag of flour dropped onto a counter. A soft, short thud, like a fist pressed into a sack; louder than a footstep. |
+| C | `patch-plant/C_freesound-871629-trowel-stoney-dirt-trim.mp3` | https://freesound.org/people/innov8_Music/sounds/871629/ | innov8_Music | CC0 (sound page) | original 47.1 s; cut to 900 KB from the start | A trowel in stoney dirt, with some metallic ticks from the blade: the most literal, but busier. |
+
+*Gap:* no CC0 soft planting hit was found on BigSoundBank.
+
+### Licence flags for Connie (round 3)
+- **CC0, no attribution required, commercial use allowed:** every pick in this section; each Freesound page reads "Creative Commons 0"; the Anthousai takes were checked one by one; OGA children's xylophone "License(s): CC0".
+- **No CC-BY pick this round.**
+- **Not used:** Freesound lq previews (rule); the Sonilo honey drizzle (AI, credit required); the freesoundsite.com "Thick Syrup Flow" pack (licence not checked at source); any non-CC0 sound (e.g. TobyNT-SFX "coins-in-pouch", Attribution 4.0; YeshniGounden shampoo squeeze, NC).

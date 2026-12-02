@@ -1,0 +1,47 @@
+## Vote round 3 candidates
+Moments from the designer's round-3 list (2026-12-01): sale coins, honey pour, buy upgrade, patch planting. Files are in `audio/sfx-harvest-loop/vote-r3/<moment>/`. Rules kept: no file in two sections; no round-1 or round-2 file reused; no Freesound lq preview (every Freesound file is the hq MP3 preview, the originals need a login); every file under 1 MB. All picks are CC0. Nothing was listened to: each "why" comes from the sound's page description, its length and its size. Under the Foley rule (designer's addition), each row says what the sound really is.
+
+**Trims:** two files were over 1 MB and were cut from the start to a 900,000-byte budget at no frame boundary, with no fade, so the end may click: `honey-pour/A` (olive oil canister, the opening of the canister comes first) and `patch-plant/C` (trowel in stoney dirt). Everything else is whole. No pitch shift was done (no audio tool in the run).
+
+**Designer's verdicts (round 3):** none yet; this section is for the vote.
+
+### sale-coins (several coins into a satchel or bag; quick)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `sale-coins/A_freesound-439221-bag-of-coins-drop.mp3` | https://freesound.org/people/abramovichalex/sounds/439221/ | abramovichalex | CC0 (sound page: "Creative Commons 0") | 8.6 s | Real coins dropped into a bag ("drop bag of coins"): the closest match to coins falling into a satchel. The burst is at the start. |
+| B | `sale-coins/B_freesound-336580-coins-in-cloth-09.mp3` | https://freesound.org/people/Anthousai/sounds/336580/ | Anthousai | CC0 (sound page) | 1.3 s | Coins dropped onto a bowl covered with a folded blanket: a soft, muffled cloth burst, as quick as the brief asks. Foley: it is coins into cloth, which is a bag in all but name. |
+| C | `sale-coins/C_freesound-336574-coins-in-cloth-02.mp3` | https://freesound.org/people/Anthousai/sounds/336574/ | Anthousai | CC0 (sound page) | 1.2 s | A second cloth take from the same pack: a shorter, softer cluster of coins for the sale. |
+
+Note: the Anthousai pack page shows no licence, so each take's own sound page was read (all three say "Creative Commons 0").
+
+### honey pour (thick, slow liquid; no slime, no stir)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `honey-pour/A_freesound-264455-olive-oil-canister-pour-trim.mp3` | https://freesound.org/people/PhilllChabbb/sounds/264455/ | PhilllChabbb | CC0 (sound page: "You can copy, modify, distribute and perform the sound, even for commercial purposes") | original 56.9 s; file cut to 900 KB from the start (length not measured) | Foley: olive oil poured from a canister into a glass bottle. Oil is the most viscous real liquid found, so it is the nearest to a slow honey drizzle. The canister opening comes first, so the pour may sit late in the clip. |
+| B | `honey-pour/B_freesound-423488-slow-water-pour.mp3` | https://freesound.org/people/swordofkings128/sounds/423488/ | swordofkings128 | CC0 (sound page: "copy, modify, distribute and perform ... without the need of asking permission") | 17.4 s | Foley: water poured slowly from a cup into a bowl. Thin water, not thick, so it is a slow pour with no viscosity; it may need pitching down in Godot if the designer wants thicker. |
+| C | `honey-pour/C_freesound-432349-liquid-into-ice-glass.mp3` | https://freesound.org/people/ericlichtenberg/sounds/432349/ | ericlichtenberg | CC0 (sound page) | 17.9 s | Foley: a liquid poured into a glass filled with ice. The pour is real, but the ice clinks make it busy; the weakest of the three. |
+
+*Gap:* no CC0 honey or syrup was found on Freesound or OpenGameArt. The freesoundsite.com "Thick Syrup Flow" pack and the Sonilo honey drizzle were not used (third-party terms, and Sonilo requires credit).
+
+### buy upgrade (warm, cozy purchase cue; acoustic, not Kenney jingles)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `buy-upgrade/A_freesound-879801-celesta-chime-descending.mp3` | https://freesound.org/people/Qvantor/sounds/879801/ | Qvantor | CC0 (sound page: "Creative Commons 0"; pack: "CC0: free for any use, no credit needed") | 2.0 s | Foley-free: a celesta, a soft keyboard-bell sound with a descending run. Acoustic and warm, the nearest bell to a "ka-ching" that has no cash register. |
+| B | `buy-upgrade/B_freesound-879799-music-box-chime.mp3` | https://freesound.org/people/Qvantor/sounds/879799/ | Qvantor | CC0 (sound page; pack as above) | 2.9 s | A music box chime: a small, cozy, wooden-tinkle cue, warmer than the Kenney pizzicato. |
+| C | `buy-upgrade/C_opengameart-childs-xylophone-1.ogg` | https://opengameart.org/content/childrens-xylophone | AntumDeluge (per search snippet; the page was not fetched) | CC0 (OGA "License(s): CC0") | OGG 8.5 KB, length not measured | A toy xylophone: a swipe across the keys and a few notes. Organic and friendly, but more playful and childlike than cozy. |
+
+*Gap:* no CC0 short ukulele or marimba phrase was found on Freesound or OpenGameArt. Round 1's PIZZI00 (maybe) and the Kenney jingles (rejected) are unchanged.
+
+### patch planting (soft but clearly audible soil hit; louder than a footstep; not wind or grass)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `patch-plant/A_freesound-696531-potting-soil-trowel.mp3` | https://freesound.org/people/dhallcomposer/sounds/696531/ | dhallcomposer | CC0 (sound page: "Creative Commons 0") | 18.5 s | Foley: a hand digging into a bag of potting soil, a soft shuffle of dirt. This is the real planting texture the brief asks for, the closest to a trowel in soil. |
+| B | `patch-plant/B_freesound-382642-flour-bag-counter.mp3` | https://freesound.org/people/bbrocer/sounds/382642/ | bbrocer | CC0 (sound page: "Creative Commons 0") | 6.2 s | Foley: a bag of flour dropped onto a counter. A soft, short thud, like a fist pressed into a sack. It is a drop, not a pat, so it is clearly louder than a footstep. |
+| C | `patch-plant/C_freesound-871629-trowel-stoney-dirt-trim.mp3` | https://freesound.org/people/innov8_Music/sounds/871629/ | innov8_Music | CC0 (sound page: "Creative Commons 0") | original 47.1 s; file cut to 900 KB from the start (length not measured) | A trowel in stoney dirt: digging with some metallic ticks from the blade. The most literal trowel of the three, but busier; cut from the start, so the first seconds are the digging. |
+
+*Gap:* no CC0 soft planting hit was found on BigSoundBank (its soil and dirt searches gave nothing usable, and its shovel clip, "Dig With a Shovel", is 1:12 and a heavy dig).
+
+### Licence flags for Connie (round 3)
+- **CC0, no attribution required, commercial use allowed:** every pick in this section. Freesound sound pages (abramovichalex, Anthousai, PhilllChabbb, swordofkings128, ericlichtenberg, Qvantor, dhallcomposer, bbrocer, innov8_Music) each read "Creative Commons 0" on their own page; the Anthousai pack page shows no licence, so the three takes were checked one by one. OpenGameArt children's xylophone: "License(s): CC0".
+- **No CC-BY pick this round.** Nothing needs a credit line.
+- **Not used:** the Freesound lq previews (rule); the Sonilo honey drizzle (AI, credit required); the freesoundsite.com "Thick Syrup Flow" pack (third-party licence, not checked on the source); Freesound 344 coins, and any sound that shows a non-CC0 licence (for example the Freesound "coins-in-pouch" TobyNT-SFX, Attribution 4.0; and the YeshniGounden shampoo squeeze, NC).

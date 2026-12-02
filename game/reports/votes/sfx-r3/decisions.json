@@ -1,0 +1,17 @@
+{
+ "read": "2026-12-01, Design Votes v32, section 'Sound effects, round 3' (12 votes)",
+ "picked": {
+  "sale-coins": "A_freesound-439221-bag-of-coins-drop.mp3: closest to the vision; cut it into sections and play a random one each sale",
+  "patch-plant": "A_freesound-696531-potting-soil-trowel.mp3: needs adjusting, too slow (trim / speed up)"
+ },
+ "maybe": {
+  "sale-coins": "C_freesound-336574-coins-in-cloth-02.mp3",
+  "honey-pour": "B_freesound-423488-slow-water-pour.mp3: try pitching and slowing down",
+  "patch-plant": "B_freesound-382642-flour-bag-counter.mp3"
+ },
+ "all_no": {
+  "buy-upgrade": "A celesta (too long), B music box, C xylophone; round 1 A PIZZI00 maybe is still the best"
+ },
+ "rejected_files": ["B_freesound-336580-coins-in-cloth-09.mp3", "A_freesound-264455-olive-oil-canister-pour-trim.mp3", "C_freesound-432349-liquid-into-ice-glass.mp3", "A_freesound-879801-celesta-chime-descending.mp3", "B_freesound-879799-music-box-chime.mp3", "C_opengameart-childs-xylophone-1.ogg", "C_freesound-871629-trowel-stoney-dirt-trim.mp3"],
+ "processing_for_audio_spec": ["sale-coins A: slice into short coin bursts, random pick per sale", "patch-plant A: trim and speed up", "honey-pour B: pitch down and slow down", "bee-hum (r2 A): play faint, distance-based volume"]
+}

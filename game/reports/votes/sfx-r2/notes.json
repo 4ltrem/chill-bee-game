@@ -1,0 +1,17 @@
+{
+ "A_bigsoundbank-0499-small-tractor.ogg": "BigSoundBank, CC0. Small tractor drives up, U-turns and drives away: a real drive-off. May be the same recording as the rejected round-1 tractor.",
+ "B_opengameart-car1-5s.wav": "Yaroslav_Novikov, CC0. A moving car, first 5 s; weaker fit, may be too sporty.",
+ "A_bigsoundbank-0194-coins-pot-6s.mp3": "BigSoundBank, CC0. Coins falling into a small terracotta pot (first 6 s).",
+ "B_opengameart-syncopika-coinsounds011015.ogg": "syncopika, CC0. Real coins, a small jingling cluster (about 19 s).",
+ "C_opengameart-jalastram-3-coins.ogg": "jalastram, CC-BY 3.0 (credit needed). A short, dry set of real coins.",
+ "A_kenney-jingles-PIZZA07.ogg": "Kenney, CC0. The fullest pizzicato cue, same family as your 'getting close' pick.",
+ "B_kenney-jingles-STEEL00.ogg": "Kenney, CC0. Steel pan: warm and round, a different timbre.",
+ "C_kenney-jingles-PIZZA01.ogg": "Kenney, CC0. The nearest sibling of round 1's PIZZI00.",
+ "A_github-instrument-tones-kalimba-Cs4.ogg": "VCSL via Goodboycat, CC0. One soft kalimba note.",
+ "B_github-instrument-tones-marimba-G3.ogg": "VCSL via Goodboycat, CC0. A lower, warmer marimba note.",
+ "C_opengameart-railkill-kalimba-two-notes.wav": "railkill, CC0. Two plucked kalimba notes.",
+ "A_freesound-146436-dry-grass-trim42s.mp3": "felix.blume, CC0 (hq preview). Louder dry-grass rustle, the round-1 held-back file; trimmed later in Godot.",
+ "B_bigsoundbank-0908-wind-tall-grass-trim22s.mp3": "BigSoundBank, CC0. Wind in tall grass: a soft bed, not a planting hit.",
+ "A_opengameart-rubberduck-slime_09.ogg": "rubberduck, CC0. Thick slime squelch: a stand-in only, no CC0 honey pour exists.",
+ "A_bigsoundbank-0797-bumblebee-window-trim22s.mp3": "BigSoundBank, CC0. A bumblebee against a window, steady buzz; not a loop, would play at distance-based volume."
+}
