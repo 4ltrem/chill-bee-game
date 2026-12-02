@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T01:44:58-05:00",
+ "at": "2026-12-02T02:01:03-05:00",
  "unit_log": "game/reports/_runs/20261201-233953/unit.log",
  "goals": {
   "C12": {
@@ -336,6 +336,11 @@
     },
     {
      "kind": "node",
+     "name": "PopupLayer",
+     "ok": false
+    },
+    {
+     "kind": "node",
      "name": "SettingsPanel",
      "ok": true
     },
@@ -367,10 +372,8 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C23 and the checks were already green, so it is not built. Their replies on the board (step C23, 2026-12-02T01:44:57-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "C24": {
    "kind": "change",
@@ -716,6 +719,17 @@
    }
   },
   {
+   "id": "C23",
+   "score": 9.0,
+   "factors": {
+    "unblocks": 1,
+    "value": 3,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "C24",
    "score": 9.0,
    "factors": {
@@ -898,7 +912,5 @@
    }
   }
  ],
- "ambiguous": [
-  "C23"
- ]
+ "ambiguous": []
 }

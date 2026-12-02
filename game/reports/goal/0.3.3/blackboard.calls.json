@@ -198,5 +198,13 @@
   "turns": 5,
   "seconds": 14,
   "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C23",
+  "tokens": 91168,
+  "final": 25601,
+  "turns": 5,
+  "seconds": 15,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
  }
 ]

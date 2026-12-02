@@ -899,9 +899,69 @@ FAIL    unit      5 passed, 1 failed  (godot exit 1, 22 noise lines dropped)  ga
 
 2 fix rounds failed on C24: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C24 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C24 fix-round edits"`.
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C23,C24,C25,C26,C27,C28,C20,C21,C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `waiting-designer`).
+Branch `main`: stays on it.
+
+## Pass 7: scan (2026-12-02T02:01:03-05:00)
+
+Unit results from `game/reports/_runs/20261201-233953/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C23 Popups and menus always draw over the HUD | change | - | partial | ✓ node ForkIcon, ✓ node JournalPanel, ✗ node PopupLayer, ✓ node SettingsPanel, ✓ node ShopPanel, ✓ node SummaryModal, ✓ node VictoryOverlay, ✓ node WelcomeOverlay, ✗ dev button Prix du pot |
+
+### Order: new or rescored (1 of 21)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 5 | C23 Popups and menus always draw over the HUD | 9.0 | 1 | 3 | 0.0 | 1 | 1 goal(s) wait on it; play-test fix; cost 0.0 () |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C23** (score 9.0: 1 goal(s) wait on it; play-test fix; cost 0.0 ()).
+
+### Step: C23 (2026-12-02T02:01:04-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C23-quinn.md` (5654 chars)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (91,168 tokens, 5 turns, 15 s):
+
+I changed no test files. None of the listed tests expects anything that item 23 replaces.
+
+- **Why:** the existing tests look up `SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay` and `VictoryOverlay` by name. They use `find_child(..., true, false)`, the `P[...]` name map, or `_nn`. Moving those nodes under `PopupLayer` does not break any of those lookups.
+- **Hard-coded layer:** the only literal I found is `layer.layer = 100` in `test_centrifuge.gd:231`. It is a test-made layer, not a game node.
+- **Existing draw-order helper:** `_hi_order` and `_hi_over` in `test_helpers_4.gd` already compare canvas layer, z and tree position. The contract test for the popup layer can reuse them.
+- **Node names used:** `PopupLayer` (layer 60, new), plus the six popup names above and `Dev panel`.
+
+Open questions:
+- The Dev panel's node name for the test (`dev_panel`) is only known from the test files. I haven't checked it against the scene.
+- The `SummaryModal` reorder could shift `P["SummaryModal"]` in `test_base.gd` if `P` is built by path rather than by name. I assumed it is built by name and didn't verify.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (64): own (64): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_show_ui_bounds`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_012`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_resume_pending_pile_loads_while_zoom_open`, `t_second_stop_fork_icon_tap`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_reset`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_shop_layout_zero_never_shows`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_welcome_shows_title_and_play_only`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    play      245 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261202-020132/play.log
+    FAIL  round 1 batch 1: floor(jars + carried leftover) = 3 jars bottled (expected 3, got 2)
+FAIL    snapshot  11 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261202-020132/snapshot.log
+    FAIL  the Mesh scale follows 1.3 -> 1 over 0.18 s with a back-out ease at every sample (worst 0.0137)
+```
+
+## Waiting for the designer
+
+C23: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C23`, or leave it out with `--goal` (the other goals in order).
+
 ## Result
 
-Last invocation (2026-12-02T01:52:43-05:00): waiting-designer.
+Last invocation (2026-12-02T02:09:02-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
@@ -932,4 +992,5 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/
 | Quinn, C24 | 118,918 | 29,480 | 6 | 14 s |
 | Quinn, C24 fix 1 | 58,436 | 22,141 | 3 | 13 s |
 | Quinn, C24 fix 2 | 54,430 | 21,425 | 5 | 14 s |
-| **Total** | **4,317,300** | | | |
+| Quinn, C23 | 91,168 | 25,601 | 5 | 15 s |
+| **Total** | **4,408,468** | | | |
