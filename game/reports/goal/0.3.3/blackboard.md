@@ -1442,14 +1442,28 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 pre-commit: a script looks up a node no scene has (above): Patricia and Bob's contract
 
-## Result
+## Resumed 2026-12-02
 
-C24 accepted with a manual fix (commit failed: docs agree with code and config
-CONTRACT: res://scenes/main.tscn: res://scripts/shop_ui.gd:147 get_node("HintBubble") from 'PopupLayer/ShopPanel' resolves to nothing
-contract: 136 lookups in 72 top-level scenes, 1 unresolved
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C24 --note Patricia/Bob built it; by hand: shop_ui _to_front() (SummaryModal on PopupLayer took the plant-row tap). Full unit 308/310: gear known flaky, toast-timing test passes at x1` (the run had stopped: `stopped`).
+
+### Manual fix: C24 (2026-12-02T03:10:07-05:00)
+
+- Change (orchestrator, Process 9): Patricia/Bob built it; by hand: shop_ui _to_front() (SummaryModal on PopupLayer took the plant-row tap). Full unit 308/310: gear known flaky, toast-timing test passes at x1
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 135 lookups in 72 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
-pre-commit: a script looks up a node no scene has (above): Patricia and Bob's contract). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+test_registry: OK, 310 registered tests match 310 functions
+
+## Result
+
+C24 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 135 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 310 registered tests match 310 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
