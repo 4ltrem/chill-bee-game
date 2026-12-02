@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -220,9 +220,28 @@ FAIL    unit      1 passed, 2 failed  (godot exit 1, 22 noise lines dropped)  ga
 
 2 fix rounds failed on C15: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C15 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C15 fix-round edits"`.
 
+## Resumed 2026-12-01
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C15 --note by hand: honeycomb ignores input while main.any_panel_open(); last_footprint recorded for tests; t_fork_reach_by_level compares reach-grown widths; 6 fork/sheet tests green` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C15 (2026-12-01T21:02:56-05:00)
+
+- Change (orchestrator, Process 9): by hand: honeycomb ignores input while main.any_panel_open(); last_footprint recorded for tests; t_fork_reach_by_level compares reach-grown widths; 6 fork/sheet tests green
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 126 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 312 registered tests match 312 functions
+
 ## Result
 
-Last invocation (2026-12-01T20:53:09-05:00): waiting-designer.
+C15 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 126 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 312 registered tests match 312 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`
 
