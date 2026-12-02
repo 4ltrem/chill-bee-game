@@ -296,7 +296,7 @@ func _bottle(tag: String, mid: Callable = Callable()) -> int:
 	ck(lo != null, "%s: centrifuge.gd has leftover_jars" % tag)
 	var leftover0: float = float(lo) if lo != null else 0.0
 	var want: int = int(floorf(_jars_of(cells) + leftover0 + 0.000001))
-	var before: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars")) + int(truck.get("_flying_to_bed")) + int(truck.get("_flying_to_crate"))
+	var before: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars"))
 	var bottling: int = _st(cen, "BOTTLING")
 	var started: bool = await _until(func() -> bool: return int(cen.get("state")) == bottling or int(cen.get("state")) == _st(cen, "EMPTY"), 5.0)
 	ck(started, "%s: bottling started by itself, with no input after the extraction" % tag)
@@ -306,8 +306,7 @@ func _bottle(tag: String, mid: Callable = Callable()) -> int:
 	var done: bool = await _until(func() -> bool: return int(cen.get("state")) != bottling, 40.0)
 	ck(done, "%s: bottling ended" % tag)
 	ck(not _vis(P["SummaryModal"]), "%s: no summary after bottling (0.1.2 change 7: it comes after Sell)" % tag)
-	# a jar still flying to the bed or crate when bottling ends is already bottled (diag: flying_bed=1, after one short)
-	var after: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars")) + int(truck.get("_flying_to_bed")) + int(truck.get("_flying_to_crate"))
+	var after: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars"))
 	eq(after - before, want, "%s: floor(jars + carried leftover) = %d jars bottled; diag: cells=%d jars_of=%.4f leftover0=%.4f leftover_now=%s state=%d before=%d after=%d truck: loaded=%d crate=%d away=%s capacity=%s flying_bed=%s flying_crate=%s departure_pending=%s" % [tag, want, cells, _jars_of(cells), leftover0, str(cen.get("leftover_jars")), int(cen.get("state")), before, after, int(truck.get("loaded_jars")), int(truck.get("crate_jars")), str(truck.get("away")), str(truck.get("capacity")), str(truck.get("_flying_to_bed")), str(truck.get("_flying_to_crate")), str(truck.get("_departure_pending"))])
 	await _frames(3)
 	return want
