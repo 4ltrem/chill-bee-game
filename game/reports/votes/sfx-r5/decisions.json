@@ -1,0 +1,8 @@
+{
+ "read": "2026-12-02, Design Votes v41, section 'Sound effects, round 5' (5 votes; raw in design-votes-db/votes/sfx5-*.json)",
+ "picked": {
+  "crank-loop": "C_freesound-418791-antique-coffee-grinder-empty.mp3: 'lots of potential' (the 1930s grinder turned empty, at various speeds)"
+ },
+ "no": {"crank-loop": "A, B (hand-crank generator slow, fast), D (drill press), E (music box crank)"},
+ "next": "round 7 cuts: a 3 s loop from each of the file's six speed sections (split by pauses at about 9, 25, 34, 43 and 53 s), levelled, plus two at low-pass 2000 Hz"
+}

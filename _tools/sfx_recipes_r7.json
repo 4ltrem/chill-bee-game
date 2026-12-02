@@ -1,0 +1,16 @@
+{
+  "crank_loop": {
+    "source": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "part1-0s-slowest-x3", "start": 3.0, "length": 3.0, "gain_db": 22, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "B", "desc": "part2-10s-x3", "start": 16.0, "length": 3.0, "gain_db": 17, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "C", "desc": "part3-26s-x3", "start": 28.5, "length": 3.0, "gain_db": 10, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "D", "desc": "part4-35s-steady-whirr-x3", "start": 36.75, "length": 3.0, "gain_db": 7, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "E", "desc": "part5-44s-x3", "start": 46.0, "length": 3.0, "gain_db": 8, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "F", "desc": "part6-53s-x3", "start": 56.25, "length": 3.0, "gain_db": 7, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "G", "desc": "part3-lowpass2000-x3", "start": 28.5, "length": 3.0, "gain_db": 11, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3},
+      {"letter": "H", "desc": "part4-lowpass2000-x3", "start": 36.75, "length": 3.0, "gain_db": 8, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 3}
+    ]
+  }
+}

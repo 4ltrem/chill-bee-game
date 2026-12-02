@@ -1,0 +1,10 @@
+{
+ "A_part1-0s-slowest-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 3.000 s, length 3.000 s; +22 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "B_part2-10s-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 16.000 s, length 3.000 s; +17 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "C_part3-26s-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 28.500 s, length 3.000 s; +10 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "D_part4-35s-steady-whirr-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 36.750 s, length 3.000 s; +7 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "E_part5-44s-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 46.000 s, length 3.000 s; +8 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "F_part6-53s-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 56.250 s, length 3.000 s; +7 dB; fade in 10 ms, out 10 ms; looped 3x; plays 9.00 s",
+ "G_part3-lowpass2000-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 28.500 s, length 3.000 s; +11 dB; fade in 10 ms, out 10 ms; looped 3x; low-pass 2000 Hz; plays 9.00 s",
+ "H_part4-lowpass2000-x3.ogg": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3: start 36.750 s, length 3.000 s; +8 dB; fade in 10 ms, out 10 ms; looped 3x; low-pass 2000 Hz; plays 9.00 s"
+}

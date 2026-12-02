@@ -1,7 +1,10 @@
 {
- "audio/sfx5-crank-loop/A_freesound-155390-hand-crank-generator-slow.mp3": "audio/sfx-harvest-loop/vote-r5/crank-loop/A_freesound-155390-hand-crank-generator-slow.mp3",
- "audio/sfx5-crank-loop/B_freesound-155391-hand-crank-generator-fast.mp3": "audio/sfx-harvest-loop/vote-r5/crank-loop/B_freesound-155391-hand-crank-generator-fast.mp3",
- "audio/sfx5-crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3",
- "audio/sfx5-crank-loop/D_freesound-535021-gears-clinking-drill-press.mp3": "audio/sfx-harvest-loop/vote-r5/crank-loop/D_freesound-535021-gears-clinking-drill-press.mp3",
- "audio/sfx5-crank-loop/E_freesound-635398-music-box-crank.mp3": "audio/sfx-harvest-loop/vote-r5/crank-loop/E_freesound-635398-music-box-crank.mp3"
+ "audio/sfxcut7-crank-loop/A_part1-0s-slowest-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/A_part1-0s-slowest-x3.ogg",
+ "audio/sfxcut7-crank-loop/B_part2-10s-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/B_part2-10s-x3.ogg",
+ "audio/sfxcut7-crank-loop/C_part3-26s-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/C_part3-26s-x3.ogg",
+ "audio/sfxcut7-crank-loop/D_part4-35s-steady-whirr-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/D_part4-35s-steady-whirr-x3.ogg",
+ "audio/sfxcut7-crank-loop/E_part5-44s-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/E_part5-44s-x3.ogg",
+ "audio/sfxcut7-crank-loop/F_part6-53s-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/F_part6-53s-x3.ogg",
+ "audio/sfxcut7-crank-loop/G_part3-lowpass2000-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/G_part3-lowpass2000-x3.ogg",
+ "audio/sfxcut7-crank-loop/H_part4-lowpass2000-x3.ogg": "audio/sfx-harvest-loop/cuts-r7/crank_loop/H_part4-lowpass2000-x3.ogg"
 }
