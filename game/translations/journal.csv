@@ -20,7 +20,8 @@ hint_crank,Tap or hold the crank to spin!,Touchez ou tenez la manivelle!
 hint_sell,Tap Sell to send the honey off!,Touchez Vendre pour envoyer le miel!
 hint_shop,Spend your earnings in the Shop!,Dépensez vos gains à la boutique!
 hint_plant,Plant a patch for the wild bees!,Plantez une parcelle pour les abeilles!
-hint_skip,Skip,Passer
+hint_skip,Skip all,Tout passer
+hint_next,Next,Suivant
 farm_bees,Bees: %d,Abeilles : %d
 farm_hive_full,"Hive full, production paused","Ruche pleine, production en pause"
 farm_honey,Honey: %d / %d,Miel : %d / %d

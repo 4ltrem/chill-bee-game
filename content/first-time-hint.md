@@ -25,7 +25,8 @@ One bubble, one line, one step at a time. Each line is a gentle nudge in the imp
 | hint_sell | the sell icon | Tap Sell to send the honey off! | 31 |
 | hint_shop | the Shop button (after the first sale) | Spend your earnings in the Shop! | 32 |
 | hint_plant | the Habitat tab, then the "Plant wildflower patch" row | Plant a patch for the wild bees! | 32 |
-| hint_skip | the bubble's Skip button | Skip | 4 |
+| hint_skip | the bubble's Skip all button (placeholder text, 0.3.3 item 24; designer pre-approved 2026-12-01) | Skip all | 8 |
+| hint_next | the bubble's Next button (placeholder text, 0.3.3 item 24; designer pre-approved 2026-12-01) | Next | 4 |
 
 Translation CSV rows (key, en, fr):
 
@@ -39,7 +40,8 @@ hint_crank,"Tap or hold the crank to spin!","Touchez ou tenez la manivelle!"
 hint_sell,"Tap Sell to send the honey off!","Touchez Vendre pour envoyer le miel!"
 hint_shop,"Spend your earnings in the Shop!","Dépensez vos gains à la boutique!"
 hint_plant,"Plant a patch for the wild bees!","Plantez une parcelle pour les abeilles!"
-hint_skip,"Skip","Passer"
+hint_skip,"Skip all","Tout passer"
+hint_next,"Next","Suivant"
 ```
 
 ## 2. Texte (français canadien)
@@ -57,7 +59,8 @@ Vouvoiement, comme le reste de l'interface. Pas d'espace avant « ! » (usage qu
 | hint_sell | l'icône Vendre | Touchez Vendre pour envoyer le miel! | 36 |
 | hint_shop | le bouton de la boutique (après la première vente) | Dépensez vos gains à la boutique! | 33 |
 | hint_plant | l'onglet Habitat, puis la ligne « Planter une parcelle de fleurs sauvages » | Plantez une parcelle pour les abeilles! | 39 |
-| hint_skip | le bouton Passer de la bulle | Passer | 6 |
+| hint_skip | le bouton Tout passer de la bulle (texte provisoire, 0.3.3 point 24) | Tout passer | 11 |
+| hint_next | le bouton Suivant de la bulle (texte provisoire, 0.3.3 point 24) | Suivant | 7 |
 
 ## 3. Real-world facts
 None.

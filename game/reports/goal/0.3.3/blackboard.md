@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -1428,9 +1428,28 @@ FAIL    unit      5 passed, 1 failed  (godot exit 1, 22 noise lines dropped)  ga
 
 2 fix rounds failed on C24: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C24 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C24 fix-round edits"`.
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C24 --note Patricia/Bob built it; by hand: shop_ui _to_front() (SummaryModal on PopupLayer took the plant-row tap). Full unit 308/310: gear known flaky, toast-timing test passes at x1` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C24 (2026-12-02T03:07:18-05:00)
+
+- Change (orchestrator, Process 9): Patricia/Bob built it; by hand: shop_ui _to_front() (SummaryModal on PopupLayer took the plant-row tap). Full unit 308/310: gear known flaky, toast-timing test passes at x1
+- Accepted: commit failed: docs agree with code and config
+CONTRACT: res://scenes/main.tscn: res://scripts/shop_ui.gd:147 get_node("HintBubble") from 'PopupLayer/ShopPanel' resolves to nothing
+contract: 136 lookups in 72 top-level scenes, 1 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+pre-commit: a script looks up a node no scene has (above): Patricia and Bob's contract
+
 ## Result
 
-Last invocation (2026-12-02T02:53:53-05:00): waiting-designer.
+C24 accepted with a manual fix (commit failed: docs agree with code and config
+CONTRACT: res://scenes/main.tscn: res://scripts/shop_ui.gd:147 get_node("HintBubble") from 'PopupLayer/ShopPanel' resolves to nothing
+contract: 136 lookups in 72 top-level scenes, 1 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+pre-commit: a script looks up a node no scene has (above): Patricia and Bob's contract). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 

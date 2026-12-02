@@ -138,6 +138,27 @@ func _hi_tap(c: Control) -> void:
 	await fi.tap_at(c.get_global_rect().get_center())
 
 
+## A real tap on c's centre that also returns which controls received the press ("path(pressed)"), for a FAIL diag when
+## a tap did nothing: names the control that swallowed it (0.3.3 C24: an open SummaryModal on PopupLayer took the Shop row's tap).
+func _tap_receivers(c: Control) -> Array:
+	var got: Array = []
+	var pt: Vector2 = c.get_global_rect().get_center()
+	var hooked: Array = []
+	for n: Node in root.find_children("*", "Control", true, false):
+		var cc: Control = n as Control
+		if cc.is_visible_in_tree() and cc.mouse_filter != Control.MOUSE_FILTER_IGNORE and cc.get_global_rect().has_point(pt):
+			var f: Callable = func(e: InputEvent) -> void:
+				if e is InputEventMouseButton:
+					got.append("%s(%s)" % [cc.get_path(), (e as InputEventMouseButton).pressed])
+			cc.gui_input.connect(f)
+			hooked.append([cc, f])
+	await fi.tap_at(pt)
+	for h: Array in hooked:
+		if is_instance_valid(h[0]) and (h[0] as Control).gui_input.is_connected(h[1]):
+			(h[0] as Control).gui_input.disconnect(h[1])
+	return got
+
+
 ## The screen rects the step points at ([] when none can be measured now). A 3D target (comb, crank) is its projected point.
 ## hint_plant: TabHabitat until it is selected, then the "Plant wildflower patch" row (Row_plant_patch).
 func _hi_targets(key: String) -> Array:
@@ -385,10 +406,11 @@ func _hi_walk(seeded: bool = false) -> Dictionary:
 	var row: Node = _hi_n("Row_plant_patch")
 	var buy: Button = row.find_child("UpgradeButton", true, false) as Button if row != null else null
 	ck(buy != null and buy.is_visible_in_tree(), "walk: the plant row's button shows")
+	var got: Array = []
 	if buy != null:
-		await _hi_tap(buy)
+		got = await _tap_receivers(buy)
 	await _frames(4)
-	eq(int(_eco().call("level", "plant_patch")), 1, "walk: a real tap on the row planted the first patch")
+	eq(int(_eco().call("level", "plant_patch")), 1, "walk: a real tap on the row planted the first patch | diag: took_tap=%s key=%s covers_buy=%s buy_rect=%s bubble_rect=%s money=%s disabled=%s cost=%s level=%s vp=%s" % [str(got), _hi_key(), str(_hi_covers(buy.get_global_rect().get_center())) if buy != null else "no buy", str(buy.get_global_rect()) if buy != null else "", str((_hi_n("HintBubble") as Control).get_global_rect()) if _hi_n("HintBubble") != null else "", str(_eco().get("money")), str(buy.disabled) if buy != null else "no buy", str(_eco().call("cost", "plant_patch")), str(_eco().call("level", "plant_patch")), str(m.get_viewport().get_visible_rect().size)])
 	eq(_hi_key(), "", "walk: the first patch is planted: the hint is over")
 	_hi_unwatch(w)
 	res["keys"] = w["keys"]

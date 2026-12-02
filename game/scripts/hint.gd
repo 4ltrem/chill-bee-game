@@ -16,6 +16,7 @@ enum Step { NONE, HABITAT, WAIT, HARVEST, UNCAP, SPIN, CRANK, SELL, SHOP, PLANT 
 ## The translation key of each Step (index = Step value). 0.3.3 item 16: hint_habitat opens the walk.
 const STEP_KEYS: Array[String] = ["", "hint_habitat", "hint_wait", "hint_harvest", "hint_uncap", "hint_spin", "hint_crank", "hint_sell", "hint_shop", "hint_plant"]
 const SKIP_KEY: String = "hint_skip"
+const NEXT_KEY: String = "hint_next"
 const PLANT_ID: String = "plant_patch"
 const DRAW_Z: int = 60   # above the Shop sheet (z 51) and its dim (z 50): hint_plant draws over the sheet
 const TAIL_MIN_EDGE: float = 32.0   # the tail's half width (its polygon is 64 px wide): keeps it on the panel
@@ -31,6 +32,8 @@ var _tail_h: float = 44.0
 var _nodes: Dictionary = {}          # name -> Node, looked up once and re-found when freed
 var _blocked: Dictionary = {}        # source -> true: other panels that hide the bubble (e.g. the Tools sheet, item 8)
 var _shown_key: String = ""
+var _dismissed: Dictionary = {}      # Step -> true: ended with Next (0.3.3 item 24); cleared by replay
+var _next: Button
 # progress seen this farm (a step is done once its outcome was seen; cleared by replay)
 var _fork_seen: bool = false         # the Harvest icon has been pressable
 var _spin_reached: bool = false      # the bucket has been full: Harvest and uncap are done
@@ -58,6 +61,9 @@ func _ready() -> void:
 			_tail_h = maxf(_tail_h, p.y)
 	if _skip != null:
 		_skip.pressed.connect(skip)
+	_next = find_child("HintNextButton", true, false) as Button
+	if _next != null:
+		_next.pressed.connect(next_step)
 	_main = owner
 	_to_popup_layer.call_deferred()
 	_make_glow()
@@ -118,8 +124,23 @@ func skip() -> void:
 	_set_state(State.DONE)
 
 
+## 0.3.3 item 24, Next button (HintNextButton): ends the step showing and moves on, as if its action were done; on the last
+## step (hint_plant) it ends the walk as finishing it does.
+func next_step() -> void:
+	if step == Step.NONE or not visible:
+		return
+	if step == Step.PLANT:
+		_set_state(State.DONE)
+		return
+	if step == Step.HABITAT:
+		_habitat_done = true
+	_dismissed[step] = true
+	_hide()
+
+
 ## Dev "Replay hint": starts again at the step that fits where the player now is.
 func replay() -> void:
+	_dismissed.clear()
 	_fork_seen = false
 	_spin_reached = false
 	_crank_started = false
@@ -241,6 +262,8 @@ func _apply_text() -> void:
 		_label.text = tr(STEP_KEYS[step])
 	if _skip != null:
 		_skip.text = tr(SKIP_KEY)
+	if _next != null:
+		_next.text = tr(NEXT_KEY)
 
 
 # --- what the game is doing ---
@@ -296,7 +319,7 @@ func _covered() -> bool:
 ## The first step whose condition holds and that is not done, in the spec's order; with the Shop sheet open only hint_plant.
 func _current_step() -> int:
 	if _shop_open():
-		return Step.PLANT
+		return Step.PLANT   # the last step: Next ends the walk, so it is never dismissed
 	var zoom: int = int(_main.get("zoom"))
 	var second: bool = bool(_main.call("at_second_stop"))
 	if not _habitat_done and (zoom != MainScript.Zoom.NONE or second):
@@ -305,23 +328,23 @@ func _current_step() -> int:
 		return Step.HABITAT   # 0.3.3 item 16: first in the walk, from the moment the welcome closes
 	var farm_view: bool = zoom == MainScript.Zoom.NONE and not second
 	var fork_ok: bool = _fork_available()
-	if not _fork_seen and farm_view and not fork_ok:
+	if not _fork_seen and farm_view and not fork_ok and not _dismissed.has(Step.WAIT):
 		return Step.WAIT
-	if not _spin_reached and farm_view and fork_ok:
+	if not _spin_reached and farm_view and fork_ok and not _dismissed.has(Step.HARVEST):
 		return Step.HARVEST
 	var hive: Hive = _find("Hive") as Hive
-	if not _spin_reached and hive != null and hive.has_capped_cells() \
+	if not _spin_reached and hive != null and hive.has_capped_cells() and not _dismissed.has(Step.UNCAP) \
 			and (zoom == MainScript.Zoom.OPENING or zoom == MainScript.Zoom.RISING or zoom == MainScript.Zoom.WORKING):
 		return Step.UNCAP
-	if not _crank_started and _icon_shows("CentrifugeIcon"):
+	if not _crank_started and not _dismissed.has(Step.SPIN) and _icon_shows("CentrifugeIcon"):
 		return Step.SPIN
 	var c: Centrifuge = _find("Centrifuge") as Centrifuge
 	# 0.3.1 item 4: only once the crank takes turns (a paused crank, camera still panning back, counts none: asking then loses the tap)
-	if second and not _crank_turned and c != null and c.state == Centrifuge.State.CRANKING and c.turns_counted == 0 and c.crank_enabled:
+	if second and not _crank_turned and not _dismissed.has(Step.CRANK) and c != null and c.state == Centrifuge.State.CRANKING and c.turns_counted == 0 and c.crank_enabled:
 		return Step.CRANK
-	if not _sold and _icon_shows("SellIcon"):
+	if not _sold and not _dismissed.has(Step.SELL) and _icon_shows("SellIcon"):
 		return Step.SELL
-	if _sold and farm_view:
+	if _sold and farm_view and not _dismissed.has(Step.SHOP):
 		return Step.SHOP
 	return Step.NONE
 
@@ -402,10 +425,18 @@ func _place(target: Rect2, cfg: GameConfig) -> void:
 			if toast.size != Vector2.ZERO and _fits(Rect2(x, under_toast, size.x, size.y), view, m, target, toast):
 				y = under_toast
 				below = under_toast >= target.end.y
+			elif _fits(Rect2(x, below_y, size.x, size.y), view, 0.0, target, toast):   # 0.3.3 item 24: the taller bubble must not cover the target's button: use the margin if that keeps the target clear
+				below = true
+				y = below_y
+			elif _fits(Rect2(x, above_y, size.x, size.y), view, 0.0, target, toast):
+				y = above_y
 			else:
 				below = view.y - target.end.y > target.position.y
 				y = below_y if below else above_y
-	y = clampf(y, m, maxf(view.y - m - size.y, m))
+	var ym: float = m
+	if y < m or y + size.y > view.y - m:
+		ym = 0.0   # only the margin-free fallback above reaches here
+	y = clampf(y, ym, maxf(view.y - ym - size.y, ym))
 	global_position = Vector2(x, y)
 	if _tail != null:
 		_tail.visible = true

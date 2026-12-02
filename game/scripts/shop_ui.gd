@@ -130,8 +130,24 @@ func set_sheet_open(on: bool) -> void:
 	for dev_layer in get_tree().get_nodes_in_group("dev_button_layer") if is_inside_tree() else []:
 		(dev_layer as CanvasLayer).visible = not _open   # Dev sits on CanvasLayer 50, above any z_index here; hidden it neither draws nor takes presses
 	if _open:
+		_to_front()
 		_place_sheet()
 		_place_sheet.call_deferred()   # labels wrap at the final width, so re-measure once laid out
+
+
+## Item 23: on PopupLayer an open SummaryModal sat after the sheet in the tree and took its taps (input picking ignores z_index).
+## The opened sheet and its dim go last, then the hint bubble, which draws over the sheet (0.3.1 item 4).
+func _to_front() -> void:
+	var p: Node = get_parent()
+	if p == null or p.name != "PopupLayer":
+		return
+	if _dim != null and _dim.get_parent() == p:
+		p.move_child(_dim, -1)
+	p.move_child(self, -1)
+	for child: Node in p.get_children():   # hint.gd reparents HintBubble here at runtime, so no scene path holds it
+		if child is HintBubble:
+			p.move_child(child, -1)
+			break
 
 
 ## 0.3.1 item 8: the sheet in Tools mode, over a zoom or the second stop only. Closing goes through set_sheet_open(false) (Close, dim, Back, zoom end).
