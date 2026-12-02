@@ -3085,5 +3085,25 @@
    "t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 15: the fork also uncaps the cell under the pointer, outside the head's footprint",
+  "file": "scripts/honeycomb.gd",
+  "find": "\t\t\tdrag_point.emit(hit[\"position\"])   # the fork prop moves here first, so its head is where it will be drawn\n\t\t\tif not uncap_footprint():",
+  "replace": "\t\t\tdrag_point.emit(hit[\"position\"])   # the fork prop moves here first, so its head is where it will be drawn\n\t\t\tuncap_at(int(collider.get_meta(\"cell_index\")))\n\t\t\tif not uncap_footprint():",
+  "expect": [
+   "t_fork_uncaps_under_head_not_pointer_heated_one_widens"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 15: the footprint box ignores the Heated Fork growth (Heated 1 uncaps no more than 0)",
+  "file": "scripts/honeycomb.gd",
+  "find": "\tvar half: Vector2 = box.size * 0.5\n\tvar centre: Vector2 = box.get_center()\n\tfor i in cells.size():",
+  "replace": "\tvar half: Vector2 = box.size * 0.5 / maxf(reach_radius() / maxf(config.uncap_radius, 0.001), 1.0)\n\tvar centre: Vector2 = box.get_center()\n\tfor i in cells.size():",
+  "expect": [
+   "t_fork_uncaps_under_head_not_pointer_heated_one_widens"
+  ],
+  "suite": "unit"
  }
 ]

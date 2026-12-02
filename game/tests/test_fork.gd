@@ -379,3 +379,73 @@ func t_fork_head_colour_by_level() -> void:
 		_fork_drop(s)
 	_eco().call("reset")
 	_fin()
+
+
+## The pointer cell for a probe: "mid" = nearest the frame's centre, "left"/"right" = the cell with the smallest/largest screen x.
+func _fork_pick(s: Dictionary, which: String) -> int:
+	if which == "mid":
+		return _fork_mid_cell(s)
+	var best: int = -1
+	for i in (s["cells"] as Dictionary):
+		var x: float = (s["cells"][i]["screen"] as Vector2).x
+		if best == -1:
+			best = int(i)
+		elif (which == "left" and x < (s["cells"][best]["screen"] as Vector2).x) or (which == "right" and x > (s["cells"][best]["screen"] as Vector2).x):
+			best = int(i)
+	return best
+
+
+## One press on `which` cell at Heated `level`: {"pointer": cell, "got": uncapped cells, "inside": cells under the footprint, "foot": Rect2}; {} on a bad setup.
+func _fork_probe(level: int, which: String) -> Dictionary:
+	var s: Dictionary = await _fork_setup(level)
+	if s.is_empty():
+		return {}
+	var pointer: int = _fork_pick(s, which)
+	await _fork_one_point(s, pointer)
+	var got: Array = []
+	for r in (s["scraped"] as Array):
+		got.append(int(r[0]))
+	got.sort()
+	var inside: Array = []
+	for row in _fork_expected(s, pointer, level):
+		if float(row[1]) == 0.0:
+			inside.append(int(row[0]))
+	inside.sort()
+	var out: Dictionary = {"pointer": pointer, "got": got, "inside": inside, "foot": s.get("foot", Rect2())}
+	_fork_drop(s)
+	return out
+
+
+## Spec 0.3.3 item 15: the fork uncaps under its tines, not under the pointer. A capped cell under the head but away from the pointer's own cell
+## uncaps; a cell under the pointer but outside the head's footprint stays capped; Heated Fork 1 uncaps more cells than 0 on the same drag.
+# goal T15.1
+func t_fork_uncaps_under_head_not_pointer_heated_one_widens() -> void:
+	var away_seen: bool = false
+	var mid0: Dictionary = {}
+	for which in ["mid", "left", "right"]:
+		var r: Dictionary = await _fork_probe(0, which)
+		if r.is_empty():
+			_fin()
+			return
+		if which == "mid":
+			mid0 = r
+		var pointer: int = int(r["pointer"])
+		var got: Array = r["got"]
+		var inside: Array = r["inside"]
+		ck(not (r["foot"] as Rect2).size.is_equal_approx(Vector2.ZERO), "%s: the uncap recorded a head footprint (last_footprint %s)" % [which, str(r["foot"])])
+		eq(got, inside, "%s: the cells uncapped are exactly those whose centre lies under the head's footprint (pointer cell %d)" % [which, pointer])
+		for c in inside:
+			if int(c) != pointer:
+				away_seen = true
+				ck(got.has(int(c)), "%s: cell %d is under the head, away from the pointer's cell %d, and is uncapped" % [which, int(c), pointer])
+		if not inside.has(pointer):
+			ck(not got.has(pointer), "%s: the pointer's own cell %d lies outside the head's footprint and stays capped" % [which, pointer])
+	ck(away_seen, "at least one drag uncapped a cell away from the pointer's own cell (the head, not the pointer, decides)")
+	var r1: Dictionary = await _fork_probe(1, "mid")
+	if r1.is_empty():
+		_eco().call("reset")
+		_fin()
+		return
+	ck((r1["got"] as Array).size() > (mid0["got"] as Array).size(), "Heated 1 uncaps more cells (%d) than Heated 0 (%d) on the same drag" % [(r1["got"] as Array).size(), (mid0["got"] as Array).size()])
+	_eco().call("reset")
+	_fin()

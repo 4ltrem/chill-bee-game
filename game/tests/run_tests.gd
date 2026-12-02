@@ -235,6 +235,8 @@ func _run() -> void:
 		# goal T8.1 (restored from t_probe_, 0.3.3 item 21): the two 0.3.2 item 8 zoom-hint tests (no bubble with show_hint on; fork hidden after Back)
 		"t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice",
 		"t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice",
+		# 0.3.3 item 15 (written from game/specs/0.3.3-playtest-fixes.md before the code): the fork uncaps under its head, not under the pointer
+		"t_fork_uncaps_under_head_not_pointer_heated_one_widens",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
