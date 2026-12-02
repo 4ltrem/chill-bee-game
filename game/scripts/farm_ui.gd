@@ -23,6 +23,7 @@ var _fill_inset: Vector4 = Vector4.ZERO
 var _paused_label: Label
 var _bee_label: Label
 var _centrifuge_label: Label
+var _jars_last: Vector2i = Vector2i.ZERO   # jar counts last shown on CentrifugeLabel
 var _label_anchor: Node3D
 var _summary: Control
 var _summary_jars: Label
@@ -271,6 +272,16 @@ func restore_top_info() -> void:
 
 func show_summary(jars: int, per_jar: int, total: int) -> void:
 	_summary_last = Vector3i(jars, per_jar, total)
+	_write_summary_texts()
+	if _summary != null:
+		_summary.visible = true
+
+
+## C20: the summary's three lines in the current language (also while hidden, so no scene English is left in French).
+func _write_summary_texts() -> void:
+	var jars: int = _summary_last.x
+	var per_jar: int = _summary_last.y
+	var total: int = _summary_last.z
 	if _summary_jars != null:
 		_summary_jars.text = tr("summary_jars_sold") % jars
 	if _summary_value != null:
@@ -295,6 +306,9 @@ func _refresh_centrifuge() -> void:
 	if cranking:
 		var text: String = tr("farm_honey") % [floori(_centrifuge.jars_extracted + 1.0e-6), floori(_centrifuge.jars_total + 1.0e-6)]
 		_centrifuge_label.text = text
+		_jars_last = Vector2i(floori(_centrifuge.jars_extracted + 1.0e-6), floori(_centrifuge.jars_total + 1.0e-6))
+	elif _centrifuge_label.text != "":
+		_centrifuge_label.text = tr("farm_honey") % [_jars_last.x, _jars_last.y]   # kept text re-translated on a locale change
 
 
 ## 0.3.3 item 25: PausedLabel ("Hive full, production paused") used to sit in the bottom Column, behind QuickBuy and ShopButton, and

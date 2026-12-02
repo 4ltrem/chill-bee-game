@@ -31,7 +31,9 @@ func _ready() -> void:
 	if _panel != null:
 		_panel.with_dim = true   # a tap on the dim closes the sheet
 		_title = _panel.find_child("SettingsTitle", true, false) as Label
-		_row_label = _panel.find_child("SettingsLanguageLabel", true, false) as Label
+		_row_label = _panel.find_child("LangRowLabel", true, false) as Label
+		if _row_label == null:
+			_row_label = _panel.find_child("SettingsLanguageLabel", true, false) as Label
 		_close_button = _panel.find_child("SettingsCloseButton", true, false) as Button
 		for button_name: String in LOCALES:
 			var b: Button = _panel.find_child(button_name, true, false) as Button

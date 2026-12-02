@@ -22,7 +22,7 @@ func _ready() -> void:
 			row.visible = true
 			holder.add_child(row)
 			var buy: Button = row.find_child("BuyButton", true, false) as Button
-			(row.find_child("NameLabel", true, false) as Label).text = Economy.upgrade_name(id)
+			(row.find_child("NameLabel", true, false) as Label).text = tr(ROW_NAME_KEYS[id]) if ROW_NAME_KEYS.has(id) else Economy.upgrade_name(id)
 			if buy != null:   # 0.3.1 item 4: every row's button is UpgradeButton (the hint tests tap the plant row's); find_child still finds the swarm row's first
 				buy.name = "UpgradeButton"   # play_loop.gd looks the first row's button up by this name
 			if buy != null:
@@ -34,6 +34,8 @@ func _ready() -> void:
 				"level": row.find_child("LevelLabel", true, false) as Label,
 				"gate": row.find_child("GateLabel", true, false) as Label,
 			}
+		for tl in template.find_children("*", "Label", true, false):   # the hidden template shows nothing: no English left in French
+			(tl as Label).text = ""
 	var farm_ui: Node = get_parent()   # ShopPanel sits under FarmUI: walk up, so it also works when main is not the current scene (tests)
 	while farm_ui != null and farm_ui.name != "FarmUI":
 		farm_ui = farm_ui.get_parent()
@@ -392,9 +394,27 @@ func _update_tab_texts() -> void:
 		_money_label.text = "$%d" % Economy.money
 
 
+const ROW_NAME_KEYS: Dictionary = {
+	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
+	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
+}
+
+
+## A language switch rewrites the title, the Shop button, the tabs, the row names and the row level / gate lines at once.
+func _refresh_translated() -> void:
+	_update_tab_texts()
+	if _header != null:
+		_apply_mode()
+	for id: String in _row_nodes:
+		var nl: Label = (_row_nodes[id] as Control).find_child("NameLabel", true, false) as Label
+		if nl != null and ROW_NAME_KEYS.has(id):
+			nl.text = tr(ROW_NAME_KEYS[id])
+	_refresh()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		_update_tab_texts()
+		_refresh_translated()
 	# The dim goes with the panel only when the panel is deleted: a reparent also exits the tree, and freeing the dim then left
 	# _dim pointing at a freed node, so the sheet opened with no dim and a tap reached the crank (T8.1).
 	elif what == NOTIFICATION_PREDELETE and _dim != null and is_instance_valid(_dim):
@@ -532,11 +552,11 @@ func _refresh() -> void:
 			if id == "plant_patch":
 				level_label.text = "%d / %d" % [lv, Economy.max_level(id)]   # 0.3 item 3
 			elif Economy.is_one_time(id):
-				level_label.text = "Owned" if lv >= 1 else "Not owned"
+				level_label.text = tr("shop_owned") if lv >= 1 else tr("shop_not_owned")
 			else:
-				level_label.text = "Lv %d / %d" % [lv, Economy.max_level(id)]
+				level_label.text = tr("shop_level") % [lv, Economy.max_level(id)]
 		if gate_label != null:
-			gate_label.text = gate
+			gate_label.text = (tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level) if gate != "" else ""
 			gate_label.visible = gate != ""
 		if buy != null:
 			buy.disabled = not Economy.can_buy(id)

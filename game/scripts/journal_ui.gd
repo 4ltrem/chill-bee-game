@@ -9,6 +9,7 @@ const ENTRY_ID: String = "BUMBLE_BEES"
 var _panel: Control
 var _title: Label
 var _body: Label
+var _close_button: Button
 var _open_button: Button
 var farm_view: bool = true
 var _forced: bool = false   # Dev "Unlock Journal"
@@ -42,8 +43,10 @@ func _ready() -> void:
 				_forced = false
 			_refresh_button())
 		_refresh_button()
+	_close_button = close_button
 	if close_button != null and not _panel is ModalPanel:
 		close_button.pressed.connect(close)
+	_refresh_text()   # C20: the hidden panel's texts read the current language too
 
 
 ## 0.3.1 item 5 (Dev "Unlock Journal"): shows the Journal icon without thriving, until Health next drops under thriving (a reset).
@@ -89,8 +92,7 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		if _open_button != null:
 			_open_button.text = tr("journal_icon")
-		if _panel != null and _panel.visible and not _panel is ModalPanel:
-			_refresh_text()
+		_refresh_text()   # C20: hidden or shown, the panel's labels follow the language
 
 
 func _refresh_text() -> void:
@@ -98,3 +100,5 @@ func _refresh_text() -> void:
 		_title.text = tr("JOURNAL_%s_TITLE" % ENTRY_ID)
 	if _body != null:
 		_body.text = tr("JOURNAL_%s_BODY" % ENTRY_ID)
+	if _close_button != null:
+		_close_button.text = tr("settings_close")

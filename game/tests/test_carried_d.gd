@@ -39,8 +39,8 @@ func t_gear_top_right_at_least_120_clear_of_skip_pill_and_money() -> void:
 ## French: a tap on Français switches the farm view's labels; with the Shop open the rows, title and tabs of each tab read French at once; a showing
 ## toast reads French at once; English switches all back. Twice. (The Shop sheet covers the gear, so inside the Shop the language is set as the
 ## toggle sets it, with the locale call; the real taps on the toggle are the farm-view step.)
-# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 20.
-func t_probe_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice() -> void:
+# goal C20 (restored from t_probe_: "After this change all three are renamed back, listed in run_tests.gd and green", 0.3.3 item 20)
+func t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice() -> void:
 	var m: Node = await _pt_farm()
 	if m == null:
 		_fin()
@@ -101,8 +101,8 @@ func t_probe_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_
 
 ## No label listed in content/ui-labels.md reads its English text in French (each goes through tr()): scanned on the farm view, the Journal panel, the
 ## Settings sheet and every Shop tab; the table equals the approved rows; the language names read "English" and "Français" in both languages. Twice.
-# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 20.
-func t_probe_no_listed_label_reads_english_in_french_language_names_untranslated_twice() -> void:
+# goal C20 (restored from t_probe_: "After this change all three are renamed back, listed in run_tests.gd and green", 0.3.3 item 20)
+func t_no_listed_label_reads_english_in_french_language_names_untranslated_twice() -> void:
 	_set_dev_mode(true)
 	var m: Node = await _pt_farm()
 	if m == null:
@@ -160,8 +160,8 @@ func t_probe_no_listed_label_reads_english_in_french_language_names_untranslated
 
 ## The shared `_check_panel` on the Settings and Journal panels: open from the button, toasts wait and the hint hides while it is open, Close closes it,
 ## open again (the helper runs two rounds). The Journal icon is unlocked with the Dev button; the economy is reset between the panels.
-# Set aside 2026-11-29 (designer): t_probe_, out of run_tests.gd, goal marker dropped; see game/specs/0.3.3-playtest-fixes.md item 20.
-func t_probe_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen() -> void:
+# goal C20 (restored from t_probe_: "After this change all three are renamed back, listed in run_tests.gd and green", 0.3.3 item 20)
+func t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen() -> void:
 	_set_dev_mode(true)
 	var m: Node = await _hi_launch()
 	if m == null:

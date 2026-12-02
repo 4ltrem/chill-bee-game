@@ -196,7 +196,10 @@ func _run() -> void:
 		"t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text", "t_back_button_has_arrow_shape_and_no_back_text",
 		# 0.3.1 T7.1 (test_carried_d.gd; goal T3.6)
 		"t_gear_top_right_at_least_120_clear_of_skip_pill_and_money",
-		# set aside 2026-11-29 as t_probe_ (0.3.3 item 20): the French switch, untranslated-label and Settings/Journal panel tests
+		# restored from t_probe_ (0.3.3 item 20): the French switch, untranslated-label and Settings/Journal panel tests
+		"t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice",
+		"t_no_listed_label_reads_english_in_french_language_names_untranslated_twice",
+		"t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
 		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
 		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
 		# 0.3.2 item 4 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_gearing.gd)
@@ -224,7 +227,8 @@ func _run() -> void:
 		"t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice",
 		"t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice",
 		"t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice",
-		# set aside 2026-11-29 as t_probe_adv_locale_switched_... (0.3.3 item 20): English left in French with a panel open
+		# goal T5.1 (restored from t_probe_, 0.3.3 item 20): English left in French with a panel open
+		"t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice",
 		"t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice",
 		"t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice",
 		# 0.3.2 item 8 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_zoom_hint.gd)
