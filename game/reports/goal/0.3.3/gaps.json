@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T02:01:03-05:00",
+ "at": "2026-12-02T02:12:08-05:00",
  "unit_log": "game/reports/_runs/20261201-233953/unit.log",
  "goals": {
   "C12": {
@@ -225,7 +225,9 @@
   "C20": {
    "kind": "change",
    "title": "The Settings and French-switch tests set aside from 0.3.2",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     20
    ],
@@ -276,7 +278,9 @@
   "C21": {
    "kind": "change",
    "title": "The zoom-hint tests set aside from 0.3.2",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     21
    ],
@@ -317,7 +321,10 @@
   "C23": {
    "kind": "change",
    "title": "Popups and menus always draw over the HUD",
-   "owners": [],
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
    "items": [
     23
    ],
@@ -378,13 +385,26 @@
   "C24": {
    "kind": "change",
    "title": "The hint bubble gets Next and Skip all",
-   "owners": [],
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
    "items": [
     24
    ],
    "depends": [],
    "status": "partial",
    "evidence": [
+    {
+     "kind": "node",
+     "name": "HintBubble",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "HintNextButton",
+     "ok": false
+    },
     {
      "kind": "node",
      "name": "HintSkipButton",
@@ -399,7 +419,9 @@
   "C25": {
    "kind": "change",
    "title": "No text drawn behind the quick-buy bar or cut off at the screen edge",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     25
    ],
@@ -430,7 +452,9 @@
   "C26": {
    "kind": "change",
    "title": "The Shop button reads \"Boutique\" in French",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     26
    ],
@@ -451,7 +475,9 @@
   "C27": {
    "kind": "change",
    "title": "More left padding on the quick-buy label",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     27
    ],
@@ -472,7 +498,9 @@
   "C28": {
    "kind": "change",
    "title": "A faster centrifuge zoom, and both zoom timings in Dev",
-   "owners": [],
+   "owners": [
+    "Patricia"
+   ],
    "items": [
     28
    ],
@@ -719,89 +747,67 @@
    }
   },
   {
-   "id": "C23",
-   "score": 9.0,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C24",
-   "score": 9.0,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C25",
-   "score": 9.0,
+   "score": 8.76,
    "factors": {
     "unblocks": 1,
     "value": 3,
-    "cost": 0.0,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C26",
-   "score": 9.0,
+   "score": 8.76,
    "factors": {
     "unblocks": 1,
     "value": 3,
-    "cost": 0.0,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C27",
-   "score": 9.0,
+   "score": 8.76,
    "factors": {
     "unblocks": 1,
     "value": 3,
-    "cost": 0.0,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C28",
-   "score": 9.0,
+   "score": 8.76,
    "factors": {
     "unblocks": 1,
     "value": 3,
-    "cost": 0.0,
+    "cost": 0.24,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
-   "id": "C20",
-   "score": 7.0,
+   "id": "C23",
+   "score": 8.51,
    "factors": {
     "unblocks": 1,
-    "value": 2,
-    "cost": 0.0,
+    "value": 3,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
-   "id": "C21",
-   "score": 7.0,
+   "id": "C24",
+   "score": 8.51,
    "factors": {
     "unblocks": 1,
-    "value": 2,
-    "cost": 0.0,
+    "value": 3,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
@@ -818,67 +824,89 @@
    }
   },
   {
+   "id": "C20",
+   "score": 6.76,
+   "factors": {
+    "unblocks": 1,
+    "value": 2,
+    "cost": 0.24,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C21",
+   "score": 6.76,
+   "factors": {
+    "unblocks": 1,
+    "value": 2,
+    "cost": 0.24,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T12.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T13.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T15.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T16.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T18.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T19.1",
-   "score": 5.81,
+   "score": 5.82,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }
@@ -889,7 +917,7 @@
    "factors": {
     "unblocks": 0,
     "value": 1,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 0,
     "blocked_by": [
      "C17",
@@ -904,7 +932,7 @@
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 0,
     "blocked_by": [
      "C17"

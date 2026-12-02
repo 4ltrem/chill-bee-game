@@ -1,6 +1,6 @@
 Goal agent run `0.3.3`, spec `game/specs/0.3.3-playtest-fixes.md`, goal C23. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
 
-Patricia and Bob are building this change in parallel (). These existing tests read names it touches:
+Patricia and Bob are building this change in parallel (Patricia, Bob). These existing tests read names it touches:
 - `tests/play_loop.gd` [play]: `_open_zoom` (fork_icon), `_bottle` (SummaryModal), `_summary_after_sell` (SummaryModal), `_run` (SummaryModal, fork_icon)
 - `tests/r4_measure.gd` [measure]: `_run` (fork_icon)
 - `tests/snapshot_pop.gd` [snapshot]: `_run` (fork_icon)

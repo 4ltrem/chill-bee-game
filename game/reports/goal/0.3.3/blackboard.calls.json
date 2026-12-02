@@ -206,5 +206,69 @@
   "turns": 5,
   "seconds": 15,
   "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C23",
+  "tokens": 88876,
+  "final": 24868,
+  "turns": 5,
+  "seconds": 17,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Bob, C23",
+  "tokens": 200428,
+  "final": 33148,
+  "turns": 18,
+  "seconds": 56,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Patricia, C23",
+  "tokens": 395148,
+  "final": 40079,
+  "turns": 20,
+  "seconds": 71,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C23 fix 1",
+  "tokens": 233344,
+  "final": 32853,
+  "turns": 12,
+  "seconds": 31,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Patricia, C23 fix 1",
+  "tokens": 378561,
+  "final": 40631,
+  "turns": 20,
+  "seconds": 41,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C23 fix 2",
+  "tokens": 103647,
+  "final": 23804,
+  "turns": 7,
+  "seconds": 21,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Bob, C23 fix 2",
+  "tokens": 178084,
+  "final": 31472,
+  "turns": 10,
+  "seconds": 27,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C23 fix 3",
+  "tokens": 189189,
+  "final": 29374,
+  "turns": 13,
+  "seconds": 35,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
  }
 ]
