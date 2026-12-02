@@ -270,5 +270,53 @@
   "turns": 13,
   "seconds": 35,
   "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C24",
+  "tokens": 54829,
+  "final": 20796,
+  "turns": 4,
+  "seconds": 15,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Bob, C24",
+  "tokens": 119101,
+  "final": 22748,
+  "turns": 11,
+  "seconds": 36,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Patricia, C24",
+  "tokens": 260349,
+  "final": 43744,
+  "turns": 22,
+  "seconds": 52,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C24 fix 1",
+  "tokens": 123218,
+  "final": 24075,
+  "turns": 7,
+  "seconds": 18,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Patricia, C24 fix 1",
+  "tokens": 252213,
+  "final": 38773,
+  "turns": 10,
+  "seconds": 38,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, C24 fix 2",
+  "tokens": 59462,
+  "final": 21997,
+  "turns": 4,
+  "seconds": 11,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
  }
 ]
