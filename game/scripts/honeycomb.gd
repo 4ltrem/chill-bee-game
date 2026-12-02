@@ -466,18 +466,11 @@ func _follow_over_emptied(from: Vector3, to: Vector3) -> void:
 ## by Heated Fork's reach factor, reach_radius() / uncap_radius, about the head's centre). Returns false when there is no fork head
 ## to measure (caller falls back to uncap_reach); otherwise true.
 func uncap_footprint() -> bool:
-	if _fork == null or not is_instance_valid(_fork):
-		_fork = get_tree().root.find_child("UncapFork", true, false) as UncapFork
-	if _fork == null:
+	var box: Rect2 = uncap_box()
+	if box.size == Vector2.ZERO:
 		return false
-	var rect: Rect2 = _fork.head_footprint(global_transform.affine_inverse())
-	if rect.size == Vector2.ZERO:
-		return false
-	last_footprint = rect
-	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
-	var m: float = config.uncap_cell_margin * cell_radius   # designer, 2026-12-01: 0 = a cell's centre under the head; 1 = its edge touching
-	var half: Vector2 = rect.size * 0.5 * grow + Vector2(m, m)
-	var centre: Vector2 = rect.get_center()
+	var half: Vector2 = box.size * 0.5
+	var centre: Vector2 = box.get_center()
 	for i in cells.size():
 		if cells[i] != CAPPED:
 			continue
@@ -485,6 +478,29 @@ func uncap_footprint() -> bool:
 		if absf(p.x - centre.x) <= half.x and absf(p.z - centre.y) <= half.y:
 			uncap_at(i)
 	return true
+
+
+## The box (honeycomb-local x/z) a cell's centre must lie in to uncap: the fork head's footprint (every tine, as drawn), grown by
+## Heated Fork's reach factor and uncap_cell_margin cell radii. Empty with no fork head. UncapFork's ReachRing draws this same box
+## (designer, 2026-12-01: "the hit box should go around the tines, not only at the tip").
+func uncap_box() -> Rect2:
+	if _fork == null or not is_instance_valid(_fork):
+		_fork = get_tree().root.find_child("UncapFork", true, false) as UncapFork
+	if _fork == null:
+		return Rect2()
+	var rect: Rect2 = _fork.head_footprint(global_transform.affine_inverse())
+	if rect.size == Vector2.ZERO:
+		return Rect2()
+	last_footprint = rect
+	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
+	var m: float = config.uncap_cell_margin * cell_radius   # designer, 2026-12-01: 0 = a cell's centre under the head; 1 = its edge touching
+	var half: Vector2 = rect.size * 0.5 * grow + Vector2(m, m)
+	return Rect2(rect.get_center() - half, half * 2.0)
+
+
+## The y of the cells' plane in honeycomb-local space (where the ReachRing lies).
+func cell_plane_y() -> float:
+	return cell_position(0, config.grid_cols, config.grid_rows, cell_pitch).y if not cells.is_empty() else 0.0
 
 
 ## 0.2 item 3: fork reach in cell pitches: uncap_radius x (1 + heated_fork_radius_bonus_per_level x Heated Fork level).

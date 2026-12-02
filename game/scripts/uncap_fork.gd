@@ -71,12 +71,9 @@ func update_reach_ring() -> void:
 			return
 		_reach_ring = MeshInstance3D.new()
 		_reach_ring.name = "ReachRing"
-		var torus := TorusMesh.new()
-		torus.inner_radius = 0.94
-		torus.outer_radius = 1.0
-		torus.rings = 48
-		torus.ring_segments = 6
-		_reach_ring.mesh = torus
+		var quad := BoxMesh.new()   # designer, 2026-12-01: the real uncap box around the tines (Honeycomb.uncap_box), not a circle at the tip
+		quad.size = Vector3.ONE
+		_reach_ring.mesh = quad
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -86,16 +83,23 @@ func update_reach_ring() -> void:
 		_reach_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(_reach_ring)
 	_reach_ring.visible = want
-	if not want:
+	_place_reach_box()
+
+
+## Lays the ReachRing over Honeycomb.uncap_box() in the comb's plane, so the drawn box is exactly what uncaps.
+func _place_reach_box() -> void:
+	if _reach_ring == null or not _reach_ring.visible:
 		return
 	if _comb == null or not is_instance_valid(_comb):
 		_comb = get_tree().root.find_child("Honeycomb", true, false) as Honeycomb
-	var pitch: float = _comb.cell_pitch if _comb != null else Honeycomb.DEFAULT_CELL_PITCH
-	var comb_scale: float = _comb.global_transform.basis.get_scale().x if _comb != null else 1.0
-	var radius: float = Honeycomb.reach_for_level(config, heated_level()) * pitch * comb_scale
-	var flat: Vector3 = Vector3(radius, radius * 0.1, radius)   # squashed along the ring's axis: a flat ring
-	var axes: Basis = _comb.global_transform.basis.orthonormalized() if _comb != null else Basis.IDENTITY
-	_reach_ring.global_basis = axes * Basis.from_scale(flat)
+	if _comb == null or not _comb.is_inside_tree():
+		return
+	var box: Rect2 = _comb.uncap_box()
+	if box.size == Vector2.ZERO:
+		return
+	var c: Vector2 = box.get_center()
+	var local := Transform3D(Basis.from_scale(Vector3(box.size.x, 0.01, box.size.y)), Vector3(c.x, _comb.cell_plane_y() + 0.02, c.y))
+	_reach_ring.global_transform = _comb.global_transform * local
 
 
 ## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.
@@ -189,6 +193,7 @@ func pulse_blend(t: float) -> float:
 
 
 func _process(delta: float) -> void:
+	_place_reach_box()
 	if not _dragging:
 		return
 	if heated_level() < 1:
