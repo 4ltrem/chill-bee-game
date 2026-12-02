@@ -1,0 +1,4 @@
+{
+ "A_seam-preview.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: seam preview: the last 1 s before the loop end at 1.223 s, then the first 1 s; fade in 0 ms, out 0 ms; plays 2.00 s",
+ "B_whole-loop-x4.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.000 s, length 1.223 s; fade in 0 ms, out 0 ms; looped 4x; plays 4.89 s"
+}

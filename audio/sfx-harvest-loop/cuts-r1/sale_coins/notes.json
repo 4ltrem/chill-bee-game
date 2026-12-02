@@ -1,0 +1,9 @@
+{
+ "A_drop-1.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 0.100 s, length 0.430 s; fade in 5 ms, out 30 ms; plays 0.43 s",
+ "B_drop-2.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 1.260 s, length 0.450 s; fade in 5 ms, out 30 ms; plays 0.45 s",
+ "C_drop-3.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 2.820 s, length 0.450 s; fade in 5 ms, out 30 ms; plays 0.45 s",
+ "D_drop-4.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 4.340 s, length 0.510 s; fade in 5 ms, out 30 ms; plays 0.51 s",
+ "E_drop-5.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 5.580 s, length 0.460 s; fade in 5 ms, out 30 ms; plays 0.46 s",
+ "F_drop-6.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 6.630 s, length 0.480 s; fade in 5 ms, out 30 ms; plays 0.48 s",
+ "G_drop-7.ogg": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3: start 7.870 s, length 0.410 s; fade in 5 ms, out 30 ms; plays 0.41 s"
+}

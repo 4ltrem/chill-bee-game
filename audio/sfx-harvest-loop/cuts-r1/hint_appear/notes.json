@@ -1,0 +1,8 @@
+{
+ "A_as-is.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.900 s; fade in 5 ms, out 30 ms; plays 0.90 s",
+ "B_minus6db.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.900 s; -6 dB; fade in 5 ms, out 30 ms; plays 0.90 s",
+ "C_rate0-9.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.900 s; rate x0.9 (pitch and speed down); fade in 5 ms, out 30 ms; plays 1.00 s",
+ "D_short-tail.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.600 s; fade in 5 ms, out 200 ms; plays 0.60 s",
+ "E_minus6db-short-tail.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.600 s; -6 dB; fade in 5 ms, out 200 ms; plays 0.60 s",
+ "F_minus6db-rate0-9-short-tail.ogg": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav: start 0.000 s, length 0.600 s; rate x0.9 (pitch and speed down); -6 dB; fade in 5 ms, out 200 ms; plays 0.67 s"
+}

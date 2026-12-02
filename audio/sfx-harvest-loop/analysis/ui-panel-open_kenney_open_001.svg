@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120" role="img">
+<title>audio/sfx-harvest-loop/ui-panel-open_kenney_open_001.wav</title>
+<line x1="0" x2="600" y1="26.4" y2="26.4" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="48.8" y2="48.8" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="71.2" y2="71.2" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="93.6" y2="93.6" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0.0" x2="0.0" y1="0" y2="120" stroke="#e0a020" stroke-width="1.2"/>
+<line x1="240.0" x2="240.0" y1="0" y2="120" stroke="#e0a020" stroke-width="1.2"/>
+<polyline points="20.0,78.3 60.0,61.3 100.0,54.4 140.0,50.1 180.0,46.4 220.0,42.5 260.0,39.8 300.0,37.6 340.0,36.1 380.0,33.7 420.0,34.1 460.0,40.8 500.0,42.3 540.0,43.8 580.0,34.2" fill="none" stroke="#3f8fd8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="596" y="12" text-anchor="end" font-family="sans-serif" font-size="10" fill="#8a8a8a">0.15 s</text>
+</svg>

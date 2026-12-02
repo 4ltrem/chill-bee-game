@@ -1,0 +1,5 @@
+{
+ "A_pour-rate0-85.ogg": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3: start 8.000 s, length 3.000 s; rate x0.85 (pitch and speed down); fade in 50 ms, out 400 ms; plays 3.53 s",
+ "B_pour-rate0-7.ogg": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3: start 8.000 s, length 3.000 s; rate x0.7 (pitch and speed down); fade in 50 ms, out 400 ms; plays 4.29 s",
+ "C_pour-rate0-6.ogg": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3: start 8.000 s, length 3.000 s; rate x0.6 (pitch and speed down); fade in 50 ms, out 400 ms; plays 5.00 s"
+}

@@ -1,0 +1,6 @@
+{
+ "A_steady4s-hive-level-x3.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 10.500 s, length 4.000 s; +3 dB; fade in 50 ms, out 50 ms; looped 3x; plays 12.00 s",
+ "B_steady4s-farm-level-x3.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 10.500 s, length 4.000 s; -9 dB; fade in 50 ms, out 50 ms; looped 3x; plays 12.00 s",
+ "C_steady6s-hive-level-x3.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 9.000 s, length 6.000 s; +3 dB; fade in 50 ms, out 50 ms; looped 3x; plays 18.00 s",
+ "D_steady6s-farm-level-x3.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 9.000 s, length 6.000 s; -9 dB; fade in 50 ms, out 50 ms; looped 3x; plays 18.00 s"
+}

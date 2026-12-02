@@ -1,0 +1,6 @@
+{
+ "A_pullaway-3-6s.ogg": "audio/sfx-harvest-loop/vote-r2/truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg: start 18.500 s, length 3.650 s; fade in 50 ms, out 1500 ms; plays 3.65 s",
+ "B_pullaway-3-6s-minus6db.ogg": "audio/sfx-harvest-loop/vote-r2/truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg: start 18.500 s, length 3.650 s; -6 dB; fade in 50 ms, out 1500 ms; plays 3.65 s",
+ "C_peak-pullaway-4-6s.ogg": "audio/sfx-harvest-loop/vote-r2/truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg: start 17.500 s, length 4.650 s; fade in 50 ms, out 1500 ms; plays 4.65 s",
+ "D_peak-pullaway-4-6s-minus6db.ogg": "audio/sfx-harvest-loop/vote-r2/truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg: start 17.500 s, length 4.650 s; -6 dB; fade in 50 ms, out 1500 ms; plays 4.65 s"
+}

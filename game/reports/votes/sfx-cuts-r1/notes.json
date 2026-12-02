@@ -1,0 +1,14 @@
+{
+  "published": "Design Votes version 33 (2026-12-01), sections with ids sfxcut-<moment>-<file stem>",
+  "source": "_tools/sfx_recipes.json rendered by _tools/sfx_cuts.py into audio/sfx-harvest-loop/cuts-r1/; measures in audio/sfx-harvest-loop/analysis/report.md",
+  "sections": {
+    "sfxcut-sale-coins": "Which coin-drop slices may play on a sale (one picked at random each time)? Yes on every usable slice. 7 drops, each from its first onset to the next quiet gap.",
+    "sfxcut-patch-plant": "Which dig section and speed? Two densest 2 s dig sections (5.25 s, 8.5 s) at tempo 1.0 / 1.25 / 1.5 (pitch kept) and rate 1.3 (pitch up).",
+    "sfxcut-honey-pour": "How far to pitch and slow the pour? Steadiest 3 s (from 8.0 s) at rate 0.85 / 0.7 / 0.6.",
+    "sfxcut-truck-drive-off": "Which pull-away and level? From 18.5 s (after the peak) or 17.5 s (through it), 1.5 s fade-out, at 0 and -6 dB.",
+    "sfxcut-hint-appear": "Which adjustment? Original, -6 dB, rate 0.9, shorter tail (0.6 s with 0.2 s fade), and combinations.",
+    "sfxcut-bee-hum": "Which section and do the two levels sound right? Steadiest 4 s (10.5 s) or 6 s (9.0 s), looped 3x, at +3 dB (hive, about -40 dBFS) and -9 dB (farm, about -52 dBFS).",
+    "sfxcut-crank-loop": "Does the loop seam click? Seam preview (last 1 s, then first 1 s) and the whole loop 4x.",
+    "sfxcut-meadow-bed": "Does the loop seam click? Last 3 s before the suggested loop end (83.774 s), then the first 3 s."
+  }
+}
