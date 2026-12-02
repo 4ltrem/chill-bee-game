@@ -15,6 +15,7 @@ var config: GameConfig = GameConfig.live()
 var heated_level_override: int = -1
 
 var _head_material: StandardMaterial3D
+var _head_meshes: Array[MeshInstance3D] = []
 var _steel: Color
 var _pulse_t: float = 0.0
 var _dragging: bool = false
@@ -29,6 +30,7 @@ func _ready() -> void:
 	if head != null:
 		for child in head.find_children("*", "MeshInstance3D", true, false):
 			var mesh: MeshInstance3D = child as MeshInstance3D
+			_head_meshes.append(mesh)
 			var m: Material = mesh.material_override if mesh.material_override != null else mesh.get_active_material(0)
 			if m is StandardMaterial3D:
 				_head_material = m as StandardMaterial3D
@@ -38,6 +40,25 @@ func _ready() -> void:
 	if _head_material != null:
 		_steel = _head_material.albedo_color
 		_head_material.emission_enabled = false
+
+
+## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.
+## `space` is the comb's global transform inverse, so the rect is in the comb's plane whatever the camera does.
+func head_footprint(to_comb_local: Transform3D) -> Rect2:
+	if _head_meshes.is_empty():
+		return Rect2()
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	for mesh in _head_meshes:
+		var box: AABB = mesh.get_aabb()
+		var xf: Transform3D = to_comb_local * mesh.global_transform
+		for c in 8:
+			var p: Vector3 = xf * box.get_endpoint(c)
+			lo.x = minf(lo.x, p.x)
+			lo.y = minf(lo.y, p.z)
+			hi.x = maxf(hi.x, p.x)
+			hi.y = maxf(hi.y, p.z)
+	return Rect2(lo, hi - lo)
 
 
 func heated_level() -> int:

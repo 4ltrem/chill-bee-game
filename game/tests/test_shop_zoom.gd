@@ -132,7 +132,7 @@ func _zs_blocked(m: Node, p: Dictionary, label: String, tools: bool = false) -> 
 		if not rws.is_empty():
 			await fi.drag_row(rws[0])
 	await _wait(0.3)
-	eq(fi.capped_total(hive, _frames_n()), caps, "%s: with the sheet open the fork scraped no cell" % label)
+	eq(fi.capped_total(hive, _frames_n()), caps, "%s: with the sheet open the fork scraped no cell (diag: sheet_open=%s zoom=%s caps_before=%d hc_active=%s hc_held=%s hc_dragging=%s)" % [label, str(_zs_open(m)), str(m.get("zoom")), caps, str(hc.get("active")) if hc != null else "-", str(hc.get("_held")) if hc != null else "-", str(hc.get("_dragging")) if hc != null else "-"])
 	eq(int(cen.get("turns_counted")), turns, "%s: with the sheet open the crank counted no turn (diag: sheet_open=%s cen_state=%s tap=%s cam=%s)" % [label, str(_zs_open(m)), str(cen.get("state")), str(fi.free_spot(m)), str(_cam().size)])
 	if _zs_open(m):
 		await fi.tap_at(Vector2(_vp().size.x * 0.5, _vp().size.y * 0.1))

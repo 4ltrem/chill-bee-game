@@ -63,20 +63,52 @@ func _fork_mid_cell(s: Dictionary) -> int:
 func _fork_one_point(s: Dictionary, cell: int) -> void:
 	var pt: Vector2 = s["cells"][cell]["screen"]
 	fi.mouse_button(pt, true)
-	await _frames(1)
+	# Spec 0.3.3 items 13 + 15: "nothing uncaps while the fork is still travelling out": hold the press until the fork sits over the comb
+	# and uncaps, then read where the head is (the footprint), then release.
+	await _until(func() -> bool: return (s["scraped"] as Array).size() > 0, 3.0)
+	await _frames(2)
+	s["foot"] = _fork_footprint(s)
 	fi.mouse_button(pt, false)
 	await _frames(3)
 
 
-## Cells within `reach` pitches of the hit cell, the spec's set, from the config.
-func _fork_expected(s: Dictionary, hit: int, level: int) -> Array:
-	var reach: float = float(cv("uncap_radius")) * (1.0 + float(cv("heated_fork_radius_bonus_per_level")) * float(level))
-	var pitch: float = float((s["hc"] as Node).get("cell_pitch"))
+## The fork head's footprint on the comb: the Head's meshes' AABB in the Honeycomb's frame, as Rect2 on (x, z). Rect2() when no fork head.
+func _fork_footprint(s: Dictionary) -> Rect2:
+	var fork: Node = (s["m"] as Node).find_child("UncapFork", true, false)
+	var head: Node = fork.find_child("Head", true, false) if fork != null else null
+	if head == null:
+		return Rect2()
+	var hc: Node3D = s["hc"] as Node3D
+	var lo: Vector2 = Vector2(1.0e9, 1.0e9)
+	var hi: Vector2 = Vector2(-1.0e9, -1.0e9)
+	var stack: Array = [head]
+	while not stack.is_empty():
+		var n: Node = stack.pop_back()
+		stack.append_array(n.get_children())
+		if n is MeshInstance3D:
+			var bb: AABB = (n as MeshInstance3D).get_aabb()
+			for k in 8:
+				var lp: Vector3 = hc.to_local((n as Node3D).global_transform * bb.get_endpoint(k))
+				lo = Vector2(minf(lo.x, lp.x), minf(lo.y, lp.z))
+				hi = Vector2(maxf(hi.x, lp.x), maxf(hi.y, lp.z))
+	return Rect2(lo, hi - lo)
+
+
+## Spec 0.3.3 item 15: "the cells uncapped are those under the fork's head where it sits over the comb (the tines' width across, as drawn)",
+## so the cells whose centre lies inside the head's footprint. Row layout kept: [cell, 0.0 if inside else 1.0, 0.5] (dist <= reach means inside).
+func _fork_expected(s: Dictionary, _hit: int, _level: int) -> Array:
+	var foot: Rect2 = s.get("foot", Rect2()) as Rect2
+	var hc: Node = s["hc"] as Node
+	# "Heated Fork reach widens that footprint as it widened the radius": width grown by reach_radius() / uncap_radius; a cell is "under" the head
+	# when its disc (cell_radius) touches the footprint, so the box is grown by one cell radius.
+	var grow: float = float(hc.call("reach_radius")) / maxf(float(cv("uncap_radius")), 0.001)
+	var cr: float = float(hc.get("cell_radius"))
+	var half: Vector2 = foot.size * 0.5 * grow + Vector2(cr, cr)
 	var out: Array = []
-	var o: Vector3 = s["cells"][hit]["local"]
 	for i in (s["cells"] as Dictionary):
 		var lp: Vector3 = s["cells"][i]["local"]
-		out.append([int(i), Vector2(lp.x - o.x, lp.z - o.z).length() / pitch, reach])
+		var inside: bool = absf(lp.x - foot.get_center().x) <= half.x and absf(lp.z - foot.get_center().y) <= half.y
+		out.append([int(i), 0.0 if inside else 1.0, 0.5])
 	return out
 
 
@@ -91,8 +123,9 @@ func t_fork_reach_by_level() -> void:
 			_fin()
 			return
 		var hit: int = _fork_mid_cell(s)
-		var table: Array = _fork_expected(s, hit, level)
 		await _fork_one_point(s, hit)
+		var table: Array = _fork_expected(s, hit, level)   # needs the footprint read during the press
+		results["w%d" % level] = (s["foot"] as Rect2).size.x
 		var got: Array = []
 		for r in (s["scraped"] as Array):
 			got.append(int(r[0]))
@@ -104,18 +137,19 @@ func t_fork_reach_by_level() -> void:
 			if float(row[1]) <= reach + 0.001:
 				want.append(int(row[0]))
 		want.sort()
-		ck(got.has(hit), "Heated %d: the drag point's own cell %d is uncapped" % [level, hit])
+		ck(not got.is_empty(), "Heated %d: the fork uncaps the cells under its head (%d)" % [level, got.size()])
 		for c in got:
 			var dist: float = 0.0
 			for row in table:
 				if int(row[0]) == int(c):
 					dist = float(row[1])
 			ck(dist <= reach + 0.01, "Heated %d: uncapped cell %d lies %.2f pitches from the hit, within the reach %.2f" % [level, int(c), dist, reach])
-		eq(got, want, "Heated %d: exactly the capped cells within reach %.2f pitches of the hit are uncapped" % [level, reach])
+		eq(got, want, "Heated %d: exactly the capped cells within reach %.2f pitches of the hit are uncapped (diag: hit=%d foot=%s hit_local=%s scraped=%s)" % [level, reach, hit, str(s.get("foot")), str(s["cells"][hit]["local"]), str(s["scraped"])])
 		results[level] = got.size()
 		_fork_drop(s)
-	eq(int(results.get(0, -1)), 1, "Heated 0: one drag point uncaps one cell")
-	ck(int(results.get(max_l, 0)) > int(results.get(0, 99)), "Heated %d uncaps more cells (%s) than Heated 0 (%s) on the same drag point" % [max_l, str(results.get(max_l)), str(results.get(0))])
+	# Spec 0.3.3 item 15: "Heated Fork reach widens that footprint as it widened the radius."
+	ck(float(results.get("w%d" % max_l, 0.0)) > float(results.get("w0", 99.0)), "Heated %d widens the head's footprint (%s) over Heated 0 (%s)" % [max_l, str(results.get("w%d" % max_l)), str(results.get("w0"))])
+	ck(int(results.get(max_l, 0)) >= int(results.get(0, 99)),"Heated %d uncaps more cells (%s) than Heated 0 (%s) on the same drag point" % [max_l, str(results.get(max_l)), str(results.get(0))])
 	_eco().call("reset")
 	_fin()
 

@@ -58,7 +58,8 @@ var _rise_t: float = 0.0
 var _bar: Node3D
 var _bar_home: Vector3 = Vector3.ZERO
 var _slide: Tween
-var _dragging: bool = false   # the fork is shown (drag_point fired since the last drag_ended)
+var _fork: UncapFork   # found lazily by name; its head footprint decides what uncaps (0.3.3 item 15)
+var _dragging: bool = false  # the fork is shown (drag_point fired since the last drag_ended)
 var _held: bool = false       # the press is still down: it keeps uncapping across frame changes
 var _last_pos: Vector2 = Vector2.ZERO
 var _departures: Array = []        # {cell, t}: cells popping, about to fly
@@ -425,8 +426,9 @@ func _probe(screen_pos: Vector2) -> void:
 	var collider: Object = hit["collider"]
 	if collider != null and collider.has_meta("cell_index"):
 		_dragging = true
-		drag_point.emit(hit["position"])
-		uncap_reach(int(collider.get_meta("cell_index")))
+		drag_point.emit(hit["position"])   # the fork prop moves here first, so its head is where it will be drawn
+		if not uncap_footprint():
+			uncap_reach(int(collider.get_meta("cell_index")))   # no fork head in the scene (tests, no props): the old reach
 
 
 ## Scraped cells have no collider, so the ray misses them: the fork prop still follows while the ray crosses the frame plane
@@ -441,7 +443,31 @@ func _follow_over_emptied(from: Vector3, to: Vector3) -> void:
 		if _cell_roots[i].global_position.distance_to(p) <= cell_pitch:
 			_dragging = true
 			drag_point.emit(p)
+			uncap_footprint()   # capped cells under the head's width uncap even with the pointer over an emptied cell
 			return
+
+
+## 0.3.3 item 15: uncaps every capped cell whose centre lies under the fork head's footprint (the tines' width as drawn, grown
+## by Heated Fork's reach factor, reach_radius() / uncap_radius, about the head's centre). Returns false when there is no fork head
+## to measure (caller falls back to uncap_reach); otherwise true.
+func uncap_footprint() -> bool:
+	if _fork == null or not is_instance_valid(_fork):
+		_fork = get_tree().root.find_child("UncapFork", true, false) as UncapFork
+	if _fork == null:
+		return false
+	var rect: Rect2 = _fork.head_footprint(global_transform.affine_inverse())
+	if rect.size == Vector2.ZERO:
+		return false
+	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
+	var half: Vector2 = rect.size * 0.5 * grow + Vector2(cell_radius, cell_radius)
+	var centre: Vector2 = rect.get_center()
+	for i in cells.size():
+		if cells[i] != CAPPED:
+			continue
+		var p: Vector3 = cell_position(i, config.grid_cols, config.grid_rows, cell_pitch)
+		if absf(p.x - centre.x) <= half.x and absf(p.z - centre.y) <= half.y:
+			uncap_at(i)
+	return true
 
 
 ## 0.2 item 3: fork reach in cell pitches: uncap_radius x (1 + heated_fork_radius_bonus_per_level x Heated Fork level).
