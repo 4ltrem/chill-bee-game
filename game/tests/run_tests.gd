@@ -237,6 +237,8 @@ func _run() -> void:
 		"t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice",
 		# 0.3.3 item 15 (written from game/specs/0.3.3-playtest-fixes.md before the code): the fork uncaps under its head, not under the pointer
 		"t_fork_uncaps_under_head_not_pointer_heated_one_widens",
+		# 0.3.3 item 16 (written from game/specs/0.3.3-playtest-fixes.md before the code): the hint_habitat step and its glow
+		"t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

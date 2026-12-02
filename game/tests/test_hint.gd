@@ -234,6 +234,91 @@ func t_hint_hidden_under_journal_and_victory_twice() -> void:
 	_fin()
 
 
+## 0.3.3 item 16: a launch with the welcome overlay, a real tap on Play; `hint` sets show_hint. Returns the scene (null if Play cannot be tapped).
+func _hi_play(hint: bool = true) -> Node:
+	var m: Node = await _hi_launch(true)
+	_set_cfg("show_hint", hint)
+	if m == null:
+		return null
+	var bs: Array = _wl_buttons(_wl_overlay(m)) if _wl_overlay(m) != null else []
+	if bs.size() != 1:
+		return null
+	await fi.tap_at((bs[0] as Control).get_global_rect().get_center())
+	await _frames(3)
+	return m
+
+
+## The honey glow of hint_habitat ("a honey-coloured glow pulses around the bar"): true when a glow node is shown in the tree.
+## The spec names no node; the glow is found as a child of the hint bubble's owner chain named like "*Glow*".
+func _hi_glow_shows() -> bool:
+	for g in root.find_children("*Glow*", "CanvasItem", true, false):
+		if (g as CanvasItem).is_visible_in_tree():
+			return true
+	return false
+
+
+## 0.3.3 item 16: hint_habitat from the welcome's close: pointing at HabitatPill with the glow; a tap on the bubble or hint_habitat_seconds
+## (+-0.2 s) moves it to hint_wait and the glow is gone; with the Shop open past hint_habitat_seconds it still shows when the Shop closes;
+## Skip ends both; with show_hint off neither shows. Twice: every launch starts the same way.
+# goal T16.1
+func t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice() -> void:
+	var secs: float = float(cv("hint_habitat_seconds"))
+	for run in [1, 2]:
+		# tap
+		var m: Node = await _hi_play()
+		if m == null:
+			ck(false, "run %d: one Play button to tap" % run)
+			_fin()
+			return
+		ck(await _hi_wait_key("hint_habitat", 3.0), "run %d step tap: after Play the bubble is hint_habitat (got '%s')" % [run, _hi_key()])
+		var pill: Control = _hi_n("HabitatPill") as Control
+		ck(pill != null and _hi_dist(_hi_tip(), pill.get_global_rect()) <= (_hi_n("HintBubble") as Control).size.y, "run %d step tap: the tail points at HabitatPill" % run)
+		ck(_hi_glow_shows(), "run %d step tap: the glow shows around the bar" % run)
+		await _hi_dismiss_habitat()
+		eq(_hi_key(), "hint_wait", "run %d step tap: a tap on the bubble moves it to hint_wait" % run)
+		ck(not _hi_glow_shows(), "run %d step tap: the glow is gone with the step" % run)
+		_cleanup_main(m)
+		# timeout
+		m = await _hi_play()
+		ck(m != null and await _until(func() -> bool: return _hi_key() == "hint_habitat", 3.0), "run %d step timeout: hint_habitat shows after Play" % run)
+		var t0: int = _gms()
+		ck(await _until(func() -> bool: return _hi_key() != "hint_habitat", secs + 3.0), "run %d step timeout: the step ends by itself" % run)
+		var took: float = float(_gms() - t0) / 1000.0
+		ck(absf(took - secs) <= 0.2, "run %d step timeout: it lasted hint_habitat_seconds %.2f +-0.2 (took %.2f)" % [run, secs, took])
+		eq(_hi_key(), "hint_wait", "run %d step timeout: the walk goes on at hint_wait" % run)
+		ck(not _hi_glow_shows(), "run %d step timeout: the glow is gone" % run)
+		_cleanup_main(m)
+		# shop open past the time
+		m = await _hi_play()
+		ck(m != null and await _until(func() -> bool: return _hi_key() == "hint_habitat", 3.0), "run %d step shop: hint_habitat shows after Play" % run)
+		await _shop_open(m, true)
+		ck(_hi_sheet_open(), "run %d step shop: a real tap on ShopButton opens the sheet" % run)
+		await _wait(secs + 1.0)
+		await _hi_tap(_hi_n("ShopCloseButton") as Control)
+		await _frames(3)
+		ck(not _hi_sheet_open(), "run %d step shop: Close closes the sheet" % run)
+		eq(_hi_key(), "hint_habitat", "run %d step shop closed: the step still shows (its time ran only while showing)" % run)
+		ck(_hi_glow_shows(), "run %d step shop closed: the glow shows" % run)
+		_cleanup_main(m)
+		# skip
+		m = await _hi_play()
+		ck(m != null and await _until(func() -> bool: return _hi_key() == "hint_habitat", 3.0), "run %d step skip: hint_habitat shows after Play" % run)
+		await _hi_tap(_hi_skip_btn())
+		await _frames(3)
+		eq(_hi_key(), "", "run %d step skip: Skip hides the bubble" % run)
+		ck(not _hi_glow_shows(), "run %d step skip: Skip ends the glow" % run)
+		await _wait(secs + 1.0)
+		eq(_hi_key(), "", "run %d step skip: no hint_wait follows Skip" % run)
+		_cleanup_main(m)
+		# show_hint off
+		m = await _hi_play(false)
+		await _wait(secs + 1.0)
+		eq(_hi_key(), "", "run %d step off: with show_hint off no bubble shows" % run)
+		ck(not _hi_glow_shows(), "run %d step off: with show_hint off no glow shows" % run)
+		_cleanup_main(m)
+	_fin()
+
+
 ## Leaving mid-way shows the step that fits where the player now is, and coming back shows the step again, twice: Back from the first zoom
 ## (hint_uncap -> hint_harvest), Back from the second stop before the crank turned (no hint_crank on the farm view, hint_crank again on Spin),
 ## and a turned crank is not asked for again.

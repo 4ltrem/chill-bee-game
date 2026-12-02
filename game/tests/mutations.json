@@ -3105,5 +3105,25 @@
    "t_fork_uncaps_under_head_not_pointer_heated_one_widens"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 16 leave step: hint_habitat's time runs while the Shop covers it",
+  "file": "scripts/hint.gd",
+  "find": "\tvar cfg: GameConfig = Economy.config\n\tif state == State.DONE or not cfg.show_hint or bool(_main.call(\"welcome_active\")):",
+  "replace": "\tvar cfg: GameConfig = Economy.config\n\tif state == State.ACTIVE and not bool(_main.call(\"welcome_active\")):\n\t\t_habitat_t += delta\n\t\tif _habitat_t >= cfg.hint_habitat_seconds:\n\t\t\t_habitat_done = true\n\tif state == State.DONE or not cfg.show_hint or bool(_main.call(\"welcome_active\")):",
+  "expect": [
+   "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 16 twice step: hint_habitat is done for every later launch once it ended",
+  "file": "scripts/hint.gd",
+  "find": "var _habitat_done: bool = false",
+  "replace": "static var _habitat_done: bool = false",
+  "expect": [
+   "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice"
+  ],
+  "suite": "unit"
  }
 ]
