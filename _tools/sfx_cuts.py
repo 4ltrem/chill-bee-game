@@ -369,7 +369,17 @@ def resolve_recipe(recipe_moment, analysis_entry, name="moment"):
                 raise SystemExit(f"{where}: start {start:.3f} s is past the end ({dur:.3f} s)")
             if start + length > dur + 0.02:
                 raise SystemExit(f"{where}: {start:.3f} + {length:.3f} s runs past the end ({dur:.3f} s)")
-        out.append(_concrete(cut, start, length, where))
+        c = _concrete(cut, start, length, where)
+        layers = []
+        for n, ly in enumerate(cut.get("layers") or []):
+            ls, lr = _start(ly.get("start", 0.0), analysis_entry, f"{where} layer {n + 1}"), float(ly.get("rate", 1.0))
+            ll = length * lr / c["rate"]  # trimmed so the layer plays as long as the main cut
+            if lr <= 0 or (dur is not None and ls + ll > dur + 0.02):
+                raise SystemExit(f"{where} layer {n + 1}: start {ls:.3f} + {ll:.3f} s at rate {lr:g} runs past the end")
+            layers.append({"start": ls, "length": ll, "rate": lr, "gain_db": float(ly.get("gain_db", 0.0))})
+        if layers:
+            c["layers"] = layers
+        out.append(c)
     for c in out:
         if c["letter"]:
             if c["letter"] in explicit:
@@ -438,6 +448,25 @@ def ffmpeg_args(ffmpeg, source, cut, source_rate, out_path):
                  f"[p][q]concat=n=2:v=0:a=1[c];[c]{post}[out]")
         return head + ["-filter_complex", graph, "-map", "[out]"] + tail
     one = cut["length"] / cut["tempo"] / cut["rate"]
+    if cut.get("layers"):  # the main cut plus offset copies of the source, mixed, then the shared tail and loop
+        def branch(i, s, l, r, g):
+            b = [f"atrim=start={s:.6f}:duration={l:.6f}", "asetpts=N/SR/TB"]
+            if abs(r - 1.0) > 1e-9:
+                b += [f"asetrate={int(round(source_rate * r))}", f"aresample={source_rate}"]
+            if g:
+                b.append(f"volume={g:g}dB")
+            return f"[s{i}]" + ",".join(b) + f"[b{i}]"
+        ls = cut["layers"]
+        parts = [branch(0, cut["start"], cut["length"], cut["rate"], 0.0)]
+        parts += [branch(i + 1, ly["start"], ly["length"], ly["rate"], ly["gain_db"]) for i, ly in enumerate(ls)]
+        n = len(ls) + 1
+        post = _tail_filters(dict(cut, rate=1.0), one, source_rate)
+        if cut["loop_times"] > 1:
+            post.append(f"aloop=loop={cut['loop_times'] - 1}:size={int(round(one * source_rate))}")
+        graph = (f"[0:a]asplit={n}" + "".join(f"[s{i}]" for i in range(n)) + ";" + ";".join(parts) + ";"
+                 + "".join(f"[b{i}]" for i in range(n)) + f"amix=inputs={n}:duration=first:normalize=0"
+                 + ("," + ",".join(post) if post else "") + "[out]")
+        return head + ["-filter_complex", graph, "-map", "[out]"] + tail
     f = [f"atrim=start={cut['start']:.6f}:duration={cut['length']:.6f}", "asetpts=N/SR/TB"]
     f += _tail_filters(cut, one, source_rate)
     if cut["loop_times"] > 1:
@@ -461,6 +490,8 @@ def describe(cut, source):
     words.append(f"fade in {cut['fade_in'] * 1000:g} ms, out {cut['fade_out'] * 1000:g} ms")
     if cut["loop_times"] > 1:
         words.append(f"looped {cut['loop_times']}x")
+    for ly in cut.get("layers") or []:
+        words.append(f"layered with a copy from {ly['start']:.3f} s at rate x{ly['rate']:g}, {ly['gain_db']:+g} dB")
     words.append(f"plays {out_length(cut):.2f} s")
     return f"{_rel(source)}: " + "; ".join(words)
 

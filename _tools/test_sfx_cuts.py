@@ -235,8 +235,10 @@ class Render(Base):
             {"letter": "B", "desc": "tempo", "start": 0.2, "length": 1.2, "tempo": 1.5},
             {"letter": "C", "desc": "rate", "start": 0.2, "length": 1.2, "rate": 0.7},
             {"letter": "D", "desc": "loop", "start": 0.2, "length": 0.5, "loop_times": 3},
+            {"letter": "E", "desc": "layers", "start": 0.2, "length": 0.5, "rate": 0.8, "loop_times": 2,
+             "layers": [{"start": 0.8, "rate": 1.1, "gain_db": -3}, {"start": 1.2, "rate": 0.9}]},
         ]
-        expected = {"A": 1.2, "B": 1.2 / 1.5, "C": 1.2 / 0.7, "D": 0.5 * 3}
+        expected = {"A": 1.2, "B": 1.2 / 1.5, "C": 1.2 / 0.7, "D": 0.5 * 3, "E": 0.5 / 0.8 * 2}
         recipes = self.write_recipes("durations", cuts)
         out = self.tmp / "render"
         r = run_cli("render", recipes, "--out", out, env=self.env_with_ffmpeg())

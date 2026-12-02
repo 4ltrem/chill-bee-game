@@ -1,0 +1,25 @@
+{
+  "honey_pour": {
+    "source": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "pour-rate0.5", "start": 8.0, "length": 3.0, "rate": 0.5, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "B", "desc": "pour-rate0.4", "start": 8.0, "length": 3.0, "rate": 0.4, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "C", "desc": "pour-rate0.6-tempo0.75", "start": 8.0, "length": 3.0, "rate": 0.6, "tempo": 0.75, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "D", "desc": "pour-rate0.5-tempo0.75", "start": 8.0, "length": 3.0, "rate": 0.5, "tempo": 0.75, "fade_in": 0.05, "fade_out": 0.5}
+    ]
+  },
+  "bee_hum": {
+    "source": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "2-bees-x3", "start": 10.5, "length": 4.0, "gain_db": -11, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 3,
+       "layers": [{"start": 7.25, "rate": 0.94, "gain_db": -2}]},
+      {"letter": "B", "desc": "3-bees-x3", "start": 10.5, "length": 4.0, "gain_db": -12, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 3,
+       "layers": [{"start": 7.25, "rate": 0.94, "gain_db": -2}, {"start": 11.5, "rate": 1.06, "gain_db": -4}]},
+      {"letter": "C", "desc": "3-bees-wide-pitch-x3", "start": 10.5, "length": 4.0, "gain_db": -12, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 3,
+       "layers": [{"start": 7.25, "rate": 0.88, "gain_db": -2}, {"start": 11.0, "rate": 1.12, "gain_db": -4}]},
+      {"letter": "D", "desc": "4-bees-x3", "start": 10.5, "length": 4.0, "gain_db": -14, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 3,
+       "layers": [{"start": 7.25, "rate": 0.94, "gain_db": -2}, {"start": 11.5, "rate": 1.06, "gain_db": -4}, {"start": 5.3, "rate": 1.03, "gain_db": -3}]}
+    ]
+  }
+}
