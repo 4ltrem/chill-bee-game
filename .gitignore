@@ -22,3 +22,28 @@ Godot_v4.2.1-stable_win64.exe/
 
 # screen recordings dropped at the repo root (designer, 2026-11-23)
 /*.mp4
+
+# audition audio (designer, 2026-12-02): only the picked sources are committed (the 0.3.4 audio spec's item 1 table,
+# needed to re-render cuts); rejected candidates and rendered cuts stay on the machine that made them.
+# Notes, decisions, recipes, analysis and waveform SVGs stay committed. Add a new pick here with a ! line.
+audio/sfx-harvest-loop/**/*.mp3
+audio/sfx-harvest-loop/**/*.ogg
+audio/sfx-harvest-loop/**/*.wav
+!audio/sfx-harvest-loop/bucket-land_kenney_drop_001.wav
+!audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav
+!audio/sfx-harvest-loop/lid-pop_0f9ran_pop_.ogg
+!audio/sfx-harvest-loop/meadow-bed_spring-spring_birds-wind-ambient.ogg
+!audio/sfx-harvest-loop/ui-panel-close_kenney_close_001.wav
+!audio/sfx-harvest-loop/ui-panel-open_kenney_open_001.wav
+!audio/sfx-harvest-loop/ui-tap_kenney_click_001.wav
+!audio/sfx-harvest-loop/uncap-pop_pop-sounds-0_pop1.wav
+!audio/sfx-harvest-loop/victory_fupi_winfretless_0.ogg
+!audio/sfx-harvest-loop/vote-r1/buy-upgrade/A_kenney-jingles-PIZZI00.ogg
+!audio/sfx-harvest-loop/vote-r1/jar-clink/C_kenney-impactGlass_medium_000.ogg
+!audio/sfx-harvest-loop/vote-r1/truck-start/A_freesound-500193-diesel-start.ogg
+!audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3
+!audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav
+!audio/sfx-harvest-loop/vote-r2/truck-drive-off/A_bigsoundbank-0499-small-tractor.ogg
+!audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3
+!audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3
+!audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3
