@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -410,9 +410,18 @@ FAIL    unit      11 passed, 1 failed  (godot exit 1, 34 noise lines dropped)  g
 
 2 fix rounds failed on C16: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C16 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C16 fix-round edits"`.
 
+## Resumed 2026-12-01
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C16 --note by hand: content/first-time-hint.md gets the hint_habitat row (designer approved as written); t_hint_texts_match_content + 3 hint/csv tests green` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C16 (2026-12-01T21:19:51-05:00)
+
+- Change (orchestrator, Process 9): by hand: content/first-time-hint.md gets the hint_habitat row (designer approved as written); t_hint_texts_match_content + 3 hint/csv tests green
+- Accepted: checkpoint `5e1642c` on `main`
+
 ## Result
 
-Last invocation (2026-12-01T21:16:45-05:00): waiting-designer.
+C16 accepted with a manual fix (checkpoint `5e1642c` on `main`). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`
 
