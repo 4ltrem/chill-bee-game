@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2133,9 +2133,28 @@ FAIL    play      239 passed, 7 failed  (godot exit 1, 0 noise lines dropped)  g
 
 C21: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C21`, or leave it out with `--goal` (the other goals in order).
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C21 --note tests free each round's main; bubble covered during CLOSE_DELAY` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C21 (2026-12-02T18:21:19-05:00)
+
+- Change (orchestrator, Process 9): tests free each round's main; bubble covered during CLOSE_DELAY
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 136 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 316 registered tests match 316 functions
+
 ## Result
 
-Last invocation (2026-12-02T18:01:51-05:00): waiting-designer.
+C21 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 136 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 316 registered tests match 316 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
