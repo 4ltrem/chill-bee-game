@@ -1,0 +1,11 @@
+{
+ "read": "2026-12-02, Design Votes v40, section 'Sound cuts, round 6' (5 votes; raw in design-votes-db/votes/sfxcut6-*.json)",
+ "picked": {
+  "crank-loop": "B (steady 2 s, low-pass 2000 Hz) and E (rate 0.9, low-pass 2000 Hz), yes but unsure; E note: 'still unsure about these sound, it's like too coarse?'"
+ },
+ "maybe": {"crank-loop": "C (low-pass 1200 Hz)"},
+ "no": {"crank-loop": "A (3000 Hz), D (2000 Hz, -4 dB)"},
+ "reading": [
+  "the 2000 Hz cut is the right dullness; 'coarse' is the grinder's grain (beans being ground), which a low-pass does not remove"
+ ]
+}
