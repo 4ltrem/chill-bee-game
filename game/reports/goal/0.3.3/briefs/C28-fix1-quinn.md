@@ -1,0 +1,17 @@
+Goal agent run `0.3.3`, fix round 1 for goal C28 of `game/specs/0.3.3-playtest-fixes.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+FAIL    play      245 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261202-034133/play.log
+    FAIL  round 1 batch 1: floor(jars + carried leftover) = 3 jars bottled; diag: cells=16 jars_of=3.2000 leftover0=0.0000 leftover_now=0.2 state=2 before=1 after=3 (expected 3, got 2)
+
+Spec text:
+28. **A faster centrifuge zoom, and both zoom timings in Dev** (designer, 2026-11-30, play-test: "I want the zoom for the centrifuge to be faster, I couldn't find parameters for the hive and centrifuge zoom"). Today the camera pans from the hive (first stop) to the centrifuge (second stop) over `camera_pan_seconds` = 1.2 ("slow on purpose"), the hive zoom in and out takes `zoom_seconds` = 0.6, and the Dev panel (`dev_panel.gd`, which builds a row for every exported config value) already has a row for each, but under its key name, so the designer could not find them. After this change `camera_pan_seconds` defaults to 0.6 (placeholder) and those two rows are relabelled "Hive zoom (s)" for `zoom_seconds` and "Centrifuge zoom (s)" for `camera_pan_seconds`, that changes the value live (the next zoom or pan uses it). Tests that wait on these keys read them from config, as today, so they still pass. The designer settles both values at play-test.
+
+Reply in at most 150 words.

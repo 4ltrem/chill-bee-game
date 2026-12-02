@@ -1,8 +1,8 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T02:45:09-05:00",
- "unit_log": "game/reports/_runs/20261202-022933/unit.log",
+ "at": "2026-12-02T03:41:06-05:00",
+ "unit_log": "game/reports/_runs/20261202-030100/unit.log",
  "goals": {
   "C12": {
    "kind": "change",
@@ -408,16 +408,21 @@
     {
      "kind": "node",
      "name": "HintNextButton",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "HintSkipButton",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -447,10 +452,15 @@
      "kind": "dev button",
      "name": "us",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "dd2899c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -470,10 +480,15 @@
      "kind": "node",
      "name": "ShopButton",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "45f3fde",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -493,10 +508,15 @@
      "kind": "node",
      "name": "QuickBuyName",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "2d2779f",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -709,22 +729,22 @@
  "order": [
   {
    "id": "C17",
-   "score": 11.76,
+   "score": 11.77,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C18",
-   "score": 11.76,
+   "score": 11.77,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
@@ -752,56 +772,12 @@
    }
   },
   {
-   "id": "C25",
-   "score": 8.76,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C26",
-   "score": 8.76,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C27",
-   "score": 8.76,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C28",
-   "score": 8.76,
+   "score": 8.77,
    "factors": {
     "unblocks": 1,
     "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C24",
-   "score": 8.52,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.48,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
@@ -819,22 +795,22 @@
   },
   {
    "id": "C20",
-   "score": 6.76,
+   "score": 6.77,
    "factors": {
     "unblocks": 1,
     "value": 2,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C21",
-   "score": 6.76,
+   "score": 6.77,
    "factors": {
     "unblocks": 1,
     "value": 2,
-    "cost": 0.24,
+    "cost": 0.23,
     "ready": 1,
     "blocked_by": []
    }
