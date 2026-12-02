@@ -145,9 +145,25 @@ def check_lines(spec_path):
     return fails, warns
 
 
+GROWS = re.compile(r"\b(?:widens?|widened|grows?|grew|shrinks?|narrows?|faster|slower|wider|narrower|larger|smaller|bigger|"
+                   r"longer|shorter|louder|quieter)\b", re.I)
+QUANTITY = re.compile(r"`[^`]+`|\d")
+
+
+def vague_changes(spec_path, only=None):
+    """L64: Changes sentences that say a size, speed or area changes but name no quantity (a `key`, a node or a number).
+    0.3.3 item 15 said "Heated Fork reach widens that footprint"; Quinn tested the drawn head, the code grew the uncap box."""
+    text = Path(spec_path).read_text(encoding="utf-8")
+    changes, _ = ga.parse_changes(ga.section(text, "Changes"))
+    return [f"item {n} says something changes size or speed but names no quantity (a `key`, node or number) for its test: {s[:110]}"
+            for n, _, body in changes if only is None or n == only
+            for s in sentences(body) if GROWS.search(s) and not QUANTITY.search(s)]
+
+
 def lint(spec_path, only=None, out=print):
     """Print the findings; return the number of FAILs."""
     fails, warns = check_lines(spec_path)
+    warns = warns + vague_changes(spec_path, only)
     name = Path(spec_path).name
     for f in fails:
         out(f"FAIL   {name}: {f}")
