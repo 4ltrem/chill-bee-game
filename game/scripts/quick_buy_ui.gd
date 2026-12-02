@@ -18,6 +18,7 @@ var _main: Node
 var _victory: Node
 var _next: String = ""
 var _shown_key: String = ""
+var _pad_applied: float = -1.0
 
 
 func _ready() -> void:
@@ -104,6 +105,11 @@ func _notification(what: int) -> void:
 
 func _sync_visibility() -> void:
 	var cfg: GameConfig = GameConfig.live()
+	if _name != null and not is_equal_approx(_pad_applied, cfg.quick_buy_label_pad_px):   # item 27: live in Dev
+		_pad_applied = cfg.quick_buy_label_pad_px
+		var box := StyleBoxEmpty.new()
+		box.content_margin_left = _pad_applied
+		_name.add_theme_stylebox_override("normal", box)
 	var want: bool = cfg.shop_layout == 1 and cfg.bottom_slot == 1 and _next != "" and _covered() == false
 	if _bar.visible != want:
 		_bar.visible = want
