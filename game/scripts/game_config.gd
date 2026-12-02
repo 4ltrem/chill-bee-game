@@ -143,7 +143,9 @@ extends Resource
 ## 0.3.1 item 4: the first-time hint bubbles (tests set this false except the hint tests).
 @export var show_hint: bool = true
 @export var hint_gap_px: float = 8.0           # PLACEHOLDER (designer confirms at play-test): px between the bubble's tail tip and its target
-@export var hint_point_radius_px: float = 80.0  # PLACEHOLDER: half-size of the box a 3D target (comb, crank) counts as, so the bubble clears it
+@export var hint_habitat_seconds: float = 6.0   # PLACEHOLDER (0.3.3 item 16): how long hint_habitat shows (only while the bubble shows) before the walk goes on
+@export var hint_glow_pulse_seconds: float = 1.2   # PLACEHOLDER (0.3.3 item 16): the honey glow round the Habitat bar, one pulse
+@export var hint_point_radius_px: float = 80.0 # PLACEHOLDER: half-size of the box a 3D target (comb, crank) counts as, so the bubble clears it
 
 const DEFAULT_PATH :="res://scripts/default_config.tres"
 const DEV_PATH := "user://dev_config.json"   # only the values that differ from the defaults (name -> value); the old full-snapshot dev_config.tres is no longer read

@@ -10,7 +10,7 @@ extends "res://tests/test_helpers_4.gd"
 func t_hint_texts_match_content() -> void:
 	var want: Dictionary = _hi_content()
 	var rows: Dictionary = _hi_csv_rows()
-	ck(want.size() == HINT_KEYS.size() + 1, "content/first-time-hint.md holds the eight steps and hint_skip (got %d)" % want.size())
+	ck(want.size() == HINT_KEYS.size() + 1, "content/first-time-hint.md holds every step (HINT_KEYS) and hint_skip (got %d)" % want.size())
 	var old: String = TranslationServer.get_locale()
 	for k in want.keys():
 		for loc in ["en", "fr"]:
@@ -40,11 +40,15 @@ func t_hint_waits_for_play_then_starts_twice() -> void:
 			_fin()
 			return
 		await fi.tap_at((bs[0] as Control).get_global_rect().get_center())
-		ck(await _hi_wait_key("hint_wait", 3.0), "run %d step play: after Play the bubble is hint_wait (got '%s')" % [run, _hi_key()])
+		# 0.3.3 item 16: "it shows as soon as the welcome overlay closes" and "the walk then goes on from `hint_wait` as today"
+		ck(await _hi_wait_key("hint_habitat", 3.0), "run %d step play: after Play the bubble is hint_habitat (got '%s')" % [run, _hi_key()])
+		eq(_hi_problems(), [], "run %d step play: the hint_habitat bubble is on screen, clear of its target, 28 px, Skip 120 px" % run)
+		first.append(_hi_key())
+		ck(await _hi_wait_key("hint_wait", 3.0), "run %d step play: a tap on the bubble goes on to hint_wait (got '%s')" % [run, _hi_key()])
 		eq(_hi_problems(), [], "run %d step play: the hint_wait bubble is on screen, clear of its target, 28 px, Skip 120 px" % run)
 		first.append(_hi_key())
 		_cleanup_main(m)
-	eq(first[0], first[1], "twice: the second launch starts the same way")
+	eq(first.slice(0, first.size() / 2), first.slice(first.size() / 2), "twice: the second launch starts the same way")
 	_fin()
 
 
@@ -87,7 +91,7 @@ func t_hint_skip_ends_for_good_twice() -> void:
 			ck(rb != null, "run %d: the Dev panel has a 'Replay hint' button" % run)
 			if rb != null:
 				await _hi_tap(rb)
-				ck(await _hi_wait_key("hint_harvest", 3.0), "run %d step replay: restarts at the step that fits (fork showing: hint_harvest), got '%s'" % [run, _hi_key()])
+				ck(await _hi_wait_key("hint_harvest", 3.0), "run %d step replay: restarts at the step that fits (fork showing: hint_harvest), got '%s' | diag: key=%s covers_label=%s fork_visible=%s" % [run, _hi_key(), _hi_key(), str(_hi_covers(_hi_label().get_global_rect().get_center())), str(fork.is_visible_in_tree())])
 				trace.append(_hi_key())
 		traces.append(trace)
 		_cleanup_main(m)
@@ -107,10 +111,13 @@ func t_hint_steps_follow_state_in_order_twice() -> void:
 		var r: Dictionary = await _hi_walk(run == 2)
 		ck(bool(r["ok"]), "run %d: the walk reached the second stop" % run)
 		var keys: Array = (r["keys"] as Array).duplicate()
+		# 0.3.3 item 16: the walk opens with hint_habitat, "the walk then goes on from `hint_wait` as today"
+		if not keys.is_empty() and keys[0] == "hint_habitat":
+			keys.pop_front()   # the Play test covers hint_habitat (and its tap or timeout)
 		if not keys.is_empty() and keys[0] == "hint_wait":
 			keys.pop_front()   # the hive was frozen full a few frames in: hint_wait is optional here (the Play test covers it)
 		var order: Array = []
-		order.append_array(HINT_KEYS.slice(1))   # an untyped copy: the spec's order, hint_wait aside
+		order.append_array(HINT_KEYS.slice(2))   # an untyped copy: the spec's order, hint_habitat and hint_wait aside
 		if run == 2:
 			while not keys.is_empty() and keys[0] != "hint_crank":
 				keys.pop_front()   # whatever showed on the farm view before the seed's pan: not part of a seeded walk

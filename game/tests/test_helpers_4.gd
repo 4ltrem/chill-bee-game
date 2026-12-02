@@ -5,11 +5,13 @@ extends "res://tests/test_victory.gd"
 # showing is the key whose translated text is on the line; every text is read from content/first-time-hint.md; no number but the spec's own
 # (28 px text V12, 120 px Skip V11, 720 x 1280).
 
-const HINT_KEYS: Array[String] = ["hint_wait", "hint_harvest", "hint_uncap", "hint_spin", "hint_crank", "hint_sell", "hint_shop", "hint_plant"]
+# 0.3.3 item 16: "the walk opens with a new step, `hint_habitat` ..., first in `STEP_KEYS`, before `hint_wait`"
+const HINT_KEYS: Array[String] = ["hint_habitat", "hint_wait", "hint_harvest", "hint_uncap", "hint_spin", "hint_crank", "hint_sell", "hint_shop", "hint_plant"]
 const HINT_SKIP_KEY: String = "hint_skip"
 const HINT_TEXT_PX: int = 28    # spec: "28 px text (V12)"
 const HINT_SKIP_PX: float = 120.0   # spec: "a 120 px Skip target (V11)"
 const _HI_CONTROL_TARGETS: Dictionary = {
+	"hint_habitat": "HabitatPill",   # 0.3.3 item 16: "its tail pointing at `HabitatPill`"
 	"hint_wait": "HiveCountLabel", "hint_harvest": "ForkIcon", "hint_spin": "CentrifugeIcon", "hint_sell": "SellIcon", "hint_shop": "ShopButton",
 }
 const _HI_POINT_TARGETS: Dictionary = {"hint_uncap": "Honeycomb", "hint_crank": "Crank"}
@@ -111,7 +113,19 @@ func _hi_key() -> String:
 	return "?" + lab.text
 
 
+## 0.3.3 item 16: hint_habitat "ends on a tap on the bubble": a real tap on the line (not on Skip) when that step shows; the one place the
+## tests pass it, so every wait for a later step goes through it.
+func _hi_dismiss_habitat() -> void:
+	if _hi_key() == "hint_habitat":
+		await fi.tap_at(_hi_label().get_global_rect().get_center())
+		await _frames(3)
+
+
+## Waits for `key`; a later step than hint_habitat first passes hint_habitat by a tap on its bubble.
 func _hi_wait_key(key: String, timeout: float) -> bool:
+	if key != "hint_habitat":
+		await _until(func() -> bool: return _hi_key() != "", minf(timeout, 1.0))   # it shows as soon as the welcome overlay is closed
+		await _hi_dismiss_habitat()
 	return await _until(func() -> bool: return _hi_key() == key, timeout)
 
 
@@ -281,6 +295,9 @@ func _hi_unwatch(w: Dictionary) -> void:
 ## the model's own turns, so a second walk costs only the part under test there: the steps from hint_crank on (the first walk is the real-input one).
 func _hi_walk(seeded: bool = false) -> Dictionary:
 	_hi_setup()
+	# 0.3.3 item 16: hint_habitat "ends ... after `hint_habitat_seconds` ... counted only while the bubble shows" and "pauses while ... the pill is
+	# hidden in a zoom"; the walk goes to the second stop without a tap, so the step must end by its timer on the farm view first.
+	_set_cfg("hint_habitat_seconds", 0.05)
 	var quiet: Callable = func() -> String:
 		var c: Node = _hi_n("Centrifuge")
 		var si: Control = _hi_n("SellIcon") as Control

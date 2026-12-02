@@ -11,10 +11,10 @@ extends Control
 const MainScript := preload("res://scripts/main.gd")
 
 enum State { WAITING, ACTIVE, DONE }
-enum Step { NONE, WAIT, HARVEST, UNCAP, SPIN, CRANK, SELL, SHOP, PLANT }
+enum Step { NONE, HABITAT, WAIT, HARVEST, UNCAP, SPIN, CRANK, SELL, SHOP, PLANT }
 
-## The translation key of each Step (index = Step value).
-const STEP_KEYS: Array[String] = ["", "hint_wait", "hint_harvest", "hint_uncap", "hint_spin", "hint_crank", "hint_sell", "hint_shop", "hint_plant"]
+## The translation key of each Step (index = Step value). 0.3.3 item 16: hint_habitat opens the walk.
+const STEP_KEYS: Array[String] = ["", "hint_habitat", "hint_wait", "hint_harvest", "hint_uncap", "hint_spin", "hint_crank", "hint_sell", "hint_shop", "hint_plant"]
 const SKIP_KEY: String = "hint_skip"
 const PLANT_ID: String = "plant_patch"
 const DRAW_Z: int = 60   # above the Shop sheet (z 51) and its dim (z 50): hint_plant draws over the sheet
@@ -37,6 +37,12 @@ var _spin_reached: bool = false      # the bucket has been full: Harvest and unc
 var _crank_started: bool = false     # the crank was started: Spin is done
 var _crank_turned: bool = false      # a crank turn was counted: the crank step is done
 var _sold: bool = false              # the first sale happened (a fact about the farm, kept by replay)
+# 0.3.3 item 16: hint_habitat ends on a tap or after hint_habitat_seconds of showing (the timer only runs while the bubble shows)
+var _habitat_done: bool = false
+var _habitat_t: float = 0.0
+var _glow: Panel                     # honey glow around HabitatPill while hint_habitat shows
+var _glow_style: StyleBoxFlat
+const HONEY_GLOW: Color = Color(1.0, 0.76, 0.12, 1.0)   # the Harvest fill's honey colour (HarvestFill in main.tscn)
 
 
 func _ready() -> void:
@@ -52,6 +58,7 @@ func _ready() -> void:
 	if _skip != null:
 		_skip.pressed.connect(skip)
 	_main = owner
+	_make_glow()
 	var truck: Truck = _find("Truck") as Truck
 	if truck != null:
 		truck.sold.connect(func() -> void: _sold = true)   # at the sale, not the departure: the truck waits for jars in flight
@@ -94,6 +101,7 @@ func _set_state(next: int) -> void:
 
 ## Skip (button): the hint ends for good.
 func skip() -> void:
+	_habitat_done = true   # Skip ends the whole walk, hint_habitat included; replay starts at the step that fits
 	_set_state(State.DONE)
 
 
@@ -121,13 +129,56 @@ func step_key() -> String:
 	return STEP_KEYS[step] if visible else ""
 
 
+## 0.3.3 item 16: a tap on the bubble ends hint_habitat (the Skip button ends the whole walk).
+func _gui_input(event: InputEvent) -> void:
+	if step != Step.HABITAT or not visible:
+		return
+	if (event is InputEventMouseButton and event.pressed) or (event is InputEventScreenTouch and event.pressed):
+		_habitat_done = true
+		accept_event()
+
+
+## The glow: a border-only honey panel (top level, laid over HabitatPill's rect each frame), pulsing its alpha.
+func _make_glow() -> void:
+	_glow = Panel.new()
+	_glow.name = "HabitatGlow"
+	_glow.top_level = true
+	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_glow.visible = false
+	_glow_style = StyleBoxFlat.new()
+	_glow_style.bg_color = Color(HONEY_GLOW, 0.0)
+	_glow_style.border_color = HONEY_GLOW
+	_glow_style.set_border_width_all(6)
+	_glow_style.set_corner_radius_all(40)
+	_glow_style.anti_aliasing = true
+	_glow_style.shadow_color = Color(HONEY_GLOW, 0.6)
+	_glow_style.shadow_size = 18
+	_glow.add_theme_stylebox_override("panel", _glow_style)
+	add_child(_glow)
+
+
+func _update_glow(on: bool, target: Rect2, cfg: GameConfig) -> void:
+	if _glow == null:
+		return
+	_glow.visible = on
+	if not on:
+		return
+	var pad: float = 8.0
+	_glow.global_position = target.position - Vector2(pad, pad)
+	_glow.size = target.size + Vector2(pad, pad) * 2.0
+	var period: float = maxf(cfg.hint_glow_pulse_seconds, 0.1)
+	_glow.modulate.a = 0.55 + 0.45 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * TAU / period))
+
+
 func _hide() -> void:
+	_update_glow(false, Rect2(), Economy.config)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	visible = false
 	step = Step.NONE
 	_shown_key = ""
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if _main == null or not _main.has_method("welcome_active"):
 		return
 	var cfg: GameConfig = Economy.config
@@ -157,6 +208,13 @@ func _process(_delta: float) -> void:
 		_apply_text()
 	visible = true
 	_place(target, cfg)
+	if next == Step.HABITAT:
+		_habitat_t += delta
+		if _habitat_t >= cfg.hint_habitat_seconds:
+			_habitat_done = true
+	_update_glow(next == Step.HABITAT, target, cfg)
+	# the scene's bubble ignores the mouse; hint_habitat takes the tap that ends it
+	mouse_filter = Control.MOUSE_FILTER_STOP if next == Step.HABITAT else Control.MOUSE_FILTER_IGNORE
 
 
 func _notification(what: int) -> void:
@@ -225,6 +283,8 @@ func _covered() -> bool:
 func _current_step() -> int:
 	if _shop_open():
 		return Step.PLANT
+	if not _habitat_done:
+		return Step.HABITAT   # 0.3.3 item 16: first in the walk, from the moment the welcome closes
 	var zoom: int = int(_main.get("zoom"))
 	var second: bool = bool(_main.call("at_second_stop"))
 	var farm_view: bool = zoom == MainScript.Zoom.NONE and not second
@@ -253,6 +313,8 @@ func _current_step() -> int:
 ## The screen rect of the step's target (zero size = nothing to point at, no bubble).
 func _target_rect(which: int) -> Rect2:
 	match which:
+		Step.HABITAT:
+			return _control_rect("HabitatPill")
 		Step.WAIT:
 			return _control_rect("HiveCountLabel")
 		Step.HARVEST:
