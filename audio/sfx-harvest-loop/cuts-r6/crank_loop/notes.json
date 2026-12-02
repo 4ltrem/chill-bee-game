@@ -1,0 +1,7 @@
+{
+ "A_steady2s-lowpass3000-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; fade in 10 ms, out 10 ms; looped 4x; low-pass 3000 Hz; plays 8.00 s",
+ "B_steady2s-lowpass2000-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; fade in 10 ms, out 10 ms; looped 4x; low-pass 2000 Hz; plays 8.00 s",
+ "C_steady2s-lowpass1200-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; fade in 10 ms, out 10 ms; looped 4x; low-pass 1200 Hz; plays 8.00 s",
+ "D_steady2s-lowpass2000-minus4db-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; -4 dB; fade in 10 ms, out 10 ms; looped 4x; low-pass 2000 Hz; plays 8.00 s",
+ "E_steady2s-rate0-9-lowpass2000-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; rate x0.9 (pitch and speed down); fade in 10 ms, out 10 ms; looped 4x; low-pass 2000 Hz; plays 8.89 s"
+}

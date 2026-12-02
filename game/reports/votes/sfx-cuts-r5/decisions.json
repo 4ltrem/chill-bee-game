@@ -1,0 +1,16 @@
+{
+ "read": "2026-12-02, Design Votes v39, section 'Sound cuts, round 5' (14 votes; raw in design-votes-db/votes/sfxcut5-*.json)",
+ "picked": {
+  "truck": "A start-only (truck_start) + C pull-away 6 s (truck_drive_off), both from the Citroen; replaces round 1's diesel start and the tractor",
+  "plant-thump": "A as is and B softer (low-pass 1000 Hz): two variants, one picked at random after the dig",
+  "crank-loop": "A steady 2 s loop (coffee grinder): 'they need to be duller' -> round 6 renders it duller"
+ },
+ "maybe": {
+  "truck": "D pull-away pitched up 15%, E 12 s into the distance, F whole 12 s: 'can use for speed upgrade' (the faster-delivery truck upgrade)",
+  "crank-loop": "B steady 4 s, C long 8 s, D fast rate 1.3"
+ },
+ "no": {
+  "truck": "B start pitched up",
+  "plant-thump": "C deeper, D earthy"
+ }
+}

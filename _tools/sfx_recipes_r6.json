@@ -1,0 +1,13 @@
+{
+  "crank_loop": {
+    "source": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "steady2s-lowpass3000-x4", "start": 6.0, "length": 2.0, "lowpass": 3000, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 4},
+      {"letter": "B", "desc": "steady2s-lowpass2000-x4", "start": 6.0, "length": 2.0, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 4},
+      {"letter": "C", "desc": "steady2s-lowpass1200-x4", "start": 6.0, "length": 2.0, "lowpass": 1200, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 4},
+      {"letter": "D", "desc": "steady2s-lowpass2000-minus4db-x4", "start": 6.0, "length": 2.0, "lowpass": 2000, "gain_db": -4, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 4},
+      {"letter": "E", "desc": "steady2s-rate0.9-lowpass2000-x4", "start": 6.0, "length": 2.0, "rate": 0.9, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01, "loop_times": 4}
+    ]
+  }
+}

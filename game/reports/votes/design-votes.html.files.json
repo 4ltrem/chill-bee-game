@@ -1,16 +1,7 @@
 {
- "audio/sfxcut5-truck/A_start-only.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/A_start-only.ogg",
- "audio/sfxcut5-truck/B_start-only-rate1-15.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/B_start-only-rate1-15.ogg",
- "audio/sfxcut5-truck/C_pull-away-6s.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/C_pull-away-6s.ogg",
- "audio/sfxcut5-truck/D_pull-away-6s-rate1-15.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/D_pull-away-6s-rate1-15.ogg",
- "audio/sfxcut5-truck/E_pull-away-12s-into-distance.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/E_pull-away-12s-into-distance.ogg",
- "audio/sfxcut5-truck/F_whole-start-to-distance-12s.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/F_whole-start-to-distance-12s.ogg",
- "audio/sfxcut5-crank-loop/A_steady2s-x4.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/A_steady2s-x4.ogg",
- "audio/sfxcut5-crank-loop/B_steady4s-x2.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/B_steady4s-x2.ogg",
- "audio/sfxcut5-crank-loop/C_long8s-x1.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/C_long8s-x1.ogg",
- "audio/sfxcut5-crank-loop/D_steady2s-fast-rate1-3-x4.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/D_steady2s-fast-rate1-3-x4.ogg",
- "audio/sfxcut5-plant-thump/A_as-is.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/A_as-is.ogg",
- "audio/sfxcut5-plant-thump/B_softer-lowpass1000.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/B_softer-lowpass1000.ogg",
- "audio/sfxcut5-plant-thump/C_deeper-rate0-8-lowpass1500.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/C_deeper-rate0-8-lowpass1500.ogg",
- "audio/sfxcut5-plant-thump/D_earthy-rate0-7-lowpass800-minus3db.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/D_earthy-rate0-7-lowpass800-minus3db.ogg"
+ "audio/sfxcut6-crank-loop/A_steady2s-lowpass3000-x4.ogg": "audio/sfx-harvest-loop/cuts-r6/crank_loop/A_steady2s-lowpass3000-x4.ogg",
+ "audio/sfxcut6-crank-loop/B_steady2s-lowpass2000-x4.ogg": "audio/sfx-harvest-loop/cuts-r6/crank_loop/B_steady2s-lowpass2000-x4.ogg",
+ "audio/sfxcut6-crank-loop/C_steady2s-lowpass1200-x4.ogg": "audio/sfx-harvest-loop/cuts-r6/crank_loop/C_steady2s-lowpass1200-x4.ogg",
+ "audio/sfxcut6-crank-loop/D_steady2s-lowpass2000-minus4db-x4.ogg": "audio/sfx-harvest-loop/cuts-r6/crank_loop/D_steady2s-lowpass2000-minus4db-x4.ogg",
+ "audio/sfxcut6-crank-loop/E_steady2s-rate0-9-lowpass2000-x4.ogg": "audio/sfx-harvest-loop/cuts-r6/crank_loop/E_steady2s-rate0-9-lowpass2000-x4.ogg"
 }
