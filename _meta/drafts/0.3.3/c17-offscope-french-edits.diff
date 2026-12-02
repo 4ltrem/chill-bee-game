@@ -1,0 +1,94 @@
+diff --git a/game/scripts/farm_ui.gd b/game/scripts/farm_ui.gd
+index 6c68ff0..5d206e0 100644
+--- a/game/scripts/farm_ui.gd
++++ b/game/scripts/farm_ui.gd
+@@ -23,6 +23,7 @@ var _fill_inset: Vector4 = Vector4.ZERO
+ var _paused_label: Label
+ var _bee_label: Label
+ var _centrifuge_label: Label
++var _jars_last: Vector2i = Vector2i.ZERO   # jar counts last shown on CentrifugeLabel
+ var _label_anchor: Node3D
+ var _summary: Control
+ var _summary_jars: Label
+@@ -292,6 +293,9 @@ func _refresh_centrifuge() -> void:
+ 	if cranking:
+ 		var text: String = tr("farm_honey") % [floori(_centrifuge.jars_extracted + 1.0e-6), floori(_centrifuge.jars_total + 1.0e-6)]
+ 		_centrifuge_label.text = text
++		_jars_last = Vector2i(floori(_centrifuge.jars_extracted + 1.0e-6), floori(_centrifuge.jars_total + 1.0e-6))
++	elif _centrifuge_label.text != "":
++		_centrifuge_label.text = tr("farm_honey") % [_jars_last.x, _jars_last.y]   # kept text re-translated on a locale change
+ 
+ 
+ ## 0.1.4 item 13: CentrifugeLabel sits above the centrifuge's lid anchor (shown only at the second stop: on_spin_screen), clamped inside the screen
+diff --git a/game/scripts/shop_ui.gd b/game/scripts/shop_ui.gd
+index ed1e36f..464d2b2 100644
+--- a/game/scripts/shop_ui.gd
++++ b/game/scripts/shop_ui.gd
+@@ -22,7 +22,7 @@ func _ready() -> void:
+ 			row.visible = true
+ 			holder.add_child(row)
+ 			var buy: Button = row.find_child("BuyButton", true, false) as Button
+-			(row.find_child("NameLabel", true, false) as Label).text = Economy.upgrade_name(id)
++			(row.find_child("NameLabel", true, false) as Label).text = tr(ROW_NAME_KEYS[id]) if ROW_NAME_KEYS.has(id) else Economy.upgrade_name(id)
+ 			if buy != null:   # 0.3.1 item 4: every row's button is UpgradeButton (the hint tests tap the plant row's); find_child still finds the swarm row's first
+ 				buy.name = "UpgradeButton"   # play_loop.gd looks the first row's button up by this name
+ 			if buy != null:
+@@ -372,9 +372,29 @@ func _update_tab_texts() -> void:
+ 		_money_label.text = "$%d" % Economy.money
+ 
+ 
++const ROW_NAME_KEYS: Dictionary = {
++	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
++	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
++}
++
++
++## A language switch rewrites the title, the Shop button, the tabs, the row names and the row level / gate lines at once.
++func _refresh_translated() -> void:
++	_update_tab_texts()
++	if _header != null:
++		_apply_mode()
++	if _shop_button != null:
++		_shop_button.text = tr("shop_title")
++	for id: String in _row_nodes:
++		var nl: Label = (_row_nodes[id] as Control).find_child("NameLabel", true, false) as Label
++		if nl != null and ROW_NAME_KEYS.has(id):
++			nl.text = tr(ROW_NAME_KEYS[id])
++	_refresh()
++
++
+ func _notification(what: int) -> void:
+ 	if what == NOTIFICATION_TRANSLATION_CHANGED:
+-		_update_tab_texts()
++		_refresh_translated()
+ 	# The dim goes with the panel only when the panel is deleted: a reparent also exits the tree, and freeing the dim then left
+ 	# _dim pointing at a freed node, so the sheet opened with no dim and a tap reached the crank (T8.1).
+ 	elif what == NOTIFICATION_PREDELETE and _dim != null and is_instance_valid(_dim):
+@@ -496,11 +516,11 @@ func _refresh() -> void:
+ 			if id == "plant_patch":
+ 				level_label.text = "%d / %d" % [lv, Economy.max_level(id)]   # 0.3 item 3
+ 			elif Economy.is_one_time(id):
+-				level_label.text = "Owned" if lv >= 1 else "Not owned"
++				level_label.text = tr("shop_owned") if lv >= 1 else tr("shop_not_owned")
+ 			else:
+-				level_label.text = "Lv %d / %d" % [lv, Economy.max_level(id)]
++				level_label.text = tr("shop_level") % [lv, Economy.max_level(id)]
+ 		if gate_label != null:
+-			gate_label.text = gate
++			gate_label.text = (tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level) if gate != "" else ""
+ 			gate_label.visible = gate != ""
+ 		if buy != null:
+ 			buy.disabled = not Economy.can_buy(id)
+diff --git a/game/tests/play_loop.gd b/game/tests/play_loop.gd
+index 941ee6f..f87d519 100644
+--- a/game/tests/play_loop.gd
++++ b/game/tests/play_loop.gd
+@@ -307,7 +307,7 @@ func _bottle(tag: String, mid: Callable = Callable()) -> int:
+ 	ck(done, "%s: bottling ended" % tag)
+ 	ck(not _vis(P["SummaryModal"]), "%s: no summary after bottling (0.1.2 change 7: it comes after Sell)" % tag)
+ 	var after: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars"))
+-	eq(after - before, want, "%s: floor(jars + carried leftover) = %d jars bottled" % [tag, want])
++	eq(after - before, want, "%s: floor(jars + carried leftover) = %d jars bottled (diag: cells=%d leftover0=%s leftover_now=%s state=%d loaded=%d crate=%d before=%d)" % [tag, want, cells, str(leftover0), str(cen.get("leftover_jars")), int(cen.get("state")), int(truck.get("loaded_jars")), int(truck.get("crate_jars")), before])
+ 	await _frames(3)
+ 	return want
+ 
