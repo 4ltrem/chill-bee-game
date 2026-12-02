@@ -89,6 +89,8 @@ extends Resource
 # --- 0.2 (game/specs/0.2-first-automation.md, item 3): Heated Uncapping Fork ---
 @export var uncap_radius: float = 0.5                  # PLACEHOLDER (spec 0.2): fork reach at level 0, in cell pitches around the hit cell (below the 0.866 neighbour spacing = the hit cell only)
 @export var heated_fork_radius_bonus_per_level: float = 1.0   # PLACEHOLDER (spec 0.2): reach = uncap_radius x (1 + this x level)
+@export var uncap_cell_margin: float = 0.0             # PLACEHOLDER (0.3.3 item 15, designer 2026-12-01): cell radii added around the fork head's footprint; 0 = a cell's centre must be under the head, 1 = its edge touching is enough
+
 @export var heated_fork_max_level: int = 5             # spec 0.2: Heated Fork's highest level
 @export var heated_fork_post_auto_yield_bonus_per_level: float = 0.04   # spec 0.2: yield bonus per level, only with the auto-scraper owned (no effect in 0.2)
 @export var fork_pulse_seconds: float = 1.0            # PLACEHOLDER (spec 0.2): one steel -> crank orange -> steel head pulse

@@ -100,10 +100,10 @@ func _fork_expected(s: Dictionary, _hit: int, _level: int) -> Array:
 	var foot: Rect2 = s.get("foot", Rect2()) as Rect2
 	var hc: Node = s["hc"] as Node
 	# "Heated Fork reach widens that footprint as it widened the radius": width grown by reach_radius() / uncap_radius; a cell is "under" the head
-	# when its disc (cell_radius) touches the footprint, so the box is grown by one cell radius.
+	# when its centre lies inside the grown footprint (designer, 2026-12-01: centre, not edge).
 	var grow: float = float(hc.call("reach_radius")) / maxf(float(cv("uncap_radius")), 0.001)
-	var cr: float = float(hc.get("cell_radius"))
-	var half: Vector2 = foot.size * 0.5 * grow + Vector2(cr, cr)
+	var m: float = float(cv("uncap_cell_margin")) * float(hc.get("cell_radius"))
+	var half: Vector2 = foot.size * 0.5 * grow + Vector2(m, m)
 	var out: Array = []
 	for i in (s["cells"] as Dictionary):
 		var lp: Vector3 = s["cells"][i]["local"]

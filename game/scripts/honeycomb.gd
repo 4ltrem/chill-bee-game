@@ -475,7 +475,8 @@ func uncap_footprint() -> bool:
 		return false
 	last_footprint = rect
 	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
-	var half: Vector2 = rect.size * 0.5 * grow + Vector2(cell_radius, cell_radius)
+	var m: float = config.uncap_cell_margin * cell_radius   # designer, 2026-12-01: 0 = a cell's centre under the head; 1 = its edge touching
+	var half: Vector2 = rect.size * 0.5 * grow + Vector2(m, m)
 	var centre: Vector2 = rect.get_center()
 	for i in cells.size():
 		if cells[i] != CAPPED:

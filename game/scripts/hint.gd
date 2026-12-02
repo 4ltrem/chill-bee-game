@@ -283,10 +283,12 @@ func _covered() -> bool:
 func _current_step() -> int:
 	if _shop_open():
 		return Step.PLANT
-	if not _habitat_done:
-		return Step.HABITAT   # 0.3.3 item 16: first in the walk, from the moment the welcome closes
 	var zoom: int = int(_main.get("zoom"))
 	var second: bool = bool(_main.call("at_second_stop"))
+	if not _habitat_done and (zoom != MainScript.Zoom.NONE or second):
+		_habitat_done = true   # designer, 2026-12-01: opening a zoom before hint_habitat ends counts it done; the walk goes on
+	if not _habitat_done:
+		return Step.HABITAT   # 0.3.3 item 16: first in the walk, from the moment the welcome closes
 	var farm_view: bool = zoom == MainScript.Zoom.NONE and not second
 	var fork_ok: bool = _fork_available()
 	if not _fork_seen and farm_view and not fork_ok:
