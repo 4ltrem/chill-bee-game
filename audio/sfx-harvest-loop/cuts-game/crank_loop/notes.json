@@ -1,0 +1,8 @@
+{
+ "A_gear0-tempo1-0-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 2.00 s",
+ "B_gear1-tempo1-15-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; tempo x1.15 (pitch kept); fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 1.74 s",
+ "C_gear2-tempo1-3-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; tempo x1.3 (pitch kept); fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 1.54 s",
+ "D_gear3-tempo1-5-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; tempo x1.5 (pitch kept); fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 1.33 s",
+ "E_gear4-tempo1-75-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; tempo x1.75 (pitch kept); fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 1.14 s",
+ "F_gear5-tempo2-0-r6B-placeholder.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; tempo x2 (pitch kept); fade in 10 ms, out 10 ms; low-pass 2000 Hz; plays 1.00 s"
+}

@@ -1,0 +1,10 @@
+{
+ "A_r1A-dig1-tempo1-0.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 5.250 s, length 2.000 s; fade in 10 ms, out 150 ms; plays 2.00 s",
+ "B_r1B-dig1-tempo1-25.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 5.250 s, length 2.000 s; tempo x1.25 (pitch kept); fade in 10 ms, out 150 ms; plays 1.60 s",
+ "C_r1C-dig1-tempo1-5.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 5.250 s, length 2.000 s; tempo x1.5 (pitch kept); fade in 10 ms, out 150 ms; plays 1.33 s",
+ "D_r1D-dig1-rate1-3.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 5.250 s, length 2.000 s; rate x1.3 (pitch and speed up); fade in 10 ms, out 150 ms; plays 1.54 s",
+ "E_r1E-dig2-tempo1-0.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 8.500 s, length 2.000 s; fade in 10 ms, out 150 ms; plays 2.00 s",
+ "F_r1F-dig2-tempo1-25.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 8.500 s, length 2.000 s; tempo x1.25 (pitch kept); fade in 10 ms, out 150 ms; plays 1.60 s",
+ "G_r1G-dig2-tempo1-5.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 8.500 s, length 2.000 s; tempo x1.5 (pitch kept); fade in 10 ms, out 150 ms; plays 1.33 s",
+ "H_r1H-dig2-rate1-3.ogg": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3: start 8.500 s, length 2.000 s; rate x1.3 (pitch and speed up); fade in 10 ms, out 150 ms; plays 1.54 s"
+}

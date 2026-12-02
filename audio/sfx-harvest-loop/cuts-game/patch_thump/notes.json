@@ -1,0 +1,4 @@
+{
+ "A_r5A-as-is.ogg": "audio/sfx-harvest-loop/vote-r4/plant-thump/A_freesound-323725-thunk.mp3: start 0.000 s, length 0.390 s; fade in 5 ms, out 50 ms; plays 0.39 s",
+ "B_r5B-softer-lowpass1000.ogg": "audio/sfx-harvest-loop/vote-r4/plant-thump/A_freesound-323725-thunk.mp3: start 0.000 s, length 0.390 s; fade in 5 ms, out 50 ms; low-pass 1000 Hz; plays 0.39 s"
+}

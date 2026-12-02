@@ -1,0 +1,86 @@
+{
+  "_about": "The voted cuts, rendered once each (no loop_times previews) for game/assets/audio/sfx/<moment>/. Each cut copies the recipe the designer voted yes on (round and letter in desc). Crank: cuts-r6 B is the placeholder base until the designer picks one of round 7 A-D; the 6 tempos (pitch kept) are the Gearing levels 0-5.",
+  "sale_coins": {
+    "source": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "r1A-drop-1", "start": "onset:0", "length": 0.43},
+      {"letter": "B", "desc": "r1B-drop-2", "start": "onset:3", "length": 0.45},
+      {"letter": "C", "desc": "r1C-drop-3", "start": "onset:6", "length": 0.45},
+      {"letter": "D", "desc": "r1D-drop-4", "start": "onset:9", "length": 0.51},
+      {"letter": "E", "desc": "r1E-drop-5", "start": "onset:11", "length": 0.46},
+      {"letter": "F", "desc": "r1F-drop-6", "start": "onset:13", "length": 0.48},
+      {"letter": "G", "desc": "r1G-drop-7", "start": "onset:18", "length": 0.41}
+    ]
+  },
+  "patch_dig": {
+    "source": "audio/sfx-harvest-loop/vote-r3/patch-plant/A_freesound-696531-potting-soil-trowel.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "r1A-dig1-tempo1.0", "start": 5.25, "length": 2.0, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "B", "desc": "r1B-dig1-tempo1.25", "start": 5.25, "length": 2.0, "tempo": 1.25, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "C", "desc": "r1C-dig1-tempo1.5", "start": 5.25, "length": 2.0, "tempo": 1.5, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "D", "desc": "r1D-dig1-rate1.3", "start": 5.25, "length": 2.0, "rate": 1.3, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "E", "desc": "r1E-dig2-tempo1.0", "start": 8.5, "length": 2.0, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "F", "desc": "r1F-dig2-tempo1.25", "start": 8.5, "length": 2.0, "tempo": 1.25, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "G", "desc": "r1G-dig2-tempo1.5", "start": 8.5, "length": 2.0, "tempo": 1.5, "fade_in": 0.01, "fade_out": 0.15},
+      {"letter": "H", "desc": "r1H-dig2-rate1.3", "start": 8.5, "length": 2.0, "rate": 1.3, "fade_in": 0.01, "fade_out": 0.15}
+    ]
+  },
+  "patch_thump": {
+    "source": "audio/sfx-harvest-loop/vote-r4/plant-thump/A_freesound-323725-thunk.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "r5A-as-is", "start": 0.0, "length": 0.39, "fade_out": 0.05},
+      {"letter": "B", "desc": "r5B-softer-lowpass1000", "start": 0.0, "length": 0.39, "lowpass": 1000, "fade_out": 0.05}
+    ]
+  },
+  "hint_appear": {
+    "source": "audio/sfx-harvest-loop/vote-r2/hint-appear/C_opengameart-railkill-kalimba-two-notes.wav",
+    "cuts": [
+      {"letter": "A", "desc": "r1A-as-is", "start": "after_head", "length": 0.9},
+      {"letter": "B", "desc": "r1B-minus6db", "start": "after_head", "length": 0.9, "gain_db": -6},
+      {"letter": "C", "desc": "r1C-rate0.9", "start": "after_head", "length": 0.9, "rate": 0.9},
+      {"letter": "D", "desc": "r1D-short-tail", "start": "after_head", "length": 0.6, "fade_out": 0.2},
+      {"letter": "E", "desc": "r1E-minus6db-short-tail", "start": "after_head", "length": 0.6, "gain_db": -6, "fade_out": 0.2},
+      {"letter": "F", "desc": "r1F-minus6db-rate0.9-short-tail", "start": "after_head", "length": 0.6, "gain_db": -6, "rate": 0.9, "fade_out": 0.2}
+    ]
+  },
+  "honey_pour": {
+    "source": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "r3B-rate0.4-lowpass1500-placeholder", "start": 8.0, "length": 3.0, "rate": 0.4, "lowpass": 1500, "fade_in": 0.05, "fade_out": 0.5}
+    ]
+  },
+  "bee_hum": {
+    "source": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "r3A-2-bees-10s-loop", "start": 5.3, "length": 10.4, "gain_db": -11, "fade_in": 0.05, "fade_out": 0.05,
+       "layers": [{"start": 1.5, "rate": 0.94, "gain_db": -2}]},
+      {"letter": "B", "desc": "r3B-3-bees-10s-loop", "start": 5.3, "length": 10.4, "gain_db": -12, "fade_in": 0.05, "fade_out": 0.05,
+       "layers": [{"start": 1.5, "rate": 0.94, "gain_db": -2}, {"start": 11.4, "rate": 1.06, "gain_db": -4}]}
+    ]
+  },
+  "truck_start": {
+    "source": "audio/sfx-harvest-loop/vote-r4/truck-drive-off/A_bigsoundbank-0189-car-starting-departure.ogg",
+    "cuts": [
+      {"letter": "A", "desc": "r5A-start-only", "start": 0.0, "length": 1.6, "fade_in": 0.005, "fade_out": 0.25}
+    ]
+  },
+  "truck_drive_off": {
+    "source": "audio/sfx-harvest-loop/vote-r4/truck-drive-off/A_bigsoundbank-0189-car-starting-departure.ogg",
+    "cuts": [
+      {"letter": "A", "desc": "r5C-pull-away-6s", "start": 4.3, "length": 6.0, "fade_in": 0.15, "fade_out": 2.0}
+    ]
+  },
+  "crank_loop": {
+    "source": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "gear0-tempo1.0-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "B", "desc": "gear1-tempo1.15-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.15, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "C", "desc": "gear2-tempo1.3-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.3, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "D", "desc": "gear3-tempo1.5-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.5, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "E", "desc": "gear4-tempo1.75-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.75, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "F", "desc": "gear5-tempo2.0-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 2.0, "fade_in": 0.01, "fade_out": 0.01}
+    ]
+  }
+}
