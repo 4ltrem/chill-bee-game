@@ -1,0 +1,25 @@
+{
+  "honey_pour": {
+    "source": "audio/sfx-harvest-loop/vote-r3/honey-pour/B_freesound-423488-slow-water-pour.mp3",
+    "cuts": [
+      {"letter": "A", "desc": "rate0.4-lowpass2500", "start": 8.0, "length": 3.0, "rate": 0.4, "lowpass": 2500, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "B", "desc": "rate0.4-lowpass1500", "start": 8.0, "length": 3.0, "rate": 0.4, "lowpass": 1500, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "C", "desc": "rate0.35", "start": 8.0, "length": 3.0, "rate": 0.35, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "D", "desc": "rate0.35-lowpass2000", "start": 8.0, "length": 3.0, "rate": 0.35, "lowpass": 2000, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "E", "desc": "rate0.3-lowpass2000", "start": 8.0, "length": 3.0, "rate": 0.3, "lowpass": 2000, "fade_in": 0.05, "fade_out": 0.5},
+      {"letter": "F", "desc": "rate0.3-lowpass1200", "start": 8.0, "length": 3.0, "rate": 0.3, "lowpass": 1200, "fade_in": 0.05, "fade_out": 0.5}
+    ]
+  },
+  "bee_hum": {
+    "source": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3",
+    "loop": true,
+    "cuts": [
+      {"letter": "A", "desc": "long10s-2-bees-x2", "start": 5.3, "length": 10.4, "gain_db": -11, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 2,
+       "layers": [{"start": 1.5, "rate": 0.94, "gain_db": -2}]},
+      {"letter": "B", "desc": "long10s-3-bees-x2", "start": 5.3, "length": 10.4, "gain_db": -12, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 2,
+       "layers": [{"start": 1.5, "rate": 0.94, "gain_db": -2}, {"start": 11.4, "rate": 1.06, "gain_db": -4}]},
+      {"letter": "C", "desc": "long10s-3-bees-wide-pitch-x2", "start": 5.3, "length": 10.4, "gain_db": -12, "fade_in": 0.05, "fade_out": 0.05, "loop_times": 2,
+       "layers": [{"start": 1.5, "rate": 0.88, "gain_db": -2}, {"start": 10.8, "rate": 1.12, "gain_db": -4}]}
+    ]
+  }
+}

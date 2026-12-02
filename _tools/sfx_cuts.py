@@ -310,7 +310,7 @@ def _concrete(cut, start, length, where):
     return {"letter": cut.get("letter"), "desc": str(cut.get("desc", "cut")), "start": round(start, 6),
             "length": round(length, 6), "tempo": tempo, "rate": rate, "gain_db": float(cut.get("gain_db", 0.0)),
             "fade_in": float(cut.get("fade_in", FADE_IN)), "fade_out": float(cut.get("fade_out", FADE_OUT)),
-            "loop_times": loops}
+            "loop_times": loops, "lowpass": float(cut.get("lowpass", 0.0))}
 
 
 def resolve_recipe(recipe_moment, analysis_entry, name="moment"):
@@ -420,6 +420,8 @@ def _tail_filters(cut, one_len, source_rate):
     if abs(cut["rate"] - 1.0) > 1e-9:
         f += [f"asetrate={int(round(source_rate * cut['rate']))}", f"aresample={source_rate}"]
     f += _atempo(cut["tempo"])
+    if cut.get("lowpass"):  # Hz: cuts the high splash so a pour sounds thicker (designer, 2026-12-02)
+        f.append(f"lowpass=f={cut['lowpass']:g}")
     if cut["gain_db"]:
         f.append(f"volume={cut['gain_db']:g}dB")
     if cut["fade_in"] > 0:
@@ -490,6 +492,8 @@ def describe(cut, source):
     words.append(f"fade in {cut['fade_in'] * 1000:g} ms, out {cut['fade_out'] * 1000:g} ms")
     if cut["loop_times"] > 1:
         words.append(f"looped {cut['loop_times']}x")
+    if cut.get("lowpass"):
+        words.append(f"low-pass {cut['lowpass']:g} Hz")
     for ly in cut.get("layers") or []:
         words.append(f"layered with a copy from {ly['start']:.3f} s at rate x{ly['rate']:g}, {ly['gain_db']:+g} dB")
     words.append(f"plays {out_length(cut):.2f} s")

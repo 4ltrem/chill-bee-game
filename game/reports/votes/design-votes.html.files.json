@@ -1,10 +1,11 @@
 {
- "audio/sfxcut2-honey-pour/A_pour-rate0-5.ogg": "audio/sfx-harvest-loop/cuts-r2/honey_pour/A_pour-rate0-5.ogg",
- "audio/sfxcut2-honey-pour/B_pour-rate0-4.ogg": "audio/sfx-harvest-loop/cuts-r2/honey_pour/B_pour-rate0-4.ogg",
- "audio/sfxcut2-honey-pour/C_pour-rate0-6-tempo0-75.ogg": "audio/sfx-harvest-loop/cuts-r2/honey_pour/C_pour-rate0-6-tempo0-75.ogg",
- "audio/sfxcut2-honey-pour/D_pour-rate0-5-tempo0-75.ogg": "audio/sfx-harvest-loop/cuts-r2/honey_pour/D_pour-rate0-5-tempo0-75.ogg",
- "audio/sfxcut2-bee-hum/A_2-bees-x3.ogg": "audio/sfx-harvest-loop/cuts-r2/bee_hum/A_2-bees-x3.ogg",
- "audio/sfxcut2-bee-hum/B_3-bees-x3.ogg": "audio/sfx-harvest-loop/cuts-r2/bee_hum/B_3-bees-x3.ogg",
- "audio/sfxcut2-bee-hum/C_3-bees-wide-pitch-x3.ogg": "audio/sfx-harvest-loop/cuts-r2/bee_hum/C_3-bees-wide-pitch-x3.ogg",
- "audio/sfxcut2-bee-hum/D_4-bees-x3.ogg": "audio/sfx-harvest-loop/cuts-r2/bee_hum/D_4-bees-x3.ogg"
+ "audio/sfxcut3-bee-hum/A_long10s-2-bees-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/A_long10s-2-bees-x2.ogg",
+ "audio/sfxcut3-bee-hum/B_long10s-3-bees-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/B_long10s-3-bees-x2.ogg",
+ "audio/sfxcut3-bee-hum/C_long10s-3-bees-wide-pitch-x2.ogg": "audio/sfx-harvest-loop/cuts-r3/bee_hum/C_long10s-3-bees-wide-pitch-x2.ogg",
+ "audio/sfxcut3-honey-pour/A_rate0-4-lowpass2500.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/A_rate0-4-lowpass2500.ogg",
+ "audio/sfxcut3-honey-pour/B_rate0-4-lowpass1500.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/B_rate0-4-lowpass1500.ogg",
+ "audio/sfxcut3-honey-pour/C_rate0-35.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/C_rate0-35.ogg",
+ "audio/sfxcut3-honey-pour/D_rate0-35-lowpass2000.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/D_rate0-35-lowpass2000.ogg",
+ "audio/sfxcut3-honey-pour/E_rate0-3-lowpass2000.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/E_rate0-3-lowpass2000.ogg",
+ "audio/sfxcut3-honey-pour/F_rate0-3-lowpass1200.ogg": "audio/sfx-harvest-loop/cuts-r3/honey_pour/F_rate0-3-lowpass1200.ogg"
 }

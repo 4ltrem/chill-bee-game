@@ -268,6 +268,22 @@ class Render(Base):
             sfx_cuts.resolve_recipe(bad, entry)
         self.assertNotIn(cm.exception.code, (0, None))
 
+    def test_lowpass_dulls_the_click(self):
+        """A 200 Hz low-pass takes the 1 kHz click down by at least 10 dB against the same cut unfiltered."""
+        recipes = self.write_recipes("lowpass", [
+            {"letter": "A", "desc": "plain", "start": 0.4, "length": 0.2},
+            {"letter": "B", "desc": "dull", "start": 0.4, "length": 0.2, "lowpass": 200},
+        ])
+        out = self.tmp / "render_lp"
+        r = run_cli("render", recipes, "--out", out, env=self.env_with_ffmpeg())
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        peaks = {}
+        for letter in "AB":
+            f = sorted((out / "lowpass").glob(f"{letter}_*.ogg"))[0]
+            samples, _, _ = sfx_cuts.decode(str(f))
+            peaks[letter] = 20 * math.log10(max(abs(v) for v in samples))
+        self.assertGreaterEqual(peaks["A"] - peaks["B"], 10.0, peaks)
+
     def test_missing_onset_renders_nothing(self):
         recipes = self.write_recipes("missing", [
             {"letter": "A", "desc": "fine", "start": 0.2, "length": 0.3},

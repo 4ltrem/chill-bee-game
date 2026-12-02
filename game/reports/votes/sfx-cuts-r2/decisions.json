@@ -1,0 +1,13 @@
+{
+ "read": "2026-12-02, Design Votes v35, section 'Sound cuts, round 2' (7 votes; raw in design-votes-db/votes/sfxcut2-*.json)",
+ "picked": {},
+ "maybe": {},
+ "all_no": {
+  "honey-pour": "A rate 0.5: 'sounds too much like water, too fast'; B rate 0.4: 'better' (still no); C, D (tempo 0.75 pairs): no, no note",
+  "bee-hum": "B, C, D (3-4 layered bees, 4 s looped x3): 'loop too easily distinguishable'; A (2 bees) not voted"
+ },
+ "reading": [
+  "honey pour: slowing helps (0.4 'better') but the water source stays water; the slow-water recording may be the limit",
+  "bee hum: the layering is not the complaint, the 4 s repeat is; needs a longer loop or no audible repeat"
+ ]
+}

@@ -1,0 +1,5 @@
+{
+ "A_long10s-2-bees-x2.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 5.300 s, length 10.400 s; -11 dB; fade in 50 ms, out 50 ms; looped 2x; layered with a copy from 1.500 s at rate x0.94, -2 dB; plays 20.80 s",
+ "B_long10s-3-bees-x2.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 5.300 s, length 10.400 s; -12 dB; fade in 50 ms, out 50 ms; looped 2x; layered with a copy from 1.500 s at rate x0.94, -2 dB; layered with a copy from 11.400 s at rate x1.06, -4 dB; plays 20.80 s",
+ "C_long10s-3-bees-wide-pitch-x2.ogg": "audio/sfx-harvest-loop/vote-r2/bee-hum/A_bigsoundbank-0797-bumblebee-window-trim22s.mp3: start 5.300 s, length 10.400 s; -12 dB; fade in 50 ms, out 50 ms; looped 2x; layered with a copy from 1.500 s at rate x0.88, -2 dB; layered with a copy from 10.800 s at rate x1.12, -4 dB; plays 20.80 s"
+}
