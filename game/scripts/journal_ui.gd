@@ -17,10 +17,15 @@ var _forced: bool = false   # Dev "Unlock Journal"
 func _ready() -> void:
 	add_to_group("journal_ui")
 	_panel = get_parent().find_child("JournalPanel", true, false) as Control
-	_title = get_parent().find_child("JournalTitle", true, false) as Label
-	_body = get_parent().find_child("JournalBody", true, false) as Label
+	if _panel == null:
+		_panel = get_tree().root.find_child("JournalPanel", true, false) as Control   # item 23: under PopupLayer
+	var panel_root: Node = _panel if _panel != null else get_parent()
+	_title = panel_root.find_child("JournalTitle", true, false) as Label
+	_body = panel_root.find_child("JournalBody", true, false) as Label
 	var open_button: Button = get_parent().find_child("JournalButton", true, false) as Button
-	var close_button: Button = get_parent().find_child("JournalCloseButton", true, false) as Button
+	if open_button == null:
+		open_button = get_tree().root.find_child("JournalButton", true, false) as Button   # item 23: the Shop sheet (its home) may sit under PopupLayer
+	var close_button: Button = panel_root.find_child("JournalCloseButton", true, false) as Button
 	if _panel != null:
 		_panel.visible = false
 		if _panel is ModalPanel:

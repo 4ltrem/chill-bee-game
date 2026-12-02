@@ -191,7 +191,8 @@ func t_tools_shop_layout_zero_never_shows() -> void:
 	if panel != null and panel.has_method("set_tools_open"):
 		panel.call("set_tools_open", true)
 		await _frames(3)
-		ck(not _tl_sheet_open(), "shop_layout 0: asking for the Tools sheet shows nothing")
+		# item 23 (2026-12-02): ShopPanel now sits under PopupLayer, so in compact mode it is visible in the tree all the time; "shows nothing" = no Tools sheet
+		ck(not bool(panel.call("is_tools_open")), "shop_layout 0: asking for the Tools sheet shows nothing (diag: tools_open=%s sheet_open=%s)" % [str(panel.call("is_tools_open")), str(panel.call("is_sheet_open"))])
 	_set_cfg("shop_layout", 1)
 	await _frames(4)
 	ck(_tl_on(), "shop_layout back to 1: the icon shows again")

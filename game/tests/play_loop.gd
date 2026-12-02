@@ -307,7 +307,7 @@ func _bottle(tag: String, mid: Callable = Callable()) -> int:
 	ck(done, "%s: bottling ended" % tag)
 	ck(not _vis(P["SummaryModal"]), "%s: no summary after bottling (0.1.2 change 7: it comes after Sell)" % tag)
 	var after: int = int(truck.get("loaded_jars")) + int(truck.get("crate_jars"))
-	eq(after - before, want, "%s: floor(jars + carried leftover) = %d jars bottled" % [tag, want])
+	eq(after - before, want, "%s: floor(jars + carried leftover) = %d jars bottled; diag: cells=%d jars_of=%.4f leftover0=%.4f leftover_now=%s state=%d before=%d after=%d" % [tag, want, cells, _jars_of(cells), leftover0, str(cen.get("leftover_jars")), int(cen.get("state")), before, after])
 	await _frames(3)
 	return want
 

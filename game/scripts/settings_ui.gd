@@ -22,6 +22,8 @@ func _ready() -> void:
 	add_to_group("settings_ui")
 	apply_device_locale()
 	_panel = get_parent().find_child("SettingsPanel", true, false) as ModalPanel
+	if _panel == null:
+		_panel = get_tree().root.find_child("SettingsPanel", true, false) as ModalPanel   # item 23: under PopupLayer
 	_open_button = get_parent().find_child("SettingsButton", true, false) as Button
 	if _open_button != null:
 		_open_button.focus_mode = Control.FOCUS_NONE

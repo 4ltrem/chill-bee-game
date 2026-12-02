@@ -37,6 +37,8 @@ func _ready() -> void:
 	var farm_ui: Node = get_parent()   # ShopPanel sits under FarmUI: walk up, so it also works when main is not the current scene (tests)
 	while farm_ui != null and farm_ui.name != "FarmUI":
 		farm_ui = farm_ui.get_parent()
+	if farm_ui == null and is_inside_tree():
+		farm_ui = get_tree().root.find_child("FarmUI", true, false)   # item 23: ShopPanel sits under PopupLayer, not FarmUI
 	if farm_ui != null:
 		var journal := JournalUI.new()   # item 8: wires JournalButton / JournalPanel (added at runtime)
 		farm_ui.add_child.call_deferred(journal)
@@ -251,7 +253,7 @@ func _build_sheet_parts() -> void:
 	_shop_button.size = _shop_button.custom_minimum_size
 	_shop_button.pressed.connect(func() -> void: set_sheet_open(true))
 	if _farm_ui != null:
-		_sheet_root().add_child.call_deferred(_shop_button)   # 0.2 item 15: under FarmUIRoot, so it stays when main hides FarmUI in the zoom
+		_hud_root().add_child.call_deferred(_shop_button)   # 0.2 item 15: under FarmUIRoot, so it stays when main hides FarmUI in the zoom
 	_dim = ColorRect.new()   # a tap outside the sheet closes it; show_behind_parent keeps it under the sheet
 	_dim.name = "ShopDim"
 	_dim.color = Color(0.0, 0.0, 0.0, 0.35)
@@ -407,21 +409,34 @@ func _select_tab(t: String) -> void:
 
 ## 0.2 item 15: the node main.gd hides on zoom is FarmUI; the sheet, its dim, the Shop button and the Journal panel live under its parent
 ## (FarmUIRoot) while shop_layout = 1, so they stay visible. Compact puts the panel back in the Column (farm-only).
-func _sheet_root() -> Node:
+func _hud_root() -> Node:   # item 23: the Shop button is HUD, so it stays on FarmUIRoot (never on PopupLayer)
 	return _farm_ui.get_parent() if _farm_ui != null and _farm_ui.get_parent() != null else self
+
+
+## Item 23: sheet, dim and Journal go under PopupLayer (layer 60) when the scene has it; otherwise FarmUIRoot as before.
+func _sheet_root() -> Node:
+	if is_inside_tree():
+		var popup: Node = get_tree().root.find_child("PopupLayer", true, false)
+		if popup != null:
+			return popup
+	return _hud_root()
 
 
 func _move_parts(to_root: bool) -> void:
 	if _farm_ui == null or _farm_ui.get_parent() == null:
 		return
-	var root: Node = _farm_ui.get_parent()
+	var root: Node = _sheet_root()
 	var journal: Control = _farm_ui.find_child("JournalPanel", true, false) as Control
 	if journal == null:
 		journal = root.find_child("JournalPanel", true, false) as Control
+	if _home == null:
+		_home = get_parent()
+		_home_index = get_index()
+		if _home != null and _home.name == "PopupLayer":   # item 23: the scene parents the sheet under PopupLayer; compact's home is the Column
+			var col: Node = _farm_ui.find_child("Column", true, false)
+			_home = col if col != null else _home
+			_home_index = _home.get_child_count()
 	if to_root:
-		if _home == null:
-			_home = get_parent()
-			_home_index = get_index()
 		if get_parent() != root:
 			reparent(root, false)
 		if _dim != null and _dim.get_parent() != null and _dim.get_parent() != root:
@@ -434,7 +449,7 @@ func _move_parts(to_root: bool) -> void:
 		if _home != null and is_instance_valid(_home) and get_parent() != _home:
 			reparent(_home, false)
 			_home.move_child(self, mini(_home_index, _home.get_child_count() - 1))
-		if journal != null and journal.get_parent() == root:
+		if journal != null and journal.get_parent() == root and root.name != "PopupLayer":
 			journal.reparent(_farm_ui, false)
 
 

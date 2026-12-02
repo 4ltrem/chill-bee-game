@@ -197,7 +197,7 @@ func t_gear_hidden_under_every_sheet_and_panel_twice() -> void:
 		var L: String = "run %d" % run
 		ck(_shown(gear), "%s step start: the gear shows with nothing open" % L)
 		ck(await _pt_open_shop(m), "%s step Shop: a real tap on ShopButton opens the sheet" % L)
-		ck(not _shown(gear), "%s step Shop: the gear is hidden under the Shop sheet (its Close sat on the gear)" % L)
+		ck(not _shown(gear), "%s step Shop: the gear is hidden under the Shop sheet (its Close sat on the gear); diag: gear visible=%s in_tree=%s layer=%s modulate_a=%.2f rect=%s" % [L, gear.visible, gear.is_visible_in_tree(), str(gear.get_parent()), gear.modulate.a, str(gear.get_global_rect())])
 		await _pt_close_shop(m)
 		ck(not _tl_sheet_open(), "%s step Shop: a real tap on Close closes the sheet" % L)
 		ck(_shown(gear), "%s step Shop: the gear is back after Close" % L)

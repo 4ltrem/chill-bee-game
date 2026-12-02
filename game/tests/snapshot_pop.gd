@@ -311,8 +311,13 @@ func _process(d: float) -> void:
 		var x: float = clampf(float(s["t"]) / 0.18, 0.0, 1.0) - 1.0
 		var back_out: float = x * x * ((1.70158 + 1.0) * x + 1.70158) + 1.0
 		worst_a = maxf(worst_a, absf(float(s["sc"]) - (1.3 + (1.0 - 1.3) * back_out)))
+	var diag_a: String = ""
+	for s in samples:
+		var xd: float = clampf(float(s["t"]) / 0.18, 0.0, 1.0) - 1.0
+		var bo: float = xd * xd * ((1.70158 + 1.0) * xd + 1.70158) + 1.0
+		diag_a += " [t=%.4f got=%.4f want=%.4f]" % [float(s["t"]), float(s["sc"]), 1.3 + (1.0 - 1.3) * bo]
 	print("MEASURE pop scale against 1.3 -> 1 over 0.18 s, back-out: worst difference %.4f" % worst_a)
-	ck(worst_a <= 0.012, "the Mesh scale follows 1.3 -> 1 over 0.18 s with a back-out ease at every sample (worst %.4f)" % worst_a)
+	ck(worst_a <= 0.012, "the Mesh scale follows 1.3 -> 1 over 0.18 s with a back-out ease at every sample (worst %.4f); diag:%s" % [worst_a, diag_a])
 	ck(float(curve[0]["proj"]) > 1.2 and float(samples[0]["t"]) < 0.02, "the first sample (T = %.4f s) shows the cell still enlarged (%.3f of its settled width)" % [float(samples[0]["t"]), float(curve[0]["proj"])])
 	ck(float(curve[8]["proj"]) < 1.0, "the back-out undershoots 1 (T = %.3f s: %.3f)" % [float(samples[8]["t"]), float(curve[8]["proj"])])
 	ck(absf(float(samples[samples.size() - 1]["sc"]) - 1.0) <= 0.001, "T = 0.30 s: the cell's Mesh scale is back at 1 (%.4f)" % float(samples[samples.size() - 1]["sc"]))

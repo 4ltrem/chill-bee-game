@@ -10,7 +10,8 @@ extends "res://tests/test_helpers_4.gd"
 func t_hint_texts_match_content() -> void:
 	var want: Dictionary = _hi_content()
 	var rows: Dictionary = _hi_csv_rows()
-	ck(want.size() == HINT_KEYS.size() + 1, "content/first-time-hint.md holds every step (HINT_KEYS) and hint_skip (got %d)" % want.size())
+	# 0.3.3 item 24: "a new `hint_next` row and the `hint_skip` row's new text" in content/first-time-hint.md
+	ck(want.size() == HINT_KEYS.size() + 2, "content/first-time-hint.md holds every step (HINT_KEYS), hint_skip and hint_next (got %d)" % want.size())
 	var old: String = TranslationServer.get_locale()
 	for k in want.keys():
 		for loc in ["en", "fr"]:

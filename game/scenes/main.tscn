@@ -404,6 +404,9 @@ visible = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.003879, 1.024243, -1.027997)
 metadata/zoom_size = 9.0
 
+[node name="PopupLayer" type="CanvasLayer" parent="."]
+layer = 60
+
 [node name="FarmUIRoot" type="CanvasLayer" parent="."]
 
 [node name="FarmUI" type="Control" parent="FarmUIRoot"]
@@ -585,40 +588,39 @@ theme_override_font_sizes/font_size = 28
 text = "Hive full, production paused"
 horizontal_alignment = 1
 
-[node name="ShopPanel" type="PanelContainer" parent="FarmUIRoot/FarmUI/Margin/Column"]
-layout_mode = 2
+[node name="ShopPanel" type="PanelContainer" parent="PopupLayer"]
 theme_override_styles/panel = SubResource("StyleBox_sheet")
 script = ExtResource("5_shopui")
 
-[node name="ShopBox" type="VBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel"]
+[node name="ShopBox" type="VBoxContainer" parent="PopupLayer/ShopPanel"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 12
 
-[node name="ShopHeader" type="HBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox"]
+[node name="ShopHeader" type="HBoxContainer" parent="PopupLayer/ShopPanel/ShopBox"]
 layout_mode = 2
 mouse_filter = 2
 
-[node name="ShopHeaderText" type="VBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopHeader"]
+[node name="ShopHeaderText" type="VBoxContainer" parent="PopupLayer/ShopPanel/ShopBox/ShopHeader"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="ShopTitle" type="Label" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopHeader/ShopHeaderText"]
+[node name="ShopTitle" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopHeader/ShopHeaderText"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.2, 0.12, 0.02, 1)
 theme_override_font_sizes/font_size = 48
 text = "Shop"
 
-[node name="ShopMoney" type="Label" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopHeader/ShopHeaderText"]
+[node name="ShopMoney" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopHeader/ShopHeaderText"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.38, 0.34, 0.3, 1)
 theme_override_font_sizes/font_size = 28
 text = "$0"
 
-[node name="ShopCloseButton" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopHeader"]
+[node name="ShopCloseButton" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopHeader"]
 focus_mode = 0
 custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
@@ -633,11 +635,11 @@ theme_override_styles/pressed = SubResource("StyleBox_close_round")
 theme_override_styles/focus = SubResource("StyleBox_empty")
 text = "X"
 
-[node name="ShopTabs" type="HBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox"]
+[node name="ShopTabs" type="HBoxContainer" parent="PopupLayer/ShopPanel/ShopBox"]
 layout_mode = 2
 theme_override_constants/separation = 6
 
-[node name="TabBees" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopTabs"]
+[node name="TabBees" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -657,7 +659,7 @@ button_pressed = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Bees"
 
-[node name="TabHive" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopTabs"]
+[node name="TabHive" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -676,7 +678,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Hive"
 
-[node name="TabHabitat" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopTabs"]
+[node name="TabHabitat" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -695,7 +697,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Habitat"
 
-[node name="TabResearch" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopTabs"]
+[node name="TabResearch" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -714,7 +716,7 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Research"
 
-[node name="TabRefinery" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopTabs"]
+[node name="TabRefinery" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -733,20 +735,20 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Refinery"
 
-[node name="ShopRows" type="VBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox"]
+[node name="ShopRows" type="VBoxContainer" parent="PopupLayer/ShopPanel/ShopBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 6
 
-[node name="RowTemplate" type="PanelContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows"]
+[node name="RowTemplate" type="PanelContainer" parent="PopupLayer/ShopPanel/ShopBox/ShopRows"]
 visible = false
 layout_mode = 2
 
-[node name="RowBox" type="HBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate"]
+[node name="RowBox" type="HBoxContainer" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate"]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="PreviewTile" type="TextureRect" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
+[node name="PreviewTile" type="TextureRect" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
 visible = false
 custom_minimum_size = Vector2(144, 144)
 layout_mode = 2
@@ -755,25 +757,25 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Info" type="VBoxContainer" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
+[node name="Info" type="VBoxContainer" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
 
-[node name="NameLabel" type="Label" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
+[node name="NameLabel" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 28
 text = "Worker Swarm Count"
 autowrap_mode = 3
 
-[node name="LevelLabel" type="Label" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
+[node name="LevelLabel" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 28
 text = "Lv 0 / 5"
 
-[node name="GateLabel" type="Label" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
+[node name="GateLabel" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
 visible = false
 layout_mode = 2
 mouse_filter = 2
@@ -781,7 +783,7 @@ theme_override_font_sizes/font_size = 22
 text = "Needs Faster Delivery 1"
 autowrap_mode = 3
 
-[node name="BuyButton" type="Button" parent="FarmUIRoot/FarmUI/Margin/Column/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
+[node name="BuyButton" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
 focus_mode = 0
 custom_minimum_size = Vector2(160, 120)
 layout_mode = 2
@@ -1191,7 +1193,7 @@ text = "Phase 2: your farm starts running itself"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="SummaryModal" type="PanelContainer" parent="FarmUIRoot/FarmUI"]
+[node name="SummaryModal" type="PanelContainer" parent="PopupLayer"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -1207,39 +1209,39 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_modal")
 
-[node name="SummaryMargin" type="MarginContainer" parent="FarmUIRoot/FarmUI/SummaryModal"]
+[node name="SummaryMargin" type="MarginContainer" parent="PopupLayer/SummaryModal"]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="SummaryColumn" type="VBoxContainer" parent="FarmUIRoot/FarmUI/SummaryModal/SummaryMargin"]
+[node name="SummaryColumn" type="VBoxContainer" parent="PopupLayer/SummaryModal/SummaryMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="SummaryJarsLabel" type="Label" parent="FarmUIRoot/FarmUI/SummaryModal/SummaryMargin/SummaryColumn"]
+[node name="SummaryJarsLabel" type="Label" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 34
 text = "Jars: 10"
 horizontal_alignment = 1
 
-[node name="SummaryValueLabel" type="Label" parent="FarmUIRoot/FarmUI/SummaryModal/SummaryMargin/SummaryColumn"]
+[node name="SummaryValueLabel" type="Label" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 34
 text = "Value per jar: $3"
 horizontal_alignment = 1
 
-[node name="SummaryTotalLabel" type="Label" parent="FarmUIRoot/FarmUI/SummaryModal/SummaryMargin/SummaryColumn"]
+[node name="SummaryTotalLabel" type="Label" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 40
 text = "Batch total: $30"
 horizontal_alignment = 1
 
-[node name="SummaryOkButton" type="Button" parent="FarmUIRoot/FarmUI/SummaryModal/SummaryMargin/SummaryColumn"]
+[node name="SummaryOkButton" type="Button" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -1255,7 +1257,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.2, 0.12, 0.02, 1)
 text = "OK"
 
-[node name="JournalPanel" type="PanelContainer" parent="FarmUIRoot/FarmUI"]
+[node name="JournalPanel" type="PanelContainer" parent="PopupLayer"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -1271,18 +1273,18 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_modal")
 
-[node name="JournalMargin" type="MarginContainer" parent="FarmUIRoot/FarmUI/JournalPanel"]
+[node name="JournalMargin" type="MarginContainer" parent="PopupLayer/JournalPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="JournalColumn" type="VBoxContainer" parent="FarmUIRoot/FarmUI/JournalPanel/JournalMargin"]
+[node name="JournalColumn" type="VBoxContainer" parent="PopupLayer/JournalPanel/JournalMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="JournalTitle" type="Label" parent="FarmUIRoot/FarmUI/JournalPanel/JournalMargin/JournalColumn"]
+[node name="JournalTitle" type="Label" parent="PopupLayer/JournalPanel/JournalMargin/JournalColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 40
@@ -1290,19 +1292,19 @@ text = "Bumble Bees"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="JournalScroll" type="ScrollContainer" parent="FarmUIRoot/FarmUI/JournalPanel/JournalMargin/JournalColumn"]
+[node name="JournalScroll" type="ScrollContainer" parent="PopupLayer/JournalPanel/JournalMargin/JournalColumn"]
 layout_mode = 2
 size_flags_vertical = 3
 horizontal_scroll_mode = 0
 
-[node name="JournalBody" type="Label" parent="FarmUIRoot/FarmUI/JournalPanel/JournalMargin/JournalColumn/JournalScroll"]
+[node name="JournalBody" type="Label" parent="PopupLayer/JournalPanel/JournalMargin/JournalColumn/JournalScroll"]
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_font_sizes/font_size = 30
 text = "Journal text"
 autowrap_mode = 3
 
-[node name="JournalCloseButton" type="Button" parent="FarmUIRoot/FarmUI/JournalPanel/JournalMargin/JournalColumn"]
+[node name="JournalCloseButton" type="Button" parent="PopupLayer/JournalPanel/JournalMargin/JournalColumn"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -1318,7 +1320,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.2, 0.12, 0.02, 1)
 text = "Close"
 
-[node name="SettingsPanel" type="PanelContainer" parent="FarmUIRoot/FarmUI"]
+[node name="SettingsPanel" type="PanelContainer" parent="PopupLayer"]
 visible = false
 layout_mode = 1
 anchors_preset = 8
@@ -1335,18 +1337,18 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBox_modal")
 script = ExtResource("modal_panel_script")
 
-[node name="SettingsMargin" type="MarginContainer" parent="FarmUIRoot/FarmUI/SettingsPanel"]
+[node name="SettingsMargin" type="MarginContainer" parent="PopupLayer/SettingsPanel"]
 layout_mode = 2
 theme_override_constants/margin_left = 24
 theme_override_constants/margin_top = 24
 theme_override_constants/margin_right = 24
 theme_override_constants/margin_bottom = 24
 
-[node name="SettingsColumn" type="VBoxContainer" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin"]
+[node name="SettingsColumn" type="VBoxContainer" parent="PopupLayer/SettingsPanel/SettingsMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="SettingsTitle" type="Label" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn"]
+[node name="SettingsTitle" type="Label" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 40
@@ -1354,17 +1356,17 @@ text = "Settings"
 horizontal_alignment = 1
 autowrap_mode = 3
 
-[node name="LangRowLabel" type="Label" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn"]
+[node name="LangRowLabel" type="Label" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_font_sizes/font_size = 32
 text = "Language"
 
-[node name="LangRow" type="HBoxContainer" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn"]
+[node name="LangRow" type="HBoxContainer" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn"]
 layout_mode = 2
 theme_override_constants/separation = 16
 
-[node name="LangEnglishButton" type="Button" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn/LangRow"]
+[node name="LangEnglishButton" type="Button" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn/LangRow"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -1381,7 +1383,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.2, 0.12, 0.02, 1)
 text = "English"
 
-[node name="LangFrenchButton" type="Button" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn/LangRow"]
+[node name="LangFrenchButton" type="Button" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn/LangRow"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -1398,7 +1400,7 @@ theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
 theme_override_colors/font_focus_color = Color(0.2, 0.12, 0.02, 1)
 text = "Français"
 
-[node name="SettingsCloseButton" type="Button" parent="FarmUIRoot/FarmUI/SettingsPanel/SettingsMargin/SettingsColumn"]
+[node name="SettingsCloseButton" type="Button" parent="PopupLayer/SettingsPanel/SettingsMargin/SettingsColumn"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
@@ -1603,7 +1605,7 @@ text = "tools_icon"
 horizontal_alignment = 1
 
 [node name="WelcomeOverlay" type="CanvasLayer" parent="."]
-layer = 10
+layer = 60
 script = ExtResource("welcome_script")
 
 [node name="Dim" type="ColorRect" parent="WelcomeOverlay"]
@@ -1640,7 +1642,7 @@ text = "Play"
 
 [node name="VictoryOverlay" type="CanvasLayer" parent="."]
 visible = false
-layer = 9
+layer = 60
 script = ExtResource("victory_script")
 
 [node name="Dim" type="ColorRect" parent="VictoryOverlay"]

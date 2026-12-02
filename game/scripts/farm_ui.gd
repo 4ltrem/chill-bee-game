@@ -65,10 +65,13 @@ func _ready() -> void:
 	_bee_label = find_child("BeeCountLabel", true, false) as Label
 	_centrifuge_label = find_child("CentrifugeLabel", true, false) as Label
 	_summary = find_child("SummaryModal", true, false) as Control
-	_summary_jars = find_child("SummaryJarsLabel", true, false) as Label
-	_summary_value = find_child("SummaryValueLabel", true, false) as Label
-	_summary_total = find_child("SummaryTotalLabel", true, false) as Label
-	_summary_ok = find_child("SummaryOkButton", true, false) as Button
+	if _summary == null:
+		_summary = get_tree().root.find_child("SummaryModal", true, false) as Control   # item 23: under PopupLayer
+	var summary_root: Node = _summary if _summary != null else self
+	_summary_jars = summary_root.find_child("SummaryJarsLabel", true, false) as Label
+	_summary_value = summary_root.find_child("SummaryValueLabel", true, false) as Label
+	_summary_total = summary_root.find_child("SummaryTotalLabel", true, false) as Label
+	_summary_ok = summary_root.find_child("SummaryOkButton", true, false) as Button
 	if _summary_ok != null:
 		_summary_ok.pressed.connect(_on_summary_ok)
 	if _summary != null:

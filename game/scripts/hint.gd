@@ -59,6 +59,7 @@ func _ready() -> void:
 	if _skip != null:
 		_skip.pressed.connect(skip)
 	_main = owner
+	_to_popup_layer.call_deferred()
 	_make_glow()
 	var truck: Truck = _find("Truck") as Truck
 	if truck != null:
@@ -67,6 +68,17 @@ func _ready() -> void:
 	Economy.upgrade_changed.connect(func(id: String, level: int) -> void:
 		if id == PLANT_ID and level >= 1 and state != State.DONE:
 			_set_state(State.DONE))
+
+
+# Item 23: the Shop sheet moved to PopupLayer (layer 60), so the hint_plant bubble that draws over it moves there too, as its last child.
+func _to_popup_layer() -> void:
+	var popup: Node = get_tree().root.find_child("PopupLayer", true, false)
+	if popup == null or get_parent() == popup:
+		return
+	reparent(popup, false)
+	popup.move_child(self, popup.get_child_count() - 1)
+	# PopupLayer sits before FarmUIRoot in the tree, so without this the bubble placed itself before farm_ui.gd showed a toast that frame.
+	process_priority = 1
 
 
 # 0.3.1 item 4: a panel or the victory overlay opens in the input phase or another node's _process; the bubble hides on that change,
