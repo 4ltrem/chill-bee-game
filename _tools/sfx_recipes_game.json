@@ -72,15 +72,15 @@
     ]
   },
   "crank_loop": {
-    "source": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3",
+    "source": "audio/sfx-harvest-loop/vote-r5/crank-loop/C_freesound-418791-antique-coffee-grinder-empty.mp3",
     "loop": true,
     "cuts": [
-      {"letter": "A", "desc": "gear0-tempo1.0-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "fade_in": 0.01, "fade_out": 0.01},
-      {"letter": "B", "desc": "gear1-tempo1.15-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.15, "fade_in": 0.01, "fade_out": 0.01},
-      {"letter": "C", "desc": "gear2-tempo1.3-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.3, "fade_in": 0.01, "fade_out": 0.01},
-      {"letter": "D", "desc": "gear3-tempo1.5-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.5, "fade_in": 0.01, "fade_out": 0.01},
-      {"letter": "E", "desc": "gear4-tempo1.75-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 1.75, "fade_in": 0.01, "fade_out": 0.01},
-      {"letter": "F", "desc": "gear5-tempo2.0-r6B-placeholder", "start": 6.0, "length": 2.0, "lowpass": 2000, "tempo": 2.0, "fade_in": 0.01, "fade_out": 0.01}
+      {"letter": "A", "desc": "gear0-tempo1.0-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "B", "desc": "gear1-tempo1.15-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "tempo": 1.15, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "C", "desc": "gear2-tempo1.3-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "tempo": 1.3, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "D", "desc": "gear3-tempo1.5-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "tempo": 1.5, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "E", "desc": "gear4-tempo1.75-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "tempo": 1.75, "fade_in": 0.01, "fade_out": 0.01},
+      {"letter": "F", "desc": "gear5-tempo2.0-r7D", "start": 36.75, "length": 3.0, "gain_db": 7, "tempo": 2.0, "fade_in": 0.01, "fade_out": 0.01}
     ]
   }
 }

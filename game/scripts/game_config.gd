@@ -66,7 +66,7 @@ extends Resource
 @export var rng_seed: int = 0                         # GameRng seed; 0 = the engine picks one (the seed used is saved in recordings)
 @export var record_from_launch: bool = true           # Dev mode: the input recorder starts at game start (F8 stops / starts a new file)
 @export var pan_margin: float = 0.04                  # second camera stop: share of the view kept clear around the framed objects
-@export var camera_pan_seconds: float = 1.2            # PLACEHOLDER (slow on purpose): the pan from the first stop to the second
+@export var camera_pan_seconds: float = 0.6            # PLACEHOLDER (faster, 0.3.3 item 28; designer settles at play-test): the pan from the first stop to the second
 
 # --- 0.1.4 (game/specs/0.1.4-ui-placement.md, item 2): one anchor-follow rule for Harvest, Spin and Sell ---
 @export var harvest_anchor_offset: float = -40.0       # px added below the ForkAnchor's projection (negative = up); one value for every view (Design Votes round 8: A, -40)

@@ -422,11 +422,17 @@ func _on_recording_changed(name_now: String) -> void:
 		_recording_label.text = "Recording: " + name_now if name_now != "" else "Recording: off (F8)"
 
 
+# Friendly labels for rows the designer must find (spec 0.3.3 item 28); the row node keeps the key name.
+const ROW_LABELS: Dictionary = {
+	"zoom_seconds": "Hive zoom (s)",
+	"camera_pan_seconds": "Centrifuge zoom (s)",
+}
+
 func _make_row(value_name: String) -> Control:
 	var row := HBoxContainer.new()
 	row.name = "Row_" + value_name
 	var label := Label.new()
-	label.text = value_name
+	label.text = ROW_LABELS.get(value_name, value_name)
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.clip_text = true
 	row.add_child(label)
