@@ -297,6 +297,31 @@ func _refresh_centrifuge() -> void:
 		_centrifuge_label.text = text
 
 
+## 0.3.3 item 25: PausedLabel ("Hive full, production paused") used to sit in the bottom Column, behind QuickBuy and ShopButton, and
+## ran past the screen edge. While shown it is free of the Column (top_level), as wide as the viewport minus the button margin on each side
+## (wrapping), centred, with its bottom edge above the top of the QuickBuy bar / ShopButton / DevButton when those show.
+func _place_paused_label() -> void:
+	if _paused_label == null or not _paused_label.visible:
+		return
+	var view: Vector2 = get_viewport_rect().size
+	var m: float = GameConfig.live().button_screen_margin
+	if not _paused_label.top_level:
+		_paused_label.top_level = true
+		_paused_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_paused_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var w: float = maxf(view.x - 2.0 * m, 1.0)
+	_paused_label.custom_minimum_size.x = w
+	_paused_label.size.x = w
+	_paused_label.size.y = _paused_label.get_combined_minimum_size().y
+	var floor_y: float = view.y - m
+	for nm in ["QuickBuy", "ShopButton"]:
+		var c: Control = get_tree().root.find_child(nm, true, false) as Control
+		if c != null and c.is_visible_in_tree():
+			floor_y = minf(floor_y, c.get_global_rect().position.y)
+	var y: float = clampf(floor_y - 8.0 - _paused_label.size.y, 0.0, maxf(view.y - _paused_label.size.y, 0.0))
+	_paused_label.global_position = Vector2(m, y)
+
+
 ## 0.1.4 item 13: CentrifugeLabel sits above the centrifuge's lid anchor (shown only at the second stop: on_spin_screen), clamped inside the screen
 ## by the same margin as the buttons, and moved up (or down if it hits the top) off the visible Spin button and Back.
 func _place_centrifuge_label() -> void:
@@ -392,6 +417,7 @@ func _setup_fill_shape() -> void:
 func _process(delta: float) -> void:
 	_tick_toasts(delta)
 	_place_centrifuge_label()
+	_place_paused_label()
 	if _hive == null or _fork == null:
 		return
 	var frac: float = 1.0 if _hive.is_full() else clampf(_hive.storage / maxf(float(_hive.capacity), 1.0), 0.0, 1.0)
@@ -413,4 +439,4 @@ func _process(delta: float) -> void:
 			var anchor_pt: Vector2 = _fork.global_position + top_left
 			# never inside the button's 120 px touch rect (the overlap check compares rects): at most its top edge
 			var label_y: float = minf(anchor_pt.y - count_gap_px, _fork.global_position.y) - _count_label.size.y
-			_count_label.global_position = Vector2(anchor_pt.x + (vs.x - _count_label.size.x) * 0.5, label_y)
+			_count_label.global_position = Vector2(clampf(anchor_pt.x + (vs.x - _count_label.size.x) * 0.5, 0.0, maxf(get_viewport_rect().size.x - _count_label.size.x, 0.0)), label_y)   # item 25: wholly inside the viewport
