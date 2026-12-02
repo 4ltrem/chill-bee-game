@@ -315,3 +315,47 @@ Note: the Anthousai pack page shows no licence, so each take's own sound page wa
 - **CC0, no attribution required, commercial use allowed:** every pick in this section; each Freesound page reads "Creative Commons 0"; the Anthousai takes were checked one by one; OGA children's xylophone "License(s): CC0".
 - **No CC-BY pick this round.**
 - **Not used:** Freesound lq previews (rule); the Sonilo honey drizzle (AI, credit required); the freesoundsite.com "Thick Syrup Flow" pack (licence not checked at source); any non-CC0 sound (e.g. TobyNT-SFX "coins-in-pouch", Attribution 4.0; YeshniGounden shampoo squeeze, NC).
+
+## Vote round 4 candidates
+Moments from the designer's round-4 cuts (votes read 2026-12-02, `game/reports/votes/sfx-cuts-r4/decisions.json`): honey glug, plant thump, crank loop, truck drive-off. Files are in `audio/sfx-harvest-loop/vote-r4/<moment>/`, each folder with a `notes.json`. Rules kept: CC0 only, read on each sound's own page; no file reused from rounds 1-3; no file in two sections; Freesound files are the hq MP3 preview; no voices. Nothing was listened to: each "why" comes from the page description, tags and length. Under the Foley rule, each row says what the sound really is. No file was cut (the 1 MB cap was dropped 2026-12-02; the lead cuts with `sfx_cuts.py`).
+
+**Files over 1 MB (kept whole):** `truck-drive-off/B` (1.28 MB) and `truck-drive-off/C` (1.03 MB).
+
+### honey glug (thick, slow glug from a bottle; no slime, no stir, no slow water)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `honey-glug/A_freesound-206154-wine-glug.mp3` | https://freesound.org/s/206154/ | ahill86 | CC0 (sound page) | 12.9 s | Foley: wine glugging from a bottle into a glass (tagged glug). A thin liquid, not thick: the nearest glug in the set. |
+| B | `honey-glug/B_freesound-381399-wine-bottle-pour.mp3` | https://freesound.org/s/381399/ | BeeProductive | CC0 (sound page) | 24.9 s | Foley: a wine bottle opened and poured into a glass (tagged glug, pour). Thin liquid; the cork opening comes first, so the glug sits after it. |
+| C | `honey-glug/C_freesound-264121-bottle-cork-shake.mp3` | https://freesound.org/people/kessir/sounds/264121/ | kessir | CC0 (sound page) | 36.4 s | Foley: a small corked bottle opened, then shaken with liquid inside. The slosh is closer to a viscous shake than a pour. |
+
+*Gap:* no CC0 syrup, honey or thick oil pour was found. All three are thin liquids. **Considered, not downloaded:** Freesound 680616 (unfa, CC0: a syringe drawing water from a jug, raw, 4 min); Freesound 79145 (Attribution 3.0, water bottle slosh); Freesound 408423 (Attribution NonCommercial 4.0, cork pop); Freesound 531445 and 256861 (licence not read); the OGA glass bottle (open and close) page (403, licence unconfirmed). Syrup upends on Soundstripe and the Motion Array syrup pour are paid.
+
+### plant thump (one short hit: a pot set down or a soil pat)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `plant-thump/A_freesound-323725-thunk.mp3` | https://freesound.org/s/323725/ | Reitanna | CC0 (sound page) | 0.39 s | Foley: a short dull thunk, filed as "putting something down" (tags thud, thump). A single hit, not a bag. The surface is not named, so it may be wood rather than soil. |
+
+*Gap: one pick only.* **Considered, not downloaded:** Freesound 392008 (burbujafilms, CC0, 42.5 s: a heavy bag landing on dirt and leaves; the flour-bag family rejected in round 3); Freesound 503672 (RavenWolfProds, CC0, 10.8 s: a shovel stabbed into a bucket of dirt several times, not one hit); Freesound 618316 (chonkdonk, CC0: a trowel in bird seed, a dig already covered by round 1); OGA node 138434 (dig underground: CC-BY 4.0). BigSoundBank searches for soil, dirt, earth, thud and pot gave nothing usable. Soundstripe pot-on-soil clips are paid. **Needs** a second hunt or a designer recording of a soil pat.
+
+### crank loop (a crisp ratchet or hand crank; loopable)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `crank-loop/A_bigsoundbank-0901-manual-winch-1.mp3` | https://bigsoundbank.com/manual-winch-1-s0901.html | BigSoundBank (no person named) | CC0 (page: "CC0 (public domain): Free and royalty-free") | 0:09 | Foley: the crank of a manual winch, a single action in the ratchet category. Crisp mechanical clicks. Not a continuous loop: a loop would need building. |
+| B | `crank-loop/B_bigsoundbank-0902-manual-winch-2.ogg` | https://bigsoundbank.com/manual-winch-2-s0902.html | BigSoundBank (no person named) | CC0 (page, as above) | 0:18 | Foley: a second manual winch crank take, ratchet category. OGG (about 560 KB). |
+| C | `crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3` | https://bigsoundbank.com/coffee-grinder-3-s2539.html | BigSoundBank (no person named) | CC0 (page, as above) | 0:10 | Foley: an old coffee grinder turned by its hand crank: a steady mechanical turn, the closest to a crank handle. MP3 (236 KB), not the OGG, which is low bitrate. |
+| D | `crank-loop/D_freesound-108849-ratchet1.mp3` | https://freesound.org/s/108849/ | orestes910 | CC0 (sound page: "Creative Commons 0") | 20.1 s | Foley: a mechanical ratchet clicking, tagged ratchet and socket. The most literal ratchet in the set. hq MP3 preview. |
+
+*Gap:* no CC0 continuous crank loop was found; the loop points of A to D are untested. **Considered, not downloaded:** Freesound 171510 (esperar, CC0: a pipe-wrench chain ratchet that slows at the end); Freesound 60082, 212973 and 92618 (NonCommercial or Attribution, not CC0); BigSoundBank chain hoists 1133 and 1134 (CC0, a winch raised or lowered, not a crank). The OGA clock-wind pack (round 1's source) is not reused.
+
+### truck drive-off (a small vehicle pulling away; not a V8, not a tractor)
+| Letter | File | URL | Author | Licence as read | Duration | Why |
+|---|---|---|---|---|---|---|
+| A | `truck-drive-off/A_bigsoundbank-0189-car-starting-departure.ogg` | https://bigsoundbank.com/car-starting-and-departure-s0189.html | BigSoundBank (no person named) | CC0 (page: "CC0 (public domain)") | 0:25 | Foley: a Citroen Saxo 1.1, a small car, starting and then leaving ("departure"). The closest small-vehicle pull-away. It is a car, not a van, so check the engine suits a cozy truck. |
+| B | `truck-drive-off/B_freesound-481695-vintage-car-start-away.mp3` | https://freesound.org/people/craigsmith/sounds/481695/ | craigsmith | CC0 (sound page: "Creative Commons 0") | 58.4 s | Foley: vintage cars starting and driving off, with crickets. A cute old-car feel; the drive-off is in the first part. 1.28 MB, kept whole. |
+| C | `truck-drive-off/C_freesound-437993-vintage-car-ins-outs.mp3` | https://freesound.org/people/craigsmith/sounds/437993/ | craigsmith | CC0 (sound page: "Creative Commons 0") | 47.0 s | Foley: a vintage automobile sputters to life, drives off into the distance, returns and brakes. The drive-off is the first half. 1.03 MB, kept whole. |
+
+*Gap:* no CC0 small truck, van, tuk-tuk, moped or scooter pulling away was found. **Considered, not downloaded:** BigSoundBank scooter passage (s0533, CC0: a passage, not a pull-away); BigSoundBank car in reverse #2 (s0848, CC0: a Peugeot 106 reversing); BigSoundBank truck engine #2 (s1443, CC0: a truck backing off, not small); Freesound 168847 (AchimEngels, CC0: a 1938 motorbike cold start, stationary); Freesound 697379 (electric scooter wheel spin). Soundstripe, Artlist and Pond5 pull-aways are paid.
+
+### Licence flags for Connie (round 4)
+- **CC0, no attribution required, commercial use allowed:** every pick in this section. Each Freesound page reads "Creative Commons 0". Each BigSoundBank pick's own page reads "CC0 (public domain): Free and royalty-free".
+- **Not picked, and not CC0 (listed so no one picks them by mistake):** Freesound 79145 (Attribution 3.0), 408423 (Attribution NonCommercial 4.0), 60082 (Attribution NonCommercial 4.0), 212973 (Attribution 4.0), 92618 (Attribution 4.0). The CC0 files considered but not picked are 168847, 392008, 503672, 618316 and 171510.
