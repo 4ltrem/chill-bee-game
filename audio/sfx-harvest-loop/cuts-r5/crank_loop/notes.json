@@ -1,0 +1,6 @@
+{
+ "A_steady2s-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; fade in 10 ms, out 10 ms; looped 4x; plays 8.00 s",
+ "B_steady4s-x2.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 1.000 s, length 4.000 s; fade in 10 ms, out 10 ms; looped 2x; plays 8.00 s",
+ "C_long8s-x1.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 0.800 s, length 8.400 s; fade in 10 ms, out 10 ms; plays 8.40 s",
+ "D_steady2s-fast-rate1-3-x4.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3: start 6.000 s, length 2.000 s; rate x1.3 (pitch and speed up); fade in 10 ms, out 10 ms; looped 4x; plays 6.15 s"
+}

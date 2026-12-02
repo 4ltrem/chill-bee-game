@@ -1,0 +1,20 @@
+{
+ "read": "2026-12-02, Design Votes v38, section 'Sound effects, round 4' (11 votes; raw in design-votes-db/votes/sfx4-*.json)",
+ "picked": {
+  "crank-loop": "C_bigsoundbank-2539-coffee-grinder-3.mp3: 'I like this because it sounds like there's gears' (replaces the muffled clock-wind loop); to be looped",
+  "truck-drive-off": "A_bigsoundbank-0189-car-starting-departure.ogg (Citroen Saxo start and departure): 'will need adjustment to match truck actions but this is the closest one that I like'"
+ },
+ "maybe": {
+  "plant-thump": "A_freesound-323725-thunk.mp3 (the only find)",
+  "crank-loop": "A and B (manual winches)",
+  "truck-drive-off": "B vintage car: 'sound is low quality and not isolated'"
+ },
+ "no": {
+  "honey-glug": "A, B, C (all thin-liquid glugs): no CC0 honey sound exists; round 3 cut B (rate 0.4, 1500 Hz) stays the placeholder",
+  "crank-loop": "D ratchet",
+  "truck-drive-off": "C vintage car ins and outs"
+ },
+ "reading": [
+  "'match truck actions': the game plays truck_start then truck_drive_off when the truck departs (truck.gd departed); the Citroen file holds a start (0-1.4 s), an idle (1.4-4.3 s), a rev and pull-away (4.3-8 s) and a long fade into the distance (8-24 s), so it is cut into those pieces"
+ ]
+}

@@ -1,13 +1,16 @@
 {
- "audio/sfx4-honey-glug/A_freesound-206154-wine-glug.mp3": "audio/sfx-harvest-loop/vote-r4/honey-glug/A_freesound-206154-wine-glug.mp3",
- "audio/sfx4-honey-glug/B_freesound-381399-wine-bottle-pour.mp3": "audio/sfx-harvest-loop/vote-r4/honey-glug/B_freesound-381399-wine-bottle-pour.mp3",
- "audio/sfx4-honey-glug/C_freesound-264121-bottle-cork-shake.mp3": "audio/sfx-harvest-loop/vote-r4/honey-glug/C_freesound-264121-bottle-cork-shake.mp3",
- "audio/sfx4-plant-thump/A_freesound-323725-thunk.mp3": "audio/sfx-harvest-loop/vote-r4/plant-thump/A_freesound-323725-thunk.mp3",
- "audio/sfx4-crank-loop/A_bigsoundbank-0901-manual-winch-1.mp3": "audio/sfx-harvest-loop/vote-r4/crank-loop/A_bigsoundbank-0901-manual-winch-1.mp3",
- "audio/sfx4-crank-loop/B_bigsoundbank-0902-manual-winch-2.ogg": "audio/sfx-harvest-loop/vote-r4/crank-loop/B_bigsoundbank-0902-manual-winch-2.ogg",
- "audio/sfx4-crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3": "audio/sfx-harvest-loop/vote-r4/crank-loop/C_bigsoundbank-2539-coffee-grinder-3.mp3",
- "audio/sfx4-crank-loop/D_freesound-108849-ratchet1.mp3": "audio/sfx-harvest-loop/vote-r4/crank-loop/D_freesound-108849-ratchet1.mp3",
- "audio/sfx4-truck-drive-off/A_bigsoundbank-0189-car-starting-departure.ogg": "audio/sfx-harvest-loop/vote-r4/truck-drive-off/A_bigsoundbank-0189-car-starting-departure.ogg",
- "audio/sfx4-truck-drive-off/B_freesound-481695-vintage-car-start-away.mp3": "audio/sfx-harvest-loop/vote-r4/truck-drive-off/B_freesound-481695-vintage-car-start-away.mp3",
- "audio/sfx4-truck-drive-off/C_freesound-437993-vintage-car-ins-outs.mp3": "audio/sfx-harvest-loop/vote-r4/truck-drive-off/C_freesound-437993-vintage-car-ins-outs.mp3"
+ "audio/sfxcut5-truck/A_start-only.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/A_start-only.ogg",
+ "audio/sfxcut5-truck/B_start-only-rate1-15.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/B_start-only-rate1-15.ogg",
+ "audio/sfxcut5-truck/C_pull-away-6s.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/C_pull-away-6s.ogg",
+ "audio/sfxcut5-truck/D_pull-away-6s-rate1-15.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/D_pull-away-6s-rate1-15.ogg",
+ "audio/sfxcut5-truck/E_pull-away-12s-into-distance.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/E_pull-away-12s-into-distance.ogg",
+ "audio/sfxcut5-truck/F_whole-start-to-distance-12s.ogg": "audio/sfx-harvest-loop/cuts-r5/truck/F_whole-start-to-distance-12s.ogg",
+ "audio/sfxcut5-crank-loop/A_steady2s-x4.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/A_steady2s-x4.ogg",
+ "audio/sfxcut5-crank-loop/B_steady4s-x2.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/B_steady4s-x2.ogg",
+ "audio/sfxcut5-crank-loop/C_long8s-x1.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/C_long8s-x1.ogg",
+ "audio/sfxcut5-crank-loop/D_steady2s-fast-rate1-3-x4.ogg": "audio/sfx-harvest-loop/cuts-r5/crank_loop/D_steady2s-fast-rate1-3-x4.ogg",
+ "audio/sfxcut5-plant-thump/A_as-is.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/A_as-is.ogg",
+ "audio/sfxcut5-plant-thump/B_softer-lowpass1000.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/B_softer-lowpass1000.ogg",
+ "audio/sfxcut5-plant-thump/C_deeper-rate0-8-lowpass1500.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/C_deeper-rate0-8-lowpass1500.ogg",
+ "audio/sfxcut5-plant-thump/D_earthy-rate0-7-lowpass800-minus3db.ogg": "audio/sfx-harvest-loop/cuts-r5/plant_thump/D_earthy-rate0-7-lowpass800-minus3db.ogg"
 }
