@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -1231,9 +1231,28 @@ FAIL    unit      63 passed, 1 failed  (godot exit 1, 198 noise lines dropped)  
 
 2 fix rounds failed on C23: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C23 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C23 fix-round edits"`.
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C23 --note by hand: PopupLayer 60 (Bob/Patricia rounds) + hint process_priority 1 + ShopPanel anchors dropped; start clean; 7/8 hint+shop tests green, gear test known flaky (2/3)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C23 (2026-12-02T02:44:29-05:00)
+
+- Change (orchestrator, Process 9): by hand: PopupLayer 60 (Bob/Patricia rounds) + hint process_priority 1 + ShopPanel anchors dropped; start clean; 7/8 hint+shop tests green, gear test known flaky (2/3)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 134 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 310 registered tests match 310 functions
+
 ## Result
 
-Last invocation (2026-12-02T02:39:22-05:00): waiting-designer.
+C23 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 134 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 310 registered tests match 310 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 

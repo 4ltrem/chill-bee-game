@@ -631,9 +631,7 @@
   },
   "C23": {
    "run": "0.3.3",
-   "at": "2026-12-02T01:44:57-05:00",
-   "held": "The agents changed no file for C23 and the checks were already green, so it is not built. Their replies on the board (step C23, 2026-12-02T01:44:57-05:00) say why; answer by editing the spec item.",
-   "text": "d32b7ecf478c"
+   "at": "2026-12-02T02:44:29-05:00"
   }
  }
 }
