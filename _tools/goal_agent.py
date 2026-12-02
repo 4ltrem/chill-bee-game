@@ -1596,6 +1596,12 @@ def quinn_batch(spec, top, ready):
     return batch[:QUINN_BATCH_MAX]
 
 
+def set_aside(name, text=""):
+    """L65: a `t_probe_` test is one the designer set aside (out of run_tests.gd, failing on purpose until its item is
+    built); it counts only for a goal whose text names it (0.3.3 items 13, 20, 21 bring theirs back), never another's."""
+    return name.startswith("t_probe_") and name[len("t_probe_"):] not in text
+
+
 def own_tests(spec, goal, batch):
     """L40: the tests a round runs alone (`--only`): a test goal's marked tests; a change's registered item tests and the
     unit tests on its impact list. The round adds change_impact()'s tests and the last failures (L42)."""
@@ -1802,10 +1808,11 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
     for rnd in range(rounds + 2):
         failed = [("scope", scope_rows.pop())] if scope_rows else []
         g.set_live_tag(f"goal {run} · {ids} checks" + (f" r{rnd}" if rnd else ""))
-        own = own_tests(spec, goal, batch) if cmds else []
+        named = " ".join(b["text"] for b in batch) + " " + goal["text"]   # L65: the set-aside tests this goal brings back
+        own = [t for t in (own_tests(spec, goal, batch) if cmds else []) if not set_aside(t, named)]
         impact = change_impact(step_changes(start_snap)) if cmds else change_impact({})
         wrote = impact["written"]   # tests this step wrote or changed: a failure in one goes to Quinn first
-        focus = sorted(set(own) | set(impact["tests"]) | prev_failed)
+        focus = sorted(t for t in set(own) | set(impact["tests"]) | prev_failed if not set_aside(t, named))
         if any(l == "tests" for l, _, _ in cmds):
             say(board, tests_line(own, impact, prev_failed, focus))
         red_now = {}
@@ -1915,6 +1922,13 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                     failed.append(("pick match", rows))
         if not failed:
             break
+        if rnd == 0 and not written and tree_state() == before and all(l == "tests" for l, _ in failed):
+            # L65: the step built nothing (0.3.3 C17: "can't be built yet"), so these failures were there before it;
+            # a fix round would send the agents after tests that are not this goal's (Patricia rewrote French labels)
+            g.waiting(board, f"{ids}: the agents changed no file, so the failing tests above were already failing "
+                      "before this step and are not this goal's. No fix round. The designer decides: build the goal by "
+                      f"hand and `--accept {goal['id']}`, or leave it out with `--goal` (the other goals in order).")
+            return "waiting-designer"
         if rnd >= rounds + extra:
             g.waiting(board, f"{rounds} fix rounds failed on {ids}: " + ", ".join(f"`{l}`" for l, _ in failed)
                       + " still fail (output above). The designer decides: change the spec or the test, or fix it "
