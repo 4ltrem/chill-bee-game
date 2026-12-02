@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-01T20:49:24-05:00",
+ "at": "2026-12-01T21:07:17-05:00",
  "unit_log": "game/reports/_runs/20261129-163839/unit.log",
  "goals": {
   "C12": {
@@ -77,10 +77,16 @@
     15
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -654,17 +660,6 @@
  },
  "order": [
   {
-   "id": "C15",
-   "score": 11.76,
-   "factors": {
-    "unblocks": 2,
-    "value": 3,
-    "cost": 0.24,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C16",
    "score": 11.76,
    "factors": {
@@ -710,22 +705,22 @@
   },
   {
    "id": "C12",
-   "score": 11.5,
+   "score": 11.51,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.5,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C13",
-   "score": 11.5,
+   "score": 11.51,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.5,
+    "cost": 0.49,
     "ready": 1,
     "blocked_by": []
    }
@@ -852,6 +847,17 @@
    }
   },
   {
+   "id": "T15.1",
+   "score": 5.81,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.19,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T16.1",
    "score": 5.81,
    "factors": {
@@ -893,23 +899,9 @@
     "cost": 0.19,
     "ready": 0,
     "blocked_by": [
-     "C15",
      "C17",
      "C21",
      "C28"
-    ]
-   }
-  },
-  {
-   "id": "T15.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.19,
-    "ready": 0,
-    "blocked_by": [
-     "C15"
     ]
    }
   },
