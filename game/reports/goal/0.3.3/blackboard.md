@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2037,14 +2037,105 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 314 registered tests match 314 functions
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C21,C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 15: scan (2026-12-02T17:50:12-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 0 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C20 The Settings and French-switch tests set aside from 0.3.2 | change | Patricia | partial (built, waits on its tests) | ✓ node CentrifugeLabel, ✓ node LevelLabel, ✓ node NameLabel, ✓ node SellIcon, ✓ node SettingsButton, ✓ node SettingsPanel, ✓ node ShopTitle, ✓ ledger 0.3.3 |
+
+### Order: new or rescored (10 of 14)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 3 | C12 What each upgrade does, on its row | 11.52 | 2 | 3 | 0.48 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob) |
+| 4 | C13 The fork comes out of the Harvest circle and goes  | 11.52 | 2 | 3 | 0.48 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob) |
+| 7 | T12.1 item 12: every Shop and Tools row shows a non-empt | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 8 | T13.1 item 13: in the first zoom `ForkIcon` is visible a | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 9 | T15.1 item 15: a drag with the fork head over a capped c | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 10 | T16.1 item 16: when the welcome overlay closes the bubbl | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 11 | T18.1 item 18: `QuickBuyName`'s text equals the `RowNote | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 12 | T19.1 item 19: the `Spigot`'s x scale is 1.0 at level 0  | 5.82 | 0 | 3 | 0.18 | 1 | play-test fix; cost 0.18 (Quinn) |
+| 13 | T.1 every test run sets `show_hint = false` except the | 0.0 | 0 | 1 | 0.18 | 0 | waits on C17, C21 |
+| 14 | T17.1 item 17: Quinn's profile report lists FPS per view | 0.0 | 0 | 3 | 0.18 | 0 | waits on C17 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C21** (score 6.76: 1 goal(s) wait on it; designer feature; cost 0.24 (Patricia)).
+
+### Step: C21 (2026-12-02T17:50:13-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/C21-patricia.md` (14400 chars)
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C21-quinn.md` (5397 chars)
+- Budget guard for Patricia: allow (reading 201 min old)
+- Budget guard for Quinn: allow (reading 201 min old)
+
+**Quinn** (60,116 tokens, 4 turns, 11 s):
+
+No files changed, and I added no node names. I did not run any tests.
+
+Item 21 only restores the two set-aside zoom-hint tests, `t_probe_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice` and `t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`. It changes no flow step, node name or value that the listed tests read, so `play_loop`, `r4_measure`, `snapshot_pop` and the unit tests stay as they are.
+
+The restore itself is left to the contract lines, because I was told to write no new tests. It has four parts:
+- Rename both tests back from `t_probe_`, with their `# goal T8.1` marks, in `test_zoom_hint.gd`.
+- List them in `run_tests.gd`, replacing the comment at lines 234-235.
+- Restore the six item 8 mutations in `tests/mutations.json`, taken from commit `e7a08bb`.
+- Add the diagnostic print of `HintBubble.state`/`step`/`_covered()`/`welcome_active()`, `ForkIcon.is_wanted()`/`disabled` and `main.zoom`/`resume_pending` after Back.
+
+**Open question:** the spec does not say whether the cause is the game or the test. That is still unnamed until the diagnostic runs.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 4); end `success`
+
+
+**Patricia** (546,860 tokens, 16 turns, 38 s):
+
+I haven't named the cause for item 21, and I changed no files.
+
+- **Why I stopped:** naming the cause needs a Godot run of the two set-aside tests, and the hook blocks `godot_run.py` from my shell. I have no way to dispatch Rex from here, so I didn't run them. I also found no Quinn probe report for C21 in `game/reports/goal/0.3.3/`.
+- **Static reading of `hint.gd`, `harvest_ui.gd` and `main.gd`:**
+  - `harvest_ui.gd` is as item 8 asks.
+  - `hint.gd` marks `hint_habitat` done as soon as a zoom opens, then shows `hint_uncap` in the OPENING, RISING or WORKING states when cells are capped.
+  - I found nothing in the game that clearly blocks that. This points toward the test, but it is not proof.
+- **Next step:** have Rex run the two tests with `--only`. The prints should be the ones in the item: `HintBubble.state` and `step`, `_covered()`, `welcome_active()`, `ForkIcon.is_wanted()` and `disabled`, and `main.zoom` and `resume_pending` after Back.
+- **Where the ForkIcon bug likely sits:** after Back, `ForkIcon` is `visible=false` with `anchor_ok=true`. Check whether `main._refresh_icons` runs when the zoom ends by Back, since `set_wanted` hides the icon.
+- **Open questions:** none for the designer.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 11 (cap 30; CLI num_turns 16); end `success`
+
+- Tests this round (56): own (56): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_dev_button_clear_of_hud`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_jar_fills_then_lid`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_lid_close_never_clips_hive`, `t_no_crank_during_zoom`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pop_tween_unchanged`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_probe_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_probe_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_patch_from_bar_ends_hint`, `t_resume_pending_pile_loads_while_zoom_open`, `t_second_stop_fork_icon_tap`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_skip_icon_farm_view_only`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_spin_placed_by_scene`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+FAIL    play      239 passed, 7 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261202-175059/play.log
+    FAIL  round 1 batch 1: floor(jars + carried leftover) = 3 jars bottled; diag: cells=16 jars_of=3.2000 leftover0=0.0000 leftover_now=0.2 state=2 before=0 after=4 truck: loaded=3 crate=0 away=false capacity=10 flying_bed=1 flying_crate=0 depa
+    FAIL  round 1 batch 2: floor(jars + carried leftover) = 4 jars bottled; diag: cells=20 jars_of=4.0000 leftover0=0.2000 leftover_now=0.2 state=2 before=3 after=8 truck: loaded=7 crate=0 away=false capacity=10 flying_bed=1 flying_crate=0 depa
+    FAIL  round 1 batch 3: floor(jars + carried leftover) = 3 jars bottled; diag: cells=14 jars_of=2.8000 leftover0=0.2000 leftover_now=0 state=0 before=7 after=11 truck: loaded=10 crate=0 away=false capacity=10 flying_bed=1 flying_crate=0 depa
+    FAIL  round 2 batch 1: floor(jars + carried leftover) = 3 jars bottled; diag: cells=16 jars_of=3.2000 leftover0=0.0000 leftover_now=0.2 state=2 before=0 after=4 truck: loaded=0 crate=3 away=true capacity=10 flying_bed=0 flying_crate=1 depar
+    FAIL  round 2 batch 2: floor(jars + carried leftover) = 4 jars bottled; diag: cells=20 jars_of=4.0000 leftover0=0.2000 leftover_now=0.2 state=2 before=3 after=8 truck: loaded=0 crate=7 away=true capacity=10 flying_bed=0 flying_crate=1 depar
+    FAIL  round 2 batch 3: floor(jars + carried leftover) = 3 jars bottled; diag: cells=14 jars_of=2.8000 leftover0=0.2000 leftover_now=0 state=0 before=7 after=11 truck: loaded=0 crate=10 away=true capacity=10 flying_bed=0 flying_crate=1 depar
+    FAIL  stops: floor(jars + carried leftover) = 4 jars bottled; diag: cells=20 jars_of=4.0000 leftover0=0.0000 leftover_now=0 state=2 before=0 after=5 truck: loaded=0 crate=4 away=true capacity=10 flying_bed=0 flying_crate=1 departure_pending
+```
+
+## Waiting for the designer
+
+C21: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C21`, or leave it out with `--goal` (the other goals in order).
+
 ## Result
 
-C20 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 136 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 314 registered tests match 314 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+Last invocation (2026-12-02T18:01:51-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
@@ -2107,4 +2198,6 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/
 | Patricia, C20 fix 1 | 414,531 | 36,595 | 16 | 40 s |
 | Quinn, C20 fix 2 | 94,356 | 21,231 | 5 | 12 s |
 | Patricia, C20 fix 2 | 537,229 | 49,878 | 16 | 53 s |
-| **Total** | **9,994,999** | | | |
+| Quinn, C21 | 60,116 | 24,306 | 4 | 11 s |
+| Patricia, C21 | 546,860 | 69,881 | 16 | 38 s |
+| **Total** | **10,601,975** | | | |
