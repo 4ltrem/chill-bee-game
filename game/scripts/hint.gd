@@ -39,6 +39,7 @@ var _crank_turned: bool = false      # a crank turn was counted: the crank step 
 var _sold: bool = false              # the first sale happened (a fact about the farm, kept by replay)
 # 0.3.3 item 16: hint_habitat ends on a tap or after hint_habitat_seconds of showing (the timer only runs while the bubble shows)
 var _habitat_done: bool = false
+var _glow_t: float = 0.0   # seconds the hint has run, for the glow's pulse
 var _habitat_t: float = 0.0
 var _glow: Panel                     # honey glow around HabitatPill while hint_habitat shows
 var _glow_style: StyleBoxFlat
@@ -167,7 +168,7 @@ func _update_glow(on: bool, target: Rect2, cfg: GameConfig) -> void:
 	_glow.global_position = target.position - Vector2(pad, pad)
 	_glow.size = target.size + Vector2(pad, pad) * 2.0
 	var period: float = maxf(cfg.hint_glow_pulse_seconds, 0.1)
-	_glow.modulate.a = 0.55 + 0.45 * (0.5 + 0.5 * sin(Time.get_ticks_msec() * 0.001 * TAU / period))
+	_glow.modulate.a = 0.55 + 0.45 * (0.5 + 0.5 * sin(_glow_t * TAU / period))   # game time, not the wall clock (time scale, pause)
 
 
 func _hide() -> void:
@@ -212,6 +213,7 @@ func _process(delta: float) -> void:
 		_habitat_t += delta
 		if _habitat_t >= cfg.hint_habitat_seconds:
 			_habitat_done = true
+	_glow_t += delta
 	_update_glow(next == Step.HABITAT, target, cfg)
 	# the scene's bubble ignores the mouse; hint_habitat takes the tap that ends it
 	mouse_filter = Control.MOUSE_FILTER_STOP if next == Step.HABITAT else Control.MOUSE_FILTER_IGNORE

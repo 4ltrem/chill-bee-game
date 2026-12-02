@@ -262,12 +262,18 @@ func _run() -> void:
 			Engine.time_scale = 1.0   # x1 wrapper: the pop window (0.18-0.30 s) is narrower than one x6 frame; restored after the frame read
 			rec["t0"] = Time.get_ticks_usec()
 			rec["wp"] = wp)
-	var press: Vector2 = cam.unproject_position(target.global_position)
+	var press: Vector2 = fi.aimed([cam.unproject_position(target.global_position)])[0]   # 0.3.3 item 15: the uncap box over the cell, not the pointer
 	var capped_at: Vector2 = cam.unproject_position(other.global_position)
 	var scale_saved: float = Engine.time_scale
 	fi.mouse_button(press, true)
-	while int(rec["t0"]) < 0:
+	var wait_frames: int = 0
+	while int(rec["t0"]) < 0 and wait_frames < 600:   # a press that never scrapes fails the check below instead of hanging the suite
+		wait_frames += 1
 		await process_frame
+	ck(int(rec["t0"]) >= 0, "the real press scraped the cell")
+	if int(rec["t0"]) < 0:
+		fi.mouse_button(press, false)
+		return
 	while float(Time.get_ticks_usec() - int(rec["t0"])) < 200000.0:
 		await process_frame
 	var img: Image = await _img()

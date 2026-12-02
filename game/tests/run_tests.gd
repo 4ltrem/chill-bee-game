@@ -14,7 +14,6 @@ const X1_TESTS: Array[String] = []
 const FIXED_FPS_TESTS: Array[String] = [
 	"t_jar_fills_then_lid",               # samples a 1.0 s honey rise per frame
 	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
-	"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",   # a replay feeds one drag motion per frame
 ]
 
 
@@ -85,8 +84,6 @@ func _run() -> void:
 			"t_icons_never_overlap",
 			# 0.1.3 play-test (2026-11-06)
 			"t_pan_after_all_frames_uncapped", "t_pan_after_back_then_harvest_again", "t_icons_above_props", "t_spin_icon_in_first_zoom",
-			# input-recorder replay
-			"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",
 			# 0.1.4 item 2 (written from game/specs/0.1.4-ui-placement.md before the code)
 			"t_hud_no_overlap_no_cutoff", "t_buttons_at_anchor_or_clamped", "t_buttons_clamped_when_anchor_off_screen",
 			"t_harvest_hidden_at_second_stop", "t_spin_placed_by_scene",

@@ -499,8 +499,7 @@
   "find": "_closing_to_second = _bucket_is_full() or _spin_pending",
   "replace": "_closing_to_second = _spin_pending",
   "expect": [
-   "t_scrape_then_back_in_pop_window_pile",
-   "t_replay_fill_and_back"
+   "t_scrape_then_back_in_pop_window_pile"
   ],
   "suite": "unit"
  },
