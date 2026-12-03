@@ -3,8 +3,10 @@ spec: 0.3.2-tests-and-quick-buy.md
 version: 0.3.2
 run: 0.3.2
 started: 2026-11-23
-result: waiting-tests
+result: closed-by-designer
 ---
+
+> **Closed by the designer, 2026-11-29 (board updated 2026-12-02, L68):** the goal scan couldn't close the run, because 18 built goals had no test evidence (L63). The designer closed it by hand after the full suite. The missing tests and the scan fix moved to 0.3.3 item 22. Do not rerun this spec.
 # Goal agent: 0.3.2-tests-and-quick-buy.md (run 0.3.2)
 
 The shared record of this run. The script writes every section and hands each agent only the slice it needs; no agent reads this file. Inputs (briefs, drafts, shots) are linked; what agents and checks return (verdicts, replies, scores) is written here.
