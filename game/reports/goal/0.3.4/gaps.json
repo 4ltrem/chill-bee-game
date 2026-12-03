@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T15:44:25-05:00",
+ "at": "2026-12-03T16:11:26-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -190,7 +190,7 @@
     7
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -200,8 +200,8 @@
     {
      "kind": "test",
      "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -212,8 +212,8 @@
     {
      "kind": "test",
      "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -222,7 +222,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -280,13 +280,13 @@
     "C7",
     "C8"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -297,8 +297,8 @@
     {
      "kind": "test",
      "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -394,13 +394,13 @@
    "depends": [
     "C7"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -411,11 +411,16 @@
     {
      "kind": "test",
      "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "88d3b7e",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -441,17 +446,6 @@
   }
  },
  "order": [
-  {
-   "id": "T7.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T3.1",
    "score": 3.82,
@@ -502,17 +496,6 @@
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 1.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
     "cost": 0.18,
     "ready": 1,
     "blocked_by": []

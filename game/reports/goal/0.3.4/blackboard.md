@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1118,9 +1118,127 @@ Command: `goal_agent.py 0.3.4-audio.md --accept T7.1 --note settings_ui.gd: togg
 - Change (orchestrator, Process 9): settings_ui.gd: toggled -> _on_switch_toggled(on, id) (bind order fix), settings_path var, reload_audio_settings(); 3 own tests pass (_runs/20261203-155824). Start's intermittent 'Resources still in use at exit' (5/23 runs since C3) left open, designer 12/3
 - Accepted: checkpoint `88d3b7e` on `main`
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 13: scan (2026-12-03T16:11:26-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 3 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 Sound and Music switches in Settings | change | Patricia | done | ✓ node SettingsPanel, ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ ledger f2b307a |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice |
+| T7.1 item 7: Sound off mutes `SFX` and leaves `Music` unmuted, Mu | test | Quinn | done | ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ ledger 88d3b7e |
+
+No score changed.
+
+Next: **T3.1** (score 3.82: designer feature; cost 0.18 (Quinn)).
+
+### Step: T3.1 (2026-12-03T16:11:26-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T3.1-quinn.md` (7796 chars)
+- Budget guard for Quinn: allow (reading 11 min old)
+
+**Quinn** (2,583,322 tokens, 31 turns, 322 s):
+
+(stopped at the 30-turn cap before a reply)
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 30 (cap 30; CLI num_turns 31); end `error_max_turns`
+
+- Tests this round (13): calls a helper changed in `tests/test_sfx.gd` (12): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/run_tests.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/test_sfx.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-161658/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 38 noise lines dropped)  game/reports/_runs/20261203-161658/unit.log
+    FAIL  t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice  run 2 step drag: the real drag uncapped 3 cells (got 1)  (1882 ms)
+    ERROR: Resources still in use at exit (run with --verbose for details).
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T3.1-fix1-quinn.md` (6073 chars)
+- Budget guard for Quinn: allow (reading 19 min old)
+
+**Quinn** (78,226 tokens, 4 turns, 14 s):
+
+I changed one test and fixed nothing. The goal agent's next check will print the extra state.
+
+- **Failing test:** `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, in `game/tests/test_sfx.gd`. Run 2's real drag over the second row uncapped 1 cell instead of 3.
+- **Spec check:** the spec says nothing that explains it. It gives no row or drag rule that would make run 2 differ from run 1. I can't tell whether the cause is the test, which computes `rows` once before run 1, or the game.
+- **What I changed:** I extended the "step drag" FAIL message with a `diag:` part. It prints the row count, the cell count of the dragged row and of the first row, the game-ms times of the cells scraped, and the camera position.
+- **Not touched:** the `start` failure ("Resources still in use at exit"). It is an engine exit noise line and isn't a test of mine.
+
+I did not run anything.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 4); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (13): calls a helper changed in `tests/test_sfx.gd` (12): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/run_tests.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/test_sfx.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; last failures (1): `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-161858/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 38 noise lines dropped)  game/reports/_runs/20261203-161858/unit.log
+    FAIL  t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice  run 2 step drag: the real drag uncapped 3 cells (got 1)  diag: rows=4 row_cells=2 first_row_cells=3 scraped_at_ms=[157878] hc_cam=(11.55135, 12.5703, 10.51948)  
+    ERROR: Resources still in use at exit (run with --verbose for details).
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/T3.1-fix2-patricia.md` (6950 chars)
+- Budget guard for Patricia: allow (reading 20 min old)
+
+**Patricia** (136,896 tokens, 7 turns, 19 s):
+
+I changed nothing this round.
+
+- **`start`:** the only error is "Resources still in use at exit". The log marks it as noise, and no script I own caused it.
+- **`unit`:** run 2 of `t_sfx_real_drag_over_three_cells…` uncapped 1 cell, not 3. I found no cause in `scripts/`. The only SFX hook on that path is `sfx_player.gd:505`, which just calls `play("uncap_pop")` and never touches `Honeycomb`, cells or input. `honeycomb.gd` `uncap_at` only skips a cell that is not Capped. The test's `fi.rows()` is computed once before run 1, so run 2 may be dragging cells that run 1 already uncapped. That would be a test or timing issue, not a scripts bug.
+
+**diag needed.** Quinn should print these at the start of run 2:
+- The `Honeycomb.cells` states for each cell in `rows[1]`, to see if they are already UNCAPPED or EXTRACTED.
+- Whether `Honeycomb` has its frame reloaded between runs.
+- `UncapFork.has_arrived()` after `wait_fork_arrived`.
+- The screen points of `stroke_points(rows[1])`.
+
+No placeholders changed and no touch targets or fonts raised.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 7); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (13): calls a helper changed in `tests/test_sfx.gd` (12): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/run_tests.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; changed in `tests/test_sfx.gd` (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`; last failures (1): `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-162102/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 38 noise lines dropped)  game/reports/_runs/20261203-162102/unit.log
+    FAIL  t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice  run 2 step drag: the real drag uncapped 3 cells (got 1)  diag: rows=4 row_cells=2 first_row_cells=3 scraped_at_ms=[157582] hc_cam=(11.55135, 12.5703, 10.51948)  
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1 fix-round edits"`.
+
 ## Result
 
-T7.1 accepted with a manual fix (checkpoint `88d3b7e` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+Last invocation (2026-12-03T16:22:36-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -1145,4 +1263,7 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Quinn, T7.1, T.1 fix 1 | 54,980 | 21,590 | 4 | 10 s |
 | Patricia, T7.1, T.1 fix 1 | 73,077 | 20,806 | 8 | 14 s |
 | Patricia, T7.1, T.1 fix 2 | 88,055 | 19,365 | 6 | 16 s |
-| **Total** | **4,810,396** | | | |
+| Quinn, T3.1 | 2,583,322 | 147,880 | 31 | 322 s |
+| Quinn, T3.1 fix 1 | 78,226 | 21,778 | 4 | 14 s |
+| Patricia, T3.1 fix 2 | 136,896 | 28,928 | 7 | 19 s |
+| **Total** | **7,608,840** | | | |
