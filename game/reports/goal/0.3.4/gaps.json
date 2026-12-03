@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T16:43:02-05:00",
+ "at": "2026-12-03T16:53:01-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -206,12 +206,30 @@
     5
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "SfxPlayer",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -220,7 +238,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -443,6 +461,24 @@
      "name": "t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -579,9 +615,33 @@
    "depends": [
     "C5"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "d1795c9",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -669,17 +729,6 @@
   }
  },
  "order": [
-  {
-   "id": "T5.1",
-   "score": 3.83,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T6.1",
    "score": 3.83,
