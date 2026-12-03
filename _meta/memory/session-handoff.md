@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-03T01:38:49.623Z
+  modified: 2026-12-03T02:00:37.444Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
@@ -21,6 +21,7 @@ Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Re
 
 **NEXT:**
 **FINAL TURN-IN 12/6 (designer 12/2; MILESTONES.md M5).** Plan, in order (est. ~110 runs, ~37% week, ~14 h agent time): (1) 0.3.3 rest = item 2 below; (2) 0.3.4 audio (approved; crank base pick from round 7 A-D first); (3) 0.3.5 juice (designer approves spec; meant after C17, cut first if short); (4) C17 FPS profile by hand in a browser; (5) final itch build + leftovers (item 5). One step per session.
+**12/2 21:00 T12.1 DONE BY HAND (7c50e01):** test read rows after the last tab showed; now checks per tab. 6/6. Next: `--accept T12.1 --note "..."`, then `--goal C13,T13.1`. C12/C22 still held (see below).
 **12/2 20:40 T18.1 DONE BY HAND (3a83c52):** C18 built by the run (99afc94). Test now buys until the bar moves; reads the row name from NameLabel (a `ShopUI.` class ref in a test compiled shop_ui.gd before the Economy autoload: SCRIPT ERRORs). C12 and C22 are HELD (agents changed no file, checks green): read their replies on the board (steps C12 20:26, C22 18:23) and answer in the spec items, or `--accept` them if already built. Next, the designer runs: `--accept T18.1 --note "..."`, then `--goal T12.1,C13,T13.1`. Earlier today the run was killed once for low memory (lock removed).
 **12/2 19:15 T19.1 DONE BY HAND (2dbd6d5):** C22, T15.1, T16.1 built by the run. 19 per-level icons (`_tools/snap_recipes.json` recipe `upgrade_levels`, model_snap `file` field; ReachRing from config when no comb, for the fork icons; ring colour/box are play-test placeholders). Rex: start PASS, 5/5 T19.1. Next, the designer runs: `--accept T19.1 --note "..."`, then `--goal C12,C18,T18.1,T12.1,C13,T13.1`.
 **12/2 18:20 C21 FIXED BY HAND (ce02421):** zoom-hint tests restored and free each round's main; hint bubble covered during Zoom.CLOSE_DELAY. Also reverted the C20 checkpoint's `play_loop.gd` edit (84b6329: it counted flying jars twice; play 246/246 at x1). Rex: start PASS, 15/15 targeted unit. Next, the designer runs: `--accept C21 --note "..."`, then `--goal C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1`. Lesson: review a checkpoint's test edits before committing fix-round WIP.
