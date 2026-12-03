@@ -562,9 +562,326 @@ Command: `goal_agent.py 0.3.4-audio.md --accept C3 --note Patricia's SFX player 
 - Change (orchestrator, Process 9): Patricia's SFX player (items 2-5: default_bus_layout.tres, sfx_player.gd, hooks) kept; main-session hand fix: sfx_player.gd:380 finds Economy by /root path, since autoload names do not compile in --script test runs (as dev_panel.gd:173). start PASS + 8/8 unit at x6 (_runs/20261203-031644, _runs/20261203-031710).
 - Accepted: checkpoint `b96c11c` on `main`
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 6: scan (2026-12-03T03:18:49-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 One SFX player, fed by the existing signals | change | Patricia | partial (built, waits on its tests) | ✗ node AudioStreamPlayer, ✗ node BaseButton, ✓ node SfxPlayer, ✗ dev button one per hint, ✓ ledger b96c11c |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+
+Next: **C5** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C5 (2026-12-03T03:18:52-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C5-patricia.md` (14071 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C5-quinn.md` (6070 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (35,737 tokens, 2 turns, 7 s):
+
+No test changes were needed, and I edited no files.
+
+- **Why:** The spec text only adds loops and config values: `crank_loop`, `bee_hum`, `meadow_bed` and the `sfx_*` settings. It changes no value, flow step or node that the listed tests read: `zoom_seconds`, `second_stop`, `bee_count`, `visual_bee_cap` and `barrel_stop_seconds` are untouched.
+- **Check:** A grep of `game/tests` for `crank_loop`, `bee_hum`, `meadow_bed`, `AudioStreamPlayer` and `sfx_` found no matches. No existing test depends on the audio nodes or on a node count that new players would change.
+- **Node names used:** none.
+- **Open questions:** none. I did not read the 48 functions the list cuts off. If one of them counts child nodes under the scene root, adding `AudioStreamPlayer` nodes there could break it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 2 (cap 30; CLI num_turns 2); end `success`
+
+
+**Patricia** (139,155 tokens, 6 turns, 21 s):
+
+The scripts for items 2–5 were already in the repo, so I'm not changing any of them. `contract_check.py` passes. I haven't run the unit tests, because the hook says only Rex may run `godot_run.py`.
+
+**Files:** `game/scripts/sfx_player.gd` (574 lines) and `game/default_bus_layout.tres` (SFX and Music buses) already exist and cover item 5:
+- **Crank:** `crank_loop` plays the file for the Gearing level and its volume follows the spin. `centrifuge.gd` calls `crank_update` and `crank_stop`.
+- **Bee hum:** `bee_hum` picks variant A or B by drawn bees, starts at a random point, and tweens its volume between the farm and hive views.
+- **Meadow bed:** `meadow_bed` plays once, then waits a random gap before playing again.
+
+**Nodes used:** `Centrifuge`, `Honeycomb`, `PatchSlots`, `Truck` and `VictoryOverlay`; `SfxPlayer` is created under `main` at run time.
+
+**Placeholders:** the spec's values are read from `GameConfig`, so I hard-coded none.
+
+**Not checked:**
+- The web start of the meadow bed after the first tap.
+- That the crank file switches only at the next start after a Gearing buy.
+
+Please have Rex run `unit start` and the `unit --only` tests for these loops.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 6 (cap 30; CLI num_turns 6); end `success`
+
+- Tests this round (59): own (59): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bee_count`, `t_camera_back_from_second_stop`, `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_centrifuge_label_on_centrifuge`, `t_config_placeholders_marked`, `t_config_values`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_dev_button_clear_of_hud`, `t_drawn_count_capped`, `t_fill_multiplier_is_bees_over_base`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_shows_while_cranking_and_state_table`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_harvest_hidden_at_second_stop`, `t_hint_leaving_shows_step_that_fits_twice`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_no_crank_during_zoom`, `t_no_spin_farm_view_without_motor`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_skip_icon_farm_view_only`, `t_speed_tag_below_labels`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.
+
+## Pass 7: scan (2026-12-03T03:32:34-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 Loops that follow the game. | change | Patricia | partial AMBIGUOUS | ✓ node SfxPlayer |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+- C5: Loops that follow the game.
+  - Question: The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.
+
+Next: **C6** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C6 (2026-12-03T03:32:35-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C6-patricia.md` (6600 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C6-quinn.md` (2559 chars)
+- Budget guard for Patricia: allow (reading 14 min old)
+- Budget guard for Quinn: allow (reading 14 min old)
+
+**Quinn** (52,409 tokens, 4 turns, 9 s):
+
+No test's expectation is replaced by spec item 6, so I changed no files.
+
+- **Music:** no test in `game/tests` mentions `MusicPlayer`, `music_player`, `main_theme`, a `Music` bus or `assets/audio`.
+- **`t_node_contract`:** it checks a fixed list of node names. A new `MusicPlayer` child of `main` doesn't break it.
+- **Other listed tests:** `reset_dev_config`, the cfg backup/restore helpers, the dev save tests, `t_journal_csv_equals_script_output`, `t_web_preset_uses_custom_shell` and the `snapshot_pop` `_run` read nothing that item 6 changes. I left them as they are.
+
+Node name used: `MusicPlayer`, which the spec names.
+
+Open question: if `music_db` lands in the dev config, `t_dev_save_only_edited_values` may expect a changed config key count. I did not check this, so it is for the goal agent to look at when it runs the suite.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 4); end `success`
+
+
+**Patricia** (59,009 tokens, 5 turns, 18 s):
+
+I created `game/scripts/music_player.gd` (`class_name MusicPlayer`, extends `Node`). `python -I _tools/contract_check.py` passes. I didn't run the Godot tests or the playthrough, and I didn't run the new script.
+
+- **Track present:** at `_ready` it loads `res://assets/audio/music/main_theme.ogg`, sets it to loop, and plays it on the `Music` bus at `GameConfig.live().music_db`. That value is the −10 placeholder from `game_config.gd`.
+- **Track missing:** it calls `push_warning` once and plays nothing, with no error.
+- **Fallbacks I added:** if the `Music` bus doesn't exist it falls back to `Master`. It also warns if the file exists but fails to load.
+- **Node names:** Bob must add a `MusicPlayer` node under `main` and attach this script. It creates a child `Track` (`AudioStreamPlayer`) itself.
+- **Not checked:** I didn't check whether `main_theme.ogg` is in `assets/audio/music/`. The glob I ran found no files there, so the warning path is what will run for now.
+- **For Quinn:** test that the missing-file path gives no error and that `is_playing()` is false. Once the file is dropped in, `is_playing()` should be true on the `Music` bus.
+
+No open questions.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (5): own (5): `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_journal_csv_equals_script_output`, `t_node_contract`, `t_web_preset_uses_custom_shell`
+- No test reads `scripts/music_player.gd`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Green: checkpoint `87d6570` on `main`
+
+## Pass 8: scan (2026-12-03T03:34:04-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 A slot for the backing track | change | Patricia | partial (built, waits on its tests) | ✗ node MusicPlayer, ✓ ledger 87d6570 |
+
+### Order: new or rescored (2 of 10)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 8 | T6.1 item 6: with no `main_theme.ogg`, the game starts  | 3.82 | 0 | 2 | 0.18 | 1 | designer feature; cost 0.18 (Quinn) |
+| 9 | T.1 every test run sets `show_hint = false` except the | 0.0 | 0 | 1 | 0.18 | 0 | waits on C1, C8 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+- C5: Loops that follow the game.
+  - Question: The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.
+
+Next: **C8** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C8 (2026-12-03T03:34:05-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C8-patricia.md` (10804 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C8-quinn.md` (3922 chars)
+- Budget guard for Patricia: allow (reading 15 min old)
+- Budget guard for Quinn: allow (reading 15 min old)
+
+**Quinn** (54,129 tokens, 5 turns, 11 s):
+
+No test changed and no file edited. Spec item 8 only adds a "Sounds" section and rows to the Dev panel. None of the listed tests expects something that item replaces, renames or removes.
+
+I read `test_dev.gd`, `ui_bounds_pixels.gd`, and `_find_dev_panel`/`_mk_panel` in `test_helpers_1.gd`. I also skimmed `_cb_dev_button` and `_cb_english_in_french` in `test_helpers_7.gd`. They find the panel by its script (`dev_panel.gd`) and by button text. None counts rows or children, or assumes a panel height.
+
+Node names used: none.
+
+Open questions:
+1. `_cb_english_in_french` and `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice` scan every Label and Button for English text. The new "Sounds" header, the moment ids and the "▶" buttons may trip them. Patricia and Bob should either translate the labels or tell me whether Dev text is exempt.
+2. `t_dev_ui_bounds_collects_controls` and `ui_bounds_pixels.gd` may flag the new rows if the panel overflows the screen. The Sounds section probably needs a scroll container.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 5); end `success`
+
+
+**Patricia** (247,535 tokens, 15 turns, 34 s):
+
+Item 8 is built in `dev_panel.gd`. `contract_check.py` passes. I haven't run any Godot tests. The hook blocked `godot_run.py` here, so Rex needs to run `unit start`.
+
+- **Sounds section:** it sits at the top of the scroll list and has a `SoundsHeader` label. There is one `SoundRow_<id>` per entry in `config.sfx_presets`. Each row has a `Spin_volume_db`, a `Spin_pitch` and a `PlayButton` (▶). The spin boxes edit the preset in place.
+- **▶ button:** it calls the new public `play_sound(id)`, which uses `SfxPlayer.instance.play_next(id)`.
+- **Flat keys:** the `sfx_*` keys and `music_db` already get ordinary rows from `GameConfig.value_names`, so I added no code for them.
+- **Not covered:** the "Reset to defaults" and "Print values" buttons don't cover the preset edits, because `sfx_presets` is not exported.
+- **For Quinn:** add a test that presses ▶ and checks `SfxPlayer.played`, and one that sets a spin box and checks the preset value. Neither exists yet.
+
+No open questions.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 8 (cap 30; CLI num_turns 15); end `success`
+
+- Tests this round (313): own (18): `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_show_ui_bounds`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_hint_skip_ends_for_good_twice`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_speed_reset`; impacted by `scripts/dev_panel.gd` (via `config`, `dev_panel`) (315): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_autosell_full_bed_leaves_by_itself`, `t_autosell_not_owned_full_bed_waits`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_back_after_one_frame`, `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_fixed_top_right`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_became_full_count_full_overflow`, `t_became_full_once_while_filling`, `t_bee_count`, `t_bottling_35_single_cells_is_2_jars`, `t_bottling_floor_and_leftover_carry`, `t_bottling_starts_by_itself`, `t_bottling_time_is_live`, `t_bottling_timing`, `t_bucket_capacity_and_states`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_button_press_is_not_a_crank`, `t_buttons_at_anchor_or_clamped`, `t_buttons_clamped_when_anchor_off_screen`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_cell_width_at_zoom`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_centrifuge_label_on_centrifuge`, `t_centrifuge_lid_paths`, `t_centrifuge_lid_rests_clear`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_config_011`, `t_config_012`, `t_config_values`, `t_cost_formula`, `t_cost_max_level`, `t_crank_enabled_flag`, `t_crank_ignored_outside_cranking`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_crate_fulls_fly_to_truck_on_return`, `t_crate_shows_empties`, `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`, `t_delivery_trip_time_by_level`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottling_seconds`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_max_tap_rate`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_show_ui_bounds`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_dev_user_file_ignored_when_off`, `t_drawn_count_capped`, `t_earn_and_jar_value`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_fill_in_order_slot_by_slot`, `t_fill_multiplier`, `t_fill_multiplier_is_bees_over_base`, `t_fill_time_level0`, `t_fill_time_with_levels`, `t_flight_fill_rate_level3`, `t_floating_icon_circles_are_smooth`, `t_flower_patch_b`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_head_colour_by_level`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_fork_returns_to_icon_twice`, `t_fork_rules`, `t_fork_shows_while_cranking_and_state_table`, `t_fork_uncaps_under_head_not_pointer_heated_one_widens`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_gearing_bottling_time_unchanged`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_glyph_is_petals_around_a_centre_not_one_circle`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_habitat_start_cap_thriving_once`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_heap_shows_every_cell`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_waits_for_play_then_starts_twice`, `t_hive_five_upright_frames_four_walls`, `t_hive_footprint_and_frames`, `t_hive_frames_cells_aligned`, `t_hive_lid_close_path`, `t_hive_lid_leaning_pose`, `t_hive_lid_open_path`, `t_hive_rate_is_live`, `t_hive_size_vs_truck`, `t_hold_at_cap`, `t_hold_never_slower`, `t_hold_ramp_is_visual_only`, `t_hold_release_stops`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_icons_never_overlap`, `t_jar_fills_then_lid`, `t_jar_flights_to_spigot_and_truck`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_layout_hive_scale_follows_config`, `t_layout_no_jar_outside_crate`, `t_layout_objects_on_cells`, `t_layout_truck_wheels_on_ground`, `t_leftover_adds_no_turns`, `t_lid_close_and_signal`, `t_lid_close_never_clips_hive`, `t_lid_closes_clear_of_walls`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_lid_still_crank_and_gear1_turn_twice`, `t_lowered_frame_comes_back_empty_then_fills`, `t_next_frame_to_harvest`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_no_motor_in_phase_1`, `t_no_spin_after_pour_farm_view`, `t_no_spin_farm_view_without_motor`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_overflow_one_hive_then_pause`, `t_pan_after_all_frames_uncapped`, `t_pan_after_back_then_harvest_again`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pile_shows_every_cell`, `t_pile_unit`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_probe_replay_fill_and_back`, `t_probe_replay_without_back_stays_in_zoom`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_real_mouse_taps_crank`, `t_real_touch_taps_crank`, `t_resume_pending_pile_loads_while_zoom_open`, `t_retired_api_gone`, `t_risen_frame_never_fills`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`, `t_scrape_rules`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_scrape_value`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_buy_deducts_and_levels`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_costs_floor_base_growth`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_cell_flight`, `t_speed_hotkeys`, `t_speed_jar_cycle`, `t_speed_lid_lift`, `t_speed_reset`, `t_speed_tag`, `t_speed_tag_below_labels`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_spin_after_pour_farm_view_with_motor`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_tab_text_fits_its_button_english_and_french`, `t_tap_cap`, `t_tap_cap_is_live`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_turns_per_jar`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_welcome_off_by_default_in_tests`, `t_welcome_play_text_translated_title_not`, `t_welcome_shows_title_and_play_only`, `t_welcome_world_idle_then_play_twice`, `t_wheel_rims`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`
+- Check `contract`: PASS
+- Tests first: the 18 own, written or last-failed tests alone; the other 295 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Green: checkpoint `8550a8f` on `main`
+
+## Pass 9: scan (2026-12-03T04:00:53-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C8 Every sound in Dev, with a play button | change | Patricia | partial (built, waits on its tests) | ✓ dev button Sounds, ✓ ledger 8550a8f |
+
+### Order: new or rescored (2 of 9)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 8 | T8.1 item 8: each ▶ button adds its moment id to `playe | 3.82 | 0 | 2 | 0.18 | 1 | designer feature; cost 0.18 (Quinn) |
+| 9 | T.1 every test run sets `show_hint = false` except the | 0.0 | 0 | 1 | 0.18 | 0 | waits on C1 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+- C5: Loops that follow the game.
+  - Question: The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.
+
+Next: **C1** (score 9.0: 1 goal(s) wait on it; play-test fix; cost 0.0 ()).
+
+### Step: C1 (2026-12-03T04:00:56-05:00)
+
+- No agent to brief: C1 has no code owner and no existing test to review; its test lines build it. Recorded as built: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions
+
+## Pass 10: scan (2026-12-03T04:01:06-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 The sound files, in the game | change | - | partial (built, waits on its tests) | ✓ ledger 0.3.4 |
+
+### Order: new or rescored (1 of 8)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 8 | T.1 every test run sets `show_hint = false` except the | 1.82 | 0 | 1 | 0.18 | 1 | housekeeping/handoff; cost 0.18 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+- C5: Loops that follow the game.
+  - Question: The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.
+
+Next: **C2** (score 6.77: 1 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C2 (2026-12-03T04:01:07-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C2-patricia.md` (5465 chars)
+- Budget guard for Patricia: allow (reading 42 min old)
+
+**Patricia** (91,406 tokens, 5 turns, 17 s):
+
+C2 (items 2–5) was already in the tree, so I made no edits. I did not run `godot_run.py`: a hook blocks it here and says to dispatch Rex.
+
+`python -I _tools/contract_check.py` passes: 0 unresolved lookups, 0 unheard signals, 0 names used twice.
+
+**Already in the tree:**
+- `game/default_bus_layout.tres` (untracked) has `SFX` and `Music`, both sending to Master.
+- `game/scripts/sfx_player.gd` has all the listed pieces: `play_variant`, `last_variant`, `clear_played`, `min_gap`, the player pool, the crank, the bee hum and the meadow bed.
+- `main.gd` adds `SfxPlayer` under `main` (or uses Bob's node if it finds one) and calls `sfx.wire()`.
+
+**Nodes used:** `Centrifuge`, `Honeycomb`, `PatchSlots`, `Truck`, `VictoryOverlay`.
+
+**Placeholders:** the `sfx_*` values from config (`sfx_bee_hum_db_farm`, `sfx_bee_hum_db_hive`, `sfx_bee_hum_many_bees`, `sfx_meadow_gap_min`, `sfx_meadow_gap_max`). I did not check whether any of them is still a TBD.
+
+**For Quinn:** a test for `SfxPlayer` (`last_variant`, `clear_played`, `min_gap`) and one for the button-press hook.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round: none (no unit test is the goal's own or reads what the step changed); `unit` skipped, the end-of-run full suite runs it
+- Check `contract`: PASS
+
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept C2 --note SFX and Music buses: game/default_bus_layout.tres (left uncommitted by the killed run 3); SfxPlayer code already in b96c11c; start PASS _runs/20261203-153637` (the run had stopped: `running`).
+
+### Manual fix: C2 (2026-12-03T15:36:58-05:00)
+
+- Change (orchestrator, Process 9): SFX and Music buses: game/default_bus_layout.tres (left uncommitted by the killed run 3); SfxPlayer code already in b96c11c; start PASS _runs/20261203-153637
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions
+
 ## Result
 
-C3 accepted with a manual fix (checkpoint `b96c11c` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+C2 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 

@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T03:02:02-05:00",
+ "at": "2026-12-03T04:01:06-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -12,10 +12,16 @@
     1
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.4",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -73,14 +79,17 @@
      "kind": "dev button",
      "name": "one per hint",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "b96c11c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "C4": {
    "kind": "change",
@@ -127,8 +136,10 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C6": {
    "kind": "change",
@@ -140,16 +151,21 @@
     6
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "MusicPlayer",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "87d6570",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -191,16 +207,21 @@
     8
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "dev button",
      "name": "Sounds",
-     "ok": false
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "8550a8f",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -354,50 +375,6 @@
  },
  "order": [
   {
-   "id": "C5",
-   "score": 9.77,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C6",
-   "score": 9.77,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C8",
-   "score": 9.77,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C1",
-   "score": 9.0,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C2",
    "score": 6.77,
    "factors": {
@@ -453,49 +430,41 @@
    }
   },
   {
-   "id": "T.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C1",
-     "C6",
-     "C8"
-    ]
-   }
-  },
-  {
    "id": "T6.1",
-   "score": 0.0,
+   "score": 3.82,
    "factors": {
     "unblocks": 0,
     "value": 2,
     "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C6"
-    ]
+    "ready": 1,
+    "blocked_by": []
    }
   },
   {
    "id": "T8.1",
-   "score": 0.0,
+   "score": 3.82,
    "factors": {
     "unblocks": 0,
     "value": 2,
     "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C8"
-    ]
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T.1",
+   "score": 1.82,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.18,
+    "ready": 1,
+    "blocked_by": []
    }
   }
  ],
  "ambiguous": [
-  "C3",
-  "C4"
+  "C4",
+  "C5"
  ]
 }

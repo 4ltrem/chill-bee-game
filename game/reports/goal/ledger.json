@@ -724,6 +724,30 @@
    "at": "2026-12-03T03:02:00-05:00",
    "held": "The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.",
    "text": "41d1ab6badd6"
+  },
+  "C5": {
+   "run": "0.3.4",
+   "at": "2026-12-03T03:32:33-05:00",
+   "held": "The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item.",
+   "text": "55ecfba88be7"
+  },
+  "C6": {
+   "run": "0.3.4",
+   "at": "2026-12-03T03:33:52-05:00",
+   "commit": "87d6570"
+  },
+  "C8": {
+   "run": "0.3.4",
+   "at": "2026-12-03T04:00:42-05:00",
+   "commit": "8550a8f"
+  },
+  "C1": {
+   "run": "0.3.4",
+   "at": "2026-12-03T04:00:56-05:00"
+  },
+  "C2": {
+   "run": "0.3.4",
+   "at": "2026-12-03T15:36:58-05:00"
   }
  }
 }
