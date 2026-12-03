@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_lidlock.gd"
+extends "res://tests/test_audio.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -257,6 +257,9 @@ func _run() -> void:
 		"t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice",
 		# 0.3.3 item 13 (written from game/specs/0.3.3-playtest-fixes.md before the code): the fork comes out of the Harvest circle and goes back into it (test_fork_return.gd)
 		"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",
+		# 0.3.4 item 7 (written from game/specs/0.3.4-audio.md before the code; test_audio.gd): the Sound and Music switches
+		"t_settings_sound_music_switches_mute_own_bus_only_twice", "t_settings_sound_music_rows_read_sons_musique_in_french_twice",
+		"t_settings_audio_choice_survives_reload_of_settings_json_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

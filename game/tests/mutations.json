@@ -3382,5 +3382,66 @@
    "t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: the Sound switch mutes the Music bus",
+  "file": "scripts/settings_ui.gd",
+  "find": "\"sound\": {\"bus\": \"SFX\"",
+  "replace": "\"sound\": {\"bus\": \"Music\"",
+  "expect": [
+   "t_settings_sound_music_switches_mute_own_bus_only_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: switching on never unmutes (the second run starts muted)",
+  "file": "scripts/settings_ui.gd",
+  "find": "AudioServer.set_bus_mute(bus, not is_audio_on(id))",
+  "replace": "if not is_audio_on(id):\n\t\t\tAudioServer.set_bus_mute(bus, true)",
+  "expect": [
+   "t_settings_sound_music_switches_mute_own_bus_only_twice",
+   "t_settings_audio_choice_survives_reload_of_settings_json_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: the Music row has no French text (key falls back to English)",
+  "file": "translations/journal.csv",
+  "find": "settings_music,Music,Musique",
+  "replace": "settings_music,Music,Music",
+  "expect": [
+   "t_settings_sound_music_rows_read_sons_musique_in_french_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: the row labels are not refreshed on a language switch with the sheet open",
+  "file": "scripts/settings_ui.gd",
+  "find": "(_switch_labels[id] as Label).text = tr(String(SWITCHES[id][\"key\"]))",
+  "replace": "pass",
+  "expect": [
+   "t_settings_sound_music_rows_read_sons_musique_in_french_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: the choice is never saved to the file",
+  "file": "scripts/settings_ui.gd",
+  "find": "f.store_string(JSON.stringify(_audio_on))",
+  "replace": "f.store_string(\"{}\")",
+  "expect": [
+   "t_settings_audio_choice_survives_reload_of_settings_json_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 7: the loaded choice is ignored (the second reload differs)",
+  "file": "scripts/settings_ui.gd",
+  "find": "_audio_on[id] = bool((parsed as Dictionary)[id])",
+  "replace": "_audio_on[id] = true",
+  "expect": [
+   "t_settings_audio_choice_survives_reload_of_settings_json_twice"
+  ],
+  "suite": "unit"
  }
 ]
