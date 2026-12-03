@@ -39,8 +39,9 @@ func t_zoom_ui_and_camera() -> void:
 	eq(tr["lid"], [true], "the hive lid opened (lid_moved(true)) once")
 	near(cam.size, float(cv("zoom_size")), 0.05, "camera size reaches zoom_size")
 	ck(cam.size < size0, "the camera zoomed in (size %s < %s)" % [str(cam.size), str(size0)])
-	for nm in farm_ui + ["ForkIcon", "CentrifugeIcon", "SellIcon", "CentrifugeLabel"]:
+	for nm in farm_ui + ["CentrifugeIcon", "SellIcon", "CentrifugeLabel"]:
 		ck(not _shown(p[nm]), "%s is hidden during the zoom" % nm)
+	ck(_shown(p["ForkIcon"]), "ForkIcon shows during the first zoom (spec 0.3.3 item 13: the fork grows out of it)")
 	# spec 0.3.2 item 8: "after this change [HintLabel] is hidden while cells are left to uncap and shows only `zoom_all_uncapped` ... once none is left, with Back as today"
 	ck(_shown(p["BackButton"]) and not _shown(p["HintLabel"]), "BackButton shows during the zoom; HintLabel is hidden while cells are left to uncap")
 	var back: Control = p["BackButton"]

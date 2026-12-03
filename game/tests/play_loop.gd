@@ -208,7 +208,7 @@ func _open_zoom(tag: String) -> bool:
 	var cam: Camera3D = root.get_viewport().get_camera_3d()
 	near(cam.size, float(_cv("zoom_size")), "%s: the camera is at zoom_size" % tag, 0.05)
 	# 0.1.3c: a paused crank (Back at the second stop, item 15) keeps Spin on screen in the first zoom, so only the other farm UI must be hidden then
-	ck(not _vis(fork) and not _vis(P["UpgradeButton"]) and (tag.contains("paused") or not _vis(P["CentrifugeIcon"])), "%s: the farm UI is hidden in the zoom" % tag)
+	ck(not _vis(P["UpgradeButton"]) and (tag.contains("paused") or not _vis(P["CentrifugeIcon"])), "%s: the farm UI is hidden in the zoom" % tag)
 	ck(_vis(P["BackButton"]), "%s: BackButton shows" % tag)
 	return raised
 

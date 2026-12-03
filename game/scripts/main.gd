@@ -267,6 +267,8 @@ func _refresh_icons() -> void:
 		# 0.3.3 item 13: also shown in the first zoom (the fork grows out of it); hidden at the second stop (designer 2026-11-06)
 		_fork_icon.set_wanted((on_farm or zoom != Zoom.CLOSING) and not _at_second_stop)
 		_fork_icon.disabled = not fork_available()
+		# in the zoom the circle only shows the fork's home; it must not swallow a press on the combs under it (the rightmost cell)
+		_fork_icon.mouse_filter = Control.MOUSE_FILTER_STOP if on_farm else Control.MOUSE_FILTER_IGNORE
 	if _centrifuge_icon != null:
 		# 0.1.3 play-test (c): also shown during the first zoom (not while it closes: the second stop shows it itself)
 		var spin_ok: bool = _centrifuge.state == Centrifuge.State.FULL or (_crank_paused and _centrifuge.state == Centrifuge.State.CRANKING)
