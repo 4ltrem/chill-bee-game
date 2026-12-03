@@ -84,6 +84,20 @@ NOISE = [re.compile(p) for p in (
     r"^\s*at: mesh_get_surface_count",
     r"^\s*at: \w+ \(servers/rendering/dummy",
 )]
+# Exit-leak race (designer 12/3, _runs/20261203-163009): about 1 start in 3, the looping bee hum and meadow bed are still
+# held by the audio thread when --quit-after ends the run, even with every player stopped in _exit_tree. The two
+# generic lines count as noise only when `start` (always --verbose) names at least one leak and every one is audio.
+EXIT_LEAK = re.compile(r"ObjectDB instances leaked at exit|Resources still in use at exit")
+LEAK_NAMED = re.compile(r"^\s*(Leaked instance:|Resource still in use:)")
+AUDIO_LEAK = re.compile(r"res://assets/audio/|Leaked instance: (AudioStreamPlaybackOggVorbis|OggPacketSequencePlayback):")
+
+
+def audio_only_exit_leak(text):
+    """Pure: the run's named leaks exist and are all audio streams or their playbacks."""
+    named = [l for l in text.splitlines() if LEAK_NAMED.match(l)]
+    return bool(named) and all(AUDIO_LEAK.search(l) for l in named)
+
+
 TOTAL = re.compile(r"^---- (\d+) (passed|checks), (\d+) failed")
 # L41: a flat 900 s cut the grown unit suite (218 tests, ~4.5 s each at x6) at 198 passed, twice. The unit timeout now
 # follows the test count, within a floor and a hard cap; other suites keep 900 s. `--timeout S` overrides both.
@@ -122,6 +136,9 @@ def skipped(suite):
             "errors": [], "noise_dropped": 0, "completed": False, "log": "-"}
 
 
+VERBOSE = False   # --verbose: add Godot's --verbose to every suite's command
+
+
 def command(suite, root, sets=(), fixed_fps=None, scale=1.0):
     """`sets`: --set KEY=VALUE config overrides, passed as user args after `--`, as ui_shots.py passes them to
     ui_compare_shots.gd; the suite script applies them (obstacles item 7). `fixed_fps` (--fixed-fps N), else the
@@ -131,6 +148,8 @@ def command(suite, root, sets=(), fixed_fps=None, scale=1.0):
     if spec["headless"]:
         cmd.append("--headless")
     cmd += ["--path", root]
+    if VERBOSE or suite == "start":
+        cmd.append("--verbose")   # names what leaks at exit; `start` always, so EXIT_LEAK can tell an audio-only leak
     fps = fixed_fps or spec.get("fixed_fps")
     if fps:
         cmd += ["--fixed-fps", str(fps)]
@@ -160,8 +179,9 @@ def summarise(suite, text, code):
     fails, measures, errors, noise, times = [], [], [], 0, {}
     total = None
     completed = False
+    audio_leak = suite == "start" and audio_only_exit_leak(text)
     for line in text.splitlines():
-        if any(p.search(line) for p in NOISE):
+        if any(p.search(line) for p in NOISE) or (audio_leak and EXIT_LEAK.search(line)):
             noise += 1
             continue
         s = line.rstrip()
@@ -606,7 +626,10 @@ def main(argv=None):
     ap.add_argument("--skip-x1", action="store_true", help="skip the real-time X1_TESTS (sets CB_SKIP_X1=1)")
     ap.add_argument("--set", action="append", default=[], metavar="KEY=VALUE",
                     help="a config override for the run (e.g. shop_layout=0), passed after `--` as ui_shots.py does; repeatable")
+    ap.add_argument("--verbose", action="store_true", help="add Godot's --verbose (names what leaks at exit)")
     args = ap.parse_args(argv)
+    global VERBOSE
+    VERBOSE = args.verbose
     if any("=" not in s or s.startswith("=") for s in args.set):
         ap.error("--set takes KEY=VALUE")
     env = suite_env(args)

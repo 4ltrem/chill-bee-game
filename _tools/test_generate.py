@@ -863,6 +863,18 @@ class BuildToolsTest(unittest.TestCase):
         bad = 'SCRIPT ERROR: Parse Error: Identifier "JarFlight" not declared in the current scope.'
         self.assertEqual(self.gr.summarise("start", bad, 1)["status"], "FAIL")
 
+    def test_start_exit_leak_is_noise_only_when_every_named_leak_is_audio(self):   # designer 12/3
+        head = "WARNING: ObjectDB instances leaked at exit (run with --verbose for details).\n"
+        tail = "ERROR: Resources still in use at exit (run with --verbose for details).\n"
+        audio = ("Leaked instance: AudioStreamPlaybackOggVorbis:-92\n"
+                 "Leaked instance: AudioStreamOggVorbis:-91 - Resource path: res://assets/audio/sfx/meadow_bed.ogg\n"
+                 "Resource still in use: res://assets/audio/sfx/meadow_bed.ogg (AudioStreamOggVorbis)\n")
+        self.assertEqual(self.gr.summarise("start", head + audio + tail, 1)["status"], "PASS")
+        other = audio + "Leaked instance: Node3D:-90\n"
+        self.assertEqual(self.gr.summarise("start", head + other + tail, 1)["status"], "FAIL")
+        self.assertEqual(self.gr.summarise("start", head + tail, 1)["status"], "FAIL")   # nothing named: not proven audio
+        self.assertEqual(self.gr.summarise("unit", head + audio + tail + "---- 1 passed, 0 failed\n", 0)["status"], "PASS")
+
     def test_start_runs_first_and_a_parse_error_skips_the_rest(self):   # L53
         self.assertEqual(self.gr.start_first(["unit", "start", "play"]), ["start", "unit", "play"])
         self.assertEqual(self.gr.start_first(["unit", "ui"]), ["unit", "ui"])
