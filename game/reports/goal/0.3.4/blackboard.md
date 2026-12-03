@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: stopped
+result: waiting-tests
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1658,9 +1658,30 @@ Command: `goal_agent.py 0.3.4-audio.md --accept T8.1 --note Quinn wrote t_dev_so
 - Change (orchestrator, Process 9): Quinn wrote t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice (test_sounds.gd) outside the run: its scan took two 0.3.3 '# goal T8.1' tests as own (L63) and skipped him; start+unit PASS _runs/20261203-170224; 1/1 mutation CAUGHT
 - Accepted: checkpoint `fe6e8f3` on `main`
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 19: scan (2026-12-03T17:03:29-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 12 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C8 Every sound in Dev, with a play button | change | Patricia | done | ✓ dev button Sounds, ✓ test t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice, ✓ ledger 8550a8f |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 20/20 present: ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ test t_sfx_real_drag_over_three_c ... |
+| T8.1 item 8: each ▶ button adds its moment id to `played`. | test | Quinn | done | ✓ test t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice, ✓ ledger fe6e8f3 |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3.
+
 ## Result
 
-T8.1 accepted with a manual fix (checkpoint `fe6e8f3` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+Last invocation (2026-12-03T17:03:29-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 

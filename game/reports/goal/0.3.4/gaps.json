@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T17:01:09-05:00",
+ "at": "2026-12-03T17:03:29-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -332,12 +332,18 @@
     8
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "dev button",
      "name": "Sounds",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -346,7 +352,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -489,6 +495,12 @@
     {
      "kind": "test",
      "name": "t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
      "ok": true,
      "result": "PASS"
     }
@@ -744,18 +756,26 @@
    "depends": [
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item."
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "fe6e8f3",
+     "ok": true
+    }
    ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
   }
  },
  "order": [],
- "ambiguous": [
-  "T8.1"
- ]
+ "ambiguous": []
 }
