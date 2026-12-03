@@ -7,7 +7,7 @@
 - [0.1.3 play-test](playtest-0-1-3.md) — 11/6: UI broken (Back inconsistent, Spin/Harvest move, x5 tag overlaps); noted, not fixing yet
 - [Session handoff](session-handoff.md) — read first: SFX picks in the game (44 files), 0.3.4 audio spec revised and approved (runs after 0.3.3); crank base loop open; demo 12/2
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
-- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), final and A7 both 11/29
+- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29, final 12/6
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one Design Votes artifact, built by script; never a new artifact or browser tab
 - [Cost rules](cost-rules.md) — 9 approved token cuts: godot_run/build/mutate scripts, split tests, sliced briefs, 150-word replies, fresh session per milestone
 - [Edit lines only](edit-lines-only.md) — change only the needed lines with Edit; no whole-file rewrite scripts
@@ -36,4 +36,5 @@
 - [0.3 placeholder visuals](placeholder-visuals-0-3.md) — 0.3 build: visual-number stops → keep placeholders if close to UI_DESIGN.md, designer confirms at play-test
 - [French house style](french-house-style.md) — FR UI text uses "vous"; Bee Journal = "Carnet des abeilles"; Shop = boutique, Sell = Vendre; prices "%d $"
 - [UI vote shots](ui-vote-shots.md) — UI vote shots use --set ui_bounds=true and show_hint=false; icon overlap = drawn circles, not touch rects
+- [Link evidence lines](link-evidence-lines.md) — any "I checked/did X" cites the exact file:line and commits in the row or blackboard
 - [ICM run phases](icm-run-phases.md) — tag agent runs pre-ICM / post-ICM in _meta/agent-runs.md
