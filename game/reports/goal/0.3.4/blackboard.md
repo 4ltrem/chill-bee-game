@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1583,9 +1583,18 @@ FAIL    unit      0 passed, 1 failed  (godot exit 1, 8 noise lines dropped)  gam
 
 2 fix rounds failed on T6.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T6.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept T6.1 --note main.gd:85 adds MusicPlayer at runtime like SfxPlayer (C6's music_player.gd was never instanced, so the slot was dead); 3 tests pass _runs/20261203-165731; start PASS _runs/20261203-165905 (spec'd missing-track warning is noise, 36854f4); 1/1 mutation CAUGHT` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T6.1 (2026-12-03T16:59:32-05:00)
+
+- Change (orchestrator, Process 9): main.gd:85 adds MusicPlayer at runtime like SfxPlayer (C6's music_player.gd was never instanced, so the slot was dead); 3 tests pass _runs/20261203-165731; start PASS _runs/20261203-165905 (spec'd missing-track warning is noise, 36854f4); 1/1 mutation CAUGHT
+- Accepted: checkpoint `d713478` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T16:57:00-05:00): waiting-designer.
+T6.1 accepted with a manual fix (checkpoint `d713478` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
