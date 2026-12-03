@@ -320,9 +320,242 @@ FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines drop
 
 2 fix rounds failed on C3: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept C3 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C3 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --note Designer 12/3: keep Patricia's node names: SoundSwitch and MusicSwitch (CheckButton), SoundRowLabel and MusicRowLabel, built by settings_ui.gd above SettingsCloseButton; tests use these names.` (the run had stopped: `waiting-designer`).
+
+Designer's answer: Designer 12/3: keep Patricia's node names: SoundSwitch and MusicSwitch (CheckButton), SoundRowLabel and MusicRowLabel, built by settings_ui.gd above SettingsCloseButton; tests use these names.
+Branch `main`: stays on it.
+
+## Pass 3: scan (2026-12-03T02:56:01-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (4 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C2 Two audio buses | change | Patricia | partial | ✓ node SfxPlayer |
+| C3 One SFX player, fed by the existing signals | change | Patricia | partial | ✗ node AudioStreamPlayer, ✗ node BaseButton, ✓ node SfxPlayer, ✗ dev button one per hint |
+| C4 Variants, not processing | change | Patricia | partial | ✓ node SfxPlayer |
+| C5 Loops that follow the game. | change | Patricia | partial | ✓ node SfxPlayer |
+
+### Order: new or rescored (4 of 14)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 9 | T3.1 item 3: a real drag that uncaps 3 cells adds `unca | 3.82 | 0 | 2 | 0.18 | 1 | designer feature; cost 0.18 (Quinn) |
+| 10 | T4.1 item 4: 8 sales never play the same `sale_coins` v | 3.82 | 0 | 2 | 0.18 | 1 | designer feature; cost 0.18 (Quinn) |
+| 11 | T5.1 item 5: `crank_loop` plays while `spin_speed` > 0. | 3.82 | 0 | 2 | 0.18 | 1 | designer feature; cost 0.18 (Quinn) |
+| 12 | T.1 every test run sets `show_hint = false` except the | 0.0 | 0 | 1 | 0.18 | 0 | waits on C1, C6, C8 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C3** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C3 (2026-12-03T02:56:06-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C3-patricia.md` (6457 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C3-quinn.md` (7314 chars)
+- Budget guard for Patricia: allow (reading 1 min old)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (56,975 tokens, 3 turns, 13 s):
+
+I changed no files. No existing test expects anything this spec replaces.
+
+- **Audio:** no test mentions audio, sound, `AudioStreamPlayer` or `SfxPlayer`.
+- **Child counts:** the only `get_child_count` checks are in `test_economy.gd` (lines 275 and 277, `>= 1`) and `test_hive_model.gd` (line 90, the FrameBars count). None reads a child count of `main`, so a new `SfxPlayer` child doesn't affect them.
+- **Names on the list:** the other names are only read. `ui_tap` connects to each `BaseButton` as it enters the tree and doesn't change a button's behaviour or its signals. The `jar_bottled`, `cell_scraped`, `patch_slots`, `hint_bubble` and `dev_panel` tests keep their flow.
+
+Node name used: `SfxPlayer` (child of `main`), with its pool of `AudioStreamPlayer`s.
+
+Open questions: none from the tests. The new-test lines in the contract will need `SfxPlayer.played` and `clear_played()`, and timed waits that use game time.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (253,420 tokens, 12 turns, 25 s):
+
+Items 2–5 were already in the working tree when I started, so I changed no files. I read them against the spec and found no gaps. `contract_check.py` passes: 0 unresolved, 0 unheard signals, 0 names used twice.
+
+I did not run the unit tests or the playthrough. The hook says only Rex runs `godot_run.py`, and I have no way to dispatch him. Please have him run `unit start --refresh`, then `unit --only <sfx test names> --time-scale 6`.
+
+- **Files in place:**
+  - `default_bus_layout.tres` has SFX and Music, both sending to Master.
+  - `sfx_player.gd` covers the preset, variant, pool, `min_gap`, loop, `played`, `last_variant` and `clear_played` parts of the contract.
+  - The hooks are in `cell_flight.gd`, `jar_flight.gd`, `jar_fill.gd`, `centrifuge.gd`, `economy.gd` (a `buying` flag), `hint.gd`, `modal_panel.gd`, `shop_ui.gd`, `farm_ui.gd` and `main.gd`.
+  - `sfx_presets` and the flat `sfx_*` keys are in `game_config.gd`.
+- **Node:** `SfxPlayer`, a child of `main`. `main.gd` uses Bob's node if the scene has one and creates one otherwise.
+- **For Quinn to test:**
+  - The `ui_tap` hook, and that a Buy plays only `buy_upgrade`.
+  - A sweep of scrapes dropping repeats inside `min_gap`.
+  - The crank file per Gearing level.
+  - The hum variant swap at the loop end.
+  - The thump and drive-off delays.
+- **Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 12); end `success`
+
+- Tests this round (37): own (37): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bottling_floor_and_leftover_carry`, `t_bottling_starts_by_itself`, `t_bottling_time_is_live`, `t_bottling_timing`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottling_seconds`, `t_dev_button_opens_panel`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_show_ui_bounds`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_fork_rules`, `t_gearing_bottling_time_unchanged`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_jar_fills_then_lid`, `t_jar_lands_in_crate_when_truck_away`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_patch_plant_steps_group_health_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_reset`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_victory_delay_show_close_once_per_farm`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item.
+
+## Pass 4: scan (2026-12-03T03:00:25-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 One SFX player, fed by the existing signals | change | Patricia | partial AMBIGUOUS | ✗ node AudioStreamPlayer, ✗ node BaseButton, ✓ node SfxPlayer, ✗ dev button one per hint |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C3: One SFX player, fed by the existing signals
+  - Question: The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item.
+
+Next: **C4** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C4 (2026-12-03T03:00:27-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C4-patricia.md` (6429 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C4-quinn.md` (2886 chars)
+- Budget guard for Patricia: allow (reading 5 min old)
+- Budget guard for Quinn: allow (reading 5 min old)
+
+**Quinn** (32,993 tokens, 2 turns, 14 s):
+
+No test files changed. I read the five listed tests and checked them against spec item 4.
+
+- **`bee_count`:** the tests only read the economy's `bee_count()` (`test_economy.gd:72–148`, `:432`; `play_loop.gd:375`). Item 4 only adds `bee_hum` as a chosen variant picked by bee count through `play_variant(id, index)`. It doesn't change `bee_count`'s value or the flow steps, so those expectations still hold.
+- **Not read:** the grep matched only `play_loop.gd` and `test_economy.gd`. I did not open `test_carried_d.gd`, `test_ui_placement.gd` or `test_zoom.gd`. They may reach `bee_count` another way, such as through the scene or a config.
+- **Nodes and helpers:** I used no nodes, and I added or reused no helpers.
+
+Open questions:
+- Should the contract lines cover the audio tests (random variant never repeats the last, index clamped to the file count, `honey_pour` fading at `JarFill.set_full`)? I wrote none, as instructed.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 2 (cap 30; CLI num_turns 2); end `success`
+
+
+**Patricia** (88,465 tokens, 5 turns, 17 s):
+
+Items 2–5 were already in place in the working tree, so I made no edits this run. I did not run the Godot unit tests or the playthrough because the hook sends `godot_run.py` to Rex; nothing was verified in Godot. `python -I _tools/contract_check.py` passes: 0 unresolved lookups, 0 unheard signals, 0 names used twice.
+
+**Files present:**
+- `game/default_bus_layout.tres` has the SFX and Music buses.
+- `game/scripts/sfx_player.gd` has the `SfxPlayer` class.
+- `game/scripts/main.gd` (lines 76–84, 134) uses Bob's `SfxPlayer` node if the scene has one and otherwise creates it. It then calls `sfx.wire()` (line 134).
+
+**Nodes `SfxPlayer` looks up:** `Centrifuge`, `Honeycomb`, `PatchSlots`, `Truck`, `VictoryOverlay`.
+
+**Placeholders:** none added. The config values it reads (`sfx_bee_hum_db_farm`, `sfx_bee_hum_db_hive`, `sfx_bee_hum_many_bees`, `sfx_meadow_gap_min`, `sfx_meadow_gap_max`) already exist as config keys.
+
+**Quinn:** please run the unit suite and `--script res://tests/play_loop.gd`. Check no-repeat variants, `play_variant` clamping, `honey_pour` fading at `JarFill.set_full`, the crank volume and fade, and the hum variant by bee count.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (7): own (7): `t_bee_count`, `t_config_values`, `t_drawn_count_capped`, `t_fill_multiplier_is_bees_over_base`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_speed_tag_below_labels`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+
+## Pass 5: scan (2026-12-03T03:02:02-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 Variants, not processing | change | Patricia | partial AMBIGUOUS | ✓ node SfxPlayer |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C3: One SFX player, fed by the existing signals
+  - Question: The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item.
+- C4: Variants, not processing
+  - Question: The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item.
+
+Next: **C5** (score 9.77: 2 goal(s) wait on it; designer feature; cost 0.23 (Patricia)).
+
+### Step: C5 (2026-12-03T03:02:05-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/C5-patricia.md` (14071 chars)
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/C5-quinn.md` (6070 chars)
+- Budget guard for Patricia: allow (reading 7 min old)
+- Budget guard for Quinn: allow (reading 7 min old)
+
+**Quinn** (55,500 tokens, 3 turns, 10 s):
+
+No test files changed. The spec text only adds audio (crank loop variants, bee hum, meadow bed) and changes none of the names or values these tests read.
+
+- **Audio:** I grepped `game/tests/` for `crank_loop`, `bee_hum`, `meadow`, `pitch_scale`, `AudioStreamPlayer` and `sfx_`. No test touches any of them.
+- **Counts:** No test counts a node's children across the scenes where new audio players would go. The only `get_child_count` uses are `Stems`/`Blossoms` and `FrameBars` in `test_economy.gd` and `test_hive_model.gd`.
+- **Config:** No test checks the config's total key count, so the new `sfx_*` keys don't break `t_config_values`.
+- **Names:** `zoom_seconds`, `second_stop`, `bee_count`, `visual_bee_cap` and `barrel_stop_seconds` keep their meaning, so I changed no test and added no helper.
+
+Node names used: none.
+
+Open questions:
+- Where the new audio nodes will live is unknown. If Patricia or Bob add them under a node a test counts children of, that test needs a look.
+- No unit tests cover the crank variants, bee hum or meadow bed; the contract lines add them.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (94,356 tokens, 5 turns, 18 s):
+
+Items 2–5 were already in the repo, so I made no changes. I did not run the Godot unit tests: the hook sends `godot_run.py` to Rex, and I can't dispatch him. The only check I ran was `contract_check.py`, which passes.
+
+- **Bus layout:** `game/default_bus_layout.tres` has the SFX and Music buses.
+- **`sfx_player.gd`:** it has the presets, `play_variant`, `last_variant`, `clear_played`, the pool, `min_gap` and `loop`. It also has the crank, bee hum and meadow loops.
+- **Config:** the placeholder values for those loops are in `game_config.gd`. I did not check the pool-size or timing keys.
+- **Hooks:** `centrifuge.gd` calls `crank_update` and `crank_stop`. `main.gd` finds Bob's `SfxPlayer` node or creates one. I did not check the other item-3 hooks.
+
+**Node names used:** `SfxPlayer`, `Centrifuge`, `Honeycomb`, `PatchSlots`, `Truck`, `VictoryOverlay`.
+
+**Placeholders left:** `sfx_crank_spin_db_range` (12), `sfx_bee_hum_many_bees` (40), `sfx_bee_hum_db_farm` (−36), `sfx_bee_hum_db_hive` (−16), `sfx_meadow_db` (−20), `sfx_meadow_gap_min` (20) and `sfx_meadow_gap_max` (60).
+
+**For Quinn:**
+- Crank file per Gearing level, and its fade out as the barrel stops.
+- Bee hum variant swap at the 40-bee threshold.
+- Hum volume tween over `zoom_seconds` between farm and hive.
+- Meadow bed gap timing.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (59): own (59): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bee_count`, `t_camera_back_from_second_stop`, `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_centrifuge_label_on_centrifuge`, `t_config_placeholders_marked`, `t_config_values`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_dev_button_clear_of_hud`, `t_drawn_count_capped`, `t_fill_multiplier_is_bees_over_base`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_shows_while_cranking_and_state_table`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_harvest_hidden_at_second_stop`, `t_hint_leaving_shows_step_that_fits_twice`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_no_crank_during_zoom`, `t_no_spin_farm_view_without_motor`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_skip_icon_farm_view_only`, `t_speed_tag_below_labels`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+    SCRIPT ERROR: Compile Error: Identifier not found: Economy
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+FAIL    play      245 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261203-030232/play.log
+    FAIL  round 1 batch 1: floor(jars + carried leftover) = 3 jars bottled; diag: cells=16 jars_of=3.2000 leftover0=0.0000 leftover_now=0.2 state=2 before=1 after=3 truck: loaded=3 crate=0 away=false capacity=10 flying_bed=1 flying_crate=0 depa
+```
+
+## Waiting for the designer
+
+C5: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C5`, or leave it out with `--goal` (the other goals in order).
+
 ## Result
 
-Last invocation (2026-12-03T02:54:34-05:00): waiting-designer.
+Last invocation (2026-12-03T03:15:38-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -337,4 +570,10 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Patricia, C3 fix 1 | 72,779 | 19,569 | 4 | 9 s |
 | Quinn, C3 fix 2 | 77,666 | 21,135 | 4 | 10 s |
 | Patricia, C3 fix 2 | 95,146 | 20,607 | 6 | 18 s |
-| **Total** | **3,327,319** | | | |
+| Quinn, C3 | 56,975 | 19,946 | 3 | 13 s |
+| Patricia, C3 | 253,420 | 43,905 | 12 | 25 s |
+| Quinn, C4 | 32,993 | 17,752 | 2 | 14 s |
+| Patricia, C4 | 88,465 | 19,005 | 5 | 17 s |
+| Quinn, C5 | 55,500 | 19,680 | 3 | 10 s |
+| Patricia, C5 | 94,356 | 25,503 | 5 | 18 s |
+| **Total** | **3,909,028** | | | |

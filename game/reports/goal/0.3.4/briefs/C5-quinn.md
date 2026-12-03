@@ -1,0 +1,30 @@
+Goal agent run `0.3.4`, spec `game/specs/0.3.4-audio.md`, goal C5. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Patricia and Bob are building this change in parallel (Patricia). These existing tests read names it touches:
+- `tests/play_loop.gd` [play]: `_zoom_settle` (zoom_seconds), `_zoom_out_wait` (zoom_seconds), `_run` (bee_count, second_stop, zoom_seconds)
+- `tests/r4_measure.gd` [measure]: `_run` (zoom_seconds)
+- `tests/snapshot_pop.gd` [snapshot]: `_run` (zoom_seconds)
+- `tests/test_adversarial.gd` [unit]: `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice` (second_stop), `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice` (second_stop, zoom_seconds), `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice` (second_stop), `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice` (second_stop)
+- `tests/test_camera.gd` [unit]: `_go_second_stop` (second_stop, zoom_seconds), `t_camera_second_stop_in_frame` (second_stop), `t_camera_second_stop_hive_share` (second_stop), `t_camera_second_stop_hud_clear` (second_stop), `t_camera_back_from_second_stop` (second_stop, zoom_seconds), `t_camera_pan_seconds` (second_stop), `t_camera_pan_follows_time_scale` (second_stop), `t_camera_lid_lean_matches_hive` (barrel_stop_seconds)
+- `tests/test_carried_a.gd` [unit]: `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice` (second_stop), `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice` (second_stop)
+- `tests/test_carried_c.gd` [unit]: `t_back_button_leaves_first_zoom_and_second_stop_twice` (second_stop, zoom_seconds)
+- `tests/test_carried_d.gd` [unit]: `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice` (bee_count)
+- `tests/test_crank_pause.gd` [unit]: `_cranking_at_second_stop` (second_stop), `t_crank_pauses_on_back_and_resumes_on_spin` (second_stop, zoom_seconds), `t_paused_crank_never_finishes_in_farm_view` (second_stop, zoom_seconds)
+- `tests/test_dev.gd` [unit]: `t_dev_button_clear_of_hud` (second_stop)
+- `tests/test_economy.gd` [unit]: `t_bee_count` (bee_count), `t_fill_multiplier_is_bees_over_base` (bee_count), `t_drawn_count_capped` (bee_count, visual_bee_cap), `t_config_values` (bee_count, visual_bee_cap, zoom_seconds), `t_config_placeholders_marked` (zoom_seconds)
+- `tests/test_fork_return.gd` [unit]: `_fork_return_run` (zoom_seconds), `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice` (second_stop, zoom_seconds)
+- `tests/test_habitat.gd` [unit]: `t_skip_icon_farm_view_only` (second_stop)
+- `tests/test_helpers_1.gd` [unit]: `_zoom_settle` (zoom_seconds), `_open_zoom` (second_stop, zoom_seconds), `_scrape_back_in_pop` (second_stop, zoom_seconds)
+- `tests/test_helpers_10.gd` [unit]: `_adv_pose_problems` (second_stop), `_adv_settle` (zoom_seconds), `_adv_back_to_farm` (second_stop, zoom_seconds)
+- `tests/test_helpers_4.gd` [unit]: `_hi_walk` (second_stop)
+- and 48 more functions
+
+For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+Spec text:
+5. **Loops that follow the game.**
+   - **Crank** (designer 12/2: "Gearing levels 0-5 need 6 crank speeds", one base loop at 6 tempos, pitch kept): `crank_loop` plays the variant for `centrifuge.gd` `gearing_level()` (0-5; a level past the last file uses the last); the pitch stays 1.0. Its volume follows the spin: `volume_db` − `sfx_crank_spin_db_range` × (1 − `spin_speed` / top spin speed) (placeholder 12 dB quieter at a near-stop), and it fades out over `barrel_stop_seconds` as the barrel stops. A Gearing buy while it plays switches the file at the next start.
+   - **Bee hum** (designer, round 1: "loud near the hive, near-silent in farm view"; round 2: "played faint"; cut r3: "needs to match the bees on screen more or less"): one looping `bee_hum` at the hive, variant A (2 bees) while the drawn bees (`bees.gd`, min(bee count, `visual_bee_cap`)) are under `sfx_bee_hum_many_bees` (placeholder 40) and B (3 bees) from there, swapped at the next loop end. It starts at a random point in the file (cut r3), at `sfx_bee_hum_db_farm` (placeholder −36) on the farm view and `sfx_bee_hum_db_hive` (placeholder −16) in the hive zoom and the second stop; it tweens between them over `zoom_seconds` as the camera zooms, and back.
+   - **Meadow bed** (cut r1: "would be periodic, can't have this loop too much"): `meadow_bed` plays once through at `sfx_meadow_db` (placeholder −20), on every view, then waits a random `sfx_meadow_gap_min`-`sfx_meadow_gap_max` s (placeholder 20-60) before playing again; the first play starts with the game. On the web it starts after the player's first tap (the browser's autoplay rule; Godot resumes the audio on the first input).
+
+Reply in at most 150 words: files changed, node names used, open questions.

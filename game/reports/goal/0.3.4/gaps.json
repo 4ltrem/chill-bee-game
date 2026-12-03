@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T01:56:02-05:00",
+ "at": "2026-12-03T03:02:02-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -29,12 +29,12 @@
     2
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "SfxPlayer",
-     "ok": false
+     "ok": true
     }
    ],
    "built": false,
@@ -52,7 +52,7 @@
     3
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
@@ -67,7 +67,7 @@
     {
      "kind": "node",
      "name": "SfxPlayer",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
@@ -77,8 +77,10 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C4": {
    "kind": "change",
@@ -90,18 +92,20 @@
     4
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "SfxPlayer",
-     "ok": false
+     "ok": true
     }
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C5": {
    "kind": "change",
@@ -113,12 +117,12 @@
     5
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "SfxPlayer",
-     "ok": false
+     "ok": true
     }
    ],
    "built": false,
@@ -350,28 +354,6 @@
  },
  "order": [
   {
-   "id": "C3",
-   "score": 9.77,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C4",
-   "score": 9.77,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C5",
    "score": 9.77,
    "factors": {
@@ -438,6 +420,39 @@
    }
   },
   {
+   "id": "T3.1",
+   "score": 3.82,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T4.1",
+   "score": 3.82,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 3.82,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T.1",
    "score": 0.0,
    "factors": {
@@ -447,51 +462,8 @@
     "ready": 0,
     "blocked_by": [
      "C1",
-     "C2",
-     "C3",
-     "C4",
-     "C5",
      "C6",
      "C8"
-    ]
-   }
-  },
-  {
-   "id": "T3.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C3"
-    ]
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C4"
-    ]
-   }
-  },
-  {
-   "id": "T5.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.18,
-    "ready": 0,
-    "blocked_by": [
-     "C5"
     ]
    }
   },
@@ -522,5 +494,8 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C3",
+  "C4"
+ ]
 }
