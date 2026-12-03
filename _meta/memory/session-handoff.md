@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-02T23:20:10.214Z
+  modified: 2026-12-03T00:11:22.062Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
@@ -21,6 +21,7 @@ Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Re
 
 **NEXT:**
 **FINAL TURN-IN 12/6 (designer 12/2; MILESTONES.md M5).** Plan, in order (est. ~110 runs, ~37% week, ~14 h agent time): (1) 0.3.3 rest = item 2 below; (2) 0.3.4 audio (approved; crank base pick from round 7 A-D first); (3) 0.3.5 juice (designer approves spec; meant after C17, cut first if short); (4) C17 FPS profile by hand in a browser; (5) final itch build + leftovers (item 5). One step per session.
+**12/2 19:15 T19.1 DONE BY HAND (2dbd6d5):** C22, T15.1, T16.1 built by the run. 19 per-level icons (`_tools/snap_recipes.json` recipe `upgrade_levels`, model_snap `file` field; ReachRing from config when no comb, for the fork icons; ring colour/box are play-test placeholders). Rex: start PASS, 5/5 T19.1. Next, the designer runs: `--accept T19.1 --note "..."`, then `--goal C12,C18,T18.1,T12.1,C13,T13.1`.
 **12/2 18:20 C21 FIXED BY HAND (ce02421):** zoom-hint tests restored and free each round's main; hint bubble covered during Zoom.CLOSE_DELAY. Also reverted the C20 checkpoint's `play_loop.gd` edit (84b6329: it counted flying jars twice; play 246/246 at x1). Rex: start PASS, 15/15 targeted unit. Next, the designer runs: `--accept C21 --note "..."`, then `--goal C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1`. Lesson: review a checkpoint's test edits before committing fix-round WIP.
 **12/2 14:30 C20 FIXED BY HAND (b8edfa0, after checkpoint dc9583f):** French refresh (summary/SellIcon/toast), hint_habitat ending tap in `_unhandled_input` (bubble IGNORE), cell_flight lambda guard; test `_check_panel` queues `toast_phase2` (planting a patch ends the hint walk for good). Rex `_runs/20261202-142915`: start PASS, 13/13 targeted unit. Full suite not run. Next, the designer runs: `--accept C20 --note "..."`, then `--goal C21,C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1`. Item 16 has no tap-to-end test yet (Patricia's note; T16.1 should cover it).
 **12/2 14:05 C28 ANSWERED (463a3f8):** designer picked B: `snapshot_pop.gd` pop check skips samples before t=0.01 s, keeps 0.012; spec item 28 note. Rex `_runs/20261202-135716`: start PASS, snapshot 12/12 (worst 0.0022). Next, the designer runs: `python -I _tools/goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C28 --note "pop check skips t<0.01 s, tolerance 0.012 kept (option B)"`, then `python -I _tools/goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C20,C21,C22,T15.1,T16.1,T19.1,C12,C18,T18.1,T12.1,C13,T13.1`. Still open: demo build pick (tonight), 0.3.4 fact-check #2.
