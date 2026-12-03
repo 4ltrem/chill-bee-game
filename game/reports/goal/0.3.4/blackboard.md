@@ -3,9 +3,11 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-tests
+result: closed-by-designer
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
+
+> **Closed by the designer, 2026-12-03:** all 15 goals built or accepted; full suite green (`_runs/20261203-170351`: unit 355/355, play 246/246, measure, snapshot, ui, touch, start). The scan still lists C1, C2 (no test lines in the spec) and C3 (runtime-created nodes it greps scenes for) as waiting-tests: the L63 scan gap, handoff planner job. T5.1, T6.1, T8.1 were accepted by hand because old 0.3.3 `# goal T<n>` marks were taken as this spec's (same gap). Do not rerun this spec.
 
 The shared record of this run. The script writes every section and hands each agent only the slice it needs; no agent reads this file. Inputs (briefs, drafts, shots) are linked; what agents and checks return (verdicts, replies, scores) is written here.
 
