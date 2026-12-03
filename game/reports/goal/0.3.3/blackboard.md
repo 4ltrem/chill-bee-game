@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -3287,9 +3287,28 @@ FAIL    unit      84 passed, 2 failed  (godot exit 1, 272 noise lines dropped)  
 
 2 fix rounds failed on C13: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept C13 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C13 fix-round edits"`.
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C12 --note already built by an earlier run; T12.1 6/6; Hive tab shot 1c2-shop-hive accepted by the designer as is` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C12 (2026-12-02T22:14:27-05:00)
+
+- Change (orchestrator, Process 9): already built by an earlier run; T12.1 6/6; Hive tab shot 1c2-shop-hive accepted by the designer as is
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 138 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 330 registered tests match 330 functions
+
 ## Result
 
-Last invocation (2026-12-02T21:51:35-05:00): waiting-designer.
+C12 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 138 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 330 registered tests match 330 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
