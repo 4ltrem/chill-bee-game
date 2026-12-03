@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_reach.gd"
+extends "res://tests/test_rowdesc.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -245,6 +245,10 @@ func _run() -> void:
 		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
 		# 0.3.3 item 18 (written from game/specs/0.3.3-playtest-fixes.md before the code): the quick-buy label says what the upgrade does
 		"t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
+		# 0.3.3 item 12 (written from game/specs/0.3.3-playtest-fixes.md before the code): what each upgrade does, on its row (test_rowdesc.gd, helpers in test_helpers_12.gd)
+		"t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice", "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
+		"t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice", "t_rownote_hidden_at_max_level_shown_below_twice",
+		"t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice", "t_rowdesc_language_switch_updates_open_shop_rows_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
