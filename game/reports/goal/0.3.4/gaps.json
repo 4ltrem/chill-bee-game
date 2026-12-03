@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T16:11:26-05:00",
+ "at": "2026-12-03T16:23:52-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -84,6 +84,66 @@
      "kind": "dev button",
      "name": "one per hint",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_appear_plays_once_per_new_step_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_settings_tap_plays_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_victory_plays_once_per_farm_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -299,6 +359,66 @@
      "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_appear_plays_once_per_new_step_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_settings_tap_plays_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_victory_plays_once_per_farm_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -318,9 +438,75 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_appear_plays_once_per_new_step_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_settings_tap_plays_ui_tap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_victory_plays_once_per_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "b37bd53",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -446,17 +632,6 @@
   }
  },
  "order": [
-  {
-   "id": "T3.1",
-   "score": 3.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T4.1",
    "score": 3.82,

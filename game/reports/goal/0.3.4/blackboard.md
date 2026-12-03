@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: stopped
+result: paused
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1245,9 +1245,69 @@ Command: `goal_agent.py 0.3.4-audio.md --accept T3.1 --note test_sfx.gd:121: dra
 - Change (orchestrator, Process 9): test_sfx.gd:121: drag only rows with >= SX_DRAG_CELLS cells (rows[1] had 2 cells, so run 2 could never uncap 3); test passes _runs/20261203-162308; start's exit leak is the known open item (designer 12/3)
 - Accepted: checkpoint `b37bd53` on `main`
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 14: scan (2026-12-03T16:23:52-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 4 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 One SFX player, fed by the existing signals | change | Patricia | partial (built, waits on its tests) | 12/15 present: ✗ node AudioStreamPlayer, ✗ node BaseButton, ✓ node SfxPlayer, ✗ dev button one per hint, ✓ test t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice, ✓ test t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice, ✓ ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 13/13 present: ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ test t_sfx_real_drag_over_three_c ... |
+| T3.1 item 3: a real drag that uncaps 3 cells adds `uncap_pop` at  | test | Quinn | done | 11/11 present: ✓ test t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice, ✓ test t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice, ✓ test t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice, ✓ tes ... |
+
+No score changed.
+
+Next: **T4.1** (score 3.82: designer feature; cost 0.18 (Quinn)).
+
+### Step: T4.1 (2026-12-03T16:23:52-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T4.1-quinn.md` (4504 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (495,534 tokens, 24 turns, 63 s):
+
+I could not run the `--check-only` parse, because `godot` isn't on PATH in this shell. Nothing has been run. The goal agent should parse the new file first.
+
+**Files changed**
+- `game/tests/test_variants.gd` is new. It extends `test_sfx.gd`.
+- `tests/run_tests.gd` now extends `test_variants.gd`. Both tests are registered under `# 0.3.4 item 4 (written from game/specs/0.3.4-audio.md before the code; …)`.
+- `tests/mutations.json` has 4 new mutations: 2 on `sfx_player.gd` and 2 on `hint.gd`.
+
+**Tests, both marked `# goal T4.1`**
+- `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`
+- `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`
+
+**Nodes used:** `SfxPlayer`, `Truck`, `SellIcon`, `SummaryOkButton`, `HintBubble`.
+
+**Open questions**
+- Item 4: the spec says "hint steps 0 and 1", but the code uses `(next - 1) % 6`. I took step 0 as the first step shown (`hint_habitat`) and step 1 as the next one. Is that right?
+- Item 4: `min_gap` merges plays. Should `sale_coins` have one?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 12 (cap 30; CLI num_turns 24); end `success`
+
+- Tests this round (2): changed in `tests/run_tests.gd` (2): `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`; changed in `tests/test_variants.gd` (2): `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PENDING (4 SKIPPED (budget) after 300 s; not accepted, no fix round). Rerun the same command: the next step runs only these:
+
+```
+0.3.4 item 4 T4.1: a random variant may repeat the last one (sale_coins plays the same file again)
+0.3.4 item 4 T4.1: the sale_coins pick is always variant 0 (only one variant used)
+0.3.4 item 4 T4.1: every hint step plays variant 0 (step 1 no longer variant 1)
+0.3.4 item 4 T4.1: hint variants are shifted by one after the first play of the process (the second launch differs)
+```
+
 ## Result
 
-T3.1 accepted with a manual fix (checkpoint `b37bd53` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+Last invocation (2026-12-03T16:35:08-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -1275,4 +1335,5 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Quinn, T3.1 | 2,583,322 | 147,880 | 31 | 322 s |
 | Quinn, T3.1 fix 1 | 78,226 | 21,778 | 4 | 14 s |
 | Patricia, T3.1 fix 2 | 136,896 | 28,928 | 7 | 19 s |
-| **Total** | **7,608,840** | | | |
+| Quinn, T4.1 | 495,534 | 50,613 | 24 | 63 s |
+| **Total** | **8,104,374** | | | |

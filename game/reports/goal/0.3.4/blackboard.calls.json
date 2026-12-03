@@ -174,5 +174,13 @@
   "turns": 7,
   "seconds": 19,
   "transcripts": "_meta/sessions/runs/2026-12-03-goal-0.3.4"
+ },
+ {
+  "call": "Quinn, T4.1",
+  "tokens": 495534,
+  "final": 50613,
+  "turns": 24,
+  "seconds": 63,
+  "transcripts": "_meta/sessions/runs/2026-12-03-goal-0.3.4"
  }
 ]

@@ -1,0 +1,8 @@
+{
+ "T4.1": [
+  "0.3.4 item 4 T4.1: a random variant may repeat the last one (sale_coins plays the same file again)",
+  "0.3.4 item 4 T4.1: the sale_coins pick is always variant 0 (only one variant used)",
+  "0.3.4 item 4 T4.1: every hint step plays variant 0 (step 1 no longer variant 1)",
+  "0.3.4 item 4 T4.1: hint variants are shifted by one after the first play of the process (the second launch differs)"
+ ]
+}
