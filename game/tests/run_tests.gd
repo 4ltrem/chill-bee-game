@@ -201,7 +201,8 @@ func _run() -> void:
 		"t_no_listed_label_reads_english_in_french_language_names_untranslated_twice",
 		"t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
 		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
-		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
+		# restored from t_probe_ (0.3.3 item 13: portrait fork icon anchor and second-stop camera size fixed)
+		"t_back_button_leaves_first_zoom_and_second_stop_twice",
 		# 0.3.2 item 4 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_gearing.gd)
 		"t_gearing_second_crank_late_clock_turns_gears_and_pours",
 		# 0.3.2 item 6 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_quickbuy.gd, helpers in test_helpers_8.gd)

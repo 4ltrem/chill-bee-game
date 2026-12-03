@@ -143,24 +143,81 @@ func pulse_seconds() -> float:
 	return maxf(float(v) if v != null else fallback_pulse_seconds, 0.05)
 
 
-## The fork follows the drag: shown at `world_position` (the drag point on the combs).
+## 0.3.3 item 13: main.gd sets a Callable returning the Harvest circle's centre in world space (at the fork's depth), or null-less
+## default Vector3 when unknown. The fork grows out of it on a press and flies back into it on a release.
+var icon_world: Callable = Callable()
+## Emitted when the fork leaves (true) or is back in (false) the circle: main.gd hides the circle's fork glyph while it is out.
+signal out_changed(is_out: bool)
+## Emitted when the fork reaches the drag point after leaving the circle.
+signal arrived
+
+var _out_t: float = 1.0       # 0..1 progress of the trip from the circle (or from where it was) to the drag point
+var _out_from: Vector3 = Vector3.ZERO
+var _out_scale_from: float = 1.0
+var _is_out: bool = false
+
+
+## True once the fork has reached the drag point (cells uncap only then). Always true when it never flew (no circle to leave).
+func has_arrived() -> bool:
+	return _out_t >= 1.0
+
+
+func _set_out(on: bool) -> void:
+	if on != _is_out:
+		_is_out = on
+		out_changed.emit(on)
+
+
+## The fork follows the drag: on a press it grows out of the circle's centre and travels to `world_position` (the drag point on the
+## combs) over fork_return_seconds, then follows it. A press during the return starts out again from where the fork is.
 func follow(world_position: Vector3) -> void:
 	if not _dragging:
+		var was_visible: bool = visible
+		if not _has_rest_scale:
+			_rest_scale = scale
+			_has_rest_scale = true
+		var scale_now: float = scale.x / _rest_scale.x if _rest_scale.x != 0.0 else 1.0
 		_cancel_return()
 		_dragging = true
 		_pulse_t = 0.0
-		visible = true
 		update_reach_ring()   # the level may have changed since the last drag
-	global_position = world_position
+		var seconds: float = float(config.fork_return_seconds)
+		var origin: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF
+		if seconds > 0.0 and (was_visible or origin != Vector3.INF):
+			_out_from = global_position if was_visible else origin
+			_out_scale_from = scale_now if was_visible else 0.01
+			_out_t = 0.0
+			global_position = _out_from
+			scale = _rest_scale * maxf(_out_scale_from, 0.01)
+		else:
+			_out_t = 1.0
+		visible = true
+		_set_out(true)
+	if _out_t >= 1.0:
+		global_position = world_position
+	else:
+		_out_to = world_position
 
 
-## The drag ended: the fork hides and the head returns to steel.
+var _out_to: Vector3 = Vector3.ZERO
+
+
+## The drag ended: the fork flies back into the circle, shrinking, then hides and the head returns to steel.
 func release() -> void:
-	_cancel_return()
-	_dragging = false
-	visible = false
-	_pulse_t = 0.0
-	_apply(0.0)
+	if not visible:
+		_dragging = false
+		return
+	var target: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF
+	if target == Vector3.INF:
+		_cancel_return()
+		_dragging = false
+		visible = false
+		_out_t = 1.0
+		_pulse_t = 0.0
+		_apply(0.0)
+		_set_out(false)
+		return
+	return_to(target)
 
 
 ## 0.2 item 10: the zoom ended with the fork still shown: it moves to `world_target` (the Harvest icon's spot) and shrinks
@@ -169,6 +226,7 @@ func return_to(world_target: Vector3) -> void:
 	if not visible:
 		return
 	_dragging = false
+	_out_t = 1.0
 	_apply(0.0)
 	if _return_tween != null:
 		_return_tween.kill()
@@ -195,8 +253,12 @@ func _cancel_return() -> void:
 
 func _finish_return() -> void:
 	visible = false
+	_dragging = false
+	_pulse_t = 0.0
+	_apply(0.0)
 	if _has_rest_scale:
 		scale = _rest_scale
+	_set_out(false)
 
 
 ## 0 at the start, 1 at the peak (half the pulse), 0 at the end: the head's blend toward crank orange at pulse time t.
@@ -206,6 +268,16 @@ func pulse_blend(t: float) -> float:
 
 
 func _process(delta: float) -> void:
+	if _out_t < 1.0 and _dragging:   # growing out of the circle toward the (moving) drag point
+		var seconds: float = maxf(float(config.fork_return_seconds), 0.01)
+		_out_t = minf(_out_t + delta / seconds, 1.0)
+		var e: float = sin(_out_t * PI * 0.5)
+		global_position = _out_from.lerp(_out_to, e)
+		var k: float = lerpf(_out_scale_from, 1.0, e)
+		scale = _rest_scale * maxf(k, 0.01)
+		if _out_t >= 1.0:
+			global_position = _out_to
+			arrived.emit()
 	_place_reach_box()
 	if not _dragging:
 		return

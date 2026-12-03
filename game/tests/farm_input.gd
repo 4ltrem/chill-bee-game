@@ -72,8 +72,9 @@ func click_ctl(ctl: Control) -> void:
 func click_icon(icon: Control) -> bool:
 	var cam: Camera3D = root.get_viewport().get_camera_3d()
 	var anchor: Node3D = null
+	anchor = icon.get("_anchor") as Node3D   # the icon's own resolved anchor: a reparented icon's relative anchor_path no longer resolves
 	var ap: Variant = icon.get("anchor_path")
-	if ap != null:
+	if anchor == null and ap != null:
 		anchor = icon.get_node_or_null(ap) as Node3D
 	var rect: Rect2 = icon.get_global_rect()
 	if anchor == null or cam == null:
@@ -178,11 +179,13 @@ func aimed(row: Array) -> Array:
 ## Real mouse drag along one row: press with the uncap box on the first cell (see aim_offset), one motion event per frame, release at
 ## the last. The press is held one frame before the first motion so the fork is in place (nothing uncaps while it travels out).
 func drag_row(row_cells: Array) -> void:
+	await wait_fork_hidden()
 	var row: Array = aimed(row_cells)
 	var first: Vector2 = row[0]
 	var last: Vector2 = row[row.size() - 1]
 	mouse_button(first, true)
 	await tree.process_frame
+	await wait_fork_arrived()   # 0.3.3 item 13: "cells uncap only once it has arrived": measure and drag from there
 	var steps: int = maxi(row.size() * 3, 4)
 	for s in range(1, steps + 1):
 		mouse_move(first.lerp(last, float(s) / float(steps)))
@@ -191,8 +194,40 @@ func drag_row(row_cells: Array) -> void:
 	await tree.process_frame
 
 
+## Before a press: wait (frames, game time) until the fork is hidden again (a release flies it back over fork_return_seconds, shrinking:
+## aim_offset reads the tines' box off the fork's scale, so a press on a half-shrunk fork would aim wrong). Same cap as wait_fork_arrived.
+func wait_fork_hidden() -> void:
+	var fork: Node3D = tree.root.find_child("UncapFork", true, false) as Node3D
+	if fork == null:
+		return
+	var cap: float = 1.0
+	var cfg: Variant = fork.get("config")
+	if cfg != null:
+		cap += 3.0 * float(cfg.get("fork_return_seconds"))
+	var t: float = 0.0
+	while fork.visible and t < cap:
+		await tree.process_frame
+		t += tree.root.get_process_delta_time()
+
+
+## After a press: wait (frames, game time) until UncapFork.has_arrived(), capped at 3 x fork_return_seconds + 1 s of process time.
+func wait_fork_arrived() -> void:
+	var fork: Node = tree.root.find_child("UncapFork", true, false)
+	if fork == null or not fork.has_method("has_arrived"):
+		return
+	var cap: float = 1.0
+	var cfg: Variant = fork.get("config")
+	if cfg != null:
+		cap += 3.0 * float(cfg.get("fork_return_seconds"))
+	var t: float = 0.0
+	while not bool(fork.call("has_arrived")) and t < cap:
+		await tree.process_frame
+		t += tree.root.get_process_delta_time()
+
+
 ## The same drag as a finger (ScreenTouch + ScreenDrag through Input, like a phone).
 func drag_row_touch(row_cells: Array) -> void:
+	await wait_fork_hidden()
 	var row: Array = aimed(row_cells)   # the box over the cells, as in drag_row
 	var first: Vector2 = row[0] * to_window()
 	var last: Vector2 = row[row.size() - 1] * to_window()
@@ -203,6 +238,7 @@ func drag_row_touch(row_cells: Array) -> void:
 	Input.parse_input_event(down)
 	Input.flush_buffered_events()
 	await tree.process_frame
+	await wait_fork_arrived()
 	var steps: int = maxi(row.size() * 3, 4)
 	var prev: Vector2 = first
 	for s in range(1, steps + 1):

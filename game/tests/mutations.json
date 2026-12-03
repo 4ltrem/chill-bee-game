@@ -3314,6 +3314,16 @@
   "suite": "unit"
  },
  {
+  "name": "Back works only once per farm",
+  "file": "scripts/harvest_ui.gd",
+  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
+  "replace": "_back_button.pressed.connect(func() -> void: back_pressed.emit(), CONNECT_ONE_SHOT)",
+  "expect": [
+   "t_back_button_leaves_first_zoom_and_second_stop_twice"
+  ],
+  "suite": "unit"
+ },
+ {
   "name": "0.3.2 item 11: a Spin tap starts the crank with the lid still dropping",
   "file": "scripts/centrifuge.gd",
   "find": "if not lid_is_on():",
@@ -3330,6 +3340,16 @@
   "replace": "tile.visible = false",
   "expect": [
    "t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "Back does nothing",
+  "file": "scripts/harvest_ui.gd",
+  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
+  "replace": "_back_button.pressed.connect(func() -> void: pass)",
+  "expect": [
+   "t_back_button_leaves_first_zoom_and_second_stop_twice"
   ],
   "suite": "unit"
  }

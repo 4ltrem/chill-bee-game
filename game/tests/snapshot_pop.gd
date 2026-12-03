@@ -262,11 +262,21 @@ func _process(d: float) -> void:
 	# 0.3.3 item 15: the tines' uncap box, not the pointer, uncaps the cell, so the press aims the box at the measured cell (check build only:
 	# revision 3 has no tests/farm_input.gd and no uncap box, the pointer is its rule)
 	var press_vp: Vector2 = centre_vp
+	var fi = null
 	if is_r4:
-		var fi = load("res://tests/farm_input.gd").new(self)
+		fi = load("res://tests/farm_input.gd").new(self)
 		press_vp = (fi.aimed([centre_vp]) as Array)[0]
 	_press(press_vp, true)
 	await process_frame
+	if is_r4:
+		# 0.3.3 item 13: "cells uncap only once it has arrived": hold the press until the fork is there (the held press scrapes on arrival).
+		# The pop is measured from the scrape: the clock restarts in cell_scraped, and the comb runs after the fork (priority) so the
+		# clock and the comb's departure timer both count the scrape frame's delta, as in the old press-then-frame flow.
+		hc.process_priority = 1000
+		clock.process_priority = 1001
+		hc.connect("cell_scraped", func(_c: Variant, _v: Variant, _wp: Variant) -> void: clock.set("sim", 0.0))
+		await fi.wait_fork_arrived()
+		await process_frame
 	_press(press_vp, false)
 	var ti: int = 0
 	var guard_end: int = Time.get_ticks_msec() + 60000

@@ -469,6 +469,8 @@ func uncap_footprint() -> bool:
 	var box: Rect2 = uncap_box()
 	if box.size == Vector2.ZERO:
 		return false
+	if not _fork.has_arrived():
+		return true   # 0.3.3 item 13: the fork is still flying out of the circle; nothing uncaps until it arrives
 	var half: Vector2 = box.size * 0.5
 	var centre: Vector2 = box.get_center()
 	for i in cells.size():

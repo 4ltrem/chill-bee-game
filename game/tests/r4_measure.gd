@@ -315,7 +315,7 @@ func _run() -> void:
 		await _wait(float(_cv("slide_seconds")) * 2.0 + 0.6)   # the next frame rises
 		guard += 1
 	await _wait(float(_cv("cell_fly_seconds")) + 0.5)
-	eq(int(cen.get("cells")), cap_cells, "the bucket was filled to its capacity by real drags (%d cells)" % cap_cells)
+	eq(int(cen.get("cells")), cap_cells, "the bucket was filled to its capacity by real drags (%d cells); diag: [guard=%d risen=%d capped_left=%d rows=%d state=%s]" % [cap_cells, guard, risen, (FarmInput.capped(hive, risen) if risen >= 0 else -1), fi.rows(hc, cam).size(), str(cen.get("state"))])
 	if risen >= 0:
 		for rw in fi.rows(hc, cam):
 			if FarmInput.capped(hive, risen) == 0:

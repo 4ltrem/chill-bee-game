@@ -585,7 +585,7 @@ func _run() -> void:
 			if batch > 6:
 				ck(false, "%s: more than 6 batches, the pile does not drain" % TB)
 				break
-		eq(bottled_total, JARS, "%s: all %d jars bottled over %d batches (the leftover fractions were carried, none lost)" % [T, JARS, batch])
+		eq(bottled_total, JARS, "%s: all %d jars bottled over %d batches (the leftover fractions were carried, none lost); diag: [in_bucket=%d TOTAL=%d pile=%s bucket=%s state=%s]" % [T, JARS, batch, in_bucket, TOTAL, str(pile.get("cells")), str(cen.get("cells")), str(cen.get("state"))])
 		eq(cen.get("state"), _st(cen, "EMPTY"), "%s: bucket EMPTY at the end" % T)
 		eq(cen.get("lid_open"), true, "%s: bucket open at the end" % T)
 		eq(pile.get("cells"), 0, "%s: pile empty at the end" % T)

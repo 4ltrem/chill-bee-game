@@ -203,7 +203,7 @@ func _open_zoom(m: Node, p: Dictionary, tr: Dictionary) -> bool:
 		var nudged1: bool = _nudged_clear(p["ForkIcon"] as Control)
 		on_anchor = await fi.click_icon(p["ForkIcon"] as Control)
 		# 0.1.4 spec item 2: "clamped inside the screen with a 16 px margin and nudged clear" (re-open after Back, T3.5)
-		ck(on_anchor or nudged1, "the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=%s nudged=%s" % [str((p["ForkIcon"] as Control).get("_anchor_ok")), str(nudged1)] + " icon_center=%s rect=%s visible=%s viewport=%s" % [str((p["ForkIcon"] as Control).get_global_rect().get_center()), str((p["ForkIcon"] as Control).get_global_rect()), str((p["ForkIcon"] as Control).is_visible_in_tree()), str(root.get_viewport().get_visible_rect().size)])
+		ck(on_anchor or nudged1, "the fork icon sits at its anchor's projected position, or was nudged clear (click went there) | diag: anchor_ok=%s nudged=%s" % [str((p["ForkIcon"] as Control).get("_anchor_ok")), str(nudged1)] + " icon_center=%s rect=%s visible=%s viewport=%s" % [str((p["ForkIcon"] as Control).get_global_rect().get_center()), str((p["ForkIcon"] as Control).get_global_rect()), str((p["ForkIcon"] as Control).is_visible_in_tree()), str(root.get_viewport().get_visible_rect().size)] + " anchor=%s blockers=%s" % [str((p["ForkIcon"] as Control).get("_anchor_screen")), str((p["ForkIcon"] as Control).call("_blockers"))])
 	var raised: bool = await _until(func() -> bool: return int(tr["risen"]) >= 0, 3.0)
 	await _wait(_zoom_settle())
 	return raised
@@ -396,10 +396,14 @@ func _scrape_back_in_pop(to_pile: bool) -> void:
 		_fin()
 		return
 	var at: Vector2 = fi.aimed([cam.unproject_position(body.global_position)])[0]   # 0.3.3 item 15: the uncap box over cell 7
+	# 0.3.3 item 13: nothing uncaps until the fork has arrived (game time, so it holds at any --time-scale); the held press then scrapes
+	# the cell on arrival, and the slowed clock below starts from that moment
+	fi.mouse_button(at, true)
+	await process_frame
+	await fi.wait_fork_arrived()
 	_clk_tick()
 	Engine.time_scale = 0.1
 	var t0: int = _gms()
-	fi.mouse_button(at, true)
 	await process_frame
 	fi.mouse_button(at, false)
 	await process_frame

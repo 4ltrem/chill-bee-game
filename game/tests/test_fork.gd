@@ -236,6 +236,8 @@ func t_fork_prop_follows_drag_twice() -> void:
 		fi.mouse_button(pa, true)
 		await _frames(2)
 		run["shown"] = fork.visible
+		run["from_icon"] = _fork_px(s, fork, pa) > margin   # 0.3.3 item 13: it grows out of the circle, so it is not yet at the drag point
+		await fi.wait_fork_arrived()   # item 13: "travels to the drag point over fork_return_seconds"
 		run["near_start"] = _fork_px(s, fork, pa) <= margin
 		var start_pos: Vector3 = fork.global_position
 		for st in range(1, 7):
@@ -247,11 +249,14 @@ func t_fork_prop_follows_drag_twice() -> void:
 		run["moved"] = fork.global_position.distance_to(start_pos) > 0.01
 		fi.mouse_button(pb, false)
 		await _frames(2)
-		run["hidden_after"] = not fork.visible
+		run["flying_back"] = fork.visible   # item 13: on release it flies back into the circle, it does not vanish at once
+		run["hidden_after"] = await _until(func() -> bool: return not fork.visible, float(cv("fork_return_seconds")) + 0.5)
 		ck(bool(run["shown"]), "drag %d: the fork prop is shown while the drag is on the combs" % (n + 1))
 		ck(bool(run["near_start"]), "drag %d: the fork is within button_screen_margin (%.0f px) of the first drag point" % [n + 1, margin])
 		ck(bool(run["shown_moving"]) and bool(run["near_end"]) and bool(run["moved"]), "drag %d: the fork follows the drag point (within %.0f px of the last point)" % [n + 1, margin])
-		ck(bool(run["hidden_after"]), "drag %d: the fork prop is hidden after the drag ends" % (n + 1))
+		ck(bool(run["from_icon"]), "drag %d: the fork starts at the Harvest circle, not at the first drag point (item 13)" % (n + 1))
+		ck(bool(run["flying_back"]), "drag %d: right after release the fork is still on screen, flying back to the circle (item 13)" % (n + 1))
+		ck(bool(run["hidden_after"]), "drag %d: the fork prop is hidden within fork_return_seconds (+0.5 s) after the drag ends" % (n + 1))
 		runs.append(run)
 	eq(runs[1], runs[0], "twice: the second drag shows, follows and hides the fork as the first did")
 	_fork_drop(s)

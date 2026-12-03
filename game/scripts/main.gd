@@ -66,6 +66,11 @@ func _ready() -> void:
 	_zoom_framing = find_child("ZoomFraming", true, false) as Node3D
 	_harvest_ui = find_child("HarvestUI", true, false) as HarvestUI
 	_fork_icon = find_child("ForkIcon", true, false) as FloatingIcon
+	if _fork_icon != null and _farm_ui != null and _fork_icon.get_parent() == _farm_ui:
+		var fork_anchor: Node = _fork_icon.get_node_or_null(_fork_icon.anchor_path)
+		if fork_anchor != null:
+			_fork_icon.anchor_path = fork_anchor.get_path()   # absolute, so it still resolves after the reparent below
+		_fork_icon.reparent.call_deferred(_farm_ui.get_parent(), false)   # 0.3.3 item 13: like Spin, under FarmUIRoot so it stays when FarmUI hides in the zoom
 	_centrifuge_icon = find_child("CentrifugeIcon", true, false) as FloatingIcon
 	_sell_icon = find_child("SellIcon", true, false) as FloatingIcon
 	if GameConfig.dev_mode_enabled():
@@ -89,6 +94,9 @@ func _ready() -> void:
 		if fork_prop != null:
 			_honeycomb.drag_point.connect(fork_prop.follow)
 			_honeycomb.drag_ended.connect(fork_prop.release)
+			fork_prop.icon_world = _fork_icon_world   # 0.3.3 item 13: grows out of the Harvest circle, returns into it
+			fork_prop.out_changed.connect(_on_fork_out)
+			fork_prop.arrived.connect(func() -> void: _honeycomb.uncap_footprint())   # a held, still press uncaps on arrival
 	else:
 		push_warning("main.gd: no Honeycomb node under Hive (see game/specs/0.1-harvest.md, Node paths for Bob).")
 	if _pile == null:
@@ -256,7 +264,8 @@ func _refresh_icons() -> void:
 			(j as JournalUI).set_farm_view(not _at_second_stop)
 	if _fork_icon != null:
 		# 0.1.4 item 1: always shown on the farm view (the button is the honey meter); pressable only when the fork rule holds
-		_fork_icon.set_wanted(on_farm and not _at_second_stop)   # hidden at the second stop (designer 2026-11-06)
+		# 0.3.3 item 13: also shown in the first zoom (the fork grows out of it); hidden at the second stop (designer 2026-11-06)
+		_fork_icon.set_wanted((on_farm or zoom != Zoom.CLOSING) and not _at_second_stop)
 		_fork_icon.disabled = not fork_available()
 	if _centrifuge_icon != null:
 		# 0.1.3 play-test (c): also shown during the first zoom (not while it closes: the second stop shows it itself)
@@ -597,11 +606,32 @@ func _finish_zoom() -> void:
 
 ## 0.2 item 10: a fork still on screen when the zoom ends flies into the Harvest icon's spot, shrinking, then hides.
 func _return_fork_to_icon() -> void:
-	if _fork_prop == null or not _fork_prop.visible or _farm_camera == null or _fork_icon == null:
+	if _fork_prop == null or not _fork_prop.visible:
 		return
+	var target: Vector3 = _fork_icon_world()
+	if target != Vector3.INF:
+		_fork_prop.return_to(target)
+
+
+## 0.3.3 item 13: the Harvest circle's centre in world space at the fork's current depth (INF when there is no circle or camera).
+func _fork_icon_world() -> Vector3:
+	if _fork_prop == null or _farm_camera == null or _fork_icon == null:
+		return Vector3.INF
+	_fork_icon.place()   # the icon is not placed while unwanted (zoom closing): its rect would be last zoom's, not the farm view's
 	var screen_pt: Vector2 = _fork_icon.get_global_rect().get_center()
 	var depth: float = maxf((_fork_prop.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)
-	_fork_prop.return_to(_farm_camera.project_position(screen_pt, depth))
+	if not _fork_prop.visible:   # not out yet: the fork's rest depth is where the combs are, so use the hive's
+		depth = maxf((_hive.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)
+	return _farm_camera.project_position(screen_pt, depth)
+
+
+## The circle shows empty (no fork glyph) while the fork is out; the honey fill stays.
+func _on_fork_out(is_out: bool) -> void:
+	if _fork_icon == null:
+		return
+	var glyph: CanvasItem = _fork_icon.find_child("ForkGlyph", true, false) as CanvasItem
+	if glyph != null:
+		glyph.visible = not is_out
 
 
 ## A scraped cell: its jar value already left the hive. It goes to the bucket if the bucket is open with room, otherwise to the pile.
