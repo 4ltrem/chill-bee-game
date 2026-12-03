@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1592,9 +1592,66 @@ Command: `goal_agent.py 0.3.4-audio.md --accept T6.1 --note main.gd:85 adds Musi
 - Change (orchestrator, Process 9): main.gd:85 adds MusicPlayer at runtime like SfxPlayer (C6's music_player.gd was never instanced, so the slot was dead); 3 tests pass _runs/20261203-165731; start PASS _runs/20261203-165905 (spec'd missing-track warning is noise, 36854f4); 1/1 mutation CAUGHT
 - Accepted: checkpoint `d713478` on `main`
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 17: scan (2026-12-03T16:59:58-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 10 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 A slot for the backing track | change | Patricia | done | ✓ node MusicPlayer, ✓ test t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice, ✓ ledger 87d6570 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 19/19 present: ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ test t_sfx_real_drag_over_three_c ... |
+| T6.1 item 6: with no `main_theme.ogg`, the game starts with no er | test | Quinn | done | ✓ test t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice, ✓ ledger d713478 |
+
+No score changed.
+
+Next: **T8.1** (score 3.83: designer feature; cost 0.17 (Quinn)).
+
+### Step: T8.1 (2026-12-03T16:59:58-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T8.1-quinn.md` (4408 chars)
+- Quinn's step skipped: every line already has its marked test (T8.1: t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice, t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice)
+- Tests this round (2): own (2): `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item.
+
+## Pass 18: scan (2026-12-03T17:01:09-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 10 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T8.1 item 8: each ▶ button adds its moment id to `played`. | test | Quinn | missing AMBIGUOUS | none found |
+
+Nothing left to build.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T8.1: item 8: each ▶ button adds its moment id to `played`.
+  - Question: The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item.
+
+## Waiting for the designer
+
+Every goal left waits on an open question (Process 1):
+
+- T8.1: item 8: each ▶ button adds its moment id to `played`.
+  - The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item.
+
+Answer each in the spec, or mark it "(answered: ...)" in the handoff, then rerun `goal_agent.py 0.3.4-audio.md --note "<the answer>"`.
+
 ## Result
 
-T6.1 accepted with a manual fix (checkpoint `d713478` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+Last invocation (2026-12-03T17:01:09-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 

@@ -764,6 +764,12 @@
    "run": "0.3.4",
    "at": "2026-12-03T16:59:32-05:00",
    "commit": "d713478"
+  },
+  "T8.1": {
+   "run": "0.3.4",
+   "at": "2026-12-03T17:01:08-05:00",
+   "held": "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item.",
+   "text": "44e1baea4346"
   }
  }
 }

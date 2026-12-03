@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T16:53:01-05:00",
+ "at": "2026-12-03T17:01:09-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -252,12 +252,18 @@
     6
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "MusicPlayer",
-     "ok": false
+     "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -266,7 +272,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -479,6 +485,12 @@
      "name": "t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -658,9 +670,21 @@
    "depends": [
     "C6"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "d713478",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -724,33 +748,14 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T8.1 and the checks were already green, so it is not built. Their replies on the board (step T8.1, 2026-12-03T17:01:08-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   }
  },
- "order": [
-  {
-   "id": "T6.1",
-   "score": 3.83,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T8.1",
-   "score": 3.83,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
- "ambiguous": []
+ "order": [],
+ "ambiguous": [
+  "T8.1"
+ ]
 }
