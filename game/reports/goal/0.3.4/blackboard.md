@@ -996,9 +996,122 @@ Fix round 1 on T7.1, T.1 raised a question the spec does not answer, about how t
 |---|---|---|
 | 1 | Quinn | (designer) How should the test reach the settings file without touching the player's file? A: Patricia adds a `settings_path` var and a `reload_audio_settings()` method to `settings_ui.gd`. B: the test backs up and restores `user://settings.json` and reloads by re-instantiating the node. |
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --note A: Patricia adds settings_path (default user://settings.json) and reload_audio_settings() to settings_ui.gd; also fix settings_ui.gd:130 bind(id) arg order so toggled(on) calls set_audio_on(id, on). Spec item 7 updated.` (the run had stopped: `waiting-designer`).
+
+Designer's answer: A: Patricia adds settings_path (default user://settings.json) and reload_audio_settings() to settings_ui.gd; also fix settings_ui.gd:130 bind(id) arg order so toggled(on) calls set_audio_on(id, on). Spec item 7 updated.
+Branch `main`: stays on it.
+
+## Pass 12: scan (2026-12-03T15:44:25-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 Sound and Music switches in Settings | change | Patricia | partial (built, waits on its tests) | ✓ node SettingsPanel, ✗ test t_settings_sound_music_switches_mute_own_bus_only_twice (FAIL), ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✗ test t_settings_audio_choice_survives_reload_of_settings_json_twice (FAIL), ✓ ledger f2b307a |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | partial | ✗ test t_settings_sound_music_switches_mute_own_bus_only_twice (FAIL), ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✗ test t_settings_audio_choice_survives_reload_of_settings_json_twice (FAIL) |
+| T7.1 item 7: Sound off mutes `SFX` and leaves `Music` unmuted, Mu | test | Quinn | partial | ✗ test t_settings_sound_music_switches_mute_own_bus_only_twice (FAIL), ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✗ test t_settings_audio_choice_survives_reload_of_settings_json_twice (FAIL) |
+
+No score changed.
+
+Next: **T7.1** (score 5.82: play-test fix; cost 0.18 (Quinn)), with T.1.
+
+### Step: T7.1, T.1 (2026-12-03T15:44:25-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T7.1-quinn.md` (4901 chars)
+- Quinn's step skipped: every line already has its marked test (T7.1: t_settings_sound_music_switches_mute_own_bus_only_twice, t_settings_sound_music_rows_read_sons_musique_in_french_twice, t_settings_audio_choice_survives_reload_of_settings_json_twice)
+- Tests this round (3): own (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-154433/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+FAIL    unit      1 passed, 2 failed  (godot exit 1, 10 noise lines dropped)  game/reports/_runs/20261203-154433/unit.log
+    FAIL  t_settings_audio_choice_survives_reload_of_settings_json_twice  the settings node has a settings_path to point at a test file (the player's user://settings.json must not be touched) | the settings node has reload_audio_settings() to r
+    FAIL  t_settings_sound_music_switches_mute_own_bus_only_twice  run 1 step Sound off: SFX is muted at once | run 1 step Music off: Music is muted at once | run 1 step both off: both muted | run 2 step Sound off: SFX is muted at once | run 2 
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+```
+
+#### Fix round 1: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/T7.1-fix1-patricia.md` (5091 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+
+**Patricia** (73,077 tokens, 8 turns, 14 s):
+
+Fixed in `game/scripts/settings_ui.gd`. I ran no checks, as instructed.
+
+- **Bind order:** the `toggled` connection is now a lambda, `func(on): set_audio_on(id, on)`. `bind(id)` was passing the bool into the `id: String` argument, which caused the "Cannot convert argument 1 from bool to String" errors. The connection is made only once per switch.
+- **`settings_path`:** `SETTINGS_PATH` const became `var settings_path` (default `user://settings.json`). Load and save both use it.
+- **`reload_audio_settings()`:** added. It resets both channels to on, re-reads `settings_path`, reapplies the bus mutes and resets the switch positions.
+
+Both unit failures should clear. The "Resources still in use at exit" error on the start run is unlikely to come from this change, so I did nothing for it.
+
+No placeholders or touch-target changes. Quinn: `tests/test_audio.gd:156` has a stale comment saying `SETTINGS_PATH` is a const. It can be updated.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (100): own (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`; impacted by `scripts/settings_ui.gd` (via `close`, `open`, `reload_audio_settings`, `settings_path`, `settings_ui`) (100): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bottling_timing`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_camera_lid_component_shared`, `t_centrifuge_lid_paths`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_config_011`, `t_config_012`, `t_config_placeholders_marked`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_dev_backquote_opens`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_dev_three_finger_opens`, `t_dev_user_file_ignored_when_off`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_flower_patch_b`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_texts_match_content`, `t_hive_lid_leaning_pose`, `t_hive_lid_open_path`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_lid_close_never_clips_hive`, `t_lid_closes_clear_of_walls`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_no_spin_after_pour_farm_view`, `t_no_wall_clock_in_scripts`, `t_node_contract`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pop_tween_unchanged`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_probe_replay_without_back_stays_in_zoom`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_header_money_follows_purchase_twice`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_spin_after_pour_farm_view_with_motor`, `t_summary_after_sell`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_web_preset_uses_custom_shell`, `t_web_shell_is_branded_loader_with_progress`, `t_welcome_play_text_translated_title_not`, `t_welcome_world_idle_then_play_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`; last failures (2): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`
+- Check `contract`: PASS
+- Tests first: the 3 own, written or last-failed tests alone; the other 97 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-154553/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.4/briefs/T7.1-fix2-patricia.md` (4143 chars)
+- Budget guard for Patricia: allow (reading 13 min old)
+
+**Patricia** (88,055 tokens, 6 turns, 16 s):
+
+I changed `game/scripts/settings_ui.gd`. I haven't run any checks, as instructed.
+
+- **Cause (a reading of the code, not confirmed by a run):** the Sound/Music switches connected `toggled` to an anonymous lambda that captured `self`. A lambda stays connected after `self` is freed, so a `toggled` signal arriving then (probably at exit) triggers "Trying to call a lambda with an invalid instance".
+- **Fix:** I replaced the lambda with a named method, `_on_switch_toggled(on, id)`. It is connected with `.bind(id)`, which puts the bound `id` after `on`. A method connection is dropped automatically when `self` is freed, and `set_audio_on(id, on)` now gets its arguments in the right order.
+- **Not fixed:** I did not touch the "Resources still in use at exit" line. It may go away with the lambda errors, but I can't tell without a run.
+
+No placeholders or touch-target changes.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (100): own (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`; impacted by `scripts/settings_ui.gd` (via `close`, `open`, `reload_audio_settings`, `settings_path`, `settings_ui`) (100): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bottling_timing`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_camera_lid_component_shared`, `t_centrifuge_lid_paths`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_config_011`, `t_config_012`, `t_config_placeholders_marked`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_dev_backquote_opens`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_dev_three_finger_opens`, `t_dev_user_file_ignored_when_off`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_flower_patch_b`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_texts_match_content`, `t_hive_lid_leaning_pose`, `t_hive_lid_open_path`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_lid_close_never_clips_hive`, `t_lid_closes_clear_of_walls`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_no_spin_after_pour_farm_view`, `t_no_wall_clock_in_scripts`, `t_node_contract`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pop_tween_unchanged`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_probe_replay_without_back_stays_in_zoom`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_header_money_follows_purchase_twice`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_spin_after_pour_farm_view_with_motor`, `t_summary_after_sell`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_web_preset_uses_custom_shell`, `t_web_shell_is_branded_loader_with_progress`, `t_welcome_play_text_translated_title_not`, `t_welcome_world_idle_then_play_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`
+- Check `contract`: PASS
+- Tests first: the 3 own, written or last-failed tests alone; the other 97 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261203-155824/start.log
+    ERROR: Resources still in use at exit (run with --verbose for details).
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T7.1, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1, T.1 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-03T15:42:04-05:00): waiting-designer.
+Last invocation (2026-12-03T15:58:53-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -1021,4 +1134,6 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Patricia, C5 | 94,356 | 25,503 | 5 | 18 s |
 | Quinn, T7.1, T.1 | 685,256 | 55,944 | 34 | 97 s |
 | Quinn, T7.1, T.1 fix 1 | 54,980 | 21,590 | 4 | 10 s |
-| **Total** | **4,649,264** | | | |
+| Patricia, T7.1, T.1 fix 1 | 73,077 | 20,806 | 8 | 14 s |
+| Patricia, T7.1, T.1 fix 2 | 88,055 | 19,365 | 6 | 16 s |
+| **Total** | **4,810,396** | | | |

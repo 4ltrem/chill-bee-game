@@ -134,5 +134,21 @@
   "turns": 4,
   "seconds": 10,
   "transcripts": "_meta/sessions/runs/2026-12-03-goal-0.3.4"
+ },
+ {
+  "call": "Patricia, T7.1, T.1 fix 1",
+  "tokens": 73077,
+  "final": 20806,
+  "turns": 8,
+  "seconds": 14,
+  "transcripts": "_meta/sessions/runs/2026-12-03-goal-0.3.4"
+ },
+ {
+  "call": "Patricia, T7.1, T.1 fix 2",
+  "tokens": 88055,
+  "final": 19365,
+  "turns": 6,
+  "seconds": 16,
+  "transcripts": "_meta/sessions/runs/2026-12-03-goal-0.3.4"
  }
 ]

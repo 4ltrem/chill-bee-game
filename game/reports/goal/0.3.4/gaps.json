@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T15:38:40-05:00",
+ "at": "2026-12-03T15:44:25-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -198,6 +198,24 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_sound_music_rows_read_sons_musique_in_french_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
      "kind": "ledger",
      "name": "f2b307a",
      "ok": true
@@ -262,8 +280,27 @@
     "C7",
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_sound_music_rows_read_sons_musique_in_french_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
+     "ok": false,
+     "result": "FAIL"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -357,8 +394,27 @@
    "depends": [
     "C7"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_settings_sound_music_switches_mute_own_bus_only_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_sound_music_rows_read_sons_musique_in_french_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_settings_audio_choice_survives_reload_of_settings_json_twice",
+     "ok": false,
+     "result": "FAIL"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
