@@ -61,9 +61,10 @@ def goal_runs(root=None):
         f = front(board)
         waiting = ""
         text = board.read_text(encoding="utf-8")
-        m = re.search(r"^## Waiting for the designer\n\n(.+)", text, re.M)
-        if m and f.get("result", "").strip() == "waiting-designer":
-            waiting = m.group(1).strip()[:120]
+        # the board appends a section per stop: the newest (last) one is the open question
+        found = re.findall(r"^## Waiting for the designer\n\n(.+)", text, re.M)
+        if found and f.get("result", "").strip() == "waiting-designer":
+            waiting = found[-1].strip()[:120]
         out.append((board.parent.name, f.get("result", "?").strip(), waiting))
     return out
 

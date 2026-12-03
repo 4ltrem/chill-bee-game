@@ -3,8 +3,10 @@ spec: 0.1.4-ui-placement.md
 version: 0.1.4
 run: 0.1.4
 started: 2026-11-07
-result: waiting-designer
+result: closed-by-designer
 ---
+
+> **Closed by the designer, 2026-12-02:** the last run (2026-11-08 17:11) stopped on item 14's hive-lid alignment. That item and play-test items 16–22 were finished by hand outside the agent; 0.1.4 was merged into `main` at unit 178/178 (`6e22681`, `GOAL_AGENT.md:72`). Do not rerun this spec.
 # Goal agent: 0.1.4-ui-placement.md (run 0.1.4)
 
 The shared record of this run. The script writes every section and hands each agent only the slice it needs; no agent reads this file. Inputs (briefs, drafts, shots) are linked; what agents and checks return (verdicts, replies, scores) is written here.

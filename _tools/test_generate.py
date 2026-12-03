@@ -679,7 +679,8 @@ class LogSubagentTest(unittest.TestCase):
         r = self.root
         (r / "game" / "reports" / "goal" / "0.9").mkdir(parents=True)
         (r / "game" / "reports" / "goal" / "0.9" / "blackboard.md").write_text(
-            "---\nrun: 0.9\nresult: waiting-designer\n---\n# x\n\n## Waiting for the designer\n\nC3 needs a layout.\n",
+            "---\nrun: 0.9\nresult: waiting-designer\n---\n# x\n\n## Waiting for the designer\n\nC1 old stop.\n\n"
+            "## Waiting for the designer\n\nC3 needs a layout.\n",
             encoding="utf-8")
         for stamp, total in (("20261120-010101", "---- 5 passed, 0 failed"), ("20261121-010101", "---- 9 passed, 2 failed")):
             (r / "game" / "reports" / "_runs" / stamp).mkdir(parents=True)
