@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1109,9 +1109,18 @@ FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines drop
 
 2 fix rounds failed on T7.1, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1, T.1 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept T7.1 --note settings_ui.gd: toggled -> _on_switch_toggled(on, id) (bind order fix), settings_path var, reload_audio_settings(); 3 own tests pass (_runs/20261203-155824). Start's intermittent 'Resources still in use at exit' (5/23 runs since C3) left open, designer 12/3` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T7.1 (2026-12-03T16:10:58-05:00)
+
+- Change (orchestrator, Process 9): settings_ui.gd: toggled -> _on_switch_toggled(on, id) (bind order fix), settings_path var, reload_audio_settings(); 3 own tests pass (_runs/20261203-155824). Start's intermittent 'Resources still in use at exit' (5/23 runs since C3) left open, designer 12/3
+- Accepted: checkpoint `88d3b7e` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T15:58:53-05:00): waiting-designer.
+T7.1 accepted with a manual fix (checkpoint `88d3b7e` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
