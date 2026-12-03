@@ -3301,14 +3301,28 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 330 registered tests match 330 functions
 
-## Result
+## Resumed 2026-12-02
 
-C12 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C22 --note three 0.3.2 tests written and green, mutations caught; goal-scan part left to the L63 planner job` (the run had stopped: `stopped`).
+
+### Manual fix: C22 (2026-12-02T22:22:34-05:00)
+
+- Change (orchestrator, Process 9): three 0.3.2 tests written and green, mutations caught; goal-scan part left to the L63 planner job
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
 docs agree with code and config
 contract: 138 lookups in 72 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
-test_registry: OK, 330 registered tests match 330 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+test_registry: OK, 333 registered tests match 333 functions
+
+## Result
+
+C22 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 138 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 333 registered tests match 333 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
