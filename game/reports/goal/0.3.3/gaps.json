@@ -1,8 +1,8 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T21:01:20-05:00",
- "unit_log": "game/reports/_runs/20261202-041455/unit.log",
+ "at": "2026-12-03T00:53:20-05:00",
+ "unit_log": "game/reports/_runs/20261203-003717/unit.log",
  "goals": {
   "C12": {
    "kind": "change",
@@ -67,13 +67,16 @@
      "name": "t_rowdesc_language_switch_updates_open_shop_rows_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item."
-   ],
+   "questions": [],
    "ambiguous": false
   },
   "C13": {
@@ -98,10 +101,15 @@
      "kind": "node removed",
      "name": "ForkIcon",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -402,7 +410,7 @@
     22
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -413,14 +421,35 @@
      "kind": "node",
      "name": "ShopCloseButton",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "C23": {
    "kind": "change",
@@ -779,6 +808,24 @@
      "name": "t_rowdesc_language_switch_updates_open_shop_rows_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -1047,17 +1094,6 @@
    }
   },
   {
-   "id": "C13",
-   "score": 8.52,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.48,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T13.1",
    "score": 5.82,
    "factors": {
@@ -1082,7 +1118,5 @@
    }
   }
  ],
- "ambiguous": [
-  "C22"
- ]
+ "ambiguous": []
 }
