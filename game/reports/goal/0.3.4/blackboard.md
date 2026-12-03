@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1420,9 +1420,18 @@ mutate: no mutations to run
 
 2 fix rounds failed on T5.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T5.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T5.1 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept T5.1 --note 3 loop tests pass; 6/6 mutations CAUGHT run by name (the run's --tests filter took 14 old '# goal T5.1' tests from earlier specs as own, L63, so it found none); fixed 2 mutation defs: meadow mutation now drops _meadow.play() (removing _start_meadow() from _ready was equivalent, GAP 0 s starts it on frame 1), hum tween find had 3 tabs not 2. Also commits T4.1's test_variants.gd` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T5.1 (2026-12-03T16:52:19-05:00)
+
+- Change (orchestrator, Process 9): 3 loop tests pass; 6/6 mutations CAUGHT run by name (the run's --tests filter took 14 old '# goal T5.1' tests from earlier specs as own, L63, so it found none); fixed 2 mutation defs: meadow mutation now drops _meadow.play() (removing _start_meadow() from _ready was equivalent, GAP 0 s starts it on frame 1), hum tween find had 3 tabs not 2. Also commits T4.1's test_variants.gd
+- Accepted: checkpoint `d1795c9` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T16:49:41-05:00): waiting-designer.
+T5.1 accepted with a manual fix (checkpoint `d1795c9` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
