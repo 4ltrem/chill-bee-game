@@ -22,5 +22,5 @@ Written 2026-12-02. The job's prompt: [extract-prompt.md](extract-prompt.md). Th
 
 ## Still open
 
-- Nothing from session 1 is committed (raw/, 00-notes, 01-profile, this file). Ask the designer before committing.
+- Session 1 files are committed (e9cd608). Ask the designer before committing session 2's.
 - Use they/them for the designer. Some raw notes say "he"; don't carry that over.
