@@ -99,7 +99,7 @@ Progression is split across three synergizing upgrade paths using an exponential
   * *Worker Swarm Count:* Adds active foraging bees (+15% fill rate per level, base cost $25, 1.18x growth factor, max level 10). From 0.4 it also raises the bees' carry rate (cells per second carried from a hive pile to its centrifuges; values TBD, Terry).
   * *Flight Endurance:* Increases bee movement speed between flowers and hive (+10% speed per level, base cost $15, 1.15x growth). From 0.4 it also sets how far bees carry combs (the centrifuge range, in tiles) and their carry speed; it gains a max level and is re-priced (values TBD, Terry).
 * **Tree B: Hive & Tool Efficiency**
-  * *Heated Uncapping Fork:* Increases swipe radius by +12% per level and adds up to +5% batch bonus for clean cuts (base cost $40, 1.22x growth, max level 5).
+  * *Heated Uncapping Fork:* Increases swipe radius by +12% per level (base cost $40, 1.22x growth, max level 5).
   * *Centrifuge Gearing:* Reduces required extraction taps or hold time by -15% per level (base cost $35, 1.20x growth, max level 5).
   * *Long Fork:* Makes uncapping quicker: uncap the entire frame in one sweep (tap the fork icon to take it). The final fork upgrade, a step past the Heated Uncapping Fork; it leads into the auto-scraper (unlocks at Heated Fork level 3, one-time cost $200, provisional).
   * *Deep Frame:* Increases frame capacity from 2 jars to 5 jars per frame (10 to 25 jars per full hive). Deep frames are twice as long as standard frames, so they fill more of the screen while uncapping (base cost $150, 1.45x growth, max level 3).

@@ -19,7 +19,7 @@ The designer's stated UI preferences, collected from the 2026-11-09 session. Eac
 | # | Rule | Source |
 |---|---|---|
 | 1 | Start from the game's real screenshots and draw only the new UI on top. Never redraw the harvest loop or any screen the build already shows. | "use the screenshots we already have and build the UI on top" |
-| 2 | No navigation bar. Round icons float over the farm, each with a label, clear of the top info and the Harvest/Spin/Sell anchors. | "icons over the screen are preferred over a navigation bar" |
+| 2 | No navigation bar. Round icons float over the farm with no word under them (rule 6), clear of the top info and the Harvest/Spin/Sell anchors. | "icons over the screen are preferred over a navigation bar"; designer 2026-12-03: rule 6 wins over "each with a label" |
 | 3 | Zooms hide the icon rail, Shop included: the **Tools** icon (bottom-right) is the only icon in a zoom besides Back, and opens the machine's own upgrades. Back (top-right) is the only exit. | 0.1.4 spec items 3, 8; canvas boards 2–3 and the Legend as drawn; designer 2026-11-23: "Tools only, no Shop … respect the canvas design" (replaces the 2026-11-21 Shop + Tools answer; 0.3.1 item 8) |
 | 4 | Harvest is a white circle with a honey uncapping fork; the honey meter rises behind the fork from the bottom; n/10 stays above it. | "replace harvest button with honey scrapper fork icon, white background"; "honey meter should be rising behind the fork" |
 | 5 | The bottom panel is decided by play-test: A = today's quick-buy plus a Shop icon (default), B next-unlock goal, C habitat strip, D guide task strip. | "final decision to be decided by playtest, have both and also have 3 other options" |
@@ -29,6 +29,7 @@ The designer's stated UI preferences, collected from the 2026-11-09 session. Eac
 | 9 | In a count pill the number comes first, then the icon, then +; each is its own element. | "swap the dipper and 12 positions" |
 | 10 | Mockups are organised one group per canvas page. | "organize these mockups into their respective art boards" |
 | 11 | Motion is shown on interactive boards: fork meter fill with a pulse at full, sheets sliding up over the dimmed farm. | "can you do animations in this thing?" → "yes" |
+| 12 | Habitat Health beside the money is the 0.3.2 Habitat bar, not a number-and-wildflower-only pill; its size and colours stay play-test placeholders. | designer 2026-12-03: "keep the bar, update rule" |
 
 ## 2. Working rules for UI sessions
 

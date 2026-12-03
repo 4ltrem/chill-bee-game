@@ -89,11 +89,12 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 - [ ] Habitat Health values (multipliers, costs, levels) and how much hive count lowers it
 - [ ] Honey sale value for each biome
 - [x] Automation upgrade costs (motor, auto-scraper, Faster Delivery): provisional, first-automation-values
-- [ ] Spigot Flow (bottling speed): levels and costs (provisional placeholders in 0.2.1; Terry checks before 0.3.0)
+- [ ] Spigot Flow (bottling speed): levels and costs (provisional placeholders in 0.2.1; Terry checks after the 12/6 final)
 - [ ] Bee Journal sources list in-game, so the entries' ⁵/⁶ markers (kept verbatim, designer 2026-11-09) point to their sources
-- [ ] Heated Fork "clean cut" batch bonus: what counts as a clean cut (reach is its effect; a single sweep is the Long Fork)
-- [ ] Upgrade mode UI: opening an automated unit's zoom screen (with the rest of the UI)
-- [ ] Back button size (the arrow itself was decided 2026-11-23, 0.3.1 item 6; the size is a placeholder until the 0.3.1 play-test)
+- [x] Heated Fork "clean cut" batch bonus: dropped (designer 2026-12-03); reach is the fork's only effect
+- [x] Upgrade mode UI: the Tools icon in an automated unit's zoom (designer 2026-11-23, 0.3.1 item 8)
+- [ ] Build › Open for automated units (`ui-screens.md` decision 4, still unanswered)
+- [x] Back button size (arrow decided 2026-11-23, 0.3.1 item 6; size confirmed by the designer 2026-12-03)
 - [ ] Overflow Storage capacity and costs (free buffer is 1 extra frame)
 - [ ] Land expansion costs
 - [ ] Hive and flower unit tiers: costs, production and space per tier
