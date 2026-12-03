@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -553,9 +553,18 @@ FAIL    play      245 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  g
 
 C5: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C5`, or leave it out with `--goal` (the other goals in order).
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept C3 --note Patricia's SFX player (items 2-5: default_bus_layout.tres, sfx_player.gd, hooks) kept; main-session hand fix: sfx_player.gd:380 finds Economy by /root path, since autoload names do not compile in --script test runs (as dev_panel.gd:173). start PASS + 8/8 unit at x6 (_runs/20261203-031644, _runs/20261203-031710).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C3 (2026-12-03T03:18:21-05:00)
+
+- Change (orchestrator, Process 9): Patricia's SFX player (items 2-5: default_bus_layout.tres, sfx_player.gd, hooks) kept; main-session hand fix: sfx_player.gd:380 finds Economy by /root path, since autoload names do not compile in --script test runs (as dev_panel.gd:173). start PASS + 8/8 unit at x6 (_runs/20261203-031644, _runs/20261203-031710).
+- Accepted: checkpoint `b96c11c` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T03:15:38-05:00): waiting-designer.
+C3 accepted with a manual fix (checkpoint `b96c11c` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 

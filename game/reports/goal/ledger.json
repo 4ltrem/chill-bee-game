@@ -716,9 +716,8 @@
   },
   "C3": {
    "run": "0.3.4",
-   "at": "2026-12-03T03:00:24-05:00",
-   "held": "The agents changed no file for C3 and the checks were already green, so it is not built. Their replies on the board (step C3, 2026-12-03T03:00:24-05:00) say why; answer by editing the spec item.",
-   "text": "ee6d2b21acd4"
+   "at": "2026-12-03T03:18:21-05:00",
+   "commit": "b96c11c"
   },
   "C4": {
    "run": "0.3.4",
