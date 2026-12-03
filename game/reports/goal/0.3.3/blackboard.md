@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2451,9 +2451,28 @@ FAIL    unit      3 passed, 2 failed  (godot exit 1, 26 noise lines dropped)  ga
 
 2 fix rounds failed on T19.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept T19.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T19.1 fix-round edits"`.
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept T19.1 --note 19 per-level icons via upgrade_levels recipe; ReachRing from config without comb` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T19.1 (2026-12-02T19:12:42-05:00)
+
+- Change (orchestrator, Process 9): 19 per-level icons via upgrade_levels recipe; ReachRing from config without comb
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 136 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 323 registered tests match 323 functions
+
 ## Result
 
-Last invocation (2026-12-02T18:40:42-05:00): waiting-designer.
+T19.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 136 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 323 registered tests match 323 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
