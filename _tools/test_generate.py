@@ -873,6 +873,9 @@ class BuildToolsTest(unittest.TestCase):
         other = audio + "Leaked instance: Node3D:-90\n"
         self.assertEqual(self.gr.summarise("start", head + other + tail, 1)["status"], "FAIL")
         self.assertEqual(self.gr.summarise("start", head + tail, 1)["status"], "FAIL")   # nothing named: not proven audio
+        no_track = "WARNING: MusicPlayer: res://assets/audio/music/main_theme.ogg not found; no backing track.\n"
+        self.assertEqual(self.gr.summarise("start", no_track, 1)["status"], "PASS")   # spec 0.3.4 item 6: one warning
+        self.assertEqual(self.gr.summarise("start", "WARNING: MusicPlayer: other\n", 1)["status"], "FAIL")
         self.assertEqual(self.gr.summarise("unit", head + audio + tail + "---- 1 passed, 0 failed\n", 0)["status"], "PASS")
 
     def test_start_runs_first_and_a_parse_error_skips_the_rest(self):   # L53

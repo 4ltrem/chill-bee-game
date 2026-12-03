@@ -83,6 +83,7 @@ NOISE = [re.compile(p) for p in (
     r"mesh_get_surface_count",
     r"^\s*at: mesh_get_surface_count",
     r"^\s*at: \w+ \(servers/rendering/dummy",
+    r"^WARNING: MusicPlayer: res://assets/audio/music/main_theme\.ogg not found",   # 0.3.4 item 6: "no error, one warning"
 )]
 # Exit-leak race (designer 12/3, _runs/20261203-163009): about 1 start in 3, the looping bee hum and meadow bed are still
 # held by the audio thread when --quit-after ends the run, even with every player stopped in _exit_tree. The two
