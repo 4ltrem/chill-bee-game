@@ -1679,9 +1679,24 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `waiting-tests`).
+Branch `main`: stays on it.
+
+## Pass 20: scan (2026-12-03T17:13:18-05:00)
+
+Unit results from `game/reports/_runs/20261203-170351/unit.log`. 12 of 15 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3.
+
 ## Result
 
-Last invocation (2026-12-03T17:03:29-05:00): waiting-tests.
+Last invocation (2026-12-03T17:13:18-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
