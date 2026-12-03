@@ -3723,5 +3723,13 @@
   "replace": "\tvar loud: float = 0.0",
   "expect": ["t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 6 T6.1: with no track file the player still plays a stream",
+  "file": "scripts/music_player.gd",
+  "find": "\tif not ResourceLoader.exists(TRACK_PATH):\n\t\tpush_warning(\"MusicPlayer: %s not found; no backing track.\" % TRACK_PATH)\n\t\treturn\n\tvar stream: AudioStream = load(TRACK_PATH) as AudioStream",
+  "replace": "\tvar stream: AudioStream = AudioStreamGenerator.new()",
+  "expect": ["t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice"],
+  "suite": "unit"
  }
 ]

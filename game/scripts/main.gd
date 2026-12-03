@@ -82,6 +82,10 @@ func _ready() -> void:
 		sfx = SfxPlayer.new()
 		sfx.name = "SfxPlayer"
 		add_child(sfx)
+	if not get_children().any(func(c: Node) -> bool: return c is MusicPlayer):   # 0.3.4 item 6: the backing-track slot, like SfxPlayer
+		var music := MusicPlayer.new()
+		music.name = "MusicPlayer"
+		add_child(music)
 	if GameConfig.dev_mode_enabled():
 		var panel := DevPanel.new()
 		panel.name = "DevPanel"
