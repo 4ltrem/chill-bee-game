@@ -35,6 +35,19 @@ itch serves all three gzipped with the COOP/COEP headers, so no change is needed
 - **Warm up the shaders behind the loading screen:** draw each material once (scraped cell, flying cell, pile and bucket cells, honey level, barrel at speed, jar fill) for one frame while the "Waking the bees…" screen still covers the game, so the first swipe and the first crank don't freeze. Before/after: the probe's `long50` count on the first swipe and first crank (now 1 each, about 0.9-1 s).
 - **Cut per-frame UI work:** move the Shop, quick-buy and farm-label `_process` updates to signals (on open, buy, money change, view change), measured with the 4× throttle on the open Shop (now 41.7 FPS).
 
+## Fix round results (2026-12-03, commit 0166183)
+
+Same probe, same machine, web build 0.3.4 rebuilt (Rex). Tests: the 71 touched unit tests green (`_runs/20261203-183535`).
+
+| Measure | Before | After |
+|---|---|---|
+| First scraping swipe (full speed) | one 882-1063 ms freeze (4 of 4 runs) | `long50` 0, worst frame 7.1 ms (cells scraped: `fps/c17_swipe.png`) |
+| Farm view, 4× throttle | 56.4 FPS (p95 27.8) | 82.1 FPS (p95 20.8) |
+| Open Shop, 4× throttle | 41.7 FPS (p95 34.7) | 80.7 FPS (p95 20.8) (`fps/c17_shop.png`) |
+| Dev ▶ button | empty box on web | reads "Play" |
+
+Not measured: the first crank (needs a full harvest in the probe); check it at play-test. The warm-up keeps the web loader up until `shader_warmup.gd` reports, at most 5 s.
+
 ## Also seen
 
 - The Dev panel's ▶ play buttons draw as empty boxes on the web build (the font has no ▶ glyph).
