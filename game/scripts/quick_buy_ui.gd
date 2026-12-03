@@ -20,6 +20,7 @@ var _victory: Node
 var _next: String = ""
 var _shown_key: String = ""
 var _pad_applied: float = -1.0
+var _was_shown: bool = false
 
 
 func _ready() -> void:
@@ -123,8 +124,10 @@ func _sync_visibility() -> void:
 	var want: bool = cfg.shop_layout == 1 and cfg.bottom_slot == 1 and _next != "" and _covered() == false
 	if _bar.visible != want:
 		_bar.visible = want
-	if want and _button != null:
+	# C17: the disabled state follows money_changed / upgrade_changed (_refresh); only a show re-checks it here
+	if want and not _was_shown and _button != null:
 		_button.disabled = not Economy.can_buy(_next)
+	_was_shown = want
 
 
 ## True while anything covers the farm view: a zoom, the second stop, the welcome, a panel or sheet (any_panel_open) or the victory.

@@ -316,7 +316,7 @@ func _build() -> void:
 func _add_sounds_section(list: VBoxContainer) -> void:
 	var header := Label.new()
 	header.name = "SoundsHeader"
-	header.text = "Sounds  (volume_db, pitch, ▶ plays once)"
+	header.text = "Sounds  (volume_db, pitch, Play plays once)"
 	list.add_child(header)
 	for id: String in config.sfx_presets.keys():
 		list.add_child(_make_sound_row(id))
@@ -333,7 +333,7 @@ func _make_sound_row(id: String) -> Control:
 	var preset: Dictionary = config.sfx_presets[id]
 	row.add_child(_sound_spin(id, "volume_db", float(preset.get("volume_db", 0.0)), -80.0, 24.0))
 	row.add_child(_sound_spin(id, "pitch", float(preset.get("pitch", 1.0)), 0.1, 4.0))
-	var play_button: Button = _button("▶", func() -> void: play_sound(id))
+	var play_button: Button = _button("Play", func() -> void: play_sound(id))
 	play_button.name = "PlayButton"
 	row.add_child(play_button)
 	return row

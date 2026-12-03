@@ -55,6 +55,17 @@ const engine = new Engine(GODOT_CONFIG);
 		fill.classList.remove('pulse');
 		note.textContent = msg;
 	}
+	let warmed = false, started = false, revealed = false;
+	function reveal() {
+		if (revealed) { return; }
+		revealed = true;
+		loader.classList.add('done');
+		setTimeout(function () { loader.remove(); }, 500);
+	}
+	window.chillBeeWarmed = function () {
+		warmed = true;
+		if (started) { reveal(); }
+	};
 	const missing = Engine.getMissingFeatures();
 	if (missing.length !== 0) {
 		fail('This browser is missing features the game needs:\n' + missing.join('\n'));
@@ -72,8 +83,9 @@ const engine = new Engine(GODOT_CONFIG);
 			}
 		},
 	}).then(function () {
-		loader.classList.add('done');
-		setTimeout(function () { loader.remove(); }, 500);
+		// C17: keep the cover up until the game has drawn every material once (shader_warmup.gd calls chillBeeWarmed), or 5 s
+		started = true;
+		if (warmed) { reveal(); } else { setTimeout(reveal, 5000); }
 	}, fail);
 }());
 </script>

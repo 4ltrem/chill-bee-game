@@ -25,6 +25,8 @@ var _bee_label: Label
 var _centrifuge_label: Label
 var _jars_last: Vector2i = Vector2i.ZERO   # jar counts last shown on CentrifugeLabel
 var _label_anchor: Node3D
+var _named_cache: Dictionary = {}   # C17: find_child results, looked up once instead of every frame
+var _fill_key: Array = []           # C17: the last inputs of the Harvest fill / count label; _process skips the work while unchanged
 var _summary: Control
 var _summary_jars: Label
 var _summary_value: Label
@@ -315,6 +317,15 @@ func _refresh_centrifuge() -> void:
 ## 0.3.3 item 25: PausedLabel ("Hive full, production paused") used to sit in the bottom Column, behind QuickBuy and ShopButton, and
 ## ran past the screen edge. While shown it is free of the Column (top_level), as wide as the viewport minus the button margin on each side
 ## (wrapping), centred, with its bottom edge above the top of the QuickBuy bar / ShopButton / DevButton when those show.
+func _named(nm: String) -> Control:
+	var c: Control = _named_cache.get(nm) as Control
+	if c == null or not is_instance_valid(c):
+		c = get_tree().root.find_child(nm, true, false) as Control
+		if c != null:
+			_named_cache[nm] = c
+	return c
+
+
 func _place_paused_label() -> void:
 	if _paused_label == null or not _paused_label.visible:
 		return
@@ -330,7 +341,7 @@ func _place_paused_label() -> void:
 	_paused_label.size.y = _paused_label.get_combined_minimum_size().y
 	var floor_y: float = view.y - m
 	for nm in ["QuickBuy", "ShopButton"]:
-		var c: Control = get_tree().root.find_child(nm, true, false) as Control
+		var c: Control = _named(nm)
 		if c != null and c.is_visible_in_tree():
 			floor_y = minf(floor_y, c.get_global_rect().position.y)
 	var y: float = clampf(floor_y - 8.0 - _paused_label.size.y, 0.0, maxf(view.y - _paused_label.size.y, 0.0))
@@ -359,7 +370,7 @@ func _place_centrifuge_label() -> void:
 	var hi := Vector2(maxf(view.x - m - sz.x, m), maxf(view.y - m - sz.y, m))
 	var pos: Vector2 = Vector2(pt.x - sz.x * 0.5, pt.y - sz.y).clamp(lo, hi)
 	for nm in ["CentrifugeIcon", "BackButton"]:
-		var c: Control = get_tree().root.find_child(nm, true, false) as Control
+		var c: Control = _named(nm)
 		if c == null or not c.is_visible_in_tree():
 			continue
 		var r: Rect2 = c.get_global_rect()
@@ -437,6 +448,10 @@ func _process(delta: float) -> void:
 		return
 	var frac: float = 1.0 if _hive.is_full() else clampf(_hive.storage / maxf(float(_hive.capacity), 1.0), 0.0, 1.0)
 	var vs: Vector2 = _fork.visible_size()
+	var key: Array = [frac, vs, _fork.size, _fork.global_position, _fork.visible, get_viewport_rect().size, count_gap_px, _count_label.size if _count_label != null else Vector2.ZERO, _fill_shape != null]
+	if key == _fill_key:
+		return   # C17: nothing the fill or the count label depends on moved since the last frame
+	_fill_key = key
 	var top_left: Vector2 = (_fork.size - vs) * 0.5
 	if _harvest_fill != null:
 		var show_fill: bool = frac > 0.0   # designer play-test 11/23: at full the honey fill stays (the white circle read as empty)

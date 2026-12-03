@@ -100,13 +100,18 @@ func _process(_delta: float) -> void:
 	var key := Vector3i(clampi(_cfg.shop_layout, 0, 1), _cfg.shop_row_height, _cfg.shop_font_size)
 	if key != _applied:
 		_apply_layout()
-	if _shop_button != null and _applied.x == SHEET:
-		var show_btn: bool = not _open and _on_farm_view()
-		if _shop_button.visible != show_btn:
-			_shop_button.visible = show_btn
-	if _open and _tools_mode and _on_farm_view():
-		set_sheet_open(false)   # the zoom ended on its own: the Tools sheet closes with it
-	_sync_tools_button()
+		_buttons_dirty = true
+	if _view_node == null:
+		_find_view_node()
+	if _buttons_dirty or _tools_button == null or _shop_button == null:   # C17: button state follows events (view_changed, sheet open/close, layout, locale), not every frame
+		_buttons_dirty = false
+		if _shop_button != null and _applied.x == SHEET:
+			var show_btn: bool = not _open and _on_farm_view()
+			if _shop_button.visible != show_btn:
+				_shop_button.visible = show_btn
+		if _open and _tools_mode and _on_farm_view():
+			set_sheet_open(false)   # the zoom ended on its own: the Tools sheet closes with it
+		_sync_tools_button()
 	if _dev_button == null or not is_instance_valid(_dev_button):
 		if GameConfig.dev_mode_enabled():
 			_dev_button = get_tree().root.find_child(DEV_BUTTON, true, false) as Button   # built at runtime by dev_panel.gd
@@ -116,6 +121,22 @@ func _process(_delta: float) -> void:
 		_place_dev_button()   # compact: follow the panel's top edge once the container has laid it out
 
 
+var _buttons_dirty: bool = true
+var _view_node: Node
+
+
+## C17: finds the node that owns the view (main.gd) once and listens to its view_changed.
+func _find_view_node() -> void:
+	var n: Node = _farm_ui
+	while n != null and not n.has_method("at_second_stop"):
+		n = n.get_parent()
+	if n == null:
+		return
+	_view_node = n
+	if n.has_signal("view_changed"):
+		n.connect("view_changed", func() -> void: _buttons_dirty = true)
+
+
 func is_sheet_open() -> bool:
 	return _open
 
@@ -123,6 +144,7 @@ func is_sheet_open() -> bool:
 ## Opens or closes the sheet (sheet layout only); in compact the panel is always shown.
 func set_sheet_open(on: bool) -> void:
 	var was_open: bool = _open
+	_buttons_dirty = true
 	_open = on and _applied.x == SHEET
 	if _open != was_open:
 		SfxPlayer.fire("panel_open" if _open else "panel_close")   # 0.3.4 item 3
@@ -418,6 +440,7 @@ func _refresh_translated() -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_refresh_translated()
+		_buttons_dirty = true
 	# The dim goes with the panel only when the panel is deleted: a reparent also exits the tree, and freeing the dim then left
 	# _dim pointing at a freed node, so the sheet opened with no dim and a tap reached the crank (T8.1).
 	elif what == NOTIFICATION_PREDELETE and _dim != null and is_instance_valid(_dim):
@@ -518,9 +541,9 @@ func _sync_visibility() -> void:
 
 ## True unless main is in a zoom or at the second stop (main.gd: zoom, at_second_stop()).
 func _on_farm_view() -> bool:
-	var n: Node = _farm_ui
-	while n != null and not n.has_method("at_second_stop"):
-		n = n.get_parent()
+	if _view_node == null or not is_instance_valid(_view_node):
+		_find_view_node()
+	var n: Node = _view_node
 	if n == null:
 		return true
 	return int(n.get("zoom")) == 0 and not n.at_second_stop()

@@ -140,6 +140,9 @@ extends Resource
 ## 0.3 item 1: show the welcome overlay on launch (tests set this false unless they test the welcome screen).
 @export var show_welcome: bool = true
 
+## C17 (0.3.3 item 17): draw every material once behind the cover at launch (shader_warmup.gd) so the first scrape and crank don't freeze. Dev: off to compare.
+@export var shader_warmup: bool = true
+
 ## 0.3.1 item 2: seconds each toast (PhaseToast) stays up once it shows.
 @export var toast_seconds: float = 4.0
 

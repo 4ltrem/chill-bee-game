@@ -11,7 +11,14 @@ enum Zoom { NONE, OPENING, RISING, WORKING, LOWERING, CLOSE_DELAY, BACK_LOWERING
 const JarFlight := preload("res://scripts/jar_flight.gd")
 const MAX_FLIGHTS: int = 40   # most cell flights launched at once when the pile loads (flight nodes, not cells drawn: every cell still lands)
 
-var zoom: int = Zoom.NONE
+## C17: emitted when the zoom stage or the second stop changes, so the Shop's buttons and quick-buy update on the event, not every frame.
+signal view_changed
+
+var zoom: int = Zoom.NONE:
+	set(value):
+		if zoom != value:
+			zoom = value
+			view_changed.emit()
 ## Set by Back, cleared when a zoom ends on its own: the fork icon shows while any frame still has a Capped cell.
 var resume_pending: bool = false
 
@@ -39,7 +46,12 @@ var _cam_home_size: float = 20.0
 var _cam_tween: Tween
 var _crate: Node3D
 var _closing_to_second: bool = false   # the zoom now closing ends at the second stop (bucket full) instead of the farm view
-var _at_second_stop: bool = false
+var _at_second_stop: bool = false:
+	set(value):
+		if _at_second_stop != value:
+			_at_second_stop = value
+			view_changed.emit()
+var _shop_cache: ShopUI   # C17: ShopPanel, found once for any_panel_open (called every frame by several nodes)
 var motor_owned: bool = false         # 0.1.4 item 12: the electric centrifuge (GDD Automation) is owned; never true in Phase 1, no upgrade sets it yet
 var _spin_mode: bool = false         # 0.1.4 item 7: the crank was started and the pile has not run out
 var _auto_spin: bool = false          # the pile is reloading after a pour in spin mode: crank again when the bucket is full
@@ -137,6 +149,19 @@ func _ready() -> void:
 	_refresh_icons()
 	sfx.wire()   # idempotent: connects whatever the player's own _ready could not find yet
 	_hold_for_welcome()
+	_start_warmup()
+
+
+## C17: draws each material once behind the cover (the web loader, or the WelcomeOverlay) so the first swipe and crank don't compile shaders.
+const ShaderWarmup := preload("res://scripts/shader_warmup.gd")
+
+
+func _start_warmup() -> void:
+	if not Economy.config.shader_warmup or _farm_camera == null:
+		ShaderWarmup.notify_web()   # nothing to wait for: the loader may go
+		return
+	var warmup: Node3D = ShaderWarmup.new() as Node3D
+	warmup.start.call_deferred(_farm_camera)
 
 
 ## 0.3 item 1: with config show_welcome on and a WelcomeOverlay in the scene, the world is idle until it emits play_pressed:
@@ -580,7 +605,9 @@ func any_panel_open(ignore_shop: bool = false) -> bool:
 				return true
 		elif node is CanvasItem and (node as CanvasItem).visible:
 			return true
-	var shop: ShopUI = find_child("ShopPanel", true, false) as ShopUI
+	if _shop_cache == null or not is_instance_valid(_shop_cache):
+		_shop_cache = find_child("ShopPanel", true, false) as ShopUI
+	var shop: ShopUI = _shop_cache
 	if shop == null:
 		return false
 	return shop.is_tools_open() if ignore_shop else shop.is_sheet_open()
