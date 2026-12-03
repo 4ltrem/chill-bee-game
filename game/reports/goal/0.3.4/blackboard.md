@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: paused
+result: waiting-designer
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1305,9 +1305,124 @@ I could not run the `--check-only` parse, because `godot` isn't on PATH in this 
 0.3.4 item 4 T4.1: hint variants are shifted by one after the first play of the process (the second launch differs)
 ```
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `paused`).
+Branch `main`: stays on it.
+
+## Pass 15: scan (2026-12-03T16:43:02-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 6 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 Variants, not processing | change | Patricia | done | ✓ node SfxPlayer, ✓ test t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice, ✓ test t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice, ✓ ledger 0.3.4 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 15/15 present: ✓ test t_settings_sound_music_switches_mute_own_bus_only_twice, ✓ test t_settings_sound_music_rows_read_sons_musique_in_french_twice, ✓ test t_settings_audio_choice_survives_reload_of_settings_json_twice, ✓ test t_sfx_real_drag_over_three_c ... |
+| T4.1 item 4: 8 sales never play the same `sale_coins` variant twi | test | Quinn | done | ✓ test t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice, ✓ test t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice |
+
+### Order: new or rescored (3 of 3)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T5.1 item 5: `crank_loop` plays while `spin_speed` > 0. | 3.83 | 0 | 2 | 0.17 | 1 | designer feature; cost 0.17 (Quinn) |
+| 2 | T6.1 item 6: with no `main_theme.ogg`, the game starts  | 3.83 | 0 | 2 | 0.17 | 1 | designer feature; cost 0.17 (Quinn) |
+| 3 | T8.1 item 8: each ▶ button adds its moment id to `playe | 3.83 | 0 | 2 | 0.17 | 1 | designer feature; cost 0.17 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T5.1** (score 3.83: designer feature; cost 0.17 (Quinn)).
+
+### Step: T5.1 (2026-12-03T16:43:02-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T5.1-quinn.md` (5747 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice)
+- Tests this round (1): own (1): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T5.1-fix1-quinn.md` (3108 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (488,004 tokens, 20 turns, 70 s):
+
+T5.1 had no tests, which is why `mutate` reported "no mutations to run". I wrote the tests and the mutations. I ran nothing, as instructed.
+
+- **New file:** `game/tests/test_loops.gd`, chained after `test_variants.gd`. `run_tests.gd` now extends it and registers the three names.
+- **Tests:**
+  - `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+  - `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`
+  - `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`
+- **Mutations:** six added to `mutations.json`, two per test (meadow start, hum start level, zoom level, tween back, crank file, spin volume).
+- **Diag:** the zoom test's FAIL message carries a `diag:` part with the hum target.
+
+**Not covered:** the hum's swap to variant B at a loop end, the meadow gap length, and the crank fade-out.
+
+**Outside `tests/`:** none found.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 15 (cap 15; CLI num_turns 20); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (1): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`; calls a helper changed in `tests/test_loops.gd` (3): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; changed in `tests/run_tests.gd` (5): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; changed in `tests/test_loops.gd` (3): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since b37bd53` found none (committed earlier): running the 6 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T5.1-fix2-quinn.md` (3108 chars)
+- Budget guard for Quinn: allow (reading 4 min old)
+
+**Quinn** (140,744 tokens, 8 turns, 20 s):
+
+I changed nothing in `tests/`, because I found no failing row to fix.
+
+The message named no failing test or check. I read the latest run log, `game/reports/_runs/20261203-164508/unit.log`, and it ended "6 passed, 0 failed". That included the three T5.1 loop tests:
+- `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+- `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`
+- `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`
+
+The mutations row said "no mutations to run", so no mutation was run for T5.1. `game/tests/mutations.json` already mentions the loop names. I did not check that entries cover each new test, or that their `find` strings still match.
+
+Because `mutations.json` is in `tests/`, adding the loop entries is my job. Tell me which check failed and I'll fix it. I ran no tests, mutations or shots.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (1): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`; calls a helper changed in `tests/test_loops.gd` (3): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; changed in `tests/run_tests.gd` (5): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; changed in `tests/test_loops.gd` (3): `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since b37bd53` found none (committed earlier): running the 6 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T5.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T5.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T5.1 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-03T16:35:08-05:00): paused.
+Last invocation (2026-12-03T16:49:41-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -1336,4 +1451,6 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Quinn, T3.1 fix 1 | 78,226 | 21,778 | 4 | 14 s |
 | Patricia, T3.1 fix 2 | 136,896 | 28,928 | 7 | 19 s |
 | Quinn, T4.1 | 495,534 | 50,613 | 24 | 63 s |
-| **Total** | **8,104,374** | | | |
+| Quinn, T5.1 fix 1 | 488,004 | 44,285 | 20 | 70 s |
+| Quinn, T5.1 fix 2 | 140,744 | 23,208 | 8 | 20 s |
+| **Total** | **8,733,122** | | | |

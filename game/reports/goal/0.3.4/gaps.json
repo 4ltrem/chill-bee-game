@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T16:23:52-05:00",
+ "at": "2026-12-03T16:43:02-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -166,12 +166,24 @@
     4
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "SfxPlayer",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -180,7 +192,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -419,6 +431,18 @@
      "name": "t_sfx_victory_plays_once_per_farm_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -523,8 +547,21 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -633,45 +670,34 @@
  },
  "order": [
   {
-   "id": "T4.1",
-   "score": 3.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T5.1",
-   "score": 3.82,
+   "score": 3.83,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.18,
+    "cost": 0.17,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T6.1",
-   "score": 3.82,
+   "score": 3.83,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.18,
+    "cost": 0.17,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T8.1",
-   "score": 3.82,
+   "score": 3.83,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.18,
+    "cost": 0.17,
     "ready": 1,
     "blocked_by": []
    }
