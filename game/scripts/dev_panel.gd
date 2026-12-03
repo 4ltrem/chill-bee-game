@@ -305,8 +305,58 @@ func _build() -> void:
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
+	_add_sounds_section(list)
 	for value_name in GameConfig.value_names(config):
 		list.add_child(_make_row(value_name))
+
+
+## 0.3.4 item 8: a "Sounds" section. One row per moment id in config.sfx_presets: live volume_db and pitch (edited in place,
+## applied at the next play; loops read them at once) and a ▶ button that plays it once through SfxPlayer.play_next
+## (variant folders step through their files in name order). The flat sfx_* / music_db keys get ordinary rows below.
+func _add_sounds_section(list: VBoxContainer) -> void:
+	var header := Label.new()
+	header.name = "SoundsHeader"
+	header.text = "Sounds  (volume_db, pitch, ▶ plays once)"
+	list.add_child(header)
+	for id: String in config.sfx_presets.keys():
+		list.add_child(_make_sound_row(id))
+
+
+func _make_sound_row(id: String) -> Control:
+	var row := HBoxContainer.new()
+	row.name = "SoundRow_" + id
+	var label := Label.new()
+	label.text = id
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.clip_text = true
+	row.add_child(label)
+	var preset: Dictionary = config.sfx_presets[id]
+	row.add_child(_sound_spin(id, "volume_db", float(preset.get("volume_db", 0.0)), -80.0, 24.0))
+	row.add_child(_sound_spin(id, "pitch", float(preset.get("pitch", 1.0)), 0.1, 4.0))
+	var play_button: Button = _button("▶", func() -> void: play_sound(id))
+	play_button.name = "PlayButton"
+	row.add_child(play_button)
+	return row
+
+
+func _sound_spin(id: String, key: String, start: float, low: float, high: float) -> SpinBox:
+	var spin := SpinBox.new()
+	spin.name = "Spin_" + key
+	spin.min_value = low
+	spin.max_value = high
+	spin.step = 0.1 if key == "volume_db" else 0.01
+	spin.value = start
+	spin.value_changed.connect(func(v: float) -> void:
+		if not _building:
+			(config.sfx_presets[id] as Dictionary)[key] = v)
+	return spin
+
+
+## The ▶ button: plays the moment once through the game's own SfxPlayer (next variant in name order). Public for tests.
+func play_sound(id: String) -> void:
+	var sfx: SfxPlayer = SfxPlayer.instance
+	if sfx != null:
+		sfx.play_next(id)
 
 
 func _button(text: String, action: Callable) -> Button:
