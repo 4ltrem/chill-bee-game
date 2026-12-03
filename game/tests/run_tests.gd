@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_audio.gd"
+extends "res://tests/test_sfx.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -260,6 +260,12 @@ func _run() -> void:
 		# 0.3.4 item 7 (written from game/specs/0.3.4-audio.md before the code; test_audio.gd): the Sound and Music switches
 		"t_settings_sound_music_switches_mute_own_bus_only_twice", "t_settings_sound_music_rows_read_sons_musique_in_french_twice",
 		"t_settings_audio_choice_survives_reload_of_settings_json_twice",
+		# 0.3.4 item 3 (written from game/specs/0.3.4-audio.md before the code; test_sfx.gd): the moments the one SFX player plays (T3.1)
+		"t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice", "t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice",
+		"t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
+		"t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
+		"t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice", "t_sfx_hint_appear_plays_once_per_new_step_twice",
+		"t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice", "t_sfx_settings_tap_plays_ui_tap_twice", "t_sfx_victory_plays_once_per_farm_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

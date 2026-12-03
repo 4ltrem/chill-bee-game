@@ -3443,5 +3443,205 @@
    "t_settings_audio_choice_survives_reload_of_settings_json_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: min_gap is ignored (a sweep roars)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tif gap > 0.0 and _clock - float(_last_play.get(id, -INF)) < gap:",
+  "replace": "\tif false:",
+  "expect": ["t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: uncap_pop plays once per farm (the second drag is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"uncap_pop\":\n\t\tif has_meta(\"q_uncap\"):\n\t\t\treturn null\n\t\tset_meta(\"q_uncap\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: bucket_land never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"bucket_land\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: lid_pop never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"lid_pop\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: lid_pop plays once per farm (the second bottling is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"lid_pop\":\n\t\tif has_meta(\"q_lid\"):\n\t\t\treturn null\n\t\tset_meta(\"q_lid\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: jar_clink never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"jar_clink\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: sale_coins never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"sale_coins\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: a sale plays sale_coins twice",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tplay(\"sale_coins\")",
+  "replace": "\tplay(\"sale_coins\")\n\tplay_later(\"sale_coins\", 0.7)",
+  "expect": ["t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: truck_drive_off plays at once, with no delay",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tplay_later(\"truck_drive_off\", _cfg().sfx_drive_off_delay)",
+  "replace": "\tplay(\"truck_drive_off\")",
+  "expect": ["t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: truck_start plays once per farm (the second sale is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"truck_start\":\n\t\tif has_meta(\"q_start\"):\n\t\t\treturn null\n\t\tset_meta(\"q_start\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: a level set from the Dev panel plays buy_upgrade",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tif economy != null and bool(economy.get(\"buying\")):",
+  "replace": "\tif economy != null:",
+  "expect": ["t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: a Buy press also plays ui_tap (no Buy button is exempt)",
+  "file": "scripts/sfx_player.gd",
+  "find": "const BUY_BUTTON_NAMES: PackedStringArray = [\"BuyButton\", \"UpgradeButton\", \"QuickBuyButton\"]",
+  "replace": "const BUY_BUTTON_NAMES: PackedStringArray = [\"NoSuchButton\"]",
+  "expect": ["t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: a quick-buy press also plays ui_tap",
+  "file": "scripts/sfx_player.gd",
+  "find": "[\"BuyButton\", \"UpgradeButton\", \"QuickBuyButton\"]",
+  "replace": "[\"BuyButton\", \"UpgradeButton\"]",
+  "expect": ["t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: buy_upgrade plays once per farm (the second Buy is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"buy_upgrade\":\n\t\tif has_meta(\"q_buy\"):\n\t\t\treturn null\n\t\tset_meta(\"q_buy\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: patch_dig never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"patch_dig\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: patch_thump plays at once, with no delay",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t\tplay_later(\"patch_thump\", _cfg().sfx_thump_after_dig)",
+  "replace": "\t\tplay(\"patch_thump\")",
+  "expect": ["t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: patch_dig plays once per farm (the second planting is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"patch_dig\":\n\t\tif has_meta(\"q_dig\"):\n\t\t\treturn null\n\t\tset_meta(\"q_dig\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: hint_appear never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"hint_appear\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_hint_appear_plays_once_per_new_step_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: hint_appear plays once per farm (the second launch is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"hint_appear\":\n\t\tif has_meta(\"q_hint\"):\n\t\t\treturn null\n\t\tset_meta(\"q_hint\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_hint_appear_plays_once_per_new_step_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: panel_open never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"panel_open\":\n\t\treturn null\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice", "t_sfx_settings_tap_plays_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: panel_close plays once per farm (the second close is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"panel_close\":\n\t\tif has_meta(\"q_close\"):\n\t\t\treturn null\n\t\tset_meta(\"q_close\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice", "t_sfx_settings_tap_plays_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: ui_tap never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tplay(\"ui_tap\")",
+  "replace": "\tpass",
+  "expect": ["t_sfx_settings_tap_plays_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: ui_tap plays once per farm (the second Settings tap is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"ui_tap\":\n\t\tif has_meta(\"q_tap\"):\n\t\t\treturn null\n\t\tset_meta(\"q_tap\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_settings_tap_plays_ui_tap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: victory never plays",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tplay(\"victory\")",
+  "replace": "\tpass",
+  "expect": ["t_sfx_victory_plays_once_per_farm_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 3 T3.1: victory plays once per farm (the second victory is silent)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "replace": "\tif id == \"victory\":\n\t\tif has_meta(\"q_vic\"):\n\t\t\treturn null\n\t\tset_meta(\"q_vic\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
+  "expect": ["t_sfx_victory_plays_once_per_farm_twice"],
+  "suite": "unit"
  }
 ]
