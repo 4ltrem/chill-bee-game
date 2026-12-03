@@ -20,6 +20,10 @@ Written 2026-12-02. The job's prompt: [extract-prompt.md](extract-prompt.md). Th
 7. Test the kit on a non-fiction book and a small SaaS app (first week each), append the results to 03-patterns, and fix the kit.
 8. Reply with a summary of at most 150 words and the file paths; no question.
 
+## Done in session 2 (2026-12-02)
+
+Steps 1-8 above: [02-principles.md](02-principles.md) (36 rules), [03-patterns.md](03-patterns.md) (27 patterns + §28 kit test), [04-learnings.md](04-learnings.md) (67 records recounted into 9 themes), [05-starter-kit/](05-starter-kit/README.md), [06-gaps.md](06-gaps.md). The kit test (book, SaaS) added a verifier slot, a secrets rule, a wider outward-actions list, a deploy-on-main caveat, text on the vote page, owner-supplied excerpts and a prose check script. Session 2 files are **not committed**.
+
 ## Still open
 
 - Session 1 files are committed (e9cd608). Ask the designer before committing session 2's.
