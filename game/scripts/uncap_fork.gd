@@ -93,6 +93,7 @@ func _place_reach_box() -> void:
 	if _comb == null or not is_instance_valid(_comb):
 		_comb = get_tree().root.find_child("Honeycomb", true, false) as Honeycomb
 	if _comb == null or not _comb.is_inside_tree():
+		_place_reach_box_alone()
 		return
 	var box: Rect2 = _comb.uncap_box()
 	if box.size == Vector2.ZERO:
@@ -100,6 +101,18 @@ func _place_reach_box() -> void:
 	var c: Vector2 = box.get_center()
 	var local := Transform3D(Basis.from_scale(Vector3(box.size.x, 0.01, box.size.y)), Vector3(c.x, _comb.cell_plane_y() + 0.02, c.y))
 	_reach_ring.global_transform = _comb.global_transform * local
+
+
+## 0.3.3 item 19: no Honeycomb in the tree (the icon shot): the same box from config, in the fork's own x/z plane.
+## Footprint grown by reach_for_level / uncap_radius; the uncap_cell_margin term is dropped (it needs a comb's cell radius).
+func _place_reach_box_alone() -> void:
+	var rect: Rect2 = head_footprint(global_transform.affine_inverse())
+	if rect.size == Vector2.ZERO:
+		return
+	var grow: float = Honeycomb.reach_for_level(config, heated_level()) / maxf(config.uncap_radius, 0.001)
+	var size: Vector2 = rect.size * grow
+	var c: Vector2 = rect.get_center()
+	_reach_ring.transform = Transform3D(Basis.from_scale(Vector3(size.x, 0.01, size.y)), Vector3(c.x, 0.02, c.y))
 
 
 ## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.

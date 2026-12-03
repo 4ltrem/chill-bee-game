@@ -10,5 +10,30 @@
       {"id": "faster_delivery", "scene": "res://scenes/props/truck.tscn"},
       {"id": "plant_patch", "scene": "res://scenes/props/flower_patch.tscn"}
     ]
+  },
+  "upgrade_levels": {
+    "out_dir": "game/assets/icons/upgrades",
+    "px": 288,
+    "shots": [
+      {"id": "heated_fork", "file": "heated_fork_1", "scene": "res://scenes/props/uncapping_fork.tscn", "set": [[".", "visible", true], [".", "heated_level_override", 1], [".", "show_reach", true]], "call": [[".", "_apply", [1.0]]]},
+      {"id": "heated_fork", "file": "heated_fork_2", "scene": "res://scenes/props/uncapping_fork.tscn", "set": [[".", "visible", true], [".", "heated_level_override", 2], [".", "show_reach", true]], "call": [[".", "_apply", [1.0]]]},
+      {"id": "heated_fork", "file": "heated_fork_3", "scene": "res://scenes/props/uncapping_fork.tscn", "set": [[".", "visible", true], [".", "heated_level_override", 3], [".", "show_reach", true]], "call": [[".", "_apply", [1.0]]]},
+      {"id": "heated_fork", "file": "heated_fork_4", "scene": "res://scenes/props/uncapping_fork.tscn", "set": [[".", "visible", true], [".", "heated_level_override", 4], [".", "show_reach", true]], "call": [[".", "_apply", [1.0]]]},
+      {"id": "heated_fork", "file": "heated_fork_5", "scene": "res://scenes/props/uncapping_fork.tscn", "set": [[".", "visible", true], [".", "heated_level_override", 5], [".", "show_reach", true]], "call": [[".", "_apply", [1.0]]]},
+      {"id": "gearing", "file": "gearing_1", "scene": "res://scenes/props/centrifuge_gears.tscn", "hide": ["Gear3", "Gear4", "Gear5", "Gear6"]},
+      {"id": "gearing", "file": "gearing_2", "scene": "res://scenes/props/centrifuge_gears.tscn", "hide": ["Gear4", "Gear5", "Gear6"]},
+      {"id": "gearing", "file": "gearing_3", "scene": "res://scenes/props/centrifuge_gears.tscn", "hide": ["Gear5", "Gear6"]},
+      {"id": "gearing", "file": "gearing_4", "scene": "res://scenes/props/centrifuge_gears.tscn", "hide": ["Gear6"]},
+      {"id": "gearing", "file": "gearing_5", "scene": "res://scenes/props/centrifuge_gears.tscn"},
+      {"id": "spigot_flow", "file": "spigot_flow_1", "scene": "res://scenes/props/centrifuge.tscn", "set": [[".", "spigot_level_override", 1]], "call": [[".", "update_spigot_width", []]]},
+      {"id": "spigot_flow", "file": "spigot_flow_2", "scene": "res://scenes/props/centrifuge.tscn", "set": [[".", "spigot_level_override", 2]], "call": [[".", "update_spigot_width", []]]},
+      {"id": "spigot_flow", "file": "spigot_flow_3", "scene": "res://scenes/props/centrifuge.tscn", "set": [[".", "spigot_level_override", 3]], "call": [[".", "update_spigot_width", []]]},
+      {"id": "spigot_flow", "file": "spigot_flow_4", "scene": "res://scenes/props/centrifuge.tscn", "set": [[".", "spigot_level_override", 4]], "call": [[".", "update_spigot_width", []]]},
+      {"id": "spigot_flow", "file": "spigot_flow_5", "scene": "res://scenes/props/centrifuge.tscn", "set": [[".", "spigot_level_override", 5]], "call": [[".", "update_spigot_width", []]]},
+      {"id": "faster_delivery", "file": "faster_delivery_1", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 1]], "call": [[".", "_apply_delivery_look", [true]]]},
+      {"id": "faster_delivery", "file": "faster_delivery_2", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 2]], "call": [[".", "_apply_delivery_look", [true]]]},
+      {"id": "faster_delivery", "file": "faster_delivery_3", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 3]], "call": [[".", "_apply_delivery_look", [true]]]},
+      {"id": "faster_delivery", "file": "faster_delivery_4", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 4]], "call": [[".", "_apply_delivery_look", [true]]]}
+    ]
   }
 }

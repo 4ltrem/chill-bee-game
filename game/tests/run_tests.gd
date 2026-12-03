@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_zoom_hint.gd"
+extends "res://tests/test_reach.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -239,6 +239,10 @@ func _run() -> void:
 		"t_fork_uncaps_under_head_not_pointer_heated_one_widens",
 		# 0.3.3 item 16 (written from game/specs/0.3.3-playtest-fixes.md before the code): the hint_habitat step and its glow
 		"t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
+		# 0.3.3 item 19 (written from game/specs/0.3.3-playtest-fixes.md before the code): a wider Spigot, per-level upgrade icons, the Heated Fork's ReachRing
+		"t_spigot_widens_per_level_and_jar_lands_under_tip_twice", "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+		"t_quickbuy_preview_shows_icon_of_level_buy_gives_twice", "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
+		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

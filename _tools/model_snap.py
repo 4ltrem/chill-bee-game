@@ -98,7 +98,7 @@ def recipe_jobs(name):
     for s in r["shots"]:
         if s["id"] not in ids:
             fail(f"recipe id '{s['id']}' is not in PreviewTile.FILES ({', '.join(sorted(ids))})")
-        out = abs_out(f"{r['out_dir']}/{s['id']}.png")
+        out = abs_out(f"{r['out_dir']}/{s.get('file', s['id'])}.png")   # 0.3.3 item 19: per-level icons name their file (<id>_<level>)
         jobs.append(make_job(s["scene"], out, s.get("px", r.get("px", 288)), s.get("fit", ""), s.get("hide", []),
                              s.get("set", []), s.get("call", []), s.get("bg", "transparent")))
     return jobs

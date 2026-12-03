@@ -3125,5 +3125,88 @@
    "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the Spigot does not widen with its level",
+  "file": "scripts/centrifuge.gd",
+  "find": "var f: float = 1.0 + config.spigot_widen_per_level * float(level)",
+  "replace": "var f: float = 1.0",
+  "expect": [
+   "t_spigot_widens_per_level_and_jar_lands_under_tip_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the Spigot is already wider at level 0",
+  "file": "scripts/centrifuge.gd",
+  "find": "var f: float = 1.0 + config.spigot_widen_per_level * float(level)",
+  "replace": "var f: float = 1.0 + config.spigot_widen_per_level * float(level + 1)",
+  "expect": [
+   "t_spigot_widens_per_level_and_jar_lands_under_tip_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: a row shows the icon of its current level, not the next",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level))",
+  "replace": "str(maxi(mini(level, max_level), 1))",
+  "expect": [
+   "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+   "t_quickbuy_preview_shows_icon_of_level_buy_gives_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: at max level the icon index runs past the max icon",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level))",
+  "replace": "str(level + 1)",
+  "expect": [
+   "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+   "t_quickbuy_preview_shows_icon_of_level_buy_gives_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the ReachRing ignores the Dev panel's UI bounds",
+  "file": "scripts/uncap_fork.gd",
+  "find": "var want: bool = show_reach or _ui_bounds_on",
+  "replace": "var want: bool = show_reach",
+  "expect": [
+   "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the ReachRing stays on after UI bounds go off",
+  "file": "scripts/uncap_fork.gd",
+  "find": "\t_ui_bounds_on = on\n",
+  "replace": "\t_ui_bounds_on = _ui_bounds_on or on\n",
+  "expect": [
+   "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the ReachRing shows in play",
+  "file": "scripts/uncap_fork.gd",
+  "find": "var want: bool = show_reach or _ui_bounds_on",
+  "replace": "var want: bool = true",
+  "expect": [
+   "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
+   "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 19: the ReachRing is half the uncap footprint wide",
+  "file": "scripts/uncap_fork.gd",
+  "find": "Basis.from_scale(Vector3(box.size.x, 0.01, box.size.y))",
+  "replace": "Basis.from_scale(Vector3(box.size.x * 0.5, 0.01, box.size.y * 0.5))",
+  "expect": [
+   "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice"
+  ],
+  "suite": "unit"
  }
 ]
