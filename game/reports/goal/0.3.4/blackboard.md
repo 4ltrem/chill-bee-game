@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1649,9 +1649,18 @@ Every goal left waits on an open question (Process 1):
 
 Answer each in the spec, or mark it "(answered: ...)" in the handoff, then rerun `goal_agent.py 0.3.4-audio.md --note "<the answer>"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept T8.1 --note Quinn wrote t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice (test_sounds.gd) outside the run: its scan took two 0.3.3 '# goal T8.1' tests as own (L63) and skipped him; start+unit PASS _runs/20261203-170224; 1/1 mutation CAUGHT` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T8.1 (2026-12-03T17:03:01-05:00)
+
+- Change (orchestrator, Process 9): Quinn wrote t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice (test_sounds.gd) outside the run: its scan took two 0.3.3 '# goal T8.1' tests as own (L63) and skipped him; start+unit PASS _runs/20261203-170224; 1/1 mutation CAUGHT
+- Accepted: checkpoint `fe6e8f3` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T17:01:09-05:00): waiting-designer.
+T8.1 accepted with a manual fix (checkpoint `fe6e8f3` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
