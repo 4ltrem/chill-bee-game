@@ -3643,5 +3643,85 @@
   "replace": "\tif id == \"victory\":\n\t\tif has_meta(\"q_vic\"):\n\t\t\treturn null\n\t\tset_meta(\"q_vic\", true)\n\tvar gap: float = float(preset.get(\"min_gap\", 0.0))",
   "expect": ["t_sfx_victory_plays_once_per_farm_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 4 T4.1: a random variant may repeat the last one (sale_coins plays the same file again)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tif pick == last:",
+  "replace": "\tpick = maxi(last, 0)\n\tif false:",
+  "expect": ["t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 4 T4.1: the sale_coins pick is always variant 0 (only one variant used)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tif pick == last:",
+  "replace": "\tif id == \"sale_coins\":\n\t\treturn 0\n\tif pick == last:",
+  "expect": ["t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 4 T4.1: every hint step plays variant 0 (step 1 no longer variant 1)",
+  "file": "scripts/hint.gd",
+  "find": "SfxPlayer.instance.play_variant(\"hint_appear\", (next - 1) % 6)",
+  "replace": "SfxPlayer.instance.play_variant(\"hint_appear\", 0)",
+  "expect": ["t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 4 T4.1: hint variants are shifted by one after the first play of the process (the second launch differs)",
+  "file": "scripts/hint.gd",
+  "find": "SfxPlayer.instance.play_variant(\"hint_appear\", (next - 1) % 6)",
+  "replace": "SfxPlayer.instance.play_variant(\"hint_appear\", ((next - 1) + (1 if Engine.has_meta(\"q_h\") else 0)) % 6)\n\t\t\t\tEngine.set_meta(\"q_h\", true)",
+  "expect": ["t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the meadow bed never starts with the game",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t_meadow.play()\n\t_meadow_state = MeadowState.PLAYING",
+  "replace": "\t_meadow_state = MeadowState.PLAYING",
+  "expect": ["t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the hum starts at the hive level instead of the farm level",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t_hum_target = _hum_view_db()\n\t_hum_db = _hum_target",
+  "replace": "\t_hum_target = _cfg().sfx_bee_hum_db_hive\n\t_hum_db = _hum_target",
+  "expect": ["t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the hum never leaves the farm level in the zoom",
+  "file": "scripts/sfx_player.gd",
+  "find": "\treturn cfg.sfx_bee_hum_db_hive if in_hive else cfg.sfx_bee_hum_db_farm",
+  "replace": "\treturn cfg.sfx_bee_hum_db_farm",
+  "expect": ["t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the hum stays at the hive level after zooming out (no tween back)",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t\t_hum_tween.tween_property(self, \"_hum_db\", target, maxf(_cfg().zoom_seconds, 0.001))",
+  "replace": "\t\t_hum_tween.tween_property(self, \"_hum_db\", maxf(target, _hum_db), maxf(_cfg().zoom_seconds, 0.001))",
+  "expect": ["t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the crank loop always plays the level 0 file",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t\t_crank_level = clampi(maxi(level, 0), 0, files.size() - 1)",
+  "replace": "\t\t_crank_level = 0",
+  "expect": ["t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 5 T5.1: the crank volume ignores the spin speed",
+  "file": "scripts/sfx_player.gd",
+  "find": "\tvar loud: float = clampf(speed_fraction, 0.0, 1.0)",
+  "replace": "\tvar loud: float = 0.0",
+  "expect": ["t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice"],
+  "suite": "unit"
  }
 ]

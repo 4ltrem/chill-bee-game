@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_sfx.gd"
+extends "res://tests/test_loops.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -266,6 +266,11 @@ func _run() -> void:
 		"t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
 		"t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice", "t_sfx_hint_appear_plays_once_per_new_step_twice",
 		"t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice", "t_sfx_settings_tap_plays_ui_tap_twice", "t_sfx_victory_plays_once_per_farm_twice",
+		# 0.3.4 item 4 (written from game/specs/0.3.4-audio.md before the code; test_variants.gd): the variants, never a repeat (T4.1)
+		"t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice", "t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice",
+		# 0.3.4 item 5 (written from game/specs/0.3.4-audio.md before the code; test_loops.gd): the loops that follow the game (T5.1)
+		"t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice", "t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice",
+		"t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
