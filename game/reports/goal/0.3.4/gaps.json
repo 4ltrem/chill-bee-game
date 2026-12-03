@@ -1,7 +1,7 @@
 {
  "spec": "0.3.4-audio.md",
  "version": "0.3.4",
- "at": "2026-12-03T04:01:06-05:00",
+ "at": "2026-12-03T15:38:40-05:00",
  "unit_log": "game/reports/_runs/20261203-013001/unit.log",
  "goals": {
   "C1": {
@@ -41,10 +41,15 @@
      "kind": "node",
      "name": "SfxPlayer",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.4",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -107,14 +112,17 @@
      "kind": "node",
      "name": "SfxPlayer",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.4",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C4 and the checks were already green, so it is not built. Their replies on the board (step C4, 2026-12-03T03:02:00-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "C5": {
    "kind": "change",
@@ -132,14 +140,17 @@
      "kind": "node",
      "name": "SfxPlayer",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.4",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C5 and the checks were already green, so it is not built. Their replies on the board (step C5, 2026-12-03T03:32:33-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "C6": {
    "kind": "change",
@@ -375,17 +386,6 @@
  },
  "order": [
   {
-   "id": "C2",
-   "score": 6.77,
-   "factors": {
-    "unblocks": 1,
-    "value": 2,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T7.1",
    "score": 5.82,
    "factors": {
@@ -463,8 +463,5 @@
    }
   }
  ],
- "ambiguous": [
-  "C4",
-  "C5"
- ]
+ "ambiguous": []
 }

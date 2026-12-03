@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -902,14 +902,103 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 335 registered tests match 335 functions
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 11: scan (2026-12-03T15:38:40-05:00)
+
+Unit results from `game/reports/_runs/20261203-013001/unit.log`. 0 of 15 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 15)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C2 Two audio buses | change | Patricia | partial (built, waits on its tests) | ✓ node SfxPlayer, ✓ ledger 0.3.4 |
+| C4 Variants, not processing | change | Patricia | partial (built, waits on its tests) | ✓ node SfxPlayer, ✓ ledger 0.3.4 |
+| C5 Loops that follow the game. | change | Patricia | partial (built, waits on its tests) | ✓ node SfxPlayer, ✓ ledger 0.3.4 |
+
+No score changed.
+
+Next: **T7.1** (score 5.82: play-test fix; cost 0.18 (Quinn)), with T.1.
+
+### Step: T7.1, T.1 (2026-12-03T15:38:40-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T7.1-quinn.md` (4901 chars)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (685,256 tokens, 34 turns, 97 s):
+
+Godot isn't on the path in this shell, so I never ran a parse check. Nothing has been run, as instructed.
+
+**Files changed**
+- `game/tests/test_audio.gd` (new, extends `test_lidlock.gd`).
+- `tests/run_tests.gd`: now extends `test_audio.gd`, and the 0.3.4 item 7 group comment and three names are registered.
+- `tests/mutations.json`: 6 mutations added.
+
+**Tests** (each has `# goal T7.1`)
+- `t_settings_sound_music_switches_mute_own_bus_only_twice`
+- `t_settings_sound_music_rows_read_sons_musique_in_french_twice`
+- `t_settings_audio_choice_survives_reload_of_settings_json_twice`
+
+**Node names:** `SettingsButton`, `SettingsPanel`, `SettingsCloseButton`, `LangFrenchButton`, `LangEnglishButton`, `SoundSwitch`, `MusicSwitch`. Buses are `SFX` and `Music`.
+
+**Open questions**
+- **Settings path:** `SETTINGS_PATH` is a const, so a test cannot point it at a test file. The reload test expects a `settings_path` property and a `reload_audio_settings()` method on the `settings_ui` node. It fails as a finding until those exist.
+- **Switch names:** the spec doesn't name the switch nodes. I took `SoundSwitch` and `MusicSwitch` from `settings_ui.gd`.
+- **Mid-way exits:** what happens to the switches on an app pause mid-way is not in the spec, so I wrote no test for it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 16 (cap 30; CLI num_turns 34); end `success`
+
+- Tests this round (6): calls a helper changed in `tests/test_audio.gd` (6): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`; changed in `tests/run_tests.gd` (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`; changed in `tests/test_audio.gd` (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      4 passed, 2 failed  (godot exit 1, 20 noise lines dropped)  game/reports/_runs/20261203-154027/unit.log
+    FAIL  t_settings_audio_choice_survives_reload_of_settings_json_twice  the settings node has a settings_path to point at a test file (the player's user://settings.json must not be touched) | the settings node has reload_audio_settings() to r
+    FAIL  t_settings_sound_music_switches_mute_own_bus_only_twice  run 1 step Sound off: SFX is muted at once | run 1 step Music off: Music is muted at once | run 1 step both off: both muted | run 2 step Sound off: SFX is muted at once | run 2 
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+    ERROR: Error calling from signal 'toggled' to callable: 'Node(settings_ui.gd)::set_audio_on': Cannot convert argument 1 from bool to String.
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.4/briefs/T7.1-fix1-quinn.md` (4102 chars)
+- Budget guard for Quinn: allow (reading 6 min old)
+
+**Quinn** (54,980 tokens, 4 turns, 10 s):
+
+No test edits this round. Both failures come from the game code, not from the tests.
+
+1. **`t_settings_sound_music_switches_mute_own_bus_only_twice`:** `game/scripts/settings_ui.gd:130` has `set_audio_on.bind(id)`. `bind` appends `id` after the `toggled(bool)` argument, so the call arrives as `set_audio_on(on, id)`. That is why Godot reports "Cannot convert argument 1 from bool to String", and the buses never mute. Spec item 7 says "Off mutes its bus at once". Proposed fix for Patricia: connect with `sw.toggled.connect(func(on: bool) -> void: set_audio_on(id, on))`. Keep a stored Callable so the `is_connected` check still works.
+
+2. **`t_settings_audio_choice_survives_reload_of_settings_json_twice`:** `settings_ui.gd` has no `settings_path` property and no `reload_audio_settings()` method. The path is a const `SETTINGS_PATH`. Spec item 7 says the choices are "saved to `user://settings.json` and loaded at start". It does not say how a test can redirect the path or trigger a reload without a restart.
+
+   (designer) How should the test reach the settings file without touching the player's file? A: Patricia adds a `settings_path` var and a `reload_audio_settings()` method to `settings_ui.gd`. B: the test backs up and restores `user://settings.json` and reloads by re-instantiating the node.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 4); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Check `designer questions`: STOP (1)
+
+## Waiting for the designer
+
+Fix round 1 on T7.1, T.1 raised a question the spec does not answer, about how the game behaves (no visual number, so no Design Votes row). Answer it in the spec item, then rerun `goal_agent.py 0.3.4-audio.md --note "<the answer>"`. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1, T.1 fix-round edits"`.
+
+| # | Who | Question |
+|---|---|---|
+| 1 | Quinn | (designer) How should the test reach the settings file without touching the player's file? A: Patricia adds a `settings_path` var and a `reload_audio_settings()` method to `settings_ui.gd`. B: the test backs up and restores `user://settings.json` and reloads by re-instantiating the node. |
+
 ## Result
 
-C5 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 139 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 335 registered tests match 335 functions). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
+Last invocation (2026-12-03T15:42:04-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
@@ -930,4 +1019,6 @@ Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 | Patricia, C4 | 88,465 | 19,005 | 5 | 17 s |
 | Quinn, C5 | 55,500 | 19,680 | 3 | 10 s |
 | Patricia, C5 | 94,356 | 25,503 | 5 | 18 s |
-| **Total** | **3,909,028** | | | |
+| Quinn, T7.1, T.1 | 685,256 | 55,944 | 34 | 97 s |
+| Quinn, T7.1, T.1 fix 1 | 54,980 | 21,590 | 4 | 10 s |
+| **Total** | **4,649,264** | | | |
