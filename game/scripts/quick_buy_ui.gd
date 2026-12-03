@@ -13,6 +13,7 @@ const NAME_KEYS: Dictionary = ShopUI.NAME_KEYS   # the Shop row's own tr() keys
 var _bar: Control
 var _name: Label
 var _price: Label
+var _level: Label
 var _button: Button
 var _main: Node
 var _victory: Node
@@ -42,11 +43,18 @@ func _bind() -> void:
 	_name = _bar.find_child("QuickBuyName", true, false) as Label
 	_price = _bar.find_child("QuickBuyPrice", true, false) as Label
 	_button = _bar.find_child("QuickBuyButton", true, false) as Button
+	_level = _bar.find_child("QuickBuyLevel", true, false) as Label
+	if _level == null and _button != null and _button.get_parent() != null:   # fallback until Bob's scene has QuickBuyLevel: left of the button
+		_level = Label.new()
+		_level.name = "QuickBuyLevel"
+		_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_button.get_parent().add_child(_level)
+		_button.get_parent().move_child(_level, _button.get_index())
 	if _button != null:
 		_button.custom_minimum_size.y = maxf(_button.custom_minimum_size.y, MIN_BUTTON_PX)
 		_button.add_theme_font_size_override("font_size", FONT_PX)
 		_button.pressed.connect(_buy)
-	for label: Label in [_name, _price]:
+	for label: Label in [_name, _price, _level]:
 		if label != null:
 			label.add_theme_font_size_override("font_size", FONT_PX)
 	var n: Node = _bar
@@ -89,7 +97,9 @@ func _refresh() -> void:
 		return
 	PreviewTile.fill(_bar.find_child("PreviewTile", true, false) as Control, _next, Economy.level(_next), Economy.max_level(_next))   # item 19: the icon of the level Buy gives; 0.3.2 item 7: re-rendered once when the next upgrade changes
 	if _name != null:
-		_name.text = tr(NAME_KEYS[_next])
+		_name.text = ShopUI.note_text(_next)   # 0.3.3 item 18: the effect, as the Shop row's RowNote
+	if _level != null:
+		_level.text = ShopUI.level_text(_next)
 	var price: String = _price_text(_next)
 	if _price != null:
 		_price.text = price

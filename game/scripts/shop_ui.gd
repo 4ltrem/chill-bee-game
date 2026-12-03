@@ -535,6 +535,37 @@ func _place_dev_button() -> void:
 		_dev_button.position = Vector2(_dev_home.x, minf(_dev_home.y, top - _dev_button.size.y - 8.0))
 
 
+## 0.3.3 item 12: the one-line description (placeholder wording, designer settles at the play-test).
+static func desc_text(id: String) -> String:
+	return TranslationServer.translate("shop_desc_" + ("spigot" if id == "spigot_flow" else id))   # csv key is shop_desc_spigot
+
+
+## 0.3.3 item 12 (and item 18's quick-buy label): what the next level adds, its number read from config. "" for an unknown id.
+static func note_text(id: String) -> String:
+	var cfg: GameConfig = Economy.config
+	var fmt: String = TranslationServer.translate("shop_note_" + ("spigot" if id == "spigot_flow" else id))   # csv key is shop_note_spigot
+	match id:
+		"swarm": return fmt % roundi(cfg.swarm_fill_bonus_per_level * 100.0)
+		"flight": return fmt % roundi(cfg.flight_speed_bonus_per_level * 100.0)
+		"heated_fork": return fmt % roundi(cfg.heated_fork_radius_bonus_per_level * 100.0)
+		"gearing": return fmt % roundi(cfg.gearing_cut_per_level * 100.0)
+		"spigot_flow": return fmt % roundi(cfg.spigot_flow_cut_per_level * 100.0)
+		"faster_delivery": return fmt % roundi(cfg.faster_delivery_trip_cut_per_level * 100.0)
+		"auto_sell": return fmt
+		"plant_patch": return fmt % cfg.habitat_health_per_patch
+	return ""
+
+
+## The row's LevelLabel text; 0.3.3 item 18 shows the same text on the quick-buy bar.
+static func level_text(id: String) -> String:
+	var lv: int = Economy.level(id)
+	if id == "plant_patch":
+		return "%d / %d" % [lv, Economy.max_level(id)]   # 0.3 item 3
+	if Economy.is_one_time(id):
+		return TranslationServer.translate("shop_owned") if lv >= 1 else TranslationServer.translate("shop_not_owned")
+	return TranslationServer.translate("shop_level") % [lv, Economy.max_level(id)]
+
+
 func _refresh() -> void:
 	if _money_label != null:
 		_money_label.text = "$%d" % Economy.money   # header money follows purchases
@@ -547,14 +578,16 @@ func _refresh() -> void:
 		var gate: String = Economy.gate_text(id)
 		var level_label: Label = r["level"]
 		var gate_label: Label = r["gate"]
+		var desc_label: Label = (_row_nodes[id] as Node).find_child("RowDesc", true, false) as Label if _row_nodes.has(id) else null
+		var note_label: Label = (_row_nodes[id] as Node).find_child("RowNote", true, false) as Label if _row_nodes.has(id) else null
+		if desc_label != null:
+			desc_label.text = desc_text(id)
+		if note_label != null:
+			note_label.text = note_text(id)
+			note_label.visible = not maxed   # at max level the note hides
 		var buy: Button = r["buy"]
 		if level_label != null:
-			if id == "plant_patch":
-				level_label.text = "%d / %d" % [lv, Economy.max_level(id)]   # 0.3 item 3
-			elif Economy.is_one_time(id):
-				level_label.text = tr("shop_owned") if lv >= 1 else tr("shop_not_owned")
-			else:
-				level_label.text = tr("shop_level") % [lv, Economy.max_level(id)]
+			level_label.text = level_text(id)
 		if gate_label != null:
 			gate_label.text = (tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level) if gate != "" else ""
 			gate_label.visible = gate != ""

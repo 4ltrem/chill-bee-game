@@ -769,6 +769,20 @@ theme_override_font_sizes/font_size = 28
 text = "Worker Swarm Count"
 autowrap_mode = 3
 
+[node name="RowDesc" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 24
+text = "What it does"
+autowrap_mode = 3
+
+[node name="RowNote" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 22
+text = "+15% next level"
+autowrap_mode = 3
+
 [node name="LevelLabel" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/Info"]
 layout_mode = 2
 mouse_filter = 2

@@ -78,7 +78,7 @@ func _qb_name(m: Node) -> Label:
 	return null
 
 
-## What is wrong with the bar now, [] when it matches the spec: next row, its name in `lang`, its price on the button (as the Shop row's Buy), no price node.
+## What is wrong with the bar now, [] when it matches the spec: next row, its effect note and level (as the row's RowNote and LevelLabel), its price on the button (as the Shop row's Buy), no price node.
 func _qb_problems(m: Node, lang: String) -> Array:
 	var out: Array = []
 	var bar: Control = _qb_bar(m)
@@ -90,12 +90,22 @@ func _qb_problems(m: Node, lang: String) -> Array:
 		return ["the bar shows although no row is left"] if _qb_shown(m) else []
 	if not _qb_shown(m):
 		return ["the bar is hidden although '%s' is the next upgrade" % n]
-	var lab: Label = _qb_name(m)
-	var want: String = _cb_tr(CB_ROW_KEYS["Row_" + n], lang)
-	if lab == null:
-		out.append("the bar has no name label")
-	elif lab.text.find(want) < 0:
-		out.append("name '%s' does not carry the Shop row's '%s' (%s) for next=%s" % [lab.text, want, lang, n])
+	# 0.3.3 item 18 (replaces the old "name label carries the row's name" check): "QuickBuyName ... shows that upgrade's effect: the same text as its Shop row's RowNote"
+	# and "it also shows the upgrade's level as its Shop row's LevelLabel does (same text)"; so each bar Label is compared with the row's own label text.
+	var nrow: Node = m.find_child("Row_" + n, true, false)
+	var texts: Array = []
+	for l in bar.find_children("*", "Label", true, false):
+		if (l as Label).is_visible_in_tree():
+			texts.append((l as Label).text)
+	var note: Label = nrow.find_child("RowNote", true, false) as Label if nrow != null else null
+	var lvl: Label = nrow.find_child("LevelLabel", true, false) as Label if nrow != null else null
+	if note == null or lvl == null:
+		out.append("the Shop row Row_%s has no RowNote or LevelLabel to compare the bar with" % n)
+	else:
+		if not texts.has(note.text):
+			out.append("no bar label shows the Shop row's RowNote '%s' (%s) for next=%s; labels: %s" % [note.text, lang, n, str(texts)])
+		if not texts.has(lvl.text):
+			out.append("no bar label shows the Shop row's LevelLabel '%s' for next=%s; labels: %s" % [lvl.text, n, str(texts)])
 	if _cb_digits(btn.text) != _qb_cost(n):
 		out.append("button text '%s' is not the price %d of %s" % [btn.text, _qb_cost(n), n])
 	var row: Node = m.find_child("Row_" + n, true, false)
