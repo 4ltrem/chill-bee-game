@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -3496,9 +3496,28 @@ FAIL    unit      1 passed, 1 failed  (godot exit 1, 6 noise lines dropped)  gam
 
 2 fix rounds failed on T13.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept T13.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T13.1 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept T13.1 --note release during return no restart; frame end mid-press keeps fork out (designer 12/3); test waits for next frame` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T13.1 (2026-12-03T01:28:16-05:00)
+
+- Change (orchestrator, Process 9): release during return no restart; frame end mid-press keeps fork out (designer 12/3); test waits for next frame
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions
+
 ## Result
 
-Last invocation (2026-12-03T01:04:05-05:00): waiting-designer.
+T13.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`, `_meta/sessions/runs/2026-12-03-goal-0.3.3/`
 
