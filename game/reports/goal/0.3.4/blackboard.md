@@ -3,7 +3,7 @@ spec: 0.3.4-audio.md
 version: 0.3.4
 run: 0.3.4
 started: 2026-12-03
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.4-audio.md (run 0.3.4)
 
@@ -1236,9 +1236,18 @@ FAIL    unit      12 passed, 1 failed  (godot exit 1, 38 noise lines dropped)  g
 
 2 fix rounds failed on T3.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.4-audio.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1 fix-round edits"`.
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept T3.1 --note test_sfx.gd:121: drag only rows with >= SX_DRAG_CELLS cells (rows[1] had 2 cells, so run 2 could never uncap 3); test passes _runs/20261203-162308; start's exit leak is the known open item (designer 12/3)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T3.1 (2026-12-03T16:23:27-05:00)
+
+- Change (orchestrator, Process 9): test_sfx.gd:121: drag only rows with >= SX_DRAG_CELLS cells (rows[1] had 2 cells, so run 2 could never uncap 3); test passes _runs/20261203-162308; start's exit leak is the known open item (designer 12/3)
+- Accepted: checkpoint `b37bd53` on `main`
+
 ## Result
 
-Last invocation (2026-12-03T16:22:36-05:00): waiting-designer.
+T3.1 accepted with a manual fix (checkpoint `b37bd53` on `main`). Rerun `goal_agent.py 0.3.4-audio.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-03-goal-0.3.4/`
 
