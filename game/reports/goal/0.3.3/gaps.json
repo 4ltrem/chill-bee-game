@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T20:49:45-05:00",
+ "at": "2026-12-02T21:01:20-05:00",
  "unit_log": "game/reports/_runs/20261202-041455/unit.log",
  "goals": {
   "C12": {
@@ -15,7 +15,7 @@
     12
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -31,6 +31,42 @@
      "kind": "node",
      "name": "RowNote",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_hidden_at_max_level_shown_below_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_language_switch_updates_open_shop_rows_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -38,7 +74,7 @@
    "questions": [
     "The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item."
    ],
-   "ambiguous": true
+   "ambiguous": false
   },
   "C13": {
    "kind": "change",
@@ -707,6 +743,42 @@
      "name": "t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_hidden_at_max_level_shown_below_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_language_switch_updates_open_shop_rows_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -726,9 +798,51 @@
    "depends": [
     "C12"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rownote_hidden_at_max_level_shown_below_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_rowdesc_language_switch_updates_open_shop_rows_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -944,17 +1058,6 @@
    }
   },
   {
-   "id": "T12.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T13.1",
    "score": 5.82,
    "factors": {
@@ -980,7 +1083,6 @@
   }
  ],
  "ambiguous": [
-  "C12",
   "C22"
  ]
 }

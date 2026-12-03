@@ -1,0 +1,39 @@
+Goal agent run `0.3.3`, fix round 2 for goal C13 of `game/specs/0.3.3-playtest-fixes.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. You alone work this round: Patricia put the fault in tests/. Check each failing test against the spec text: if it expects what the spec does not say (a wrong expectation, or state left over from an earlier run in the same scene), fix the test and quote the spec line beside it; if the game breaks the spec, change nothing and say which file and line: the next round goes to the code owners. Where the spec does not say what the game should do, change nothing for it and write one line ending `(designer)`: the question, with options A: and B:. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+    FAIL  t_camera_pan_seconds  frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | the camera reached pan_zoom_size 9.54 once the bucket was full (now 
+    FAIL  t_camera_second_stop_hive_share  frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | the camera reached pan_zoom_size 9.54 once the bucket was
+    FAIL  t_camera_second_stop_hud_clear  frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | the camera reached pan_zoom_size 9.54 once the bucket was 
+    FAIL  t_camera_second_stop_in_frame  frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | the camera reached pan_zoom_size 9.54 once the bucket was f
+    FAIL  t_centrifuge_label_on_centrifuge  frame 0 done: the next frame rose | frame 0 done: the next frame rose | the bucket is full with Capped frames left: expected 2 got 1 | Spin with the bucket full pans to the second stop (size 9)  (7129
+    FAIL  t_crank_pauses_on_back_and_resumes_on_spin  frame 0 done: the next frame rose | frame 0 done: the next frame rose | the bucket is full with Capped frames left: expected 2 got 1 | Spin with the bucket full pans to the second stop (size
+    FAIL  t_dev_button_clear_of_hud  frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | frame 0 done: the next frame rose | the camera reached pan_zoom_size 9.54 once the bucket was full 
+FAIL    snapshot  8 passed, 4 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261202-212032/snapshot.log
+    FAIL  the Mesh scale follows 1.3 -> 1 over 0.18 s with a back-out ease at every sample (worst 0.1944); diag: [t=0.0069 got=1.0000 want=1.2484] [t=0.0151 got=1.0000 want=1.1944] [t=0.0303 got=1.0000 want=1.1130] [t=0.0453 got=1.0000 want=1.0
+    FAIL  the first sample (T = 0.0069 s) shows the cell still enlarged (1.000 of its settled width)
+    FAIL  the back-out undershoots 1 (T = 0.120 s: 1.000)
+    FAIL  the projected size curve matches revision 3 within 0.02 (worst 0.1926)
+
+Patricia (last round):
+Changed one thing: the "Can't append to a Tween that has started" error. The other failures are untouched. I ran nothing.
+
+**Fixed** in `scripts/lid_motion.gd`, `close_after_open`. It appended to a Tween that was already running. It now waits for that tween's `finished` signal, then calls `play(false, delay)`. The open tween is never killed.
+
+**Not fixed, and I think they come from the item 13 fork delay.** Cells now uncap only after the fork arrives, which takes `fork_return_seconds` (0.35 s). These tests all start measuring at the press:
+- `snapshot_pop.gd`: the pop starts about 0.35 s after the press, so every sample reads scale 1.0.
+- The bucket drags (6 of 20 cells) and the cranking and bottling frame counts (20 and 55, both under 60).
+
+If so, the fix is in Quinn's tests: wait for `UncapFork.arrived` before measuring.
+
+**Diag needed:**
+- "all 10 jars bottled over 1 batches (expected 10, got 1)" and "Sell icon floats above the full truck". I couldn't tell from the code whether the earlier lid error causes them or whether they are separate.
+- Please print the bottled jar count per batch, and the Sell icon and truck positions.
+
+No placeholders were changed.
+
+Spec text:
+13. **The fork comes out of the Harvest circle and goes back into it** (designer, 2026-11-26, play-test: "the hive harvest icon should be spawning the 3d model that the player has to drag across the combs to collect and when the tap is released it goes back into the circle"). Supersedes `0.2-first-automation.md` item 10's "it hides when the press ends" and `main.gd`'s rule that `ForkIcon` shows on the farm view only. Today `ForkIcon` hides in the first zoom; on a press the fork prop appears at the drag point over the combs and hides on release, and only at the zoom's end does a fork still on screen shrink into the icon (`_return_fork_to_icon`). After this change `ForkIcon` also shows in the first zoom (not at the second stop), clear of `BackButton`, Spin, the Shop and Tools icons, the hive count and the hint bubble; its place there is a placeholder the designer confirms at play-test. On a press over the combs, the fork grows out of the circle's centre and travels to the drag point over `fork_return_seconds`, then follows the drag and uncaps as today (cells uncap only once it has arrived). On release, wherever it lands, it flies back to the circle and shrinks into it over `fork_return_seconds`, then hides; a new press during the return starts it out again from where it is. The zoom's end keeps today's return. While the fork is out, the circle shows empty (no fork glyph); the honey fill stays. Also in this item (designer, 2026-11-29, from the 0.3.2 run's T3.3 stop): today, in the portrait viewport (720x1280), `ForkIcon` sits about 88 px above its anchor's projected point after Back (in 1280x1280 it sits on it), and at the second stop the camera settles at size 9, not `pan_zoom_size` 9.54. After this change both match in portrait as in 1280x1280, and Quinn's 0.3.2 test, set aside as `t_probe_back_button_leaves_first_zoom_and_second_stop_twice` in `test_carried_c.gd`, is renamed back without its `t_probe_` prefix, listed in `run_tests.gd` and green, with its two Back mutations restored in `tests/mutations.json` ("Back works only once per farm": the connect in `harvest_ui.gd` gets `CONNECT_ONE_SHOT`; "Back does nothing": the connect's callable becomes `pass`; both were taken out with the test).
+
+Reply in at most 150 words.
