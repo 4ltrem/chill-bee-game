@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_music.gd"
+extends "res://tests/test_sounds.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -273,6 +273,8 @@ func _run() -> void:
 		"t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
 		# 0.3.4 item 6 (written from game/specs/0.3.4-audio.md before the code; test_music.gd): the backing-track slot, no file (T6.1)
 		"t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+		# 0.3.4 item 8 (written from game/specs/0.3.4-audio.md before the code; test_sounds.gd): every sound in Dev with a play button (T8.1)
+		"t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

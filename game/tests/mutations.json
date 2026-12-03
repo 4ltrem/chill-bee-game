@@ -3731,5 +3731,13 @@
   "replace": "\tvar stream: AudioStream = AudioStreamGenerator.new()",
   "expect": ["t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.4 item 8 T8.1: every Dev play button plays ui_tap instead of its own moment",
+  "file": "scripts/dev_panel.gd",
+  "find": "\t\tsfx.play_next(id)",
+  "replace": "\t\tsfx.play_next(\"ui_tap\")",
+  "expect": ["t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice"],
+  "suite": "unit"
  }
 ]
