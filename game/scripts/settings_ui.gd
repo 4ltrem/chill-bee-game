@@ -17,6 +17,20 @@ var _row_label: Label
 var _close_button: Button
 var _lang_buttons: Dictionary = {}   # node name -> Button
 
+# 0.3.4 item 7: Sound / Music switches. Nodes SoundSwitch + SoundRowLabel, MusicSwitch + MusicRowLabel are used if the
+# scene has them (Bob); otherwise the rows are built here above the close button (placeholder look, confirmed at play-test).
+const SETTINGS_PATH: String = "user://settings.json"
+const SWITCHES: Dictionary = {
+	"sound": {"bus": "SFX", "key": "settings_sound", "switch": "SoundSwitch", "label": "SoundRowLabel"},
+	"music": {"bus": "Music", "key": "settings_music", "switch": "MusicSwitch", "label": "MusicRowLabel"},
+}
+const SWITCH_MIN_SIZE: Vector2 = Vector2(120, 120)   # STYLE_GUIDE touch minimum
+const SWITCH_FONT_SIZE: int = 28                     # STYLE_GUIDE font minimum
+static var _audio_on: Dictionary = {"sound": true, "music": true}
+static var _audio_loaded: bool = false
+var _switch_buttons: Dictionary = {}   # id -> CheckButton
+var _switch_labels: Dictionary = {}    # id -> Label
+
 
 func _ready() -> void:
 	add_to_group("settings_ui")
@@ -42,7 +56,10 @@ func _ready() -> void:
 				b.toggle_mode = true
 				b.focus_mode = Control.FOCUS_NONE
 				b.pressed.connect(set_language.bind(String(LOCALES[button_name])))
+			_setup_switches()
 		_panel.refresh_requested.connect(_refresh_text)
+	_load_audio_settings()
+	_apply_all_mutes()
 	_refresh_text()
 
 
@@ -74,6 +91,82 @@ func set_language(code: String) -> void:
 	_refresh_text()
 
 
+func is_audio_on(id: String) -> bool:
+	return bool(_audio_on.get(id, true))
+
+
+## Switch one channel ("sound" or "music"): mutes or unmutes its bus at once and saves the choice.
+func set_audio_on(id: String, on: bool) -> void:
+	if not SWITCHES.has(id):
+		return
+	_audio_on[id] = on
+	_apply_mute(id)
+	_save_audio_settings()
+	if _switch_buttons.has(id):
+		(_switch_buttons[id] as CheckButton).set_pressed_no_signal(on)
+
+
+func _setup_switches() -> void:
+	var column: Node = _close_button.get_parent() if _close_button != null else null
+	for id: String in SWITCHES:
+		var info: Dictionary = SWITCHES[id]
+		var sw: CheckButton = _panel.find_child(String(info["switch"]), true, false) as CheckButton
+		var label: Label = _panel.find_child(String(info["label"]), true, false) as Label
+		if sw == null and column != null:
+			label = Label.new()
+			label.name = String(info["label"])
+			label.add_theme_font_size_override("font_size", SWITCH_FONT_SIZE)
+			sw = CheckButton.new()
+			sw.name = String(info["switch"])
+			column.add_child(label)
+			column.add_child(sw)
+			column.move_child(label, _close_button.get_index())
+			column.move_child(sw, _close_button.get_index())
+		if sw == null:
+			continue
+		sw.custom_minimum_size = Vector2(maxf(sw.custom_minimum_size.x, SWITCH_MIN_SIZE.x), maxf(sw.custom_minimum_size.y, SWITCH_MIN_SIZE.y))
+		sw.focus_mode = Control.FOCUS_NONE
+		sw.set_pressed_no_signal(is_audio_on(id))
+		var cb: Callable = set_audio_on.bind(id)
+		if not sw.toggled.is_connected(cb):
+			sw.toggled.connect(cb)
+		_switch_buttons[id] = sw
+		if label != null:
+			_switch_labels[id] = label
+
+
+func _apply_mute(id: String) -> void:
+	var bus: int = AudioServer.get_bus_index(String(SWITCHES[id]["bus"]))
+	if bus >= 0:
+		AudioServer.set_bus_mute(bus, not is_audio_on(id))
+
+
+func _apply_all_mutes() -> void:
+	for id: String in SWITCHES:
+		_apply_mute(id)
+
+
+func _load_audio_settings() -> void:
+	if _audio_loaded:
+		return
+	_audio_loaded = true
+	if not FileAccess.file_exists(SETTINGS_PATH):
+		return
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+	if parsed is Dictionary:
+		for id: String in SWITCHES:
+			if (parsed as Dictionary).has(id):
+				_audio_on[id] = bool((parsed as Dictionary)[id])
+
+
+func _save_audio_settings() -> void:
+	var f: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	if f == null:
+		return
+	f.store_string(JSON.stringify(_audio_on))
+	f.close()
+
+
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
 		_refresh_text()
@@ -90,6 +183,11 @@ func _refresh_text() -> void:
 		_row_label.text = tr("settings_language")
 	if _close_button != null:
 		_close_button.text = tr("settings_close")
+	for id: String in _switch_labels:
+		(_switch_labels[id] as Label).text = tr(String(SWITCHES[id]["key"]))
+	for id: String in _switch_buttons:
+		var sw: CheckButton = _switch_buttons[id]
+		sw.text = tr(String(SWITCHES[id]["key"])) if not _switch_labels.has(id) else ""
 	var current: String = TranslationServer.get_locale().substr(0, 2)
 	for button_name: String in _lang_buttons:
 		var b: Button = _lang_buttons[button_name]

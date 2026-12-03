@@ -80,5 +80,7 @@ welcome_play,Play,Jouer
 settings_title,Settings,Paramètres
 settings_language,Language,Langue
 settings_close,Close,Fermer
+settings_sound,Sound,Sons
+settings_music,Music,Musique
 settings_lang_en,English,English
 settings_lang_fr,Français,Français
