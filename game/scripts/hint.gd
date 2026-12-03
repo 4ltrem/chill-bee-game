@@ -243,6 +243,8 @@ func _process(delta: float) -> void:
 	if _shown_key != STEP_KEYS[next]:
 		_shown_key = STEP_KEYS[next]
 		_apply_text()
+		if SfxPlayer.instance != null:   # 0.3.4 item 3: each hint step has its own variant (step index modulo 6)
+			SfxPlayer.instance.play_variant("hint_appear", (next - 1) % 6)
 	visible = true
 	_place(target, cfg)
 	if next == Step.HABITAT:

@@ -50,6 +50,8 @@ static func launch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: 
 	tween.tween_method(func(t: float) -> void:
 		jar.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t)), 0.0, 1.0, maxf(seconds, 0.001))
 	tween.tween_callback(func() -> void:
+		if full:
+			SfxPlayer.fire("jar_clink")   # 0.3.4: a full jar lands (an empty one flying in is silent)
 		if is_instance_valid(host) and on_land.is_valid():
 			on_land.call()
 		jar.queue_free())
@@ -79,6 +81,7 @@ static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: f
 	tween.tween_callback(jar.show)
 	tween.tween_method(func(t: float) -> void:
 		jar.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t)), 0.0, 1.0, maxf(seconds, 0.001))
+	tween.tween_callback(func() -> void: SfxPlayer.pour_start(jar))   # 0.3.4: honey_pour starts with the fill; JarFill.set_full fades it
 	tween.tween_method(func(f: float) -> void: JarFill.set_fraction(jar, f), 0.0, 0.999, maxf(fill_seconds, 0.001))
 	tween.tween_callback(func() -> void: JarFill.set_full(jar))
 	return jar
@@ -105,6 +108,7 @@ static func send(host: Node, jar: Node3D, to: Vector3, seconds: float, arc: floa
 		jar.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t))
 		jar.scale = Vector3.ONE * lerpf(from_scale, to_scale, t), 0.0, 1.0, maxf(seconds, 0.001))
 	tween.tween_callback(func() -> void:
+		SfxPlayer.fire("jar_clink")   # 0.3.4: a full jar lands on the truck bed or in the crate
 		if is_instance_valid(host) and on_land.is_valid():
 			on_land.call()
 		jar.queue_free())

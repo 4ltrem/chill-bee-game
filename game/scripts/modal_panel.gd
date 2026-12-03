@@ -45,6 +45,7 @@ func open() -> void:
 		_show_dim(true)
 	refresh_requested.emit()
 	visible = true
+	SfxPlayer.fire("panel_open")   # 0.3.4 item 3
 
 
 func close() -> void:
@@ -52,6 +53,7 @@ func close() -> void:
 		return
 	visible = false
 	_show_dim(false)
+	SfxPlayer.fire("panel_close")
 
 
 func _show_dim(on: bool) -> void:

@@ -73,6 +73,15 @@ func _ready() -> void:
 		_fork_icon.reparent.call_deferred(_farm_ui.get_parent(), false)   # 0.3.3 item 13: like Spin, under FarmUIRoot so it stays when FarmUI hides in the zoom
 	_centrifuge_icon = find_child("CentrifugeIcon", true, false) as FloatingIcon
 	_sell_icon = find_child("SellIcon", true, false) as FloatingIcon
+	var sfx: SfxPlayer = null   # 0.3.4 item 3: Bob's scene node if present (found by type), or one made here
+	for child in get_children():
+		if child is SfxPlayer:
+			sfx = child as SfxPlayer
+			break
+	if sfx == null:
+		sfx = SfxPlayer.new()
+		sfx.name = "SfxPlayer"
+		add_child(sfx)
 	if GameConfig.dev_mode_enabled():
 		var panel := DevPanel.new()
 		panel.name = "DevPanel"
@@ -122,6 +131,7 @@ func _ready() -> void:
 		_sell_icon.pressed.connect(sell)
 	_sync_cell_size()
 	_refresh_icons()
+	sfx.wire()   # idempotent: connects whatever the player's own _ready could not find yet
 	_hold_for_welcome()
 
 

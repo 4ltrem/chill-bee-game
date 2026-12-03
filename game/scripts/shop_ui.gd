@@ -122,7 +122,10 @@ func is_sheet_open() -> bool:
 
 ## Opens or closes the sheet (sheet layout only); in compact the panel is always shown.
 func set_sheet_open(on: bool) -> void:
+	var was_open: bool = _open
 	_open = on and _applied.x == SHEET
+	if _open != was_open:
+		SfxPlayer.fire("panel_open" if _open else "panel_close")   # 0.3.4 item 3
 	if not _open:
 		_tools_mode = false
 	_apply_mode()

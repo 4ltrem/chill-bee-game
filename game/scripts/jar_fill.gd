@@ -27,3 +27,4 @@ static func set_fraction(jar: Node3D, fraction: float) -> void:
 ## A full jar with its lid on (truck and crate jars).
 static func set_full(jar: Node3D) -> void:
 	set_fraction(jar, 1.0)
+	SfxPlayer.pour_stop(jar)   # 0.3.4 item 3: the honey_pour sound fades out when the jar is full

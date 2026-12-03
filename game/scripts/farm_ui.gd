@@ -273,6 +273,8 @@ func show_summary(jars: int, per_jar: int, total: int) -> void:
 	_summary_last = Vector3i(jars, per_jar, total)
 	_write_summary_texts()
 	if _summary != null:
+		if not _summary.visible:
+			SfxPlayer.fire("panel_open")   # 0.3.4 item 3: the sale summary is a panel
 		_summary.visible = true
 
 
@@ -291,6 +293,8 @@ func _write_summary_texts() -> void:
 
 func _on_summary_ok() -> void:
 	if _summary != null:
+		if _summary.visible:
+			SfxPlayer.fire("panel_close")
 		_summary.visible = false
 	summary_closed.emit()
 

@@ -57,6 +57,7 @@ static func launch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: 
 	if cell == null:
 		var timer: SceneTreeTimer = host.get_tree().create_timer(maxf(delay + seconds, 0.001))
 		timer.timeout.connect(func() -> void:
+			SfxPlayer.fire("bucket_land")
 			if on_land.is_valid():
 				on_land.call())
 		return
@@ -76,6 +77,7 @@ static func launch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: 
 		cell.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t))
 		cell.scale = Vector3.ONE * lerpf(from_scale, to_scale, t), 0.0, 1.0, maxf(seconds, 0.001))
 	tween.tween_callback(func() -> void:
+		SfxPlayer.fire("bucket_land")
 		if on_land.is_valid():
 			on_land.call()
 		cell.queue_free())

@@ -66,6 +66,7 @@ var _crank_queued: bool = false    # begin_crank came before the lid landed: sta
 var _stop_left: float = 0.0   # seconds of the barrel's ease-out still to run before the lid lifts
 var _stop_w0: float = 0.0
 var _stop_total: float = 0.0
+var _crank_sounding: bool = false   # 0.3.4 item 5: the crank_loop sound is on
 var _stop_k: float = 0.0
 var _stop_start: float = 0.0
 var _stop_target: float = 0.0
@@ -595,6 +596,30 @@ func seconds_until_lid_open() -> float:
 	return _stop_left + LidMotion.total_seconds(config) * (1.0 - _lid_motion.progress)
 
 
+## 0.3.4 item 5: the crank_loop sound runs while the barrel spins (starts above 0.01, stops at 0); its file is the Gearing level's
+## (read at the start), its volume follows spin_speed and fades over the barrel's ease-out.
+func _update_crank_sound() -> void:
+	if not _crank_sounding and spin_speed <= 0.01:
+		return
+	var sfx: SfxPlayer = SfxPlayer.instance
+	if sfx == null:
+		_crank_sounding = false
+		return
+	if spin_speed <= 0.0:
+		_crank_sounding = false
+		sfx.crank_stop()
+		return
+	var fade: float = _stop_left / maxf(_stop_total, 0.001) if _stop_left > 0.0 else 1.0
+	sfx.crank_update(-1 if _crank_sounding else gearing_level(), spin_speed / maxf(config.spin_max, 0.001), fade)
+	_crank_sounding = true
+
+
+func _exit_tree() -> void:
+	if _crank_sounding and SfxPlayer.instance != null:
+		SfxPlayer.instance.crank_stop()
+	_crank_sounding = false
+
+
 func _move_lid_visual(open: bool, delay: float) -> void:
 	if _lid_motion != null:
 		_lid_motion.play(open, delay)   # lifts clear of the bucket first, then falls (closing: the same path backwards)
@@ -617,6 +642,7 @@ func _process(delta: float) -> void:
 			if _spinner != null:
 				_spinner.rotation.y = _stop_target
 			_stop_target = 0.0
+	_update_crank_sound()
 	if spin_speed > 0.0:
 		if _spinner != null and not easing:
 			_spinner.rotate_y(spin_speed * delta)

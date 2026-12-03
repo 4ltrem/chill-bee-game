@@ -151,6 +151,45 @@ extends Resource
 @export var quick_buy_label_pad_px: float = 16.0   # PLACEHOLDER (0.3.3 item 27): left inset of QuickBuyName from the bar's edge, live in Dev; designer confirms at play-test
 @export var hint_point_radius_px: float = 80.0 # PLACEHOLDER: half-size of the box a 3D target (comb, crank) counts as, so the bubble clears it
 
+# --- 0.3.4 audio (items 3-6): every value is a PLACEHOLDER, settled by ear at the play-test; live in Dev ---
+@export var sfx_pool_size: int = 8                     # PLACEHOLDER (0.3.4 item 3): one-shot AudioStreamPlayers; when all are busy the oldest stops
+@export var sfx_drive_off_delay: float = 1.0           # PLACEHOLDER: seconds from truck_start to truck_drive_off
+@export var sfx_thump_after_dig: float = 0.9           # PLACEHOLDER: seconds from patch_dig to patch_thump
+@export var sfx_crank_spin_db_range: float = 12.0      # PLACEHOLDER: dB the crank loop is quieter at a near-stop than at top spin
+@export var sfx_bee_hum_many_bees: int = 40            # PLACEHOLDER: drawn bees from which the hum uses variant B (3 bees)
+@export var sfx_bee_hum_db_farm: float = -36.0         # PLACEHOLDER: hum volume on the farm view
+@export var sfx_bee_hum_db_hive: float = -16.0         # PLACEHOLDER: hum volume in the hive zoom and the second stop
+@export var sfx_meadow_db: float = -20.0               # PLACEHOLDER: meadow bed volume
+@export var sfx_meadow_gap_min: float = 20.0           # PLACEHOLDER: shortest wait (s) between two plays of the meadow bed
+@export var sfx_meadow_gap_max: float = 60.0           # PLACEHOLDER: longest wait (s)
+@export var music_db: float = -10.0                    # PLACEHOLDER (item 6): backing track volume
+
+## 0.3.4 item 3: one sound preset per moment id (Type Object: a moment's file or settings change here, never in a script).
+## Not exported on purpose: the Dev panel's generic rows only handle bool/int/float; its "Sounds" section (item 8) edits these in place.
+## path: a file or a folder of variants; volume_db, pitch (1.0), pitch_jitter (+- random, 0), min_gap (s), loop. All PLACEHOLDERS.
+const SFX_DIR: String = "res://assets/audio/sfx/"
+var sfx_presets: Dictionary = {
+	"uncap_pop": {"path": SFX_DIR + "uncap_pop.wav", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.04, "loop": false},
+	"bucket_land": {"path": SFX_DIR + "bucket_land.wav", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.06, "loop": false},
+	"crank_loop": {"path": SFX_DIR + "crank_loop/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": true},
+	"honey_pour": {"path": SFX_DIR + "honey_pour.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"lid_pop": {"path": SFX_DIR + "lid_pop.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"jar_clink": {"path": SFX_DIR + "jar_clink.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.08, "loop": false},
+	"truck_start": {"path": SFX_DIR + "truck_start.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"truck_drive_off": {"path": SFX_DIR + "truck_drive_off.ogg", "volume_db": -8.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"sale_coins": {"path": SFX_DIR + "sale_coins/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.5, "loop": false},
+	"buy_upgrade": {"path": SFX_DIR + "buy_upgrade.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"patch_dig": {"path": SFX_DIR + "patch_dig/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"patch_thump": {"path": SFX_DIR + "patch_thump/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"hint_appear": {"path": SFX_DIR + "hint_appear/", "volume_db": -14.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"ui_tap": {"path": SFX_DIR + "ui_tap.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"panel_open": {"path": SFX_DIR + "panel_open.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"panel_close": {"path": SFX_DIR + "panel_close.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"victory": {"path": SFX_DIR + "victory.ogg", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"meadow_bed": {"path": SFX_DIR + "meadow_bed.ogg", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},   # volume_db is a trim on sfx_meadow_db
+	"bee_hum": {"path": SFX_DIR + "bee_hum/", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": true},
+}
+
 const DEFAULT_PATH :="res://scripts/default_config.tres"
 const DEV_PATH := "user://dev_config.json"   # only the values that differ from the defaults (name -> value); the old full-snapshot dev_config.tres is no longer read
 const DEV_SETTING := "chill_bee/dev_mode"

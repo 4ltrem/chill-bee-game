@@ -62,6 +62,7 @@ const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing",
 
 signal upgrade_changed(id: String, level: int)
 
+var buying: bool = false   # true only inside buy()'s set_level (0.3.4 item 3)
 var _levels: Dictionary = {}   # id -> level, for the ids without their own variable (swarm_level and flight_level keep theirs)
 
 
@@ -142,7 +143,9 @@ func buy(id: String) -> bool:
 	if not can_buy(id):
 		return false
 	money -= cost(id)
+	buying = true   # 0.3.4: sfx_player.gd plays buy_upgrade on upgrade_changed only while a Buy sets the level
 	set_level(id, level(id) + 1)
+	buying = false
 	money_changed.emit(money)
 	return true
 
