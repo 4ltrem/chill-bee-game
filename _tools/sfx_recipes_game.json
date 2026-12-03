@@ -1,5 +1,5 @@
 {
-  "_about": "The voted cuts, rendered once each (no loop_times previews) for game/assets/audio/sfx/<moment>/. Each cut copies the recipe the designer voted yes on (round and letter in desc). Crank: cuts-r6 B is the placeholder base until the designer picks one of round 7 A-D; the 6 tempos (pitch kept) are the Gearing levels 0-5.",
+  "_about": "The voted cuts, rendered once each (no loop_times previews) for game/assets/audio/sfx/<moment>/. Each cut copies the recipe the designer voted yes on (round and letter in desc). Crank: base is cut r7 D (designer 2026-12-02); the 6 tempos (pitch kept) are the Gearing levels 0-5.",
   "sale_coins": {
     "source": "audio/sfx-harvest-loop/vote-r3/sale-coins/A_freesound-439221-bag-of-coins-drop.mp3",
     "cuts": [
