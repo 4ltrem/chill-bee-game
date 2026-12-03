@@ -1,0 +1,526 @@
+{
+ "spec": "0.3.4-audio.md",
+ "version": "0.3.4",
+ "at": "2026-12-03T01:56:02-05:00",
+ "unit_log": "game/reports/_runs/20261203-013001/unit.log",
+ "goals": {
+  "C1": {
+   "kind": "change",
+   "title": "The sound files, in the game",
+   "owners": [],
+   "items": [
+    1
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C2": {
+   "kind": "change",
+   "title": "Two audio buses",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SfxPlayer",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C3": {
+   "kind": "change",
+   "title": "One SFX player, fed by the existing signals",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "AudioStreamPlayer",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "BaseButton",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SfxPlayer",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "one per hint",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C4": {
+   "kind": "change",
+   "title": "Variants, not processing",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SfxPlayer",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C5": {
+   "kind": "change",
+   "title": "Loops that follow the game.",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SfxPlayer",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C6": {
+   "kind": "change",
+   "title": "A slot for the backing track",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "MusicPlayer",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C7": {
+   "kind": "change",
+   "title": "Sound and Music switches in Settings",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SettingsPanel",
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "f2b307a",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C8": {
+   "kind": "change",
+   "title": "Every sound in Dev, with a play button",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "dev button",
+     "name": "Sounds",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T.1": {
+   "kind": "test",
+   "title": "every test run sets `show_hint = false` except the hint tests; existin",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+   ],
+   "depends": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T3.1": {
+   "kind": "test",
+   "title": "item 3: a real drag that uncaps 3 cells adds `uncap_pop` at least once",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [
+    "C3"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T4.1": {
+   "kind": "test",
+   "title": "item 4: 8 sales never play the same `sale_coins` variant twice in a ro",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [
+    "C4"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T5.1": {
+   "kind": "test",
+   "title": "item 5: `crank_loop` plays while `spin_speed` > 0.01 and stops once th",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [
+    "C5"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.1": {
+   "kind": "test",
+   "title": "item 6: with no `main_theme.ogg`, the game starts with no error and `M",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T7.1": {
+   "kind": "test",
+   "title": "item 7: Sound off mutes `SFX` and leaves `Music` unmuted, Music off th",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [
+    "C7"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T8.1": {
+   "kind": "test",
+   "title": "item 8: each ▶ button adds its moment id to `played`.",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [
+    "C8"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  }
+ },
+ "order": [
+  {
+   "id": "C3",
+   "score": 9.77,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C4",
+   "score": 9.77,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C5",
+   "score": 9.77,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C6",
+   "score": 9.77,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C8",
+   "score": 9.77,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C1",
+   "score": 9.0,
+   "factors": {
+    "unblocks": 1,
+    "value": 3,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C2",
+   "score": 6.77,
+   "factors": {
+    "unblocks": 1,
+    "value": 2,
+    "cost": 0.23,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T7.1",
+   "score": 5.82,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.18,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C6",
+     "C8"
+    ]
+   }
+  },
+  {
+   "id": "T3.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C3"
+    ]
+   }
+  },
+  {
+   "id": "T4.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C4"
+    ]
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C5"
+    ]
+   }
+  },
+  {
+   "id": "T6.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C6"
+    ]
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.18,
+    "ready": 0,
+    "blocked_by": [
+     "C8"
+    ]
+   }
+  }
+ ],
+ "ambiguous": []
+}
