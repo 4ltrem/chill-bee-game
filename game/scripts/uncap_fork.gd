@@ -207,6 +207,8 @@ func release() -> void:
 	if not visible:
 		_dragging = false
 		return
+	if not _dragging and _return_tween != null and _return_tween.is_running():
+		return   # already flying back (e.g. a frame ended after the release, main.gd _on_frame_done): restarting would stretch the return past fork_return_seconds
 	var target: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF
 	if target == Vector3.INF:
 		_cancel_return()

@@ -157,9 +157,7 @@ func reset() -> void:
 ## Shows one frame of the hive. Cells still popping from the previous frame leave first.
 func load_frame(hive_node: Hive, index: int) -> void:
 	_flush_departures()
-	if _dragging:
-		_dragging = false
-		drag_ended.emit()   # the fork hides; a press still held keeps uncapping the next frame (its next move shows the fork again)
+	# 0.3.3 item 13 (designer 12/3): a press held across frames keeps the fork out; only the release or the zoom's end returns it
 	hive = hive_node
 	frame_index = index
 	_done_emitted = false

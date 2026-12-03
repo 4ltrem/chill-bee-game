@@ -3352,5 +3352,35 @@
    "t_back_button_leaves_first_zoom_and_second_stop_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 13: a release hides the fork at once instead of flying it back into the circle",
+  "file": "scripts/uncap_fork.gd",
+  "find": "\n\treturn_to(target)\n",
+  "replace": "\n\t_finish_return()\n",
+  "expect": [
+   "t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 13: only the first press of a session flies out of the circle (the second run differs)",
+  "file": "scripts/uncap_fork.gd",
+  "find": "if seconds > 0.0 and (was_visible or origin != Vector3.INF):",
+  "replace": "if seconds > 0.0 and _out_from == Vector3.ZERO and (was_visible or origin != Vector3.INF):",
+  "expect": [
+   "t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.3 item 13: a press during the return starts again from the circle, not from where the fork is",
+  "file": "scripts/uncap_fork.gd",
+  "find": "_out_from = global_position if was_visible else origin",
+  "replace": "_out_from = origin",
+  "expect": [
+   "t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice"
+  ],
+  "suite": "unit"
  }
 ]

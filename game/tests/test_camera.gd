@@ -25,7 +25,7 @@ var _root_size_saved: Vector2i = Vector2i.ZERO
 func _portrait() -> void:
 	if _root_size_saved == Vector2i.ZERO:
 		_root_size_saved = root.size
-	root.size = Vector2i(720, 1280)
+	root.size = Vector2i(int(ProjectSettings.get_setting("display/window/size/viewport_width")), int(ProjectSettings.get_setting("display/window/size/viewport_height")))
 
 
 func _cleanup() -> void:

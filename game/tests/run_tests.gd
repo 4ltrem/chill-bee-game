@@ -14,6 +14,7 @@ const X1_TESTS: Array[String] = []
 const FIXED_FPS_TESTS: Array[String] = [
 	"t_jar_fills_then_lid",               # samples a 1.0 s honey rise per frame
 	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
+	"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",   # T13.1: per-frame fork samples against +-0.05 s
 ]
 
 
@@ -254,6 +255,8 @@ func _run() -> void:
 		"t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice",
 		"t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice",
 		"t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice",
+		# 0.3.3 item 13 (written from game/specs/0.3.3-playtest-fixes.md before the code): the fork comes out of the Harvest circle and goes back into it (test_fork_return.gd)
+		"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

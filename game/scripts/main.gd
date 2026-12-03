@@ -527,12 +527,7 @@ func _begin_close_delay() -> void:
 func _on_frame_done() -> void:
 	if zoom != Zoom.RISING and zoom != Zoom.WORKING:
 		return
-	_hive.lower_frame()
-	if _fork_prop != null:
-		for i in _queue:
-			if _hive.frame_capped_count(i) > 0:
-				_fork_prop.release()   # 0.2 item 10: a frame ended mid-drag with more to come: the fork hides
-				break
+	_hive.lower_frame()   # 0.3.3 item 13 (designer 12/3): a frame ending mid-press leaves the fork out; only the release or the zoom's end returns it
 	zoom = Zoom.LOWERING
 	_timer = Economy.config.slide_seconds
 
