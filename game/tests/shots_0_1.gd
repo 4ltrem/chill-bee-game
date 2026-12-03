@@ -63,10 +63,8 @@ func _scrape_frame() -> void:
 	var f: int = risen
 	var hc: Node = main.find_child("Honeycomb", true, false)
 	var cam: Camera3D = root.get_viewport().get_camera_3d()
-	for r in fi.rows(hc, cam):
-		if risen != f or FarmInput.capped(P["Hive"], f) == 0:
-			break
-		await fi.drag_row(r)
+	if risen == f and FarmInput.capped(P["Hive"], f) > 0:
+		await fi.drag_rows(fi.rows(hc, cam))
 		await _wait(0.25)
 	await _wait(float(_cfg().get("slide_seconds")) * 2.0 + 0.7)
 

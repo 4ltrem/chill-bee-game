@@ -220,10 +220,7 @@ func _scrape_risen(m: Node, hive: Node, tr: Dictionary, passes: int = 5) -> int:
 	for pass_i in passes:
 		if int(tr["risen"]) != f or fi.capped(hive, f) == 0:
 			break
-		for r in fi.rows(hc, cam):
-			if int(tr["risen"]) != f or fi.capped(hive, f) == 0:
-				break
-			await fi.drag_row(r)
+		await fi.drag_rows(fi.rows(hc, cam))   # one zig-zag stroke over every row (designer 2026-12-02)
 	return f
 
 

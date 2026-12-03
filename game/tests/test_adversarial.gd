@@ -347,9 +347,8 @@ func t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice() -> void
 		ck(before < _frames_n() * _cpf(), "%s step uncapping: a drag uncapped cells (positive control)" % L)
 		_adv_app_pause()
 		await _frames(3)
-		for r in 2:
-			if rows.size() > r + 1:
-				await fi.drag_row(rows[r + 1])
+		if rows.size() > 1:
+			await fi.drag_rows(rows.slice(1, mini(rows.size(), 3)))   # one stroke over the next rows
 		eq(fi.capped_total(hive, _frames_n()), before, "%s step uncapping: drags while the app is paused uncap nothing" % L)
 		_adv_app_resume()
 		await _frames(3)

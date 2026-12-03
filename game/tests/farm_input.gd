@@ -179,18 +179,49 @@ func aimed(row: Array) -> Array:
 ## Real mouse drag along one row: press with the uncap box on the first cell (see aim_offset), one motion event per frame, release at
 ## the last. The press is held one frame before the first motion so the fork is in place (nothing uncaps while it travels out).
 func drag_row(row_cells: Array) -> void:
+	await drag_rows([row_cells])
+
+
+## Designer 2026-12-02: ONE eased zig-zag stroke over all the rows (row 0 first to last, row 1 last to first, ...), one press, one motion
+## event per frame, one release at the very end. Each row's box is aimed with aimed(). Points after the press, in viewport pixels.
+const TURN_FRAMES: int = 3
+
+
+static func _ease(t: float) -> float:
+	return (1.0 - cos(PI * t)) * 0.5   # sine in-out
+
+
+func stroke_points(rows_in: Array) -> Array:
+	var pts: Array = []
+	var pos: Vector2 = Vector2.ZERO
+	for i in rows_in.size():
+		var row: Array = aimed(rows_in[i] as Array)
+		if i % 2 == 1:
+			row.reverse()
+		var a: Vector2 = row[0]
+		var b: Vector2 = row[row.size() - 1]
+		if i == 0:
+			pts.append(a)   # the press point
+		else:
+			for s in range(1, TURN_FRAMES + 1):   # eased turn from the last row's end to this row's start
+				pts.append(pos.lerp(a, _ease(float(s) / float(TURN_FRAMES))))
+		var steps: int = maxi(row.size() * 3, 4)
+		for s in range(1, steps + 1):
+			pts.append(a.lerp(b, _ease(float(s) / float(steps))))
+		pos = b
+	return pts
+
+
+func drag_rows(rows_in: Array) -> void:
 	await wait_fork_hidden()
-	var row: Array = aimed(row_cells)
-	var first: Vector2 = row[0]
-	var last: Vector2 = row[row.size() - 1]
-	mouse_button(first, true)
+	var pts: Array = stroke_points(rows_in)
+	mouse_button(pts[0], true)
 	await tree.process_frame
 	await wait_fork_arrived()   # 0.3.3 item 13: "cells uncap only once it has arrived": measure and drag from there
-	var steps: int = maxi(row.size() * 3, 4)
-	for s in range(1, steps + 1):
-		mouse_move(first.lerp(last, float(s) / float(steps)))
+	for k in range(1, pts.size()):
+		mouse_move(pts[k])
 		await tree.process_frame
-	mouse_button(last, false)
+	mouse_button(pts[pts.size() - 1], false)
 	await tree.process_frame
 
 
@@ -227,10 +258,15 @@ func wait_fork_arrived() -> void:
 
 ## The same drag as a finger (ScreenTouch + ScreenDrag through Input, like a phone).
 func drag_row_touch(row_cells: Array) -> void:
+	await drag_rows_touch([row_cells])
+
+
+func drag_rows_touch(rows_in: Array) -> void:
 	await wait_fork_hidden()
-	var row: Array = aimed(row_cells)   # the box over the cells, as in drag_row
-	var first: Vector2 = row[0] * to_window()
-	var last: Vector2 = row[row.size() - 1] * to_window()
+	var pts: Array = stroke_points(rows_in)   # the boxes over the cells, as in drag_rows
+	var w: Vector2 = to_window()
+	var first: Vector2 = (pts[0] as Vector2) * w
+	var last: Vector2 = (pts[pts.size() - 1] as Vector2) * w
 	var down := InputEventScreenTouch.new()
 	down.index = 0
 	down.pressed = true
@@ -239,10 +275,9 @@ func drag_row_touch(row_cells: Array) -> void:
 	Input.flush_buffered_events()
 	await tree.process_frame
 	await wait_fork_arrived()
-	var steps: int = maxi(row.size() * 3, 4)
 	var prev: Vector2 = first
-	for s in range(1, steps + 1):
-		var p: Vector2 = first.lerp(last, float(s) / float(steps))
+	for k in range(1, pts.size()):
+		var p: Vector2 = (pts[k] as Vector2) * w
 		var mv := InputEventScreenDrag.new()
 		mv.index = 0
 		mv.position = p

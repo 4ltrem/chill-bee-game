@@ -226,14 +226,11 @@ func _scrape_risen(touch_first: bool = false) -> int:
 	for pass_i in 5:
 		if int(tr["risen"]) != f or fi.capped(P["Hive"], f) == 0:
 			break
-		for r in fi.rows(hc, cam):
-			if int(tr["risen"]) != f or fi.capped(P["Hive"], f) == 0:
-				break
-			if first:
-				await fi.drag_row_touch(r)   # a finger, not a mouse
-				first = false
-			else:
-				await fi.drag_row(r)
+		if first:
+			await fi.drag_rows_touch(fi.rows(hc, cam))   # a finger, not a mouse
+			first = false
+		else:
+			await fi.drag_rows(fi.rows(hc, cam))
 	return f
 
 

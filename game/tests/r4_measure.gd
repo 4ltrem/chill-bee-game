@@ -307,10 +307,8 @@ func _run() -> void:
 	var guard: int = 0
 	while int(cen.get("cells")) < cap_cells and guard < 4 and risen >= 0:
 		# rows() also lists slots that already left (their collider nodes stay visible), so drag each row once, in order
-		for rw in fi.rows(hc, cam):
-			if int(cen.get("cells")) >= cap_cells or risen < 0 or FarmInput.capped(hive, risen) == 0:
-				break
-			await fi.drag_row(rw)
+		if int(cen.get("cells")) < cap_cells and risen >= 0 and FarmInput.capped(hive, risen) > 0:
+			await fi.drag_rows(fi.rows(hc, cam))   # one zig-zag stroke over every row
 			await _wait(0.25)
 		await _wait(float(_cv("slide_seconds")) * 2.0 + 0.6)   # the next frame rises
 		guard += 1
