@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T18:32:33-05:00",
+ "at": "2026-12-02T20:31:24-05:00",
  "unit_log": "game/reports/_runs/20261202-041455/unit.log",
  "goals": {
   "C12": {
@@ -25,18 +25,20 @@
     {
      "kind": "node",
      "name": "RowDesc",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "RowNote",
-     "ok": false
+     "ok": true
     }
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C13": {
    "kind": "change",
@@ -188,11 +190,16 @@
     {
      "kind": "node",
      "name": "RowNote",
-     "ok": false
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "99afc94",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -206,7 +213,7 @@
     19
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -224,13 +231,43 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_spigot_widens_per_level_and_jar_lands_under_tip_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_preview_shows_icon_of_level_buy_gives_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "87cb1ce",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -628,6 +665,36 @@
      "name": "t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_spigot_widens_per_level_and_jar_lands_under_tip_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_preview_shows_icon_of_level_buy_gives_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -785,9 +852,45 @@
    "depends": [
     "C19"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_spigot_widens_per_level_and_jar_lands_under_tip_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_preview_shows_icon_of_level_buy_gives_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -801,28 +904,6 @@
     "unblocks": 1,
     "value": 3,
     "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C18",
-   "score": 8.77,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.23,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C12",
-   "score": 8.52,
-   "factors": {
-    "unblocks": 1,
-    "value": 3,
-    "cost": 0.48,
     "ready": 1,
     "blocked_by": []
    }
@@ -872,17 +953,6 @@
    }
   },
   {
-   "id": "T19.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T17.1",
    "score": 0.0,
    "factors": {
@@ -897,6 +967,7 @@
   }
  ],
  "ambiguous": [
+  "C12",
   "C22"
  ]
 }

@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2465,14 +2465,445 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 323 registered tests match 323 functions
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 20: scan (2026-12-02T19:13:01-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 7 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C19 A wider spigot per level, and icons that show the next level | change | Patricia | done | 9/9 present: ✓ node PreviewTile, ✓ node ReachRing, ✓ dev button Show UI bounds, ✓ test t_spigot_widens_per_level_and_jar_lands_under_tip_twice, ✓ test t_upgrade_rows_show_next_level_icon_plant_patch_single_twice, ✓ test t_quickbuy_preview_shows_icon_of_ ... |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 7/7 present: ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens, ✓ test t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice, ✓ test t_spigot_widens_per_level_and_jar_lands_under_tip_twice, ✓ test t_upgrade_rows_show_next_level_icon_plant ... |
+| T19.1 item 19: the `Spigot`'s x scale is 1.0 at level 0 and 1 + 5  | test | Quinn | done | 6/6 present: ✓ test t_spigot_widens_per_level_and_jar_lands_under_tip_twice, ✓ test t_upgrade_rows_show_next_level_icon_plant_patch_single_twice, ✓ test t_quickbuy_preview_shows_icon_of_level_buy_gives_twice, ✓ test t_reach_ring_hidden_in_play_shown_in_ ... |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **C12** (score 8.52: 1 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob)).
+
+### Step: C12 (2026-12-02T19:13:04-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/C12-patricia.md` (18236 chars)
+- Brief for Bob: `game/reports/goal/0.3.3/briefs/C12-bob.md` (18153 chars)
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C12-quinn.md` (7103 chars)
+- Budget guard for Patricia: allow (reading 1 min old)
+- Budget guard for Bob: allow (reading 1 min old)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (88,757 tokens, 5 turns, 11 s):
+
+I changed no files. Nothing item 12 specifies replaces an existing test's expectation.
+
+- **Row lookups:** Existing tests find row parts by name (`NameLabel`, `LevelLabel`, the first `Button`, `PreviewTile`) or by `Row_<id>`. Adding `RowDesc` and `RowNote` leaves all of those unchanged.
+- **Layout:** `_pv_layout_problems` and `_pv_row_problems` in `test_helpers_9.gd` check that rows don't overlap, stay on screen and keep a tile inside the row. The spec keeps all three, so the extra lines are covered with no edit.
+- **Text:** No test I found asserts the row's full text or its height. I read the grep hits and `test_previews.gd`, not the other tests on the touched-names list.
+
+**Node names used:** none yet. When writing tests for `RowDesc` and `RowNote`, find them with `row.find_child("RowDesc", true, false)`.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+
+**Bob** (129,796 tokens, 6 turns, 18 s):
+
+Added `RowDesc` (24 px) and `RowNote` (22 px) to the shop row template in `game/scenes/main.tscn`. `python -I _tools/contract_check.py` passes with 0 unresolved lookups. I did not render the scene.
+
+- **Placement:** both labels sit in `RowTemplate/RowBox/Info`, between `NameLabel` and `LevelLabel`, and use the default ink colour like the other row labels. Both are mouse-ignoring and autowrap; the text is placeholder.
+- **Row height:** Info is now about 150 px tall against the 144 px preview tile, so it needs a render check once Patricia's script fills the text, especially the Hive tab's five rows.
+- **Patricia:** she needs to set `RowDesc` and `RowNote` from `shop_desc_<id>` and `shop_note_<id>`, and hide `RowNote` at max level. If five rows overflow, `shop_row_height` is the lever.
+- **Open questions:** none.
+- **Missing assets:** none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 6); end `success`
+
+
+**Patricia** (401,976 tokens, 25 turns, 55 s):
+
+Item 12 is built in `shop_ui.gd`, but I couldn't run the unit tests. A hook blocked `godot_run.py` for me, so Rex has to run them. `contract_check.py` passed with 0 unresolved lookups, but that was before the second edit, so it needs another run.
+
+**Files changed**
+- `game/scripts/shop_ui.gd`: `_refresh()` fills each row's `RowDesc` and `RowNote`. The note hides when the row is maxed. A language switch already calls `_refresh()`, so it updates both lines.
+- `game/scripts/shop_ui.gd`: new static `ShopUI.note_text(id)` and `desc_text(id)`. Item 18's quick-buy label can reuse `note_text`.
+- `game/translations/journal.csv`: the 16 placeholder rows, EN/FR.
+- `content/ui-labels.md`: the same rows in the EN table, FR table and CSV block, marked placeholder.
+
+**Node names used:** `RowDesc`, `RowNote`. They are looked up by `find_child` and skipped if Bob's scene doesn't have them yet.
+
+**Open question**
+- `heated_fork_radius_bonus_per_level` is 1.0, so the note would read "+100% fork reach". The spec's `%d%%` format gives that.
+
+**For Quinn:** the note test, the maxed-row hide and the French rows. The font sizes (22 and 24) and the layout are Bob's.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 11 (cap 30; CLI num_turns 25); end `success`
+
+- Tests this round (94): own (50): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_autosell_twice_matches`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_config_placeholders_marked`, `t_config_values`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_fork_reach_by_level`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_habitat_start_cap_thriving_once`, `t_hint_hidden_under_journal_and_victory_twice`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_deducts_and_levels`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_skip_icon_reaches_thriving_free_twice`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_summary_after_sell`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_wheel_rims`; impacted by `scenes/main.tscn` (via `RowTemplate`, `ShopPanel`, `ShopRows`) (51): `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buttons_at_anchor_or_clamped`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_holds_anchor_spin_below`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_waits_for_farm_view`, `t_zoom_ui_and_camera`; impacted by `scripts/shop_ui.gd` (via `PreviewTile`, `ShopPanel`, `_process`, `auto_sell_unlock_delivery_level`, `faster_delivery_trip_cut_per_level`, `flight_speed_bonus_per_level`, `gearing_cut_per_level`, `habitat_health_per_patch`, `spigot_flow_cut_per_level`, `swarm_fill_bonus_per_level`) (29): `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_config_values`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_lid_still_crank_and_gear1_turn_twice`, `t_patch_plant_steps_group_health_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_probe_fixed_fps`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_spigot_bottling_time_by_level`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_shop_layout_zero_never_shows`, `t_truck_autosell_waits_for_jar_in_flight`, `t_victory_waits_for_farm_view`, `t_zoom_ui_and_camera`; impacted by `translations/journal.csv` (via `journal`) (8): `t_bumble_visitor_toast_journal_unlock_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_welcome_play_text_translated_title_not`
+- Check `contract`: PASS
+- Tests first: the 50 own, written or last-failed tests alone; the other 44 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    start     2 errors  (godot exit 1 (1 is normal here), 4 noise lines dropped)  game/reports/_runs/20261202-191409/start.log
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+    ERROR: not all arguments converted during string formatting
+```
+
+#### Fix round 1: to Patricia, Quinn
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/C12-fix1-patricia.md` (5252 chars)
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C12-fix1-quinn.md` (4610 chars)
+- Budget guard for Patricia: allow (reading 5 min old)
+- Budget guard for Quinn: allow (reading 5 min old)
+
+**Quinn** (76,647 tokens, 5 turns, 12 s):
+
+I changed nothing in `tests/`. The failure is in the code, not in a test.
+
+**Finding (for Patricia, `game/translations/`):** the id is `spigot_flow` (`economy.gd:61`), but `journal.csv` lines 66 and 74 are keyed `shop_desc_spigot` and `shop_note_spigot`.
+
+`TranslationServer.translate("shop_note_spigot_flow")` finds no entry and returns the key itself. `shop_ui.gd:552` then runs `fmt % number` on a string with no `%d`. That prints "not all arguments converted during string formatting", once for each Spigot Flow row or quick-buy label built.
+
+**Proposed fix:** rename the two CSV keys to `shop_desc_spigot_flow` and `shop_note_spigot_flow`. Also rename the matching rows in `content/ui-labels.md`, if Patricia wrote them there under the old names.
+
+I did not run any tests.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 5); end `success`
+
+
+**Patricia** (115,975 tokens, 8 turns, 15 s):
+
+The start errors came from a key mismatch, and I've fixed it in `shop_ui.gd`. I haven't run any checks, as instructed.
+
+**Cause:** the upgrade id is `spigot_flow`, but `translations/journal.csv` names its rows `shop_desc_spigot` and `shop_note_spigot`. The lookup for `shop_note_spigot_flow` found nothing and returned the bare key. That key has no `%d`, so the `%` formatting raised "not all arguments converted".
+
+**Fix:** `desc_text()` and `note_text()` now map `spigot_flow` to the `spigot` key suffix. I changed no CSV rows, so `translations/` is untouched. The other id/key pairs I compared match.
+
+**Placeholders:** none changed.
+
+**For Quinn:** `ui-labels.md` isn't in `scripts/`, so I didn't check it for the `spigot` naming. Also, `quick_buy_ui.gd` should call `ShopUI.note_text`, so it picks up the same fix. I didn't check that.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (94): own (50): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_autosell_twice_matches`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_config_placeholders_marked`, `t_config_values`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_fork_reach_by_level`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_habitat_start_cap_thriving_once`, `t_hint_hidden_under_journal_and_victory_twice`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_deducts_and_levels`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_skip_icon_reaches_thriving_free_twice`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_summary_after_sell`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_wheel_rims`; impacted by `scenes/main.tscn` (via `RowTemplate`, `ShopPanel`, `ShopRows`) (51): `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buttons_at_anchor_or_clamped`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_holds_anchor_spin_below`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_waits_for_farm_view`, `t_zoom_ui_and_camera`; impacted by `scripts/shop_ui.gd` (via `PreviewTile`, `ShopPanel`, `_process`, `auto_sell_unlock_delivery_level`, `faster_delivery_trip_cut_per_level`, `flight_speed_bonus_per_level`, `gearing_cut_per_level`, `habitat_health_per_patch`, `spigot_flow_cut_per_level`, `swarm_fill_bonus_per_level`) (29): `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_config_values`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_lid_still_crank_and_gear1_turn_twice`, `t_patch_plant_steps_group_health_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_probe_fixed_fps`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_spigot_bottling_time_by_level`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_shop_layout_zero_never_shows`, `t_truck_autosell_waits_for_jar_in_flight`, `t_victory_waits_for_farm_view`, `t_zoom_ui_and_camera`; impacted by `translations/journal.csv` (via `journal`) (8): `t_bumble_visitor_toast_journal_unlock_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_welcome_play_text_translated_title_not`
+- Check `contract`: PASS
+- Tests first: the 50 own, written or last-failed tests alone; the other 44 and the windowed suites only if they pass
+- Flaky: `t_gear_hidden_under_every_sheet_and_panel_twice` failed, then passed alone on one rerun; no fix round for them
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal C12,C18,T18.1,T12.1,C13,T13.1` (the run had stopped: `running`).
+Branch `main`: stays on it.
+
+## Pass 21: scan (2026-12-02T19:57:33-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 7 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (2 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C12 What each upgrade does, on its row | change | Patricia, Bob | partial | ✓ node LevelLabel, ✓ node RowDesc, ✓ node RowNote |
+| C18 The quick-buy label says what the upgrade does | change | Patricia | partial | ✓ node LevelLabel, ✓ node QuickBuyButton, ✓ node QuickBuyName, ✗ node QuickBuyPrice, ✓ node RowNote |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **C12** (score 8.52: 1 goal(s) wait on it; play-test fix; cost 0.48 (Patricia, Bob)).
+
+### Step: C12 (2026-12-02T19:57:36-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/C12-patricia.md` (4478 chars)
+- Brief for Bob: `game/reports/goal/0.3.3/briefs/C12-bob.md` (4395 chars)
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C12-quinn.md` (7103 chars)
+- Budget guard for Patricia: allow (reading 14 min old)
+- Budget guard for Bob: allow (reading 14 min old)
+- Budget guard for Quinn: allow (reading 14 min old)
+
+**Quinn** (80,630 tokens, 5 turns, 15 s):
+
+No test needed an update, and I changed no files.
+
+- **Item 12 only adds nodes.** The spec adds `RowDesc` and `RowNote` under each row's name. It doesn't rename or remove `LevelLabel`, the name label or Buy, and it changes no flow step.
+- **Row lookups are by name.** `_row_text`, `_row_name` and `_row_buy` in `test_shop.gd` find nodes by name. Searching `test_shop.gd`, `test_carried_b.gd`, `test_previews.gd` and `test_helpers_8.gd`, I found no assertion on a row's child count, a fixed row height or a literal size.
+- **Layout tests stay valid.** Item 12 says rows must still not overlap and must stay on screen at 720 × 1280. The overlap and on-screen tests (`t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`) assert exactly that, so I left them as they are.
+- **Other names on the list.** They read `swarm_fill_bonus_per_level` and the other config keys. Item 12 only reads those values, so I left them alone.
+
+**Node names:** `RowDesc`, `RowNote` (none used in tests).
+
+**Open question:** none for the existing tests. The contract lines will need new tests for the note hiding at max level, the French text and the quick-buy label.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+
+**Patricia** (99,230 tokens, 5 turns, 16 s):
+
+Item 12 was already built by an earlier run in this goal, so I made no edits this time. I did not run the Godot tests.
+
+- **`shop_ui.gd`:**
+  - `_refresh()` fills `RowDesc` and `RowNote` through `tr()`, and a language switch calls `_refresh()`, so both lines update.
+  - The note's number comes from config, and the note hides when a row is maxed.
+  - Static helpers `desc_text(id)` and `note_text(id)` exist; item 18 can reuse `note_text`.
+  - `spigot_flow` maps to the CSV suffix `spigot`.
+- **`translations/journal.csv`:** the 16 placeholder rows `shop_desc_<id>` and `shop_note_<id>` are there, EN and FR.
+- **`content/ui-labels.md`:** the 16 keys appear in it, 48 mentions in all, which I did not read through to confirm each is marked placeholder.
+- **`contract_check.py`:** passes, with 0 unresolved lookups.
+- **Node names used:** `RowDesc` and `RowNote`, which Bob's scene already has.
+
+No open questions. Quinn still has T12.1 to write.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+
+**Bob** (136,220 tokens, 8 turns, 23 s):
+
+The scene work for item 12 was already in `scenes/main.tscn`, so I changed no files. I did not render the open shop sheet.
+
+- **Existing nodes:** `RowDesc` (Label, 24 px, autowrap) and `RowNote` (Label, 22 px, autowrap) sit in `Info` under `NameLabel`, before `LevelLabel`, in `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox`. `shop_ui.gd` already looks both up and has `desc_text` and `note_text`.
+- **Check:** `contract_check.py` passes with 0 unresolved lookups.
+- **Not rendered:** `tests/render.gd` has no way to open the shop sheet, so I couldn't render the Hive tab's five rows. I haven't confirmed they fit on screen at 720 × 1280, or that the text is the ink colour (I didn't check the label colour overrides). By my estimate a row is four text lines beside the 144 px preview tile, which should fit.
+- **Needs a shot:** Quinn or Rex should shoot the Hive tab with `set_sheet_open`.
+- **Raised to minimums:** none.
+- **Open questions:** none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 8); end `success`
+
+- Tests this round (50): own (50): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_autosell_twice_matches`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_config_placeholders_marked`, `t_config_values`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_fork_reach_by_level`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_habitat_start_cap_thriving_once`, `t_hint_hidden_under_journal_and_victory_twice`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_patch_plant_steps_group_health_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_deducts_and_levels`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_skip_icon_reaches_thriving_free_twice`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_summary_after_sell`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_wheel_rims`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+- Check `style`: PASS (open rows only on files this step did not change)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item.
+
+## Pass 22: scan (2026-12-02T20:26:49-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 7 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C12 What each upgrade does, on its row | change | Patricia, Bob | partial AMBIGUOUS | ✓ node LevelLabel, ✓ node RowDesc, ✓ node RowNote |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C12: What each upgrade does, on its row
+  - Question: The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item.
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **C18** (score 8.77: 1 goal(s) wait on it; play-test fix; cost 0.23 (Patricia)).
+
+### Step: C18 (2026-12-02T20:26:51-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/C18-patricia.md` (5855 chars)
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/C18-quinn.md` (3432 chars)
+- Budget guard for Patricia: allow (reading 19 min old)
+- Budget guard for Quinn: allow (reading 19 min old)
+
+**Quinn** (147,185 tokens, 12 turns, 27 s):
+
+Files changed: `game/tests/test_helpers_8.gd` only. I did not run any tests.
+
+- **`_qb_problems`:** its name-label check expected the Shop row's name. Item 18 replaces that, so the spec line is quoted in a comment beside the edit. The check now looks at the visible `Label`s under `QuickBuy`. Each must match the next row's `RowNote.text` (effect) and `LevelLabel.text` (level) exactly. Both are read from the scene, so a language switch and a bar move are covered.
+- **Callers:** `test_quickbuy.gd` calls `_qb_problems`, so its tests pick up the new check. The other listed tests are untouched because the spec doesn't change what they expect.
+- **Node names used:** `QuickBuy`, `QuickBuyButton`, `Row_<id>`, `RowNote`, `LevelLabel`.
+
+Open questions:
+- The spec names no node for the level label. I match by text, not by node name.
+- `_qb_name` (first visible label) is now unused. I left it in.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 12); end `success`
+
+
+**Patricia** (209,780 tokens, 17 turns, 38 s):
+
+Item 18 is built. The contract check passes, but I did not run Godot or the tests: a hook says only Rex runs `godot_run.py`.
+
+**Files changed**
+- `quick_buy_ui.gd`: `QuickBuyName` now shows `ShopUI.note_text(_next)`, the same text as the Shop row's `RowNote`. A new `_level` label shows `ShopUI.level_text(_next)`. Both refresh on a buy, a language switch and when the bar moves to the next upgrade.
+- `shop_ui.gd`: I added `static level_text(id)`, taken from the `LevelLabel` code, and the Shop row now calls it too.
+
+**Node names**
+- `QuickBuyName` and `QuickBuyButton`.
+- `QuickBuyLevel` is a name I chose, because `main.tscn` has no level node yet. If Bob's scene lacks it, the code creates the label just left of `QuickBuyButton`. Bob can add a node with that name and the code will use it.
+
+**Open question**
+- None.
+
+**For Quinn**
+- Add tests for the quick-buy level text and effect note, including the "Owned"/"Not owned" one-time case and a language switch.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 9 (cap 30; CLI num_turns 17); end `success`
+
+- Tests this round (39): own (5): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_shop_rows_order_and_level_text`; calls a helper changed in `tests/test_helpers_8.gd` (4): `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`; impacted by `scripts/quick_buy_ui.gd` (via `PreviewTile`, `QuickBuyButton`, `RowNote`, `VictoryOverlay`, `_level`, `_process`) (15): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_fork_reach_by_level`, `t_fork_uncaps_under_head_not_pointer_heated_one_widens`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_lid_still_crank_and_gear1_turn_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_probe_fixed_fps`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_skip_icon_reaches_thriving_free_twice`, `t_victory_delay_show_close_once_per_farm`; impacted by `scripts/shop_ui.gd` (via `LevelLabel`, `PreviewTile`, `RowNote`, `ShopPanel`, `_process`, `auto_sell_unlock_delivery_level`, `faster_delivery_trip_cut_per_level`, `flight_speed_bonus_per_level`, `gearing_cut_per_level`, `habitat_health_per_patch`, `spigot_flow_cut_per_level`, `swarm_fill_bonus_per_level`) (34): `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_config_values`, `t_delivery_trip_time_by_level`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_fill_multiplier`, `t_flight_fill_rate_level3`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_lid_still_crank_and_gear1_turn_twice`, `t_patch_plant_steps_group_health_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_probe_fixed_fps`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_spigot_bottling_time_by_level`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_shop_layout_zero_never_shows`, `t_truck_autosell_waits_for_jar_in_flight`, `t_victory_waits_for_farm_view`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Tests first: the 5 own, written or last-failed tests alone; the other 34 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Green: checkpoint `99afc94` on `main`
+
+## Pass 23: scan (2026-12-02T20:31:24-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 7 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C18 The quick-buy label says what the upgrade does | change | Patricia | partial (built, waits on its tests) | ✓ node LevelLabel, ✓ node QuickBuyButton, ✓ node QuickBuyName, ✗ node QuickBuyPrice, ✓ node RowNote, ✓ ledger 99afc94 |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C12: What each upgrade does, on its row
+  - Question: The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item.
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **T18.1** (score 5.82: play-test fix; cost 0.18 (Quinn)).
+
+### Step: T18.1 (2026-12-02T20:31:24-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T18.1-quinn.md` (4909 chars)
+- Budget guard for Quinn: allow (reading 2 min old)
+
+**Quinn** (287,425 tokens, 19 turns, 35 s):
+
+I wrote the T18.1 test and registered it. I did not run it, the mutations or a parse check, and I did not run `--check-only`.
+
+- **Files changed:**
+  - `tests/test_quickbuy.gd`: added `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, with `# goal T18.1` above it.
+  - `tests/run_tests.gd`: registered it under the `# 0.3.3 item 18 (written from game/specs/0.3.3-playtest-fixes.md before the code)` comment.
+  - `tests/mutations.json`: two mutations on `quick_buy_ui.gd`. One shows the row name instead of the note. The other skips the refresh after a buy.
+- **Node names used:** `QuickBuyName`, `QuickBuyButton`, `Row_<id>`, `RowNote`.
+- **What it checks:** in English and French, for three buys per run over two runs, `QuickBuyName` equals the row's `RowNote`, is not the row's name, and `QuickBuyButton` still shows the price. After each real tap on Buy, `QuickBuyName` matches the new row's `RowNote`.
+- **Test size:** `test_quickbuy.gd` is now over 400 lines.
+- **Open questions:** none for T18.1. The level label (`QuickBuyLevel` against `LevelLabel`) is covered by the existing `_qb_problems` helper, which already matches it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 9 (cap 30; CLI num_turns 19); end `success`
+
+- Tests this round (2): own (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/run_tests.gd` (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/test_quickbuy.gd` (2): `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 1 of 2 caught, 0 SKIPPED (budget)
+mutate baseline: 1 expected tests, 0 already failing
+mutate 1/2: 0.3.3 item 18: QuickBuyName shows the row's name, not its note ... CAUGHT in 8s
+mutate 2/2: 0.3.3 item 18: QuickBuyName is not refreshed after a buy ... MISSED in 8s
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T18.1-fix1-quinn.md` (2320 chars)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (198,644 tokens, 16 turns, 39 s):
+
+Mutation 2 ("QuickBuyName is not refreshed after a buy") was missed. I changed the test in `game/tests/test_quickbuy.gd`, but I haven't run it.
+
+**Likely cause:** I couldn't confirm it by running anything. Over the three buys the cheapest upgrade may never change. If so, a stale `_next` shows the same note as a fresh one, and the "step after" asserts pass either way.
+
+**What I changed:** `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice` now records, after each buy, whether the offered upgrade changed. At the end of each run and language it asserts that the bar moved to a different upgrade at least once. The failure message includes `diag: moved=[...]`, a list of true/false per buy.
+
+**How the next check reads:**
+- If the new assert fails on the clean code, the three buys never move the bar. The fix is then to buy more times, until the offered upgrade changes. I didn't guess at that.
+- If it passes, mutation 2 should now be caught.
+
+I changed nothing in `game/scripts/` and made no other test edits. Mutation 1 was caught and is untouched.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 16); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): own (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/run_tests.gd` (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/test_quickbuy.gd` (2): `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 1 failed  (godot exit 1, 24 noise lines dropped)  game/reports/_runs/20261202-203415/unit.log
+    FAIL  t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice  run 1 en: the bar moved to a different upgrade at least once, so a stale _next would show (diag: moved=[false, false, false]) | run 1 fr: the bar moved to a differe
+    SCRIPT ERROR: Compile Error: Identifier not found: Economy
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.3/briefs/T18.1-fix2-patricia.md` (3928 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+
+**Patricia** (87,378 tokens, 6 turns, 15 s):
+
+I changed nothing, because this failure isn't in `scripts/`.
+
+- **Failing test:** `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice` asserts that `moved` contains a true value after 3 buys. It got `[false, false, false]`.
+- **Why `moved` stays false:** `quick_buy_ui.gd` already refreshes `_next` on `upgrade_changed`. It sets `QuickBuyName` to `ShopUI.note_text(_next)` and the level label to `ShopUI.level_text(_next)`. The test's `_qb_next()` helper in `test_helpers_8.gd` lines 42-47 uses the same cheapest-first rule as `next_upgrade()`. So the cheapest upgrade is still the cheapest after 3 buys, and the bar never moves.
+- **Owner:** Quinn. The test needs more buys, or a setup where the bar moves, such as a scripted level or cost change. Each assertion would still compare against `RowNote` and `LevelLabel`.
+- **`Compile Error: Identifier not found: Economy`:** this comes from the `--script` test context. `scripts/` uses `Economy` as an autoload, and I found no wrong reference there. I'm not guessing a fix. If it persists after Quinn's change, the diag needed is the script path named in the error.
+
+Placeholders: none changed.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): own (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/run_tests.gd` (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; changed in `tests/test_quickbuy.gd` (2): `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`; last failures (1): `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 1 failed  (godot exit 1, 24 noise lines dropped)  game/reports/_runs/20261202-203517/unit.log
+    FAIL  t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice  run 1 en: the bar moved to a different upgrade at least once, so a stale _next would show (diag: moved=[false, false, false]) | run 1 fr: the bar moved to a differe
+    SCRIPT ERROR: Compile Error: Identifier not found: Economy
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T18.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept T18.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T18.1 fix-round edits"`.
+
 ## Result
 
-T19.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 136 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 323 registered tests match 323 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+Last invocation (2026-12-02T20:35:51-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
@@ -2543,4 +2974,12 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/
 | Quinn, T19.1 | 1,733,290 | 96,233 | 34 | 238 s |
 | Quinn, T19.1 fix 1 | 305,941 | 41,259 | 17 | 40 s |
 | Patricia, T19.1 fix 2 | 55,944 | 22,949 | 5 | 12 s |
-| **Total** | **13,379,908** | | | |
+| Quinn, C12 | 80,630 | 21,962 | 5 | 15 s |
+| Patricia, C12 | 99,230 | 30,459 | 5 | 16 s |
+| Bob, C12 | 136,220 | 21,774 | 8 | 23 s |
+| Quinn, C18 | 147,185 | 24,542 | 12 | 27 s |
+| Patricia, C18 | 209,780 | 26,276 | 17 | 38 s |
+| Quinn, T18.1 | 287,425 | 40,611 | 19 | 35 s |
+| Quinn, T18.1 fix 1 | 198,644 | 25,555 | 16 | 39 s |
+| Patricia, T18.1 fix 2 | 87,378 | 27,398 | 6 | 15 s |
+| **Total** | **14,626,400** | | | |

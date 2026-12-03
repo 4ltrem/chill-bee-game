@@ -683,6 +683,17 @@
   "T19.1": {
    "run": "0.3.3",
    "at": "2026-12-02T19:12:42-05:00"
+  },
+  "C12": {
+   "run": "0.3.3",
+   "at": "2026-12-02T20:26:49-05:00",
+   "held": "The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item.",
+   "text": "480c6f19e237"
+  },
+  "C18": {
+   "run": "0.3.3",
+   "at": "2026-12-02T20:31:12-05:00",
+   "commit": "99afc94"
   }
  }
 }
