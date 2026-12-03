@@ -3302,5 +3302,35 @@
    "t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice"
   ],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 10: the Shop's Close button gets its glyph text back (drew as a box reading 2715)",
+  "file": "scripts/shop_ui.gd",
+  "find": "_close_button.text = \"\"",
+  "replace": "_close_button.text = \"\\u2715\"",
+  "expect": [
+   "t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 11: a Spin tap starts the crank with the lid still dropping",
+  "file": "scripts/centrifuge.gd",
+  "find": "if not lid_is_on():",
+  "replace": "if false and not lid_is_on():",
+  "expect": [
+   "t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.2 item 14: a row with a PNG hides its PreviewTile",
+  "file": "scripts/preview_tile.gd",
+  "find": "tile.visible = true",
+  "replace": "tile.visible = false",
+  "expect": [
+   "t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice"
+  ],
+  "suite": "unit"
  }
 ]

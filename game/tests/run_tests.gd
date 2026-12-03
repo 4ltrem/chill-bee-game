@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_rowdesc.gd"
+extends "res://tests/test_lidlock.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -249,6 +249,10 @@ func _run() -> void:
 		"t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice", "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
 		"t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice", "t_rownote_hidden_at_max_level_shown_below_twice",
 		"t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice", "t_rowdesc_language_switch_updates_open_shop_rows_twice",
+		# 0.3.3 item 22 (the 0.3.2 test lines that never got a test; test_lidlock.gd): T10.1 Close without text, T11.1 no spinning with the lid off, T14.1 every PNG shown
+		"t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice",
+		"t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice",
+		"t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
