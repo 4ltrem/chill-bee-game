@@ -888,9 +888,23 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 335 registered tests match 335 functions
 
+## Resumed 2026-12-03
+
+Command: `goal_agent.py 0.3.4-audio.md --accept C5 --note code already in b96c11c (sfx_player.gd); agents changed no file; start PASS _runs/20261203-153637` (the run had stopped: `stopped`).
+
+### Manual fix: C5 (2026-12-03T15:38:13-05:00)
+
+- Change (orchestrator, Process 9): code already in b96c11c (sfx_player.gd); agents changed no file; start PASS _runs/20261203-153637
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 335 registered tests match 335 functions
+
 ## Result
 
-C4 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+C5 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
 docs agree with code and config
 contract: 139 lookups in 72 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
