@@ -416,3 +416,58 @@ func t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr() -> void:
 		_pt_drop(m)
 	ck(texts.has("en") and texts.has("fr") and texts["en"] != texts["fr"], "the French price order differs from English (%s)" % str(texts))
 	_fin()
+
+
+## T18.1 (0.3.3 item 18): QuickBuyName is the offered row's RowNote (not its name), in English and French; after a Buy it is the new row's RowNote; the button stays the price. Twice.
+# goal T18.1
+func t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice() -> void:
+	var e: Node = _eco()
+	for run in [1, 2]:
+		for lang in ["en", "fr"]:
+			var L: String = "run %d %s" % [run, lang]
+			var m: Node = await _qb_farm(lang)
+			if m == null:
+				_fin()
+				return
+			e.call("reset")
+			await _frames(3)
+			_qb_money(1000000000)
+			await _frames(3)
+			var seen: Array = []
+			var moved: Array = []
+			for i in 15:
+				var n: String = _qb_next()
+				if n == "":
+					break
+				var S: String = "%s buy %d (%s)" % [L, i + 1, n]
+				var nm: Label = m.find_child("QuickBuyName", true, false) as Label
+				var row: Node = m.find_child("Row_" + n, true, false)
+				var note: Label = row.find_child("RowNote", true, false) as Label if row != null else null
+				ck(nm != null and note != null and _qb_shown(m), "%s step before: QuickBuyName, the row's RowNote and the bar exist" % S)
+				if nm == null or note == null:
+					break
+				seen.append(note.text)
+				ck(note.text != "", "%s step before: the row's RowNote has text" % S)
+				eq(nm.text, note.text, "%s step before: QuickBuyName equals the row's RowNote" % S)
+				ck(nm.is_visible_in_tree(), "%s step before: QuickBuyName shows" % S)
+				var name_label: Label = row.find_child("NameLabel", true, false) as Label   # the row's own name (no ShopUI class reference: it compiles shop_ui.gd before the Economy autoload)
+				var row_name: String = name_label.text if name_label != null else ""
+				ck(nm.text != row_name, "%s step before: QuickBuyName is not the row's name '%s'" % [S, row_name])
+				eq(_cb_digits(_qb_btn(m).text), _qb_cost(n), "%s step before: the button's text is the price" % S)
+				await _pt_tap(_qb_btn(m))
+				await _frames(3)
+				var n2: String = _qb_next()
+				if n2 == "":
+					break
+				moved.append(n != n2)
+				var row2: Node = m.find_child("Row_" + n2, true, false)
+				var note2: Label = row2.find_child("RowNote", true, false) as Label if row2 != null else null
+				if note2 != null:
+					eq(nm.text, note2.text, "%s step after: QuickBuyName equals the new row's RowNote (%s)" % [S, n2])
+				eq(_cb_digits(_qb_btn(m).text), _qb_cost(n2), "%s step after: the button's text is the new price" % S)
+				if n != n2:
+					break
+			ck(moved.has(true), "%s: the bar moved to a different upgrade within 15 buys, so a stale _next would show (diag: moved=%s)" % [L, str(moved)])
+			_pt_drop(m)
+	e.call("reset")
+	_fin()

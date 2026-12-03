@@ -243,6 +243,8 @@ func _run() -> void:
 		"t_spigot_widens_per_level_and_jar_lands_under_tip_twice", "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
 		"t_quickbuy_preview_shows_icon_of_level_buy_gives_twice", "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
 		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
+		# 0.3.3 item 18 (written from game/specs/0.3.3-playtest-fixes.md before the code): the quick-buy label says what the upgrade does
+		"t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
