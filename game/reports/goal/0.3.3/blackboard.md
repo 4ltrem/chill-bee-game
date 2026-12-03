@@ -3315,14 +3315,28 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 333 registered tests match 333 functions
 
-## Result
+## Resumed 2026-12-03
 
-C22 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --accept C13 --note C13 by hand 4987a3d + fix 1703d57: ForkIcon ignores presses in the zoom (it covered the right comb cell); zoom tests expect it shown. Checkpoint _runs/20261203-003717 green but the known play jar flake` (the run had stopped: `stopped`).
+
+### Manual fix: C13 (2026-12-03T00:51:00-05:00)
+
+- Change (orchestrator, Process 9): C13 by hand 4987a3d + fix 1703d57: ForkIcon ignores presses in the zoom (it covered the right comb cell); zoom tests expect it shown. Checkpoint _runs/20261203-003717 green but the known play jar flake
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
 docs agree with code and config
-contract: 138 lookups in 72 top-level scenes, 0 unresolved
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
-test_registry: OK, 333 registered tests match 333 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+test_registry: OK, 334 registered tests match 334 functions
+
+## Result
+
+C13 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 139 lookups in 72 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 334 registered tests match 334 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
