@@ -582,5 +582,29 @@
   "turns": 6,
   "seconds": 15,
   "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, T12.1",
+  "tokens": 1620336,
+  "final": 81429,
+  "turns": 47,
+  "seconds": 149,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Quinn, T12.1 fix 1",
+  "tokens": 111928,
+  "final": 27546,
+  "turns": 7,
+  "seconds": 17,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
+ },
+ {
+  "call": "Bob, T12.1 fix 2",
+  "tokens": 258165,
+  "final": 44870,
+  "turns": 11,
+  "seconds": 26,
+  "transcripts": "_meta/sessions/runs/2026-12-02-goal-0.3.3"
  }
 ]

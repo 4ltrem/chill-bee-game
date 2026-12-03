@@ -3,7 +3,7 @@ spec: 0.3.3-playtest-fixes.md
 version: 0.3.3
 run: 0.3.3
 started: 2026-12-01
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.3-playtest-fixes.md (run 0.3.3)
 
@@ -2915,14 +2915,146 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 324 registered tests match 324 functions
 
+## Resumed 2026-12-02
+
+Command: `goal_agent.py game/specs/0.3.3-playtest-fixes.md --goal T12.1,C13,T13.1` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 24: scan (2026-12-02T20:49:45-05:00)
+
+Unit results from `game/reports/_runs/20261202-041455/unit.log`. 8 of 24 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 24)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C18 The quick-buy label says what the upgrade does | change | Patricia | partial (built, waits on its tests) | ✓ node LevelLabel, ✓ node QuickBuyButton, ✓ node QuickBuyName, ✗ node QuickBuyPrice, ✓ node RowNote, ✓ test t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice, ✓ ledger 99afc94 |
+| T.1 every test run sets `show_hint = false` except the hint test | test | Quinn | done | 8/8 present: ✓ test t_fork_uncaps_under_head_not_pointer_heated_one_widens, ✓ test t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice, ✓ test t_spigot_widens_per_level_and_jar_lands_under_tip_twice, ✓ test t_upgrade_rows_show_next_level_icon_plant ... |
+| T18.1 item 18: `QuickBuyName`'s text equals the `RowNote` text of  | test | Quinn | done | ✓ test t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice, ✓ ledger 0.3.3 |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C12: What each upgrade does, on its row
+  - Question: The agents changed no file for C12 and the checks were already green, so it is not built. Their replies on the board (step C12, 2026-12-02T20:26:49-05:00) say why; answer by editing the spec item.
+- C22: The 0.3.2 test lines that never got a 0.3.2 test
+  - Question: The agents changed no file for C22 and the checks were already green, so it is not built. Their replies on the board (step C22, 2026-12-02T18:23:34-05:00) say why; answer by editing the spec item.
+
+Next: **T12.1** (score 5.82: play-test fix; cost 0.18 (Quinn)).
+
+### Step: T12.1 (2026-12-02T20:49:45-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T12.1-quinn.md` (6058 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (1,620,336 tokens, 47 turns, 149 s):
+
+T12.1 is written and parses clean with `--check-only` across the whole chain. I ran no tests, mutations or shots.
+
+**Files changed**
+- `tests/test_helpers_12.gd` (new): shared steps for the item 12 tests.
+- `tests/test_rowdesc.gd` (new): six tests, each with `# goal T12.1`.
+- `tests/run_tests.gd`: now extends `test_rowdesc.gd`. Registered under the group comment `# 0.3.3 item 12 (written from game/specs/0.3.3-playtest-fixes.md before the code)`.
+- `tests/mutations.json`: seven mutations added.
+
+**Tests**
+- Every Shop row, English and French.
+- Tools rows at the first zoom and the second stop.
+- Notes read their config numbers, with Swarm at 0.2 reading "+20%".
+- Maxed row hides its note.
+- No overlap and Hive tab's five rows on screen at 720×1280.
+- Language switch updates the open Shop.
+
+**Node names:** `RowDesc`, `RowNote`, `Row_<id>`, `ShopRows`, `Tab<Bees|Hive|Habitat>`.
+
+**Open questions**
+- Item 12: what does a language switch do to the Tools sheet while it is open? Only the Shop is tested for that.
+- Item 12: what do the notes read at the Heated Fork's maxed level? I tested only that the note hides at max.
+- Item 12: no sequence test, since item 12 adds nothing that runs or holds state.
+
+**Mutation risk:** the layout mutation edits `main.tscn`. It is untested and may need a different `find` string.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 25 (cap 30; CLI num_turns 47); end `success`
+
+- Tests this round (6): calls a helper changed in `tests/test_helpers_12.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/run_tests.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/test_rowdesc.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      4 passed, 2 failed  (godot exit 1, 54 noise lines dropped)  game/reports/_runs/20261202-205224/unit.log
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm does not show", "run 1 en tab Bees: RowNote of swarm does no
+    FAIL  t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice  run 1 swarm 0.2 en step auto_sell: a note with no number (got 'Sells full crates by itself') | run 1 swarm 0.2 fr step swarm: the note reads '+20%' (got '+20 % de
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.3/briefs/T12.1-fix1-quinn.md` (4745 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (111,928 tokens, 7 turns, 17 s):
+
+I changed only files in `tests/`, and I ran nothing.
+
+**`t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`**: this one had two wrong test expectations, both fixed.
+- **Auto-Sell:** `_cb_digits` returns -1 when a text has no digits, but the test compared it to 0. The test now checks `< 0`. This fixes the auto_sell failure ("Sells full crates by itself" has no number, as the spec says).
+- **French swarm note:** the French text reads "+20 % de …", with a space before the `%`. The spec only gives "+%d%%" and calls the French a placeholder, so the test now ignores ordinary, non-breaking and narrow spaces before matching "+20%".
+
+**`t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`**: the failure message doesn't show why `RowDesc` and `RowNote` of the swarm row don't show in the Bees tab. I changed nothing else for it. I added a `diag:` part to the "does not show" message in `_rd_problems` (`test_helpers_12.gd`). It prints the label's own visibility, text, rect and the visibility of every parent up the chain. The next check prints it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 7); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): calls a helper changed in `tests/test_helpers_12.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/run_tests.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/test_rowdesc.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; last failures (2): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 1 failed  (godot exit 1, 54 noise lines dropped)  game/reports/_runs/20261202-205418/unit.log
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm does not show (diag: own visible true, text \'More bees fill
+```
+
+#### Fix round 2: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.3/briefs/T12.1-fix2-bob.md` (4806 chars)
+- Budget guard for Bob: allow (reading 0 min old)
+
+**Bob** (258,165 tokens, 11 turns, 26 s):
+
+No change made: the failure is in the test, not in `scenes/` or `materials/`.
+
+**Cause:** `_rd_shop_rows` in `game/tests/test_helpers_12.gd` (lines 88–96) walks every tab and collects the rows. `test_rowdesc.gd` (lines 20–25) only calls `_rd_problems` on each row after the walk has finished. By then the Shop is on its last tab, so `_select_tab` in `shop_ui.gd` (line 437) has hidden the rows of the earlier tabs.
+
+The diag output confirms it. Every `RowDesc` and `RowNote` is `own visible true`, and the chain is true except `Row_<id>=false`. Their rects are laid out and sit on screen, and their text is correct: "+21% hive filling speed" and the French lines.
+
+**For the next round:** this goes to Quinn, in `test_helpers_12.gd` and `test_rowdesc.gd`. Check each tab's rows while that tab is selected, or re-select the tab before checking.
+
+Placeholders changed: none. No touch target or font size was raised.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 8 (cap 15; CLI num_turns 11); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): calls a helper changed in `tests/test_helpers_12.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/run_tests.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; changed in `tests/test_rowdesc.gd` (6): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`; last failures (1): `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 1 failed  (godot exit 1, 54 noise lines dropped)  game/reports/_runs/20261202-205623/unit.log
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm does not show (diag: own visible true, text \'More bees fill
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T12.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.3-playtest-fixes.md --accept T12.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T12.1 fix-round edits"`.
+
 ## Result
 
-T18.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 138 lookups in 72 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 324 registered tests match 324 functions). Rerun `goal_agent.py 0.3.3-playtest-fixes.md` to build the rest.
+Last invocation (2026-12-02T20:57:48-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/2026-12-02-goal-0.3.3/`
 
@@ -3001,4 +3133,7 @@ Transcripts: `_meta/sessions/runs/2026-12-01-goal-0.3.3/`, `_meta/sessions/runs/
 | Quinn, T18.1 | 287,425 | 40,611 | 19 | 35 s |
 | Quinn, T18.1 fix 1 | 198,644 | 25,555 | 16 | 39 s |
 | Patricia, T18.1 fix 2 | 87,378 | 27,398 | 6 | 15 s |
-| **Total** | **14,626,400** | | | |
+| Quinn, T12.1 | 1,620,336 | 81,429 | 47 | 149 s |
+| Quinn, T12.1 fix 1 | 111,928 | 27,546 | 7 | 17 s |
+| Bob, T12.1 fix 2 | 258,165 | 44,870 | 11 | 26 s |
+| **Total** | **16,616,829** | | | |

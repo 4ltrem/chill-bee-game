@@ -1,7 +1,7 @@
 {
  "spec": "0.3.3-playtest-fixes.md",
  "version": "0.3.3",
- "at": "2026-12-02T20:31:24-05:00",
+ "at": "2026-12-02T20:49:45-05:00",
  "unit_log": "game/reports/_runs/20261202-041455/unit.log",
  "goals": {
   "C12": {
@@ -191,6 +191,12 @@
      "kind": "node",
      "name": "RowNote",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -695,6 +701,12 @@
      "name": "t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -833,9 +845,21 @@
    "depends": [
     "C18"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.3",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -932,17 +956,6 @@
   },
   {
    "id": "T13.1",
-   "score": 5.82,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.18,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T18.1",
    "score": 5.82,
    "factors": {
     "unblocks": 0,
