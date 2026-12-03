@@ -1,0 +1,389 @@
+diff --git a/game/scripts/honeycomb.gd b/game/scripts/honeycomb.gd
+index 66bddc0..89a677d 100644
+--- a/game/scripts/honeycomb.gd
++++ b/game/scripts/honeycomb.gd
+@@ -469,6 +469,8 @@ func uncap_footprint() -> bool:
+ 	var box: Rect2 = uncap_box()
+ 	if box.size == Vector2.ZERO:
+ 		return false
++	if not _fork.has_arrived():
++		return true   # 0.3.3 item 13: the fork is still flying out of the circle; nothing uncaps until it arrives
+ 	var half: Vector2 = box.size * 0.5
+ 	var centre: Vector2 = box.get_center()
+ 	for i in cells.size():
+diff --git a/game/scripts/main.gd b/game/scripts/main.gd
+index 1a3c81a..e26128f 100644
+--- a/game/scripts/main.gd
++++ b/game/scripts/main.gd
+@@ -89,6 +89,9 @@ func _ready() -> void:
+ 		if fork_prop != null:
+ 			_honeycomb.drag_point.connect(fork_prop.follow)
+ 			_honeycomb.drag_ended.connect(fork_prop.release)
++			fork_prop.icon_world = _fork_icon_world   # 0.3.3 item 13: grows out of the Harvest circle, returns into it
++			fork_prop.out_changed.connect(_on_fork_out)
++			fork_prop.arrived.connect(func() -> void: _honeycomb.uncap_footprint())   # a held, still press uncaps on arrival
+ 	else:
+ 		push_warning("main.gd: no Honeycomb node under Hive (see game/specs/0.1-harvest.md, Node paths for Bob).")
+ 	if _pile == null:
+@@ -256,7 +259,8 @@ func _refresh_icons() -> void:
+ 			(j as JournalUI).set_farm_view(not _at_second_stop)
+ 	if _fork_icon != null:
+ 		# 0.1.4 item 1: always shown on the farm view (the button is the honey meter); pressable only when the fork rule holds
+-		_fork_icon.set_wanted(on_farm and not _at_second_stop)   # hidden at the second stop (designer 2026-11-06)
++		# 0.3.3 item 13: also shown in the first zoom (the fork grows out of it); hidden at the second stop (designer 2026-11-06)
++		_fork_icon.set_wanted((on_farm or zoom != Zoom.CLOSING) and not _at_second_stop)
+ 		_fork_icon.disabled = not fork_available()
+ 	if _centrifuge_icon != null:
+ 		# 0.1.3 play-test (c): also shown during the first zoom (not while it closes: the second stop shows it itself)
+@@ -597,11 +601,31 @@ func _finish_zoom() -> void:
+ 
+ ## 0.2 item 10: a fork still on screen when the zoom ends flies into the Harvest icon's spot, shrinking, then hides.
+ func _return_fork_to_icon() -> void:
+-	if _fork_prop == null or not _fork_prop.visible or _farm_camera == null or _fork_icon == null:
++	if _fork_prop == null or not _fork_prop.visible:
+ 		return
++	var target: Vector3 = _fork_icon_world()
++	if target != Vector3.INF:
++		_fork_prop.return_to(target)
++
++
++## 0.3.3 item 13: the Harvest circle's centre in world space at the fork's current depth (INF when there is no circle or camera).
++func _fork_icon_world() -> Vector3:
++	if _fork_prop == null or _farm_camera == null or _fork_icon == null:
++		return Vector3.INF
+ 	var screen_pt: Vector2 = _fork_icon.get_global_rect().get_center()
+ 	var depth: float = maxf((_fork_prop.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)
+-	_fork_prop.return_to(_farm_camera.project_position(screen_pt, depth))
++	if not _fork_prop.visible:   # not out yet: the fork's rest depth is where the combs are, so use the hive's
++		depth = maxf((_hive.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)
++	return _farm_camera.project_position(screen_pt, depth)
++
++
++## The circle shows empty (no fork glyph) while the fork is out; the honey fill stays.
++func _on_fork_out(is_out: bool) -> void:
++	if _fork_icon == null:
++		return
++	var glyph: CanvasItem = _fork_icon.find_child("ForkGlyph", true, false) as CanvasItem
++	if glyph != null:
++		glyph.visible = not is_out
+ 
+ 
+ ## A scraped cell: its jar value already left the hive. It goes to the bucket if the bucket is open with room, otherwise to the pile.
+diff --git a/game/scripts/uncap_fork.gd b/game/scripts/uncap_fork.gd
+index 7dfb35b..e405b4f 100644
+--- a/game/scripts/uncap_fork.gd
++++ b/game/scripts/uncap_fork.gd
+@@ -143,24 +143,81 @@ func pulse_seconds() -> float:
+ 	return maxf(float(v) if v != null else fallback_pulse_seconds, 0.05)
+ 
+ 
+-## The fork follows the drag: shown at `world_position` (the drag point on the combs).
++## 0.3.3 item 13: main.gd sets a Callable returning the Harvest circle's centre in world space (at the fork's depth), or null-less
++## default Vector3 when unknown. The fork grows out of it on a press and flies back into it on a release.
++var icon_world: Callable = Callable()
++## Emitted when the fork leaves (true) or is back in (false) the circle: main.gd hides the circle's fork glyph while it is out.
++signal out_changed(is_out: bool)
++## Emitted when the fork reaches the drag point after leaving the circle.
++signal arrived
++
++var _out_t: float = 1.0       # 0..1 progress of the trip from the circle (or from where it was) to the drag point
++var _out_from: Vector3 = Vector3.ZERO
++var _out_scale_from: float = 1.0
++var _is_out: bool = false
++
++
++## True once the fork has reached the drag point (cells uncap only then). Always true when it never flew (no circle to leave).
++func has_arrived() -> bool:
++	return _out_t >= 1.0
++
++
++func _set_out(on: bool) -> void:
++	if on != _is_out:
++		_is_out = on
++		out_changed.emit(on)
++
++
++## The fork follows the drag: on a press it grows out of the circle's centre and travels to `world_position` (the drag point on the
++## combs) over fork_return_seconds, then follows it. A press during the return starts out again from where the fork is.
+ func follow(world_position: Vector3) -> void:
+ 	if not _dragging:
++		var was_visible: bool = visible
++		if not _has_rest_scale:
++			_rest_scale = scale
++			_has_rest_scale = true
++		var scale_now: float = scale.x / _rest_scale.x if _rest_scale.x != 0.0 else 1.0
+ 		_cancel_return()
+ 		_dragging = true
+ 		_pulse_t = 0.0
+-		visible = true
+ 		update_reach_ring()   # the level may have changed since the last drag
+-	global_position = world_position
++		var seconds: float = float(config.fork_return_seconds)
++		var origin: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF
++		if seconds > 0.0 and (was_visible or origin != Vector3.INF):
++			_out_from = global_position if was_visible else origin
++			_out_scale_from = scale_now if was_visible else 0.01
++			_out_t = 0.0
++			global_position = _out_from
++			scale = _rest_scale * maxf(_out_scale_from, 0.01)
++		else:
++			_out_t = 1.0
++		visible = true
++		_set_out(true)
++	if _out_t >= 1.0:
++		global_position = world_position
++	else:
++		_out_to = world_position
+ 
+ 
+-## The drag ended: the fork hides and the head returns to steel.
++var _out_to: Vector3 = Vector3.ZERO
++
++
++## The drag ended: the fork flies back into the circle, shrinking, then hides and the head returns to steel.
+ func release() -> void:
+-	_cancel_return()
+-	_dragging = false
+-	visible = false
+-	_pulse_t = 0.0
+-	_apply(0.0)
++	if not visible:
++		_dragging = false
++		return
++	var target: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF
++	if target == Vector3.INF:
++		_cancel_return()
++		_dragging = false
++		visible = false
++		_out_t = 1.0
++		_pulse_t = 0.0
++		_apply(0.0)
++		_set_out(false)
++		return
++	return_to(target)
+ 
+ 
+ ## 0.2 item 10: the zoom ended with the fork still shown: it moves to `world_target` (the Harvest icon's spot) and shrinks
+@@ -169,6 +226,7 @@ func return_to(world_target: Vector3) -> void:
+ 	if not visible:
+ 		return
+ 	_dragging = false
++	_out_t = 1.0
+ 	_apply(0.0)
+ 	if _return_tween != null:
+ 		_return_tween.kill()
+@@ -195,8 +253,12 @@ func _cancel_return() -> void:
+ 
+ func _finish_return() -> void:
+ 	visible = false
++	_dragging = false
++	_pulse_t = 0.0
++	_apply(0.0)
+ 	if _has_rest_scale:
+ 		scale = _rest_scale
++	_set_out(false)
+ 
+ 
+ ## 0 at the start, 1 at the peak (half the pulse), 0 at the end: the head's blend toward crank orange at pulse time t.
+@@ -206,6 +268,16 @@ func pulse_blend(t: float) -> float:
+ 
+ 
+ func _process(delta: float) -> void:
++	if _out_t < 1.0 and _dragging:   # growing out of the circle toward the (moving) drag point
++		var seconds: float = maxf(float(config.fork_return_seconds), 0.01)
++		_out_t = minf(_out_t + delta / seconds, 1.0)
++		var e: float = sin(_out_t * PI * 0.5)
++		global_position = _out_from.lerp(_out_to, e)
++		var k: float = lerpf(_out_scale_from, 1.0, e)
++		scale = _rest_scale * maxf(k, 0.01)
++		if _out_t >= 1.0:
++			global_position = _out_to
++			arrived.emit()
+ 	_place_reach_box()
+ 	if not _dragging:
+ 		return
+diff --git a/game/tests/farm_input.gd b/game/tests/farm_input.gd
+index 88d2476..7a9bf45 100644
+--- a/game/tests/farm_input.gd
++++ b/game/tests/farm_input.gd
+@@ -183,6 +183,7 @@ func drag_row(row_cells: Array) -> void:
+ 	var last: Vector2 = row[row.size() - 1]
+ 	mouse_button(first, true)
+ 	await tree.process_frame
++	await wait_fork_arrived()   # 0.3.3 item 13: "cells uncap only once it has arrived": measure and drag from there
+ 	var steps: int = maxi(row.size() * 3, 4)
+ 	for s in range(1, steps + 1):
+ 		mouse_move(first.lerp(last, float(s) / float(steps)))
+@@ -191,6 +192,21 @@ func drag_row(row_cells: Array) -> void:
+ 	await tree.process_frame
+ 
+ 
++## After a press: wait (frames, game time) until UncapFork.has_arrived(), capped at 3 x fork_return_seconds + 1 s of process time.
++func wait_fork_arrived() -> void:
++	var fork: Node = tree.root.find_child("UncapFork", true, false)
++	if fork == null or not fork.has_method("has_arrived"):
++		return
++	var cap: float = 1.0
++	var cfg: Variant = fork.get("config")
++	if cfg != null:
++		cap += 3.0 * float(cfg.get("fork_return_seconds"))
++	var t: float = 0.0
++	while not bool(fork.call("has_arrived")) and t < cap:
++		await tree.process_frame
++		t += tree.root.get_process_delta_time()
++
++
+ ## The same drag as a finger (ScreenTouch + ScreenDrag through Input, like a phone).
+ func drag_row_touch(row_cells: Array) -> void:
+ 	var row: Array = aimed(row_cells)   # the box over the cells, as in drag_row
+@@ -203,6 +219,7 @@ func drag_row_touch(row_cells: Array) -> void:
+ 	Input.parse_input_event(down)
+ 	Input.flush_buffered_events()
+ 	await tree.process_frame
++	await wait_fork_arrived()
+ 	var steps: int = maxi(row.size() * 3, 4)
+ 	var prev: Vector2 = first
+ 	for s in range(1, steps + 1):
+diff --git a/game/tests/mutations.json b/game/tests/mutations.json
+index b1b7945..4e15476 100644
+--- a/game/tests/mutations.json
++++ b/game/tests/mutations.json
+@@ -3302,5 +3302,25 @@
+    "t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice"
+   ],
+   "suite": "unit"
++ },
++ {
++  "name": "Back works only once per farm",
++  "file": "scripts/harvest_ui.gd",
++  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
++  "replace": "_back_button.pressed.connect(func() -> void: back_pressed.emit(), CONNECT_ONE_SHOT)",
++  "expect": [
++   "t_back_button_leaves_first_zoom_and_second_stop_twice"
++  ],
++  "suite": "unit"
++ },
++ {
++  "name": "Back does nothing",
++  "file": "scripts/harvest_ui.gd",
++  "find": "_back_button.pressed.connect(func() -> void: back_pressed.emit())",
++  "replace": "_back_button.pressed.connect(func() -> void: pass)",
++  "expect": [
++   "t_back_button_leaves_first_zoom_and_second_stop_twice"
++  ],
++  "suite": "unit"
+  }
+ ]
+diff --git a/game/tests/play_loop.gd b/game/tests/play_loop.gd
+index 561df9e..f769d9e 100644
+--- a/game/tests/play_loop.gd
++++ b/game/tests/play_loop.gd
+@@ -585,7 +585,7 @@ func _run() -> void:
+ 			if batch > 6:
+ 				ck(false, "%s: more than 6 batches, the pile does not drain" % TB)
+ 				break
+-		eq(bottled_total, JARS, "%s: all %d jars bottled over %d batches (the leftover fractions were carried, none lost)" % [T, JARS, batch])
++		eq(bottled_total, JARS, "%s: all %d jars bottled over %d batches (the leftover fractions were carried, none lost); diag: [in_bucket=%d TOTAL=%d pile=%s bucket=%s state=%s]" % [T, JARS, batch, in_bucket, TOTAL, str(pile.get("cells")), str(cen.get("cells")), str(cen.get("state"))])
+ 		eq(cen.get("state"), _st(cen, "EMPTY"), "%s: bucket EMPTY at the end" % T)
+ 		eq(cen.get("lid_open"), true, "%s: bucket open at the end" % T)
+ 		eq(pile.get("cells"), 0, "%s: pile empty at the end" % T)
+diff --git a/game/tests/r4_measure.gd b/game/tests/r4_measure.gd
+index 1c590c9..22a768e 100644
+--- a/game/tests/r4_measure.gd
++++ b/game/tests/r4_measure.gd
+@@ -315,7 +315,7 @@ func _run() -> void:
+ 		await _wait(float(_cv("slide_seconds")) * 2.0 + 0.6)   # the next frame rises
+ 		guard += 1
+ 	await _wait(float(_cv("cell_fly_seconds")) + 0.5)
+-	eq(int(cen.get("cells")), cap_cells, "the bucket was filled to its capacity by real drags (%d cells)" % cap_cells)
++	eq(int(cen.get("cells")), cap_cells, "the bucket was filled to its capacity by real drags (%d cells); diag: [guard=%d risen=%d capped_left=%d rows=%d state=%s]" % [cap_cells, guard, risen, (FarmInput.capped(hive, risen) if risen >= 0 else -1), fi.rows(hc, cam).size(), str(cen.get("state"))])
+ 	if risen >= 0:
+ 		for rw in fi.rows(hc, cam):
+ 			if FarmInput.capped(hive, risen) == 0:
+diff --git a/game/tests/run_tests.gd b/game/tests/run_tests.gd
+index e007d64..8529b90 100644
+--- a/game/tests/run_tests.gd
++++ b/game/tests/run_tests.gd
+@@ -201,7 +201,8 @@ func _run() -> void:
+ 		"t_no_listed_label_reads_english_in_french_language_names_untranslated_twice",
+ 		"t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen",
+ 		"t_victory_waits_for_journal_and_settings_panel_then_shows_twice",
+-		# set aside 2026-11-29: t_probe_back_button_leaves_first_zoom_and_second_stop_twice (portrait issues, 0.3.3 item 13)
++		# restored from t_probe_ (0.3.3 item 13: portrait fork icon anchor and second-stop camera size fixed)
++		"t_back_button_leaves_first_zoom_and_second_stop_twice",
+ 		# 0.3.2 item 4 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_gearing.gd)
+ 		"t_gearing_second_crank_late_clock_turns_gears_and_pours",
+ 		# 0.3.2 item 6 (written from game/specs/0.3.2-tests-and-quick-buy.md before the code; test_quickbuy.gd, helpers in test_helpers_8.gd)
+diff --git a/game/tests/snapshot_pop.gd b/game/tests/snapshot_pop.gd
+index 8e27e86..366a0a1 100644
+--- a/game/tests/snapshot_pop.gd
++++ b/game/tests/snapshot_pop.gd
+@@ -262,11 +262,19 @@ func _process(d: float) -> void:
+ 	# 0.3.3 item 15: the tines' uncap box, not the pointer, uncaps the cell, so the press aims the box at the measured cell (check build only:
+ 	# revision 3 has no tests/farm_input.gd and no uncap box, the pointer is its rule)
+ 	var press_vp: Vector2 = centre_vp
++	var fi = null
+ 	if is_r4:
+-		var fi = load("res://tests/farm_input.gd").new(self)
++		fi = load("res://tests/farm_input.gd").new(self)
+ 		press_vp = (fi.aimed([centre_vp]) as Array)[0]
+ 	_press(press_vp, true)
+ 	await process_frame
++	if is_r4:
++		# 0.3.3 item 13: "cells uncap only once it has arrived": hold the press until the fork is there, restart the clock, then one
++		# motion at the same point lets it uncap; the pop is measured from that moment
++		await fi.wait_fork_arrived()
++		clock.set("sim", 0.0)
++		fi.mouse_move(press_vp)
++		await process_frame
+ 	_press(press_vp, false)
+ 	var ti: int = 0
+ 	var guard_end: int = Time.get_ticks_msec() + 60000
+diff --git a/game/tests/test_carried_c.gd b/game/tests/test_carried_c.gd
+index db8cb20..b32074b 100644
+--- a/game/tests/test_carried_c.gd
++++ b/game/tests/test_carried_c.gd
+@@ -443,11 +443,8 @@ func t_back_button_has_arrow_shape_and_no_back_text() -> void:
+ 
+ 
+ ## A real tap on Back leaves the first zoom (back on the farm view, Back hidden), twice in one farm; and at the second stop, in two fresh farms.
+-# (goal T3.5 marker dropped while set aside, so the goal run doesn't pick it as an own test)
+-# Set aside 2026-11-29 (designer): renamed to a t_probe_ name, out of run_tests.gd's list, run only with CB_ONLY. It fails on two
+-# portrait-only issues moved to game/specs/0.3.3-playtest-fixes.md item 13: after Back the fork icon sits ~88 px above its anchor
+-# (720x1280; right in 1280x1280), and the second stop's camera settles at size 9, not pan_zoom_size 9.54. Rename back once fixed.
+-func t_probe_back_button_leaves_first_zoom_and_second_stop_twice() -> void:
++# Renamed back from t_probe_ (spec 0.3.3 item 13: in portrait the fork icon sits on its anchor after Back and the second stop settles at pan_zoom_size).
++func t_back_button_leaves_first_zoom_and_second_stop_twice() -> void:
+ 	var z: Dictionary = await _zoom_open_main()
+ 	if z.is_empty():
+ 		_fin()
+diff --git a/game/tests/test_fork.gd b/game/tests/test_fork.gd
+index 7e2295a..59f5ce4 100644
+--- a/game/tests/test_fork.gd
++++ b/game/tests/test_fork.gd
+@@ -236,6 +236,8 @@ func t_fork_prop_follows_drag_twice() -> void:
+ 		fi.mouse_button(pa, true)
+ 		await _frames(2)
+ 		run["shown"] = fork.visible
++		run["from_icon"] = _fork_px(s, fork, pa) > margin   # 0.3.3 item 13: it grows out of the circle, so it is not yet at the drag point
++		await fi.wait_fork_arrived()   # item 13: "travels to the drag point over fork_return_seconds"
+ 		run["near_start"] = _fork_px(s, fork, pa) <= margin
+ 		var start_pos: Vector3 = fork.global_position
+ 		for st in range(1, 7):
+@@ -247,11 +249,14 @@ func t_fork_prop_follows_drag_twice() -> void:
+ 		run["moved"] = fork.global_position.distance_to(start_pos) > 0.01
+ 		fi.mouse_button(pb, false)
+ 		await _frames(2)
+-		run["hidden_after"] = not fork.visible
++		run["flying_back"] = fork.visible   # item 13: on release it flies back into the circle, it does not vanish at once
++		run["hidden_after"] = await _until(func() -> bool: return not fork.visible, float(cv("fork_return_seconds")) + 0.5)
+ 		ck(bool(run["shown"]), "drag %d: the fork prop is shown while the drag is on the combs" % (n + 1))
+ 		ck(bool(run["near_start"]), "drag %d: the fork is within button_screen_margin (%.0f px) of the first drag point" % [n + 1, margin])
+ 		ck(bool(run["shown_moving"]) and bool(run["near_end"]) and bool(run["moved"]), "drag %d: the fork follows the drag point (within %.0f px of the last point)" % [n + 1, margin])
+-		ck(bool(run["hidden_after"]), "drag %d: the fork prop is hidden after the drag ends" % (n + 1))
++		ck(bool(run["from_icon"]), "drag %d: the fork starts at the Harvest circle, not at the first drag point (item 13)" % (n + 1))
++		ck(bool(run["flying_back"]), "drag %d: right after release the fork is still on screen, flying back to the circle (item 13)" % (n + 1))
++		ck(bool(run["hidden_after"]), "drag %d: the fork prop is hidden within fork_return_seconds (+0.5 s) after the drag ends" % (n + 1))
+ 		runs.append(run)
+ 	eq(runs[1], runs[0], "twice: the second drag shows, follows and hides the fork as the first did")
+ 	_fork_drop(s)
