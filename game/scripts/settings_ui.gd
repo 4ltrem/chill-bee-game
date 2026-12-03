@@ -19,7 +19,7 @@ var _lang_buttons: Dictionary = {}   # node name -> Button
 
 # 0.3.4 item 7: Sound / Music switches. Nodes SoundSwitch + SoundRowLabel, MusicSwitch + MusicRowLabel are used if the
 # scene has them (Bob); otherwise the rows are built here above the close button (placeholder look, confirmed at play-test).
-const SETTINGS_PATH: String = "user://settings.json"
+var settings_path: String = "user://settings.json"   # tests point this at a scratch file
 const SWITCHES: Dictionary = {
 	"sound": {"bus": "SFX", "key": "settings_sound", "switch": "SoundSwitch", "label": "SoundRowLabel"},
 	"music": {"bus": "Music", "key": "settings_music", "switch": "MusicSwitch", "label": "MusicRowLabel"},
@@ -127,12 +127,15 @@ func _setup_switches() -> void:
 		sw.custom_minimum_size = Vector2(maxf(sw.custom_minimum_size.x, SWITCH_MIN_SIZE.x), maxf(sw.custom_minimum_size.y, SWITCH_MIN_SIZE.y))
 		sw.focus_mode = Control.FOCUS_NONE
 		sw.set_pressed_no_signal(is_audio_on(id))
-		var cb: Callable = set_audio_on.bind(id)
-		if not sw.toggled.is_connected(cb):
-			sw.toggled.connect(cb)
+		if not _switch_buttons.has(id):
+			sw.toggled.connect(_on_switch_toggled.bind(id))
 		_switch_buttons[id] = sw
 		if label != null:
 			_switch_labels[id] = label
+
+
+func _on_switch_toggled(on: bool, id: String) -> void:
+	set_audio_on(id, on)
 
 
 func _apply_mute(id: String) -> void:
@@ -146,13 +149,23 @@ func _apply_all_mutes() -> void:
 		_apply_mute(id)
 
 
+## Re-read the saved choices from settings_path, then apply mutes and the switch positions.
+func reload_audio_settings() -> void:
+	_audio_loaded = false
+	_audio_on = {"sound": true, "music": true}
+	_load_audio_settings()
+	_apply_all_mutes()
+	for id: String in _switch_buttons:
+		(_switch_buttons[id] as CheckButton).set_pressed_no_signal(is_audio_on(id))
+
+
 func _load_audio_settings() -> void:
 	if _audio_loaded:
 		return
 	_audio_loaded = true
-	if not FileAccess.file_exists(SETTINGS_PATH):
+	if not FileAccess.file_exists(settings_path):
 		return
-	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(SETTINGS_PATH))
+	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(settings_path))
 	if parsed is Dictionary:
 		for id: String in SWITCHES:
 			if (parsed as Dictionary).has(id):
@@ -160,7 +173,7 @@ func _load_audio_settings() -> void:
 
 
 func _save_audio_settings() -> void:
-	var f: FileAccess = FileAccess.open(SETTINGS_PATH, FileAccess.WRITE)
+	var f: FileAccess = FileAccess.open(settings_path, FileAccess.WRITE)
 	if f == null:
 		return
 	f.store_string(JSON.stringify(_audio_on))
