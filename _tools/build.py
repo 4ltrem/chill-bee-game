@@ -97,7 +97,15 @@ def smoke(root, version):
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(IsolatedHandler, directory=web))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_address[1]}/index.html"
-    shot = os.path.join(root, "reports", "_runs", f"smoke-{version}.png")
+    # goal T17.1: the exported index.html must come from web/shell.html, with none of Godot's default loader markup
+    idx = os.path.join(web, "index.html")
+    html = open(idx, encoding="utf-8").read() if os.path.exists(idx) else ""
+    src = open(os.path.join(root, "web", "shell.html"), encoding="utf-8").read()
+    default_markup = [m for m in ('id="status"', "status-progress", "status-notice", "status-splash") if m in html]
+    if 'id="loader"' not in html or 'id="title"' not in html or "$GODOT_" in html or default_markup or "#FFC21F" not in html.upper() or "Waking the bees" not in src:
+        server.shutdown()
+        return False, f"index.html is not game/web/shell.html output (loader/title missing, unreplaced $GODOT_ placeholder, or Godot default markup {default_markup})"
+    shot =os.path.join(root, "reports", "_runs", f"smoke-{version}.png")
     os.makedirs(os.path.dirname(shot), exist_ok=True)
     try:
         subprocess.run([EDGE, "--headless=new", "--disable-gpu-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader",

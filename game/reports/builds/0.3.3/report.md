@@ -48,6 +48,19 @@ Same probe, same machine, web build 0.3.4 rebuilt (Rex). Tests: the 71 touched u
 
 Not measured: the first crank (needs a full harvest in the probe); check it at play-test. The warm-up keeps the web loader up until `shader_warmup.gd` reports, at most 5 s.
 
+## T17.1 check (2026-12-04)
+
+| Clause | Verdict | Evidence |
+|---|---|---|
+| FPS per view on web (farm, both zooms, open Shop) | PASS | table at lines 7-15 |
+| Before and after each fix | PASS for the swipe freeze, farm and Shop (lines 42-46). Gap: the first crank (second zoom) after-number was not measured (line 49) | lines 42-49 |
+| Load time | PASS (per-file download time on itch, 0.53-1.83 s; no whole-page time-to-playable number was measured) | lines 25-29 |
+| itch serves wasm and pck compressed | PASS (gzip on all three files) | lines 23-31 |
+| Exported `index.html` comes from `game/web/shell.html`, no Godot default markup | Source side PASS: `export_presets.cfg:63` sets `custom_html_shell`, and `t_web_shell_is_branded_loader_with_progress` / `t_web_preset_uses_custom_shell` (`tests/test_web_shell.gd:22-41`). Exported side: the new check in `_tools/build.py` `smoke()` (goal T17.1) reads `builds/web/index.html`; not yet run | `_tools/build.py:99-106` |
+| Smoke shot shows the branded loading screen | PASS: `_runs/smoke-0.3.4.png` shows sky blue over green ground, brown "Chill Bee Game" title, gold hexagon, honey bar, "Waking the bees..." (none of Godot's default splash) | `game/reports/_runs/smoke-0.3.4.png` |
+
+Open: the first-crank after-fix FPS and a time-to-playable figure were never measured; they need a new profile run, so they stay as stated.
+
 ## Also seen
 
 - The Dev panel's ▶ play buttons draw as empty boxes on the web build (the font has no ▶ glyph).
