@@ -222,5 +222,29 @@
   "turns": 6,
   "seconds": 19,
   "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C6",
+  "tokens": 55512,
+  "final": 20216,
+  "turns": 3,
+  "seconds": 9,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Bob, C6",
+  "tokens": 117368,
+  "final": 29386,
+  "turns": 6,
+  "seconds": 19,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C6",
+  "tokens": 110573,
+  "final": 25362,
+  "turns": 7,
+  "seconds": 21,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
  }
 ]

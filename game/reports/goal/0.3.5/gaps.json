@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T13:31:28-05:00",
+ "at": "2026-12-04T14:30:44-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -339,20 +339,23 @@
     11
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "Marker3D",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "a9060f7",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-04T13:31:26-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "T.1": {
    "kind": "test",
@@ -649,6 +652,17 @@
    }
   },
   {
+   "id": "T11.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T2.1",
    "score": 3.83,
    "factors": {
@@ -745,26 +759,10 @@
     "cost": 0.17,
     "ready": 0,
     "blocked_by": [
-     "C10",
-     "C11"
-    ]
-   }
-  },
-  {
-   "id": "T11.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 0,
-    "blocked_by": [
-     "C11"
+     "C10"
     ]
    }
   }
  ],
- "ambiguous": [
-  "C11"
- ]
+ "ambiguous": []
 }

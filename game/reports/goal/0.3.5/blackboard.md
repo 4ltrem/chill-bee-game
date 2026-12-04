@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -1396,9 +1396,189 @@ Command: `goal_agent.py 0.3.5-juice-pass.md --accept C11 --note Built by Patrici
 - Change (orchestrator, Process 9): Built by Patricia in the run killed by the window close (12:38); the restarted run held it as unchanged (13:31) after its tests, ui shots and style passed. C6's half-built files were stashed for this commit.
 - Accepted: checkpoint `a9060f7` on `main`
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 13: scan (2026-12-04T13:53:41-05:00)
+
+Unit results from `game/reports/_runs/20261204-001327/unit.log`. 0 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✓ ledger a9060f7 |
+
+### Order: new or rescored (2 of 14)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 5 | T11.1 item 11 (if kept): the flower material's sway ampl | 3.83 | 0 | 2 | 0.17 | 1 | designer feature; cost 0.17 (Quinn) |
+| 14 | T.1 every test run sets `show_hint = false` and `juice | 0.0 | 0 | 1 | 0.17 | 0 | waits on C10 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C6** (score 9.55: 2 goal(s) wait on it; designer feature; cost 0.45 (Patricia, Bob)).
+
+### Step: C6 (2026-12-04T13:53:44-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/C6-patricia.md` (4034 chars)
+- Brief for Bob: `game/reports/goal/0.3.5/briefs/C6-bob.md` (3884 chars)
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/C6-quinn.md` (5645 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+- Budget guard for Bob: allow (reading 0 min old)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (57,118 tokens, 3 turns, 10 s):
+
+No files changed. I made no edits and ran no tests.
+
+**What I checked:** the spec changes only how the label animates after a sale (coin flight, count-up, truck bob and puffs).
+- `Economy.money` still updates at once, and the truck's node position and trip are unchanged, so tests reading money or the truck's path stay valid.
+- No test reads `MoneyLabel.text` after a sale. The only text check is `play_loop.gd:384` (`"$0"` at start, before any sale), which the spec does not change.
+- The other `MoneyLabel` uses only check visibility, placement or anchors, which are untouched.
+- I did not check `SummaryModal` / `sell_icon` against the new coin layer.
+
+**Node names:** none are renamed or removed. Patricia and Bob will add coin icons, exhaust puffs and dust puffs, but I don't know their names.
+
+**Open questions:**
+- Do the new coin, exhaust and dust nodes add children under a parent that a test counts? The spec doesn't name their parents, so I can't tell.
+- Do the English money label and the French one ("%d $") stay in the same format after the count-up? A count-up test would need to know.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (82,531 tokens, 4 turns, 20 s):
+
+Item 6 was already in `farm_ui.gd` and `truck.gd` when I opened them, so I made no edits. The contract check passes (142 lookups, 0 unresolved, 0 unheard signals). I did not run Quinn's tests.
+
+- **Coins and count-up** (`farm_ui.gd`, `_on_truck_sold`):
+  - Coins fly from `SellIcon` to `MoneyLabel`. They use the `sale_coin_*` config values, and a sale during a flight adds no new coins.
+  - `MoneyLabel` counts up over `money_countup_seconds`. Reduced motion shortens both the flight and the count-up, and juice off shows the value at once.
+- **Truck** (`truck.gd`):
+  - The depart bounce, the bob, exhaust puffs from the `ExhaustStack` node and the tyre dust are in. The bob offsets only the child meshes.
+
+I did not check whether `SummaryModal` draws over the coins. I have no open questions.
+
+For Quinn:
+- Check that a sale fires `sold`.
+- Check that two sales inside one flight merge, leaving `Economy.money` correct.
+- Check that the truck node's position is unchanged by the bob.
+
+I did not review items 3–5 or 7–9; the code map only covered item 6.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 4); end `success`
+
+
+**Bob** (117,502 tokens, 5 turns, 21 s):
+
+No file changes were needed from me. Everything in my part was already in the tree, and `python -I _tools/contract_check.py` passes (0 unresolved lookups).
+
+- **Particle materials:** the five already exist in `game/materials/`: `particle_honey`, `particle_wax` and the three `particle_petal_*`. Only `particle_honey` has emission, so V2 holds. Their colours match the STYLE_GUIDE palette tokens (wax is 0.96, 0.92, 0.80).
+- **Exhaust stack:** `ExhaustStack` is already a `Marker3D` in `scenes/props/truck.tscn`, child of `Truck`, at (0.6, 1.5, 0.45). `truck.gd` already looks it up.
+- **Flower shader:** `materials/flower_default.tres` already uses `flower_sway.gdshader`. It has `flower_sway_amplitude`, `flower_sway_speed` and `blossom_height` parameters, and shares one material.
+- **Not run:** I didn't render a scene, since nothing in `scenes/` changed.
+- **Coins:** `materials/coin_gold.tres` is there, but the 2D coins are drawn circles, so they are Patricia's.
+
+Open questions: none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (46): own (46): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bottling_floor_and_leftover_carry`, `t_bottling_starts_by_itself`, `t_bottling_time_is_live`, `t_bottling_timing`, `t_camera_back_from_second_stop`, `t_dev_bottling_seconds`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_shows_while_cranking_and_state_table`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_gearing_bottling_time_unchanged`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_follows_anchor`, `t_icon_hidden_behind_camera`, `t_icon_touch_area_in_scene`, `t_icons_never_overlap`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_no_continue_button`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_patch_plant_steps_group_health_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_tag_below_labels`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `running`).
+Branch `main`: stays on it.
+
+## Pass 14: scan (2026-12-04T14:30:44-05:00)
+
+Unit results from `game/reports/_runs/20261204-001327/unit.log`. 0 of 23 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+Next: **C6** (score 9.55: 2 goal(s) wait on it; designer feature; cost 0.45 (Patricia, Bob)).
+
+### Step: C6 (2026-12-04T14:30:46-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/C6-patricia.md` (4034 chars)
+- Brief for Bob: `game/reports/goal/0.3.5/briefs/C6-bob.md` (3884 chars)
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/C6-quinn.md` (5645 chars)
+- Budget guard for Patricia: allow (reading 3 min old)
+- Budget guard for Bob: allow (reading 3 min old)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (55,512 tokens, 3 turns, 9 s):
+
+No test expectation is replaced by this change, so I edited no files.
+
+- **`MoneyLabel`:** The only text check is `play_loop.gd:384`, the start value `"$0"`. The spec's count-up only changes the label after a sale. The tests only read the node's visibility and position.
+- **`Economy.money`:** The spec keeps it updating at once, and the Economy and purchase tests read that value, so they stay as they are.
+- **Truck bob:** The spec says it offsets only the truck's mesh, not the node position the trip reads. Trip-timing and path tests therefore need no change.
+- **`SummaryModal`:** It already draws over the other UI per 0.3.3 item 23, and the tests I checked don't depend on the coin layer.
+- **Names the build must add:** None in the spec. Bob and Patricia pick the coin, puff and dust node names, and none of the tests I checked would break either way.
+
+**Open question:** The spec says "%d $" in French. No test checks the label text after a sale, so I didn't touch the English `"$%d"` format. Should the contract tests cover the French format?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Bob** (117,368 tokens, 6 turns, 19 s):
+
+No files changed. Everything C6 asks of Bob was already in the repo, so there was nothing to add. The five particle materials, the exhaust stack marker and the flower shader were already there. I didn't render anything, since no scene changed.
+
+- **Materials:** `particle_honey`, `particle_wax`, `particle_petal_buttercup`, `particle_petal_lilac` and `particle_petal_pink` are in `game/materials/`. Only `particle_honey` has emission (V2). `particle_wax` is the one for item 6's exhaust and dust.
+- **Truck:** `truck.tscn` has `ExhaustStack` (`Marker3D`) at (0.6, 1.5, 0.45), the node `truck.gd` looks up. The `Stacks` group holding the visible stack meshes is hidden, so puffs rise from a marker with no visible pipe.
+- **Flower shader:** `flower_default.tres` already uses `flower_sway.gdshader`.
+- **Contract check:** `_tools/contract_check.py` reports 0 unresolved lookups.
+- **Not Bob's part:** the tyre dust, bob offset and coin flight are scripts or UI (Patricia).
+
+Open questions: none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 6); end `success`
+
+
+**Patricia** (110,573 tokens, 7 turns, 21 s):
+
+Item 6 was already in `scripts/` before this run, so I changed no files. `contract_check.py` passes (0 unresolved lookups, 0 unheard signals). I did not run the Godot tests. A hook blocked `godot_run.py` from my shell, so Rex needs to run `unit start` and `play_loop`.
+
+- **Coins and count-up:** `farm_ui.gd` builds 5 `SaleCoin` nodes at run time (`SaleCoin0`…) that fly from `SellIcon` to `MoneyLabel`, with Auto-Sell sales inside one flight merged. `MoneyLabel` counts up while `Economy.money` updates at once.
+- **Truck:** `truck.gd` has the bounce, bob, exhaust and dust. It reads the `ExhaustStack` node and offsets only the child meshes.
+- **Config:** `game_config.gd` has all the item-6 values and the `exhaust_puff` and `truck_dust` entries.
+- **Placeholders (spec gives no value):** `sale_coin_stagger_seconds` 0.08, `sale_coin_size_px` 36 (kept at least 28), `truck_depart_bounce_seconds` 0.2, and the puff and dust look.
+- **For Quinn:** test the coin flight with Auto-Sell, the count-up, and the truck bob not moving its node position.
+- **Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 7); end `success`
+
+- Tests this round (46): own (46): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_bottling_floor_and_leftover_carry`, `t_bottling_starts_by_itself`, `t_bottling_time_is_live`, `t_bottling_timing`, `t_camera_back_from_second_stop`, `t_dev_bottling_seconds`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_shows_while_cranking_and_state_table`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_gearing_bottling_time_unchanged`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_follows_anchor`, `t_icon_hidden_behind_camera`, `t_icon_touch_area_in_scene`, `t_icons_never_overlap`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_no_continue_button`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_patch_plant_steps_group_health_twice`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_tag_below_labels`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_ui_and_camera`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+    ERROR: Parameter "m" TIME  t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice  5416 ms wall
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+    ERROR: Trying to call a lambda with an invalid instance.
+    SCRIPT ERROR: Attempt to call function '<anonymous lambda>(lambda) (Callable)' on a null instance.
+FAIL    play      245 passed, 1 failed  (godot exit 1, 1 noise lines dropped)  game/reports/_runs/20261204-143119/play.log
+    FAIL  round 1 batch 1: floor(jars + carried leftover) = 3 jars bottled; diag: cells=16 jars_of=3.2000 leftover0=0.0000 leftover_now=0.2 state=2 before=1 after=3 truck: loaded=3 crate=0 away=false capacity=10 flying_bed=1 flying_crate=0 depa
+```
+
+## Waiting for the designer
+
+C6: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C6`, or leave it out with `--goal` (the other goals in order).
+
 ## Result
 
-C11 accepted with a manual fix (checkpoint `a9060f7` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-04T14:37:06-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
@@ -1432,4 +1612,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 | Patricia, C8 fix 1 | 65,591 | 17,440 | 5 | 9 s |
 | Patricia, C8 fix 2 | 68,223 | 18,732 | 4 | 11 s |
 | Quinn, C8 fix 2 | 141,233 | 28,177 | 6 | 19 s |
-| **Total** | **5,431,518** | | | |
+| Quinn, C6 | 55,512 | 20,216 | 3 | 9 s |
+| Bob, C6 | 117,368 | 29,386 | 6 | 19 s |
+| Patricia, C6 | 110,573 | 25,362 | 7 | 21 s |
+| **Total** | **5,714,971** | | | |
