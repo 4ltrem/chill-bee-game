@@ -1,4 +1,10 @@
-[gd_resource type="StandardMaterial3D" format=3]
+[gd_resource type="ShaderMaterial" load_steps=2 format=3]
+
+[ext_resource type="Shader" path="res://materials/flower_sway.gdshader" id="1_sway"]
 
 [resource]
-albedo_color = Color(0.97, 0.66, 0.78, 1.0)
+shader = ExtResource("1_sway")
+shader_parameter/albedo = Color(0.97, 0.66, 0.78, 1)
+shader_parameter/flower_sway_amplitude = 0.03
+shader_parameter/flower_sway_speed = 1.0
+shader_parameter/blossom_height = 0.3

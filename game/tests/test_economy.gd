@@ -319,7 +319,9 @@ func _fp_main(m: Node) -> void:
 	var auth_stems: Array = proto.get_node("Stems").get_children() if proto.get_node_or_null("Stems") != null else []
 	var base_scale: Vector3 = (proto.get_node("Base") as Node3D).scale if proto.get_node_or_null("Base") != null else Vector3.ONE
 	var def: Variant = load("res://materials/flower_default.tres")
-	ck(def is StandardMaterial3D, "flower_default.tres loads")
+	# Spec 0.3.5 item 11: "the shared flower material (`flower_default.tres`) sways by a vertex offset in its shader",
+	# so it may now be a ShaderMaterial; the albedo check below only applies while it is a StandardMaterial3D.
+	ck(def is StandardMaterial3D or def is ShaderMaterial, "flower_default.tres loads")
 	if def is StandardMaterial3D:
 		var dc: Color = (def as StandardMaterial3D).albedo_color
 		near(dc.r, 0.97, "flower_default.tres albedo r unchanged", 0.001)
