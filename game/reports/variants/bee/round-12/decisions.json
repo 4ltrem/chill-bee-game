@@ -1,0 +1,11 @@
+{
+ "question": "bee-r12",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r12-*.json",
+ "pick": "c (YES): wings moved 0.18 forward over the waist-side band",
+ "votes": {"bee-r12-a": "no", "bee-r12-b": "no", "bee-r12-c": "yes"},
+ "notes": {},
+ "applied": "bee-r13 a/b/c = r10 a/b/c (3/4/5 bands) + total wing move WingL (0.18,-0.10,-0.028), WingR (0.18,-0.10,0.028), by compose_variant.py; r13-b equals r12-c",
+ "requirements": "designer 12/4: the bees' wings must flap (wings need a pivot at the root); later, legs that can dance (not needed for the 12/6 final)",
+ "next": "promote the picked bee to game/scenes/props/; Swarm r2 and Flight r2 previews with it"
+}

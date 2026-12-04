@@ -1,17 +1,15 @@
-- [Flower patch follow-up](flower-patch-followup.md) — DONE 11/6 on milestone/0.1 (3b6fdf1) except Bob's shots
-- [Pending approvals](pending-approvals.md) — onboarding-script, biome-intros re-approval (T6 revise); three content follow-ups
-- [End-of-day routine](end-of-day-routine.md) — "end of work day" runs the end-of-day skill; only milestone-branch checkpoint commits mid-session
-- [Future TBD](future-tbd.md) — backlog: episodic memory upgrade, dream skill, transcript sync, learnings file, live view of headless agents (built 11/21: live.py, watch.py, side pane), A3 grader's next steps (content into Godot strings, cap-stop summary), /goal wrapping goal_agent.py, A4 grader's next steps (built 11/17 and 11/20), A6 grader's next steps (gate re-run, script rows before Vera; before the next style run), Godot 4.7.2 upgrade (after the 11/29 final), a UI agent (Patricia fixes UI rows until then), tests that survive feature changes (L39)
-- [Guide playtest](guide-playtest.md) — later: playtest Melli, Pip, Lady Aura and Miel; needs signature lines first
+- [Pending approvals](pending-approvals.md) — onboarding-script and biome-intros still draft (T6 revise); both wait on a re-check against content/guides.md
+- [End-of-day routine](end-of-day-routine.md) — "end of work day" runs the end-of-day skill; checkpoint commits on main allowed mid-session
+- [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (after the 12/6 final), UI agent, test helpers (L39)
+- [Guide playtest](guide-playtest.md) — later: playtest the six guides in content/guides.md (approved); briefs drafted, not sent
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
-- [0.1.3 play-test](playtest-0-1-3.md) — 11/6: UI broken (Back inconsistent, Spin/Harvest move, x5 tag overlaps); noted, not fixing yet
-- [Session handoff](session-handoff.md) — read first: SFX picks in the game (44 files), 0.3.4 audio spec revised and approved (runs after 0.3.3); crank base loop open; demo 12/2
+- [Session handoff](session-handoff.md) — read first: 0.3.4 closed, C17 checkpoint green 12/3; next fork-circle height vote (2a) or 0.3.5 juice; final 12/6
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
-- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29, final 12/6
-- [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one Design Votes artifact, built by script; never a new artifact or browser tab
+- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6
+- [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one local Design Votes page (`compare_page.py add`, served by `votes_server.py`); votes read from the mirror files; never a new artifact
 - [Cost rules](cost-rules.md) — 9 approved token cuts: godot_run/build/mutate scripts, split tests, sliced briefs, 150-word replies, fresh session per milestone
 - [Edit lines only](edit-lines-only.md) — change only the needed lines with Edit; no whole-file rewrite scripts
-- [itch upload rule](itch-upload-rule.md) — itch only at a new milestone number (0.2.0, 0.3.0), or when the build is an assignment demo (0.1.4 = A5)
+- [itch upload rule](itch-upload-rule.md) — itch only at a new milestone number (0.2.0, 0.3.0), or when the build is an assignment demo (0.1.4 = A5; 0.3.2 = the 12/2 demo)
 - [Test speed fixes](test-speed-fixes.md) — after a hand fix Rex runs ONLY start + `unit --only <real test names> --time-scale 6` (missed again 11/23); checkpoints `all --time-scale 6 --shards 4` + 13 former X1 names once at x1 (11/28); never VAR= prefixes
 - [One folder rule](one-folder-rule.md) — main folder on `main` (no milestone branches since 11/21); tags mark shipped states; worktree only for parallel work
 - [Scripted shots](scripted-shots.md) — same moments = `_tools/ui_shots.py`; agent only when a new screen/phase/menu is added; gradual animations shot at several points
@@ -37,4 +35,6 @@
 - [French house style](french-house-style.md) — FR UI text uses "vous"; Bee Journal = "Carnet des abeilles"; Shop = boutique, Sell = Vendre; prices "%d $"
 - [UI vote shots](ui-vote-shots.md) — UI vote shots use --set ui_bounds=true and show_hint=false; icon overlap = drawn circles, not touch rects
 - [Link evidence lines](link-evidence-lines.md) — any "I checked/did X" cites the exact file:line and commits in the row or blackboard
-- [ICM run phases](icm-run-phases.md) — tag agent runs pre-ICM / post-ICM in _meta/agent-runs.md
+- [Diagnose before a third round](diagnose-before-third-round.md) — after two failed fix rounds on a goal, read the code and fix or brief one cause; no third blind agent round
+- [Bee model](bee-model.md) — bee picked 12/4 (r12-c, 3/4/5 bands = props/bee*.tscn); wings must flap, dancing legs later; farm bees stay spheres for the final
+- [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters
