@@ -172,6 +172,8 @@ extends Resource
 @export var juice_enabled: bool = true                 # false (Dev and tests): nothing plays
 @export var juice_pool_size: int = 6                   # PLACEHOLDER: shared burst emitters; all busy: the oldest is reused
 @export var juice_max_live_particles: int = 60         # PLACEHOLDER (profile): halved after item 17's web CPU finding (designer 2026-12-03)
+@export var flower_sway_amplitude: float = 0.03        # 0.3.5 item 11 (spec value): units of sway at a flower's top, 0 at its base
+@export var flower_sway_speed: float = 1.0              # 0.3.5 item 11 (spec value): sway cycles per second
 @export var juice_reduced_seconds_scale: float = 0.5   # PLACEHOLDER (0.3.5 item 2): Reduce motion plays "info cue" tweens at this share of their length, no overshoot
 @export var spin_stream_lifetime: float = 0.6          # 0.3.5 item 4 (spec value): seconds a centrifuge droplet slides on the glass
 @export var spin_stream_rate_max: float = 10.0         # 0.3.5 item 4 (profile): droplets per second at the top spin speed
