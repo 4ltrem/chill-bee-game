@@ -12,6 +12,8 @@ var _jc_cb: Callable
 func _cleanup() -> void:
 	super._cleanup()
 	_jc_unwatch_steps()
+	if FileAccess.file_exists(JC_SETTINGS_PATH):
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(JC_SETTINGS_PATH))
 
 
 func _jc_watch_steps() -> void:
@@ -114,3 +116,109 @@ func _jc_harvest_to_sale(m: Node, cheats: bool = true) -> Dictionary:
 	await _pt_tap(p["SummaryOkButton"] as Control)
 	out["ok"] = await _until(func() -> bool: return not bool(tk.get("away")), 120.0)
 	return out
+
+
+# --- 0.3.5 item 2 (Reduce motion): shared steps of test_reduce_motion.gd ---
+const JC_SETTINGS_PATH: String = "user://test_settings_0_3_5.json"   # a scratch file: the player's user://settings.json is never touched
+
+
+## The settings node (group settings_ui), pointed at the scratch file before anything is saved.
+func _jc_ui() -> Node:
+	var ui: Node = null
+	for n in get_nodes_in_group("settings_ui"):
+		ui = n
+	if ui != null and ui.get("settings_path") != null:
+		ui.set("settings_path", JC_SETTINGS_PATH)
+	return ui
+
+
+func _jc_set_reduce(ui: Node, on: bool) -> void:
+	ui.call("set_reduce_motion", on)
+	await _frames(2)
+
+
+## Free a main built by _jc_main (the settings node leaves its group with it).
+func _jc_free_main(m: Node) -> void:
+	if m.is_inside_tree():
+		m.get_parent().remove_child(m)
+	_to_free.erase(m)
+	m.free()
+	await _frames(2)
+
+
+## One frame scraped through real input from a full hive: the largest scale ratio any Node3D under the Honeycomb reaches against its scale
+## at rest (the cell pop), the most live particles seen and the ids played. {"ok","pop","peak_live","played"}.
+func _jc_uncap_pass(m: Node) -> Dictionary:
+	var out: Dictionary = {"ok": false, "pop": 1.0, "peak_live": 0, "played": []}
+	var p: Dictionary = _parts(m)
+	if p.is_empty():
+		return out
+	var tr: Dictionary = _track(p["Hive"])
+	_full_hive_frozen(p["Hive"])   # CHEAT (Dev, marked): a full hive so Harvest is available at once
+	await _until(func() -> bool: return bool(m.call("fork_available")), 20.0)
+	await _frames(10)
+	if not await _open_zoom(m, p, tr):
+		return out
+	var hc: Node = m.find_child("Honeycomb", true, false)
+	var base: Dictionary = {}
+	for n in hc.find_children("*", "Node3D", true, false):
+		base[n] = (n as Node3D).scale
+	var j: Node = _nn(m, "Juice")
+	j.call("clear_played")
+	var cb: Callable = func() -> void:
+		for n in base:
+			if is_instance_valid(n) and float((base[n] as Vector3).x) > 0.0001:
+				out["pop"] = maxf(float(out["pop"]), float((n as Node3D).scale.x) / float((base[n] as Vector3).x))
+		out["peak_live"] = maxi(int(out["peak_live"]), int(j.call("live_particles")))
+	process_frame.connect(cb)
+	await _scrape_risen(m, p["Hive"], tr)
+	await _wait(float(cv("cell_pop_seconds")) + float(cv("uncap_particle_lifetime")) + 0.3)
+	process_frame.disconnect(cb)
+	out["played"] = (j.get("played") as Array).duplicate()
+	await fi.tap_at((p["BackButton"] as Control).get_global_rect().get_center())   # back to the farm, so the next pass starts as the first did
+	await _wait(float(cv("camera_pan_seconds")) + _zoom_settle())
+	out["ok"] = true
+	return out
+
+
+## The digits of a label's text ("12 $", "$12", "1 200"): -1 with none.
+func _jc_digits(text: String) -> int:
+	var s: String = ""
+	for c in text:
+		if c >= "0" and c <= "9":
+			s += c
+	return int(s) if s != "" else -1
+
+
+## The Control nodes named like a coin that are shown right now under main.
+func _jc_coins_shown(m: Node) -> int:
+	var n: int = 0
+	for c in m.find_children("*Coin*", "CanvasItem", true, false):
+		if (c as CanvasItem).is_visible_in_tree():
+			n += 1
+	return n
+
+
+## One harvest-to-sale pass that records, from the Truck's `sold` signal on: the label digits at that moment, then per frame the coins shown
+## and (game time, label digits). {"ok","sold","pre","money","coins","samples"}; money is Economy.money at the end.
+func _jc_sale_pass(m: Node) -> Dictionary:
+	var p: Dictionary = _parts(m)
+	var rec: Dictionary = {"ok": false, "sold": 0, "pre": -1, "money": -1, "coins": 0, "samples": [], "t0": -1}
+	if p.is_empty():
+		return rec
+	var label: Label = _nn(m, "MoneyLabel") as Label
+	var tk: Node = p["Truck"]
+	tk.connect("sold", func() -> void:
+		rec["pre"] = _jc_digits(label.text) if rec["t0"] < 0 else rec["pre"]
+		rec["t0"] = _gus() if rec["t0"] < 0 else rec["t0"])
+	var cb: Callable = func() -> void:
+		if int(rec["t0"]) >= 0:
+			rec["coins"] = maxi(int(rec["coins"]), _jc_coins_shown(m))
+			(rec["samples"] as Array).append([_gus(), _jc_digits(label.text)])
+	process_frame.connect(cb)
+	var r: Dictionary = await _jc_harvest_to_sale(m)
+	process_frame.disconnect(cb)
+	rec["ok"] = bool(r["ok"])
+	rec["sold"] = int(r["sold"])
+	rec["money"] = int(_eco().get("money"))
+	return rec

@@ -443,7 +443,7 @@ func _on_truck_sold() -> void:
 	var delay: float = fly
 	if _coins_in_flight > 0:
 		delay = 0.0   # merged into the flight already running
-	else:
+	elif juice == null or not juice.reduce_motion:   # spec item 2: Reduce motion flies no coins (the delay stays)
 		_fly_coins(fly, cfg)
 	_stop_countup()
 	_countup_running = true

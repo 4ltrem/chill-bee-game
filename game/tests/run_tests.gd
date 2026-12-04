@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_flower_sway.gd"
+extends "res://tests/test_reduce_motion.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -282,6 +282,9 @@ func _run() -> void:
 		"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
 			# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code; test_flower_sway.gd): flower sway off with Reduce motion / juice off (T11.1)
 			"t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice", "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
+		# 0.3.5 item 2 (written from game/specs/0.3.5-juice-pass.md before the code; test_reduce_motion.gd, helpers in test_helpers_13.gd): the Reduce motion switch (T2.1)
+		"t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice", "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
+		"t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice", "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

@@ -3795,5 +3795,69 @@
   "replace": "\tif false:\n\t\treturn false\n\treturn Juice.instance",
   "expect": ["t_flower_sway_amplitude_is_zero_with_juice_disabled_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: Reduce motion still plays the uncap flake and droplet bursts (leave step)",
+  "file": "scripts/juice.gd",
+  "find": "if preset.is_empty() or not _allowed():",
+  "replace": "if preset.is_empty():",
+  "expect": ["t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: the per-sweep particle count is never reset, so the second uncap run plays no burst (twice step)",
+  "file": "scripts/honeycomb.gd",
+  "find": "\t\t\t\t_sweep_particles = 0\n\t\t\t\t_last_pos = event.position",
+  "replace": "\t\t\t\t_last_pos = event.position",
+  "expect": ["t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: the money label counts up ten times too slowly, so it misses the new value in time (sale step)",
+  "file": "scripts/farm_ui.gd",
+  "find": "cfg.money_countup_seconds * time_scale)",
+  "replace": "cfg.money_countup_seconds * time_scale * 10.0)",
+  "expect": ["t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: a coin flight is never counted as finished, so the second sale flies no coins (twice step)",
+  "file": "scripts/farm_ui.gd",
+  "find": "func() -> void: _coins_in_flight = maxi(_coins_in_flight - 1, 0))",
+  "replace": "func() -> void: _coins_in_flight = _coins_in_flight)",
+  "expect": ["t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: a reload of settings.json ignores the saved Reduce motion choice (leave/come back step)",
+  "file": "scripts/settings_ui.gd",
+  "find": "\t\t\t\t_audio_on[id] = bool((parsed as Dictionary)[id])",
+  "replace": "\t\t\t\t_audio_on[id] = _audio_on[id]",
+  "expect": ["t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: settings.json is written only the first time, so a later choice is lost on reload (twice step)",
+  "file": "scripts/settings_ui.gd",
+  "find": "\tvar f: FileAccess = FileAccess.open(settings_path, FileAccess.WRITE)",
+  "replace": "\tif FileAccess.file_exists(settings_path):\n\t\treturn\n\tvar f: FileAccess = FileAccess.open(settings_path, FileAccess.WRITE)",
+  "expect": ["t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: the Reduce motion row reads a key with no text, so it never shows Réduire les animations (a journal.csv edit can't reach the imported .translation files)",
+  "file": "scripts/settings_ui.gd",
+  "find": "\"key\": \"settings_reduce_motion\",",
+  "replace": "\"key\": \"settings_reduce_motion_untranslated\",",
+  "expect": ["t_reduce_motion_row_reads_reduire_les_animations_in_french_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 2 T2.1: the open sheet's Reduce motion row never refreshes on a language switch (twice step)",
+  "file": "scripts/settings_ui.gd",
+  "find": "\t\t(_switch_labels[id] as Label).text = tr(String(SWITCHES[id][\"key\"]))",
+  "replace": "\t\tif (_switch_labels[id] as Label).text == \"\" or id != \"motion\":\n\t\t\t(_switch_labels[id] as Label).text = tr(String(SWITCHES[id][\"key\"]))",
+  "expect": ["t_reduce_motion_row_reads_reduire_les_animations_in_french_twice"],
+  "suite": "unit"
  }
 ]
