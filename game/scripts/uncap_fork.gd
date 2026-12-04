@@ -239,6 +239,7 @@ func return_to(world_target: Vector3) -> void:
 	if not _has_rest_scale:
 		_rest_scale = scale
 		_has_rest_scale = true
+	_return_target = world_target
 	_return_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 	_return_tween.tween_property(self, "global_position", world_target, seconds)
 	_return_tween.tween_property(self, "scale", _rest_scale * 0.01, seconds)
@@ -253,7 +254,13 @@ func _cancel_return() -> void:
 		scale = _rest_scale
 
 
+var _return_target: Vector3 = Vector3.INF
+
+
 func _finish_return() -> void:
+	if _return_target != Vector3.INF:
+		global_position = _return_target   # land exactly on the icon: a frame hitch must not leave the prop short of it
+		_return_target = Vector3.INF
 	visible = false
 	_dragging = false
 	_pulse_t = 0.0

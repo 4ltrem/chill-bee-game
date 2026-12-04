@@ -25,6 +25,7 @@ func _fork_return_run(m: Node, p: Dictionary, tr: Dictionary, fork: Node3D, labe
 	var hidden_at: int = -1
 	var shown_at_end: bool = false
 	var last_pt: Vector2 = Vector2(-1.0e6, -1.0e6)
+	var end_pt: Vector2 = Vector2(-1.0e6, -1.0e6)
 	var secs: float = float(cv("fork_return_seconds"))
 	var t0: int = _gms()
 	var deadline: float = float(cv("zoom_seconds")) + _zoom_settle() + 8.0 + secs
@@ -35,6 +36,7 @@ func _fork_return_run(m: Node, p: Dictionary, tr: Dictionary, fork: Node3D, labe
 		if ended and zoom_ended < 0:
 			zoom_ended = now
 			shown_at_end = fork.visible
+			end_pt = cam.unproject_position(fork.global_position)
 		if fork.visible:
 			last_pt = cam.unproject_position(fork.global_position)
 		if zoom_ended >= 0 and not fork.visible:
@@ -53,7 +55,7 @@ func _fork_return_run(m: Node, p: Dictionary, tr: Dictionary, fork: Node3D, labe
 	ck(zoom_ended >= 0, "%s: the zoom ended (zoom NONE) with the press still held" % label)
 	ck(shown_at_end, "%s: the fork prop is still on screen when the zoom ends (it flies into the icon)" % label)
 	ck(bool(out["hidden_in_time"]), "%s: the fork prop is hidden within fork_return_seconds (%.2f) + 0.1 s of the zoom ending (took %s ms)" % [label, secs, str(hidden_at - zoom_ended) if hidden_at >= 0 else "never"])
-	ck(bool(out["near_icon"]), "%s: the fork's last shown screen point %s is within button_screen_margin (%.0f px) of the Harvest icon's centre %s | diag: hidden %s ms after zoom end (cap %.0f ms), fork_return_seconds %.2f, icon visible %s, icon rect %s" % [label, str(last_pt), margin, str(icon_c), str(hidden_at - zoom_ended) if hidden_at >= 0 else "never", (secs + 0.1) * 1000.0, secs, str(icon.is_visible_in_tree()), str(icon.get_global_rect())])
+	ck(bool(out["near_icon"]), "%s: the fork's last shown screen point %s is within button_screen_margin (%.0f px) of the Harvest icon's centre %s | diag: hidden %s ms after zoom end (cap %.0f ms), fork_return_seconds %.2f, icon visible %s, icon rect %s, fork scale %s, fork screen pt now %s, zoom %s, fork screen pt at zoom end %s, cam pos %s" % [label, str(last_pt), margin, str(icon_c), str(hidden_at - zoom_ended) if hidden_at >= 0 else "never", (secs + 0.1) * 1000.0, secs, str(icon.is_visible_in_tree()), str(icon.get_global_rect()), str(fork.scale), str(cam.unproject_position(fork.global_position)), str(m.get("zoom")), str(end_pt), str(cam.global_position)])
 	# step 3: releasing the press afterwards leaves it hidden and the prop at its normal scale
 	fi.mouse_button(held["hold"], false)
 	await _frames(3)

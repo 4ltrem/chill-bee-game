@@ -656,6 +656,7 @@ func _return_fork_to_icon() -> void:
 func _fork_icon_world() -> Vector3:
 	if _fork_prop == null or _farm_camera == null or _fork_icon == null:
 		return Vector3.INF
+	_fork_icon.view_offset_y = Economy.config.harvest_zoom_offset if zoom != Zoom.NONE else 0.0   # goal 2a: at zoom end the return target is the farm spot, not the zoom's (line 260 runs later)
 	_fork_icon.place()   # the icon is not placed while unwanted (zoom closing): its rect would be last zoom's, not the farm view's
 	var screen_pt: Vector2 = _fork_icon.get_global_rect().get_center()
 	var depth: float = maxf((_fork_prop.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)

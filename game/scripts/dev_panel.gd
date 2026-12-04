@@ -268,6 +268,14 @@ func toggle() -> void:
 # --- building the panel ---
 
 var _phase_label: Label
+var _perf_label: Label   # 0.3.5 item 1: FPS and live particles, refreshed while the panel shows
+
+
+func _process(_delta: float) -> void:
+	if not visible or _perf_label == null:
+		return
+	var juice: Juice = Juice.instance
+	_perf_label.text = "FPS: %d   Particles: %d" % [Engine.get_frames_per_second(), 0 if juice == null else juice.live_particles()]
 
 
 func _build() -> void:
@@ -285,6 +293,9 @@ func _build() -> void:
 	var title := Label.new()
 	title.text = "Dev mode  (` or three-finger tap closes)"
 	column.add_child(title)
+	_perf_label = Label.new()
+	_perf_label.name = "PerfLabel"
+	column.add_child(_perf_label)
 	_phase_label = Label.new()
 	_phase_label.name = "PhaseLabel"
 	column.add_child(_phase_label)

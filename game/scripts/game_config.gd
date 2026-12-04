@@ -168,6 +168,26 @@ extends Resource
 @export var sfx_meadow_gap_max: float = 60.0           # PLACEHOLDER: longest wait (s)
 @export var music_db: float = -10.0                    # PLACEHOLDER (item 6): backing track volume
 
+# --- 0.3.5 item 1: juice player ---
+@export var juice_enabled: bool = true                 # false (Dev and tests): nothing plays
+@export var juice_pool_size: int = 6                   # PLACEHOLDER: shared burst emitters; all busy: the oldest is reused
+@export var juice_max_live_particles: int = 60         # PLACEHOLDER (profile): halved after item 17's web CPU finding (designer 2026-12-03)
+@export var juice_cull_offscreen: bool = true          # off-screen bursts and hidden streams do not play
+
+## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
+## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.
+## Not exported: the Dev panel's generic rows only handle bool/int/float.
+const PARTICLE_DIR: String = "res://materials/"
+var juice_presets: Dictionary = {
+	"wax_chips": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_wax.tres", "count": 6, "lifetime": 0.6, "spread": 50.0, "speed": 1.5, "gravity": -9.8, "scale": 1.0},
+	"honey_drops": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_honey.tres", "count": 8, "lifetime": 0.7, "spread": 40.0, "speed": 1.5, "gravity": -9.8, "scale": 1.0},
+	"honey_stream": {"kind": "stream", "mesh": "sphere", "material": PARTICLE_DIR + "particle_honey.tres", "count": 12, "lifetime": 0.6, "spread": 8.0, "speed": 0.5, "gravity": -9.8, "scale": 0.8},
+	"petals_pink": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_pink.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
+	"petals_lilac": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_lilac.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
+	"petals_buttercup": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_buttercup.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
+	"pulse": {"kind": "tween", "property": "scale", "to": 1.15, "lifetime": 0.25},
+}
+
 ## 0.3.4 item 3: one sound preset per moment id (Type Object: a moment's file or settings change here, never in a script).
 ## Not exported on purpose: the Dev panel's generic rows only handle bool/int/float; its "Sounds" section (item 8) edits these in place.
 ## path: a file or a folder of variants; volume_db, pitch (1.0), pitch_jitter (+- random, 0), min_gap (s), loop. All PLACEHOLDERS.
