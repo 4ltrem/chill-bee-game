@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_sounds.gd"
+extends "res://tests/test_flower_sway.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -15,6 +15,7 @@ const FIXED_FPS_TESTS: Array[String] = [
 	"t_jar_fills_then_lid",               # samples a 1.0 s honey rise per frame
 	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
 	"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",   # T13.1: per-frame fork samples against +-0.05 s
+	"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",   # 0.3.5 T1.2: replays one drag motion per frame, as the 0.1.3 fixture
 ]
 
 
@@ -275,6 +276,12 @@ func _run() -> void:
 		"t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
 		# 0.3.4 item 8 (written from game/specs/0.3.4-audio.md before the code; test_sounds.gd): every sound in Dev with a play button (T8.1)
 		"t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
+		# 0.3.5 item 1 (written from game/specs/0.3.5-juice-pass.md before the code; test_juice.gd, helpers in test_helpers_13.gd): the one juice player (T1.1, T1.2)
+		"t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice", "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
+		"t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
+		"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+			# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code; test_flower_sway.gd): flower sway off with Reduce motion / juice off (T11.1)
+			"t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice", "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

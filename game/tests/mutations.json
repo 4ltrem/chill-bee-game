@@ -3739,5 +3739,61 @@
   "replace": "\t\tsfx.play_next(\"ui_tap\")",
   "expect": ["t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 1 T1.1: juice plays even with juice_enabled false",
+  "file": "scripts/juice.gd",
+  "find": "\treturn _cfg().juice_enabled and not reduce_motion",
+  "replace": "\treturn not reduce_motion",
+  "expect": ["t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 1 T1.1: a burst ignores the live-particle cap",
+  "file": "scripts/juice.gd",
+  "find": "\tcount = mini(count, _cfg().juice_max_live_particles - live_particles())",
+  "replace": "\tcount = count",
+  "expect": ["t_juice_bursts_never_push_live_particles_past_the_cap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 1 T1.1: an off-screen burst plays although juice_cull_offscreen is on",
+  "file": "scripts/juice.gd",
+  "find": "\tif _cfg().juice_cull_offscreen and not _on_screen(world_position):",
+  "replace": "\tif false and not _on_screen(world_position):",
+  "expect": ["t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 1 T1.2: a played burst pays one coin (juice changes the game)",
+  "file": "scripts/juice.gd",
+  "find": "\tplayed.append(id)\n\treturn true\n\n\n## Starts or stops the stream",
+  "replace": "\tplayed.append(id)\n\tget_node(\"/root/Economy\").money += 1\n\treturn true\n\n\n## Starts or stops the stream",
+  "expect": ["t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 11 T11.1: Reduce motion leaves the flower sway amplitude on",
+  "file": "scripts/flower_patch.gd",
+  "find": "\tif not Economy.config.juice_enabled:\n\t\treturn false\n\treturn Juice.instance == null or not Juice.instance.reduce_motion",
+  "replace": "\tif not Economy.config.juice_enabled:\n\t\treturn false\n\treturn true",
+  "expect": ["t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 11 T11.1: sway comes back at the wrong amplitude (second run differs)",
+  "file": "scripts/flower_patch.gd",
+  "find": "Economy.config.flower_sway_amplitude if _sway_on else 0.0)",
+  "replace": "Economy.config.flower_sway_amplitude * 0.5 if _sway_on else 0.0)",
+  "expect": ["t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 11 T11.1: juice_enabled false leaves the flower sway on",
+  "file": "scripts/flower_patch.gd",
+  "find": "\tif not Economy.config.juice_enabled:\n\t\treturn false\n\treturn Juice.instance",
+  "replace": "\tif false:\n\t\treturn false\n\treturn Juice.instance",
+  "expect": ["t_flower_sway_amplitude_is_zero_with_juice_disabled_twice"],
+  "suite": "unit"
  }
 ]

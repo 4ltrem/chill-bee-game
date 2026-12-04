@@ -11,6 +11,9 @@ static func no_welcome(tree: SceneTree) -> void:
 	# 0.3.1 item 4: "Config `show_hint` (bool, default true; every test run sets it false except the hint tests)".
 	if eco != null and eco.get("config") != null and eco.get("config").get("show_hint") != null:
 		eco.get("config").set("show_hint", false)
+	# 0.3.5 item 10: "every test run sets `juice_enabled = false` the way it sets `show_hint = false`, except the juice tests".
+	if eco != null and eco.get("config") != null and eco.get("config").get("juice_enabled") != null:
+		eco.get("config").set("juice_enabled", false)
 
 
 ## Opens the shop sheet when the layout has one and it is closed. real = a real tap on the ShopButton (fi: the FarmInput helper), else set_sheet_open(true).

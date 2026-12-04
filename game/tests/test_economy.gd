@@ -290,7 +290,9 @@ func _fp_prop_contract() -> void:
 	ck(tokens.size() >= 10, "STYLE_GUIDE.md palette read (%d tokens)" % tokens.size())
 	for mi in p.find_children("*", "MeshInstance3D", true, false):
 		var mat: Material = (mi as MeshInstance3D).get_active_material(0)
-		ck(mat is StandardMaterial3D, "%s has a StandardMaterial3D" % mi.name)
+		# Spec 0.3.5 item 11: "the shared flower material (`flower_default.tres`) sways by a vertex offset in its shader",
+		# so the heads' material is a ShaderMaterial now; the colour checks below apply to StandardMaterial3D ones.
+		ck(mat is StandardMaterial3D or mat is ShaderMaterial, "%s has a StandardMaterial3D or the sway ShaderMaterial" % mi.name)
 		if mat is StandardMaterial3D and tokens.size() > 0:
 			var col: Color = (mat as StandardMaterial3D).albedo_color
 			var best: float = 999.0
@@ -348,9 +350,10 @@ func _fp_main(m: Node) -> void:
 		eq(bs.size(), auth.size(), "FlowerPatch%d blossom count" % n)
 		for b in bs:
 			var mat: Material = (b as MeshInstance3D).material_override
-			ck(mat is StandardMaterial3D, "FlowerPatch%d %s has a material_override StandardMaterial3D" % [n, b.name])
-			if mat is StandardMaterial3D:
-				var a: Color = (mat as StandardMaterial3D).albedo_color
+			# Spec 0.3.5 item 11: the flower material sways in its shader, so the override is a ShaderMaterial carrying the colour as "albedo".
+			ck(mat is StandardMaterial3D or mat is ShaderMaterial, "FlowerPatch%d %s has a material_override (Standard or sway Shader)" % [n, b.name])
+			if mat is StandardMaterial3D or mat is ShaderMaterial:
+				var a: Color = (mat as StandardMaterial3D).albedo_color if mat is StandardMaterial3D else Color(mat.get_shader_parameter("albedo"))
 				ck(absf(a.r - col.r) <= 0.01 and absf(a.g - col.g) <= 0.01 and absf(a.b - col.b) <= 0.01,
 					"FlowerPatch%d %s shows %s, expected the patch color %s" % [n, b.name, str(a), str(col)])
 				ck(mat != def and mat.resource_path != "res://materials/flower_default.tres", "FlowerPatch%d %s override is not the shared flower_default.tres" % [n, b.name])
@@ -360,6 +363,8 @@ func _fp_main(m: Node) -> void:
 					ck(mat != first_mat, "FlowerPatch%d %s does not share patch 1's material object" % [n, b.name])
 		if bs.size() > 0 and (bs[0] as MeshInstance3D).material_override is StandardMaterial3D:
 			seen.append(((bs[0] as MeshInstance3D).material_override as StandardMaterial3D).albedo_color)
+		elif bs.size() > 0 and (bs[0] as MeshInstance3D).material_override is ShaderMaterial:   # spec 0.3.5 item 11: sway shader
+			seen.append(Color(((bs[0] as MeshInstance3D).material_override as ShaderMaterial).get_shader_parameter("albedo")))
 		# radius: k = radius / 0.9
 		var k: float = float(FP_RADII[i]) / 0.9
 		near(float(p.get("radius")), float(FP_RADII[i]), "FlowerPatch%d radius (scene data)" % n, 0.001)

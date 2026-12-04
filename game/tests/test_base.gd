@@ -412,6 +412,9 @@ func _mk_main(quiet: bool = false) -> Node:
 	# 0.3.1 item 4: "Config `show_hint` (bool, default true; every test run sets it false except the hint tests)". A hint test sets it true itself, before _mk_main.
 	if _cfg() != null and _cfg().get("show_hint") != null and not _cfg_saved.has("show_hint"):
 		_set_cfg("show_hint", false)
+	# 0.3.5 item 10: "every test run sets `juice_enabled = false` the way it sets `show_hint = false`, except the juice tests". A juice test sets it true itself, before _mk_main.
+	if _cfg() != null and _cfg().get("juice_enabled") != null and not _cfg_saved.has("juice_enabled"):
+		_set_cfg("juice_enabled", false)
 	if quiet:
 		m.process_mode = Node.PROCESS_MODE_DISABLED   # nothing ticks: the hive does not fill behind the test's back
 	root.add_child(m)
