@@ -1,0 +1,50 @@
+[
+ {
+  "call": "Quinn, C1",
+  "tokens": 35497,
+  "final": 18866,
+  "turns": 3,
+  "seconds": 8,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Bob, C1",
+  "tokens": 170469,
+  "final": 35258,
+  "turns": 18,
+  "seconds": 32,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C1",
+  "tokens": 245328,
+  "final": 37101,
+  "turns": 19,
+  "seconds": 73,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C1 fix 1",
+  "tokens": 81659,
+  "final": 24202,
+  "turns": 6,
+  "seconds": 19,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C1 fix 1",
+  "tokens": 172362,
+  "final": 29789,
+  "turns": 10,
+  "seconds": 21,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C1 fix 2",
+  "tokens": 139477,
+  "final": 27948,
+  "turns": 11,
+  "seconds": 26,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ }
+]

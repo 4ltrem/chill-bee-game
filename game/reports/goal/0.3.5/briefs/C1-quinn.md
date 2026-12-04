@@ -1,0 +1,25 @@
+Goal agent run `0.3.5`, spec `game/specs/0.3.5-juice-pass.md`, goal C1. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Patricia and Bob are building this change in parallel (Patricia, Bob). These existing tests read names it touches:
+- `tests/test_carried_c.gd` [unit]: `_cc_buttons` (dev_panel)
+- `tests/test_dev.gd` [unit]: `t_dev_show_ui_bounds` (dev_panel), `t_dev_no_panel_when_off` (dev_panel), `t_dev_panel_when_on` (dev_panel), `t_dev_backquote_opens` (dev_panel), `t_dev_physical_key_toggles` (dev_panel), `t_dev_button_opens_panel` (dev_panel), `t_dev_three_finger_opens` (dev_panel), `t_dev_actions` (dev_panel), `t_dev_ui_bounds_collects_controls` (dev_panel), `t_dev_panel_has_lid_values` (dev_panel)
+- `tests/test_economy.gd` [unit]: `_fp_main` (flower_default), `t_node_contract_011` (Marker3D, honey_level)
+- `tests/test_helpers_1.gd` [unit]: `_mk_icon_rig` (Marker3D), `_find_dev_panel` (dev_panel), `_mk_panel` (dev_panel)
+- `tests/test_helpers_3.gd` [unit]: `_drawn_positions` (Marker3D)
+- `tests/test_helpers_7.gd` [unit]: `_cb_dev_button` (dev_panel), `_cb_english_in_french` (dev_panel)
+- `tests/test_hint.gd` [unit]: `t_hint_skip_ends_for_good_twice` (dev_panel)
+- `tests/test_icons.gd` [unit]: `t_icon_follows_anchor` (Marker3D), `t_icon_hidden_behind_camera` (Marker3D)
+- `tests/test_reach.gd` [unit]: `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice` (dev_panel)
+- `tests/test_sfx.gd` [unit]: `_sx_clear` (clear_played), `t_sfx_hint_appear_plays_once_per_new_step_twice` (clear_played)
+- `tests/test_sounds.gd` [unit]: `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice` (clear_played, dev_panel)
+- `tests/test_speed.gd` [unit]: `_press_speed` (dev_panel), `t_speed_reset` (dev_panel)
+- `tests/test_variants.gd` [unit]: `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice` (clear_played)
+- `tests/test_zoom2.gd` [unit]: `t_pop_tween_unchanged` (world_position)
+- `tests/ui_bounds_pixels.gd` [ui]: `_run` (dev_panel)
+
+For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+Spec text:
+1. **One juice player, presets in config** (proposal option C; Type Object, Object Pool, Observer). Today no particle or juice code exists. After this change a new `juice.gd`, a child node `Juice` of `main` (no autoload, per the Singleton warning), plays an effect by id at a point or on a node: `Juice.burst(id, world_position)`, `Juice.stream(id, on)`, `Juice.tween(id, node)`. Each effect is a **juice preset** in config (`juice_presets`: kind burst/stream/tween, mesh, material, count, lifetime, spread, gravity, scale), and the scripts only emit. Bursts use a pool of `juice_pool_size` (placeholder 6) shared `CPUParticles3D` emitters; when all are busy the oldest is reused. Past `juice_max_live_particles` (placeholder 60, (profile): item 17's report found the web build CPU-bound, so the counts are halved; designer 2026-12-03) a new burst shrinks its count, never queues. With `juice_cull_offscreen` on, a burst whose point is off-screen does not play, and a stream stops while its view is not shown. With `juice_enabled` false (Dev and tests) nothing plays. The Dev panel shows the FPS and the live-particle count in its header (`Engine.get_frames_per_second()`, the sum of live particles), so the designer can watch both while playing. For tests, `Juice.played` lists the ids played, in order, since `clear_played()`, and `Juice.live_particles()` returns the live count. Bob adds the particle materials from the palette tokens: `particle_wax.tres` (wax, not emissive), `particle_honey.tres` (honey, emissive like `honey_level.tres`), `particle_petal_pink.tres`, `particle_petal_lilac.tres`, `particle_petal_buttercup.tres` (Blossom tokens, not emissive).
+
+Reply in at most 150 words: files changed, node names used, open questions.

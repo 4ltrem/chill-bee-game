@@ -1,0 +1,830 @@
+{
+ "spec": "0.3.5-juice-pass.md",
+ "version": "0.3.5",
+ "at": "2026-12-04T02:35:23-05:00",
+ "unit_log": "game/reports/_runs/20261204-001327/unit.log",
+ "goals": {
+  "C1": {
+   "kind": "change",
+   "title": "One juice player, presets in config",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    1
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "Marker3D",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C2": {
+   "kind": "change",
+   "title": "A Reduce motion switch in Settings",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SettingsPanel",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C3": {
+   "kind": "change",
+   "title": "Uncapping pop",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "PrismMesh",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SphereMesh",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C4": {
+   "kind": "change",
+   "title": "Honey streams on the centrifuge glass",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SphereMesh",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C5": {
+   "kind": "change",
+   "title": "Pour stream, lid pop and jar landing",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "CylinderMesh",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "JarFill",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C6": {
+   "kind": "change",
+   "title": "The sale: coins, count-up, truck bob and exhaust",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "Marker3D",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SphereMesh",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SummaryModal",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C7": {
+   "kind": "change",
+   "title": "UI press, icon pop-in, bob and sheet slide",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "JournalPanel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SettingsPanel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "ShopPanel",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C8": {
+   "kind": "change",
+   "title": "Patch petals and the Habitat bar tween",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "PlaneMesh",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C9": {
+   "kind": "change",
+   "title": "Victory confetti",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "MoneyLabel",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C10": {
+   "kind": "change",
+   "title": "Tests and shots run with juice off",
+   "owners": [],
+   "items": [
+    10
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C11": {
+   "kind": "change",
+   "title": "Flower sway, only if the frame budget allows",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "Marker3D",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T.1": {
+   "kind": "test",
+   "title": "every test run sets `show_hint = false` and `juice_enabled = false` ex",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "depends": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T1.1": {
+   "kind": "test",
+   "title": "item 1: with `juice_enabled` false, a full harvest-to-sale replay play",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1
+   ],
+   "depends": [
+    "C1"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T1.2": {
+   "kind": "test",
+   "title": "item 1, the zero-time rule: the same recorded replay (`input_recorder.",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1
+   ],
+   "depends": [
+    "C1"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T2.1": {
+   "kind": "test",
+   "title": "item 2: Reduce motion on → an uncap adds the cell pop but no flake or ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [
+    "C2"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T3.1": {
+   "kind": "test",
+   "title": "item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts and a scra",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [
+    "C3"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T4.1": {
+   "kind": "test",
+   "title": "item 4: the stream plays while `spin_speed` > 0.01 and stops once the ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [
+    "C4"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T5.1": {
+   "kind": "test",
+   "title": "item 5: the pour stream shows during a fill and is gone after `JarFill",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [
+    "C5"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.1": {
+   "kind": "test",
+   "title": "item 6: right after a sale `Economy.money` already holds the new value",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T7.1": {
+   "kind": "test",
+   "title": "item 7: a pressed button's touch rect keeps its size during the squash",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [
+    "C7"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T8.1": {
+   "kind": "test",
+   "title": "item 8: planting adds a petal burst; the Habitat bar reaches its new v",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [
+    "C8"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T9.1": {
+   "kind": "test",
+   "title": "item 9: the victory adds a confetti burst and the overlay shows in the",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [
+    "C9"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T11.1": {
+   "kind": "test",
+   "title": "item 11 (if kept): the flower material's sway amplitude is 0 with Redu",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [
+    "C11"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  }
+ },
+ "order": [
+  {
+   "id": "C1",
+   "score": 12.54,
+   "factors": {
+    "unblocks": 3,
+    "value": 2,
+    "cost": 0.46,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C2",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C3",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C4",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C5",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C7",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C8",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C9",
+   "score": 9.78,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.22,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C11",
+   "score": 9.54,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.46,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C6",
+   "score": 9.54,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.46,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C10",
+   "score": 7.0,
+   "factors": {
+    "unblocks": 1,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T2.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T3.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T4.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T7.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T9.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.17,
+    "ready": 0,
+    "blocked_by": [
+     "C1",
+     "C10",
+     "C11"
+    ]
+   }
+  },
+  {
+   "id": "T1.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 0,
+    "blocked_by": [
+     "C1"
+    ]
+   }
+  },
+  {
+   "id": "T1.2",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 0,
+    "blocked_by": [
+     "C1"
+    ]
+   }
+  },
+  {
+   "id": "T11.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 0,
+    "blocked_by": [
+     "C11"
+    ]
+   }
+  }
+ ],
+ "ambiguous": []
+}
