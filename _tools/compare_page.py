@@ -19,18 +19,33 @@ stop:  one designer-stop row of the latest "## Waiting for the designer" table (
 import argparse, base64, html, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)  # the repo root; votes_server.py serves its files at /f/<repo-relative path>
+LINK_MODE = False  # set by `add` (unless --inline): shots and audio link to /f/... instead of being inlined
+MIME = {".png": "image/png", ".svg": "image/svg+xml", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".webp": "image/webp", ".gif": "image/gif"}
 
 
 def b64(p):
-    return "data:image/png;base64," + base64.b64encode(open(p, "rb").read()).decode()
+    mime = MIME.get(os.path.splitext(p)[1].lower(), "application/octet-stream")
+    return f"data:{mime};base64," + base64.b64encode(open(p, "rb").read()).decode()
 
 
+def link(path):
+    """/f/<path relative to the repo root>, the local votes server's file route."""
+    try:
+        rel = os.path.relpath(os.path.abspath(path), ROOT)
+    except ValueError:  # another drive on Windows
+        rel = ".."
+    if rel.startswith("..") or os.path.isabs(rel):
+        sys.exit(f"{path} is outside the repo ({ROOT}); the local votes page can only link repo files")
+    return "/f/" + rel.replace("\\", "/")
 
 
-
+def shot_src(path):
+    """An <img> src: the data URI (inline), or the /f/ link in LINK_MODE."""
+    return link(path) if LINK_MODE else b64(path)
 
 def img(path):
-    return b64(path)
+    return shot_src(path)
 
 
 def esc(s):
@@ -130,7 +145,7 @@ def cmd_round(shots_dir, round_json, spec_json, prev_page, out):
                         f'<span class="pill {cls}">{"meets" if px >= 44 else "below"} 44</span></div>')
             p.append(f'<article class="card" data-id="{sid}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
                      f'<header><h2>{html.escape(s["label"])}</h2></header>'
-                     f'<figure><img src="{b64(os.path.join(shots_dir, s["file"]))}" alt="{html.escape(s["label"])}"></figure>{stat}'
+                     f'<figure><img src="{shot_src(os.path.join(shots_dir, s["file"]))}" alt="{html.escape(s["label"])}"></figure>{stat}'
                      f'<p class="small">{html.escape(s.get("change") or "")}</p>'
                      f'<div class="votes" role="group" aria-label="Vote for {html.escape(s["label"])}">'
                      + "".join(f'<button type="button" data-v="{v}" aria-pressed="false">{v}</button>' for v in ("yes", "maybe", "no"))
@@ -191,7 +206,7 @@ def cmd_votes(shots_dir, shots_json, prev_page, out):
             meta = {k: s[k] for k in ("file", "cell_size", "zoom", "zoom_size", "min_cell_px") if k in s}
             p.append(f'<article class="card" data-id="{sid}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
                      f'<span class="tag">cell {c:g} &middot; {ZOOMS[z]}</span>'
-                     f'<figure><img src="{b64(os.path.join(shots_dir, s["file"]))}" alt="cell {c:g}, {html.unescape(ZOOMS[z])}"></figure>'
+                     f'<figure><img src="{shot_src(os.path.join(shots_dir, s["file"]))}" alt="cell {c:g}, {html.unescape(ZOOMS[z])}"></figure>'
                      f'<div class="stat"><span class="num">{px:.1f}</span><span class="unit">px smallest cell</span><span class="pill {cls}">{"meets" if ok else "below"} 44</span></div>'
                      f'<p class="small">zoom size {float(s["zoom_size"]):g} &middot; farm camera {float(s.get("farm_camera_size", 0)):g}</p>'
                      f'<div class="votes" role="group" aria-label="Vote for {sid}">'
@@ -238,7 +253,8 @@ VOTE_CSS = """
 """ + LB_FULL_CSS
 
 
-SCRIPT = r"""<script>
+# The vote script before the local server (claude.ai db only); add_sections swaps it for SCRIPT, like LB_JS_OLD.
+VOTE_JS_OLD = r"""<script>
 (function(){
   const status = document.getElementById('status');
   const cards = [...document.querySelectorAll('.card[data-id]')];
@@ -291,6 +307,36 @@ SCRIPT = r"""<script>
   })();
 })();
 </script>"""
+
+# On localhost (votes_server.py) the same db shape is backed by /api/votes: set() POSTs one doc, onSnapshot()
+# loads all docs once (no live updates across tabs). On claude.ai the artifact db is used as before.
+LOCAL_DB_JS = r"""
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  function localDb(){
+    return {collection: name => ({
+      doc: id => ({set: async obj => {
+        const r = await fetch('/api/' + name + '/' + encodeURIComponent(id), {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(obj)});
+        if (!r.ok) throw {code: 'HTTP ' + r.status};
+      }}),
+      onSnapshot: (cb, err) => {
+        fetch('/api/' + name).then(r => { if (!r.ok) throw {code: 'HTTP ' + r.status}; return r.json(); })
+          .then(m => cb({docs: Object.entries(m || {}).map(([id, v]) => ({id, data: () => v}))}))
+          .catch(e => err && err(e));
+        return () => {};
+      }
+    })};
+  }
+  const loadNote = () => local ? ' · loaded once from the local server (no live updates across tabs)' : '';
+"""
+_VOTE_SWAPS = (
+    ("  let db = null;\n", LOCAL_DB_JS + "  let db = null;\n"),
+    ("    const d = await window.claude?.use?.('db');", "    const d = local ? localDb() : await window.claude?.use?.('db');"),
+    ("      status.textContent = tally();\n", "      status.textContent = tally() + loadNote();\n"),
+)
+SCRIPT = VOTE_JS_OLD
+for _old, _new in _VOTE_SWAPS:
+    assert SCRIPT.count(_old) == 1, _old
+    SCRIPT = SCRIPT.replace(_old, _new)
 
 
 
@@ -365,7 +411,7 @@ def cmd_variants(shots_dir, out, title, checks=None):
         ok = c.get("pass", True)
         meta = {"file": f, "style_check": c.get("summary", "")}
         p.append(f'<article class="card" data-id="{esc(sid)}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
-                 f'<header><h2>{esc(sid)}</h2></header><figure><img src="{b64(os.path.join(shots_dir, f))}" alt="{esc(sid)}"></figure>'
+                 f'<header><h2>{esc(sid)}</h2></header><figure><img src="{shot_src(os.path.join(shots_dir, f))}" alt="{esc(sid)}"></figure>'
                  f'<div class="stat"><span class="pill {"ok" if ok else "low"}">style_check {"PASS" if ok else "FAIL"}</span></div>'
                  f'<p class="small">{esc(c.get("summary", ""))}</p>'
                  f'<div class="votes" role="group" aria-label="Vote for {esc(sid)}">'
@@ -384,7 +430,7 @@ def vote_card(sid, title, shot, lines=(), pill=None, meta=None, wide=False):
     body = "".join(f'<p class="small">{l}</p>' for l in lines)
     ratio = ' style="aspect-ratio:auto"' if wide else ""
     return (f'<article class="card" data-id="{esc(sid)}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
-            f'<header><h2>{esc(title)}</h2>{pill_html}</header><figure><img src="{b64(shot)}" alt="{esc(title)}"{ratio}></figure>{body}'
+            f'<header><h2>{esc(title)}</h2>{pill_html}</header><figure><img src="{shot_src(shot)}" alt="{esc(title)}"{ratio}></figure>{body}'
             f'<div class="votes" role="group" aria-label="Vote for {esc(sid)}">'
             + "".join(f'<button type="button" data-v="{v}" aria-pressed="false">{v}</button>' for v in ("yes", "maybe", "no"))
             + f'</div><textarea aria-label="Note for {esc(sid)}" placeholder="Note (optional)" rows="1"></textarea></article>')
@@ -405,6 +451,7 @@ def add_sections(page, sections, h1, brief, title=None):
     new.append(f'<details><summary>Earlier questions</summary><div class="wrap">{old}</div></details>\n')
     page = page[:i] + "\n".join(new) + page[k:]
     page = page.replace(LB_JS_OLD, LB_JS)  # pages built before the full-size lightbox
+    page = page.replace(VOTE_JS_OLD, SCRIPT)  # pages built before the local votes server
     if LB_FULL_CSS not in page:
         page = page.replace("</style>", LB_FULL_CSS + "</style>", 1)
     if title:
@@ -412,9 +459,27 @@ def add_sections(page, sections, h1, brief, title=None):
     return page
 
 
-def cmd_add(page_path, out, sections, h1, brief, title=None):
+def relink_audio(page, files_json):
+    """src="audio/..." (published beside the artifact) -> src="/f/<source>", from a PAGE.html.files.json map."""
+    files = json.load(open(files_json, encoding="utf-8"))
+    missing = []
+
+    def sub(m):
+        if m.group(1) not in files:
+            missing.append(m.group(1))
+            return m.group(0)
+        return f'src="{link(os.path.join(ROOT, files[m.group(1)]))}"'
+    page = re.sub(r'src="(audio/[^"]+)"', sub, page)
+    if missing:
+        print(f"--relink-audio: {len(missing)} src(s) not in {files_json}, left as they were: " + ", ".join(missing[:5]))
+    return page
+
+
+def cmd_add(page_path, out, sections, h1, brief, title=None, relink=None):
     page = open(page_path, encoding="utf-8").read()
     new = add_sections(page, sections, h1, brief, title)
+    if relink:
+        new = relink_audio(new, relink)
     ids = re.findall(r'data-id="([^"]+)"', new)
     dups = sorted({i for i in ids if ids.count(i) > 1})
     if dups:  # a shared id makes one card's buttons toggle another's
@@ -477,11 +542,14 @@ def audio_card(sid, title, path, src, lines=(), meta=None, image=None):
     image: a waveform SVG shown above the player, inlined as a data URI, when the file exists."""
     sid = re.sub(r"[^A-Za-z0-9_\-.~:@+]+", "-", sid).strip("-")
     meta = dict(meta or {}, file=os.path.basename(path))
-    AUDIO_FILES[src] = path.replace("\\", "/")
+    if LINK_MODE:  # the local votes server serves the source file itself; nothing to publish beside the page
+        src = link(path)
+    else:
+        AUDIO_FILES[src] = path.replace("\\", "/")
     body = "".join(f'<p class="small">{l}</p>' for l in lines)
     fig = ""
     if image and os.path.isfile(image):
-        uri = "data:image/svg+xml;base64," + b64(image).split(",", 1)[1]
+        uri = shot_src(image)
         # its own wide shape and no click-to-zoom: the shot rule (9:16, lightbox) stretched it (designer, 2026-12-02)
         fig = (f'<figure><img style="aspect-ratio:auto;height:auto;pointer-events:none" src="{uri}" '
                f'alt="waveform of {esc(title)}"></figure>')
@@ -560,6 +628,11 @@ def main(argv):
                    help="a sound vote: one player card per audio file in DIR")
     s.add_argument("--audio-notes", action="append", default=[], help="JSON {file: line} per --audio, in order")
     s.add_argument("--audio-images", action="append", default=[], help="waveform SVG folder (<stem>.svg) per --audio, in order")
+    s.add_argument("--inline", action="store_true",
+                   help="inline shots as data URIs and publish audio beside the page (the claude.ai artifact); "
+                        "default: link them as /f/<repo path> for the local votes server")
+    s.add_argument("--relink-audio", metavar="FILES_JSON",
+                   help="rewrite the page's src=\"audio/...\" to /f/<source> from a PAGE.html.files.json map")
     s = sub.add_parser("variants")
     s.add_argument("shots_dir")
     s.add_argument("out")
@@ -573,6 +646,9 @@ def main(argv):
     s.add_argument("--shot", required=True)
     s.add_argument("--out", required=True)
     a = ap.parse_args(argv)
+    global LINK_MODE
+    LINK_MODE = False  # reset per run, so one call (or test) never leaks into the next
+    AUDIO_FILES.clear()
     if a.cmd == "page":
         cmd_page(a.spec, a.out)
     elif a.cmd == "round":
@@ -580,6 +656,7 @@ def main(argv):
     elif a.cmd == "votes":
         cmd_votes(a.shots_dir, a.shots_json, a.prev_page, a.out)
     elif a.cmd == "add":
+        LINK_MODE = not a.inline
         for st in a.stops:
             if not (st["option"] and st["ref"] and st["shot"] and st["prefix"]):
                 sys.exit(f"--stop {st['row']}: needs its own --option, --ref, --shot and --prefix after it")
@@ -591,7 +668,7 @@ def main(argv):
         if a.versions:
             vs = [(v.split("=", 2) + [""])[:3] for v in a.version]
             secs.insert(0, versions_section(a.versions[0], a.versions[1], vs, a.versions_text))
-        cmd_add(a.page, a.out, secs, a.h1, a.brief, a.title)
+        cmd_add(a.page, a.out, secs, a.h1, a.brief, a.title, a.relink_audio)
     elif a.cmd == "variants":
         cmd_variants(a.shots_dir, a.out, a.title, a.checks)
     else:
