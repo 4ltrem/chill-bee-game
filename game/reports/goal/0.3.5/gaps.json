@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T04:54:17-05:00",
+ "at": "2026-12-04T05:32:04-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -240,10 +240,15 @@
      "kind": "node",
      "name": "ShopPanel",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "67b7d6c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -587,17 +592,6 @@
   }
  },
  "order": [
-  {
-   "id": "C7",
-   "score": 9.78,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.22,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "C8",
    "score": 9.78,

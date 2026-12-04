@@ -1,0 +1,15 @@
+Goal agent run `0.3.5`, spec `game/specs/0.3.5-juice-pass.md`, goal C8. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Build your part (scripts/) of this change. Bob works on the scenes in parallel; the handoff is your contract. Run `python -I _tools/contract_check.py` before you finish. Where a panel sits, how it opens and what fits on screen come from the designer's Claude Design canvas: read `UI_DESIGN.md` and the matching board in `proposals/design/ui-screens-mockup/project/` for the look and placement of what the spec item asks for. Build only what the spec asks (a board part it does not name, like tabs, waits for a later revision); where the spec text differs, the spec wins. Before writing any `(designer)` row, look for the answer in `UI_DESIGN.md`, the canvas boards, `README.md` (Outstanding TBDs), `proposals/design/ui-screens.md` and `_meta/sessions/*/decisions.md`: if one answers it, apply that answer and cite the file. If the topic is already a listed TBD, build the placeholder, name the TBD and go on; it is not a question. Ask only when none of them covers it. STYLE_GUIDE minimums are approved values, not votes: raise a touch target below 120 px to 120 and a font below 28 px to 28 without asking, and say so in your reply. 
+
+Your contract lines:
+- Items 3-9: one emit or call per moment at the hook named in each item (`honeycomb.gd` `cell_scraped`; `centrifuge.gd` `spin_speed`; `jar_flight.gd` `fetch` and `send`; `centrifuge.gd` `jar_bottled`; `truck.gd` `sold`, `departed`, `returned`; `farm_ui.gd` `MoneyLabel` and the Habitat bar; `patch_slots.gd` `planted`; `modal_panel.gd` open; the floating icons' show; `victory_overlay.gd` `shown`), with no change to any timing.
+
+Spec text:
+8. **Patch petals and the Habitat bar tween** (rank 6; rows 7-8). Today a patch grows in over `patch_grow_seconds` (`patch_slots.gd`) and the Habitat bar jumps to its new value. After this change a planted patch bursts `patch_petal_count` (6) petals (small `PlaneMesh`, one of the three petal materials at random) as it grows in, and the Habitat bar tweens to its new value over `habitat_bar_tween_seconds` (0.4; info cue) while its blossom icon bounces once. While 0.3.3 item 16's `hint_habitat` glow shows, the bar adds no second pulse. Health is read from Economy, never from the bar's drawn width. The toast's timing is unchanged; the skip icon and Dev plant also trigger the petals.
+
+Recipes: `game/RECIPES.md` says how to add what the game already has (a panel, a corner icon, a translated label, a config value, a Dev button, a toast, their tests). Follow the one that fits instead of working it out again.
+
+Code map: run `python -I _tools/code_map.py --for MoneyLabel,PlaneMesh,cell_scraped,farm_ui,habitat_bar_tween_seconds,hint_habitat,jar_bottled,jar_flight,modal_panel,patch_grow_seconds,patch_petal_count,patch_slots,spin_speed,victory_overlay` (too long to inline) and read it before opening any script.
+
+Reply in at most 150 words: files changed, node names used, open questions.
