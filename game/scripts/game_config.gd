@@ -174,7 +174,7 @@ extends Resource
 @export var juice_max_live_particles: int = 60         # PLACEHOLDER (profile): halved after item 17's web CPU finding (designer 2026-12-03)
 @export var flower_sway_amplitude: float = 0.03        # 0.3.5 item 11 (spec value): units of sway at a flower's top, 0 at its base
 @export var flower_sway_speed: float = 1.0              # 0.3.5 item 11 (spec value): sway cycles per second
-@export var juice_reduced_seconds_scale: float = 0.5   # PLACEHOLDER (0.3.5 item 2): Reduce motion plays "info cue" tweens at this share of their length, no overshoot
+@export var juice_reduced_seconds_scale: float = 0.5  # PLACEHOLDER (0.3.5 item 2): Reduce motion plays "info cue" tweens at this share of their length, no overshoot
 @export var spin_stream_lifetime: float = 0.6          # 0.3.5 item 4 (spec value): seconds a centrifuge droplet slides on the glass
 @export var spin_stream_rate_max: float = 10.0         # 0.3.5 item 4 (profile): droplets per second at the top spin speed
 @export var spin_bucket_wobble: float = 1.5            # 0.3.5 item 4: degrees the barrel tilts at the top spin speed
@@ -206,6 +206,20 @@ extends Resource
 # --- 0.3.5 item 8: patch petals and the Habitat bar tween (spec values) ---
 @export var patch_petal_count: int = 6                 # petals a planted patch bursts (small PlaneMesh, one of three materials at random)
 @export var habitat_bar_tween_seconds: float = 0.4     # the bar's fill tweens to its new value (info cue); the blossom icon bounces once
+# --- 0.3.5 item 6: the sale (spec values unless marked) ---
+@export var sale_coin_count: int = 5                   # 2D coins flying from the Sell icon to MoneyLabel
+@export var sale_coin_fly_seconds: float = 0.6         # one coin's flight
+@export var sale_coin_stagger_seconds: float = 0.08    # PLACEHOLDER (spec says "staggered", no value): gap between coin starts
+@export var sale_coin_size_px: float = 36.0            # PLACEHOLDER: coin diameter, never under the 28 px font minimum
+@export var money_countup_seconds: float = 0.5         # MoneyLabel counts up to the new value (info cue); Economy.money is already new
+@export var truck_depart_bounce: float = 0.08          # units the truck mesh bounces up once on leaving
+@export var truck_bob_amplitude: float = 0.04          # units of the bob while it drives off and back
+@export var truck_bob_seconds: float = 0.35            # one bob period
+@export var truck_exhaust_puff_seconds: float = 0.4    # one exhaust puff every this many seconds while away
+@export var truck_exhaust_grow_seconds: float = 0.8    # a puff grows and fades out over this long
+@export var truck_dust_count: int = 3                  # dust puffs at the tyres on leaving
+@export var truck_depart_bounce_seconds: float = 0.2   # PLACEHOLDER: length of the one bounce
+
 # --- 0.3.5 item 9: victory confetti ---
 @export var victory_confetti_count: int = 20           # (profile) petal pieces over the three petal materials; capped by juice_max_live_particles
 @export var victory_confetti_seconds: float = 2.0      # how long the pieces drift down
@@ -223,6 +237,8 @@ var juice_presets: Dictionary = {
 	"petals_lilac": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_lilac.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
 	"petals_buttercup": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_buttercup.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
 	"confetti": {"kind": "burst", "mesh": "plane", "material": PARTICLE_DIR + "particle_petal_pink.tres", "count": 7, "lifetime": 2.0, "spread": 75.0, "speed": 1.2, "gravity": -1.0, "scale": 1.0, "direction": Vector3(0.0, -1.0, 0.0)},   # item 9; material, count, lifetime set per call
+	"exhaust_puff": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_wax.tres", "count": 1, "lifetime": 0.8, "spread": 15.0, "speed": 0.3, "gravity": 0.5, "scale": 2.0, "grow": true, "fade": true},   # item 6: grows (scale_amount_curve) and fades; count 1 (PLACEHOLDER look)
+	"truck_dust": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_wax.tres", "count": 1, "lifetime": 0.6, "spread": 40.0, "speed": 0.4, "gravity": 0.0, "scale": 1.5, "grow": true, "fade": true},   # item 6: one per tyre puff
 	"pulse": {"kind": "tween", "property": "scale", "to": 1.15, "lifetime": 0.25},
 }
 

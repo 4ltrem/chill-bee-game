@@ -411,3 +411,75 @@ func _process(delta: float) -> void:
 	advance(delta)
 	update_pose()
 	_apply_delivery_look()
+	_juice_tick(delta)
+
+
+# --- 0.3.5 item 6: bounce, bob, exhaust and dust (visual only: the trip reads `position`, the bob moves only the child meshes) ---
+
+var _bob_t: float = 0.0
+var _bounce_t: float = -1.0       # seconds since leaving; < 0 = no bounce running
+var _puff_t: float = 0.0
+var _was_away: bool = false
+var _base_y: Dictionary = {}      # child Node3D -> its rest y
+var _bob_applied: bool = false
+
+
+func _juice_tick(delta: float) -> void:
+	var juice: Juice = Juice.instance
+	var allowed: bool = config.juice_enabled and (juice == null or not juice.reduce_motion)
+	if away and not _was_away:
+		_bounce_t = 0.0
+		_bob_t = 0.0
+		_puff_t = 0.0
+		if allowed:
+			_dust(juice)
+	_was_away = away
+	var offset: float = 0.0
+	if allowed and away:
+		_bob_t += delta
+		offset = config.truck_bob_amplitude * sin(TAU * _bob_t / maxf(config.truck_bob_seconds, 0.01))
+		_puff_t += delta
+		if _puff_t >= config.truck_exhaust_puff_seconds:
+			_puff_t = 0.0
+			_exhaust(juice)
+	if _bounce_t >= 0.0:
+		_bounce_t += delta
+		var length: float = maxf(config.truck_depart_bounce_seconds, 0.01)
+		if _bounce_t >= length or not allowed:
+			_bounce_t = -1.0
+		else:
+			offset += config.truck_depart_bounce * sin(PI * _bounce_t / length)
+	_set_body_offset(offset)
+
+
+## Lifts every child of the truck (meshes, jars, markers) by `offset`; the truck node's own position is never touched.
+func _set_body_offset(offset: float) -> void:
+	if offset == 0.0 and not _bob_applied:
+		return
+	for child in get_children():
+		var node: Node3D = child as Node3D
+		if node == null:
+			continue
+		if not _base_y.has(node):
+			if _bob_applied:
+				continue   # a node added while lifted has no rest height recorded
+			_base_y[node] = node.position.y
+		node.position.y = float(_base_y[node]) + offset
+	_bob_applied = offset != 0.0
+
+
+func _exhaust(juice: Juice) -> void:
+	var stack: Node3D = find_child("ExhaustStack", true, false) as Node3D
+	if juice != null and stack != null and stack.is_inside_tree():
+		juice.burst("exhaust_puff", stack.global_position)
+
+
+func _dust(juice: Juice) -> void:
+	if juice == null:
+		return
+	for k in maxi(config.truck_dust_count, 0):
+		if _wheels.is_empty():
+			return
+		var wheel: Node3D = _wheels[k % _wheels.size()]
+		if wheel.is_inside_tree():
+			juice.burst("truck_dust", wheel.global_position)

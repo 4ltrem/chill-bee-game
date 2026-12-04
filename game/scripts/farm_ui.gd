@@ -57,6 +57,11 @@ var _summary_last: Vector3i = Vector3i.ZERO   # jars, per jar, total of the sale
 var _phase_toast: Control
 var _phase_toast_label: Label
 var _phase_toast_shown: bool = false
+var _shown_money: int = 0            # 0.3.5 item 6: the value MoneyLabel shows now (Economy.money may be ahead during a count-up)
+var _countup_tween: Tween
+var _countup_running: bool = false
+var _coins: Array[SaleCoin] = []
+var _coins_in_flight: int = 0
 
 
 func _ready() -> void:
@@ -233,6 +238,8 @@ func setup(hive: Hive, centrifuge: Centrifuge, truck: Truck) -> void:
 		_refresh_centrifuge()
 	# The truck's load is shown on the truck itself; the farm UI keeps no jar counter.
 	_truck = truck
+	if _truck != null and not _truck.sold.is_connected(_on_truck_sold):
+		_truck.sold.connect(_on_truck_sold)
 
 
 ## 0.1.3c, second camera stop: the top info column shrinks to its content and the Hive bar stops `gap` px left of every obstacle rect (the hive,
@@ -383,9 +390,86 @@ func _place_centrifuge_label() -> void:
 	_centrifuge_label.global_position = pos
 
 
+## House price format: "$%d", "%d $" in French.
+func _money_text(value: int) -> String:
+	return "%d $" % value if TranslationServer.get_locale().begins_with("fr") else "$%d" % value
+
+
+## Economy.money is already the new value; only the label animates (0.3.5 item 6). An increase waits one frame for `truck.sold`
+## (emitted right after the credit) to start the sale's count-up; any other change shows at once.
 func _refresh_money() -> void:
-	if _money_label != null:
-		_money_label.text = "$%d" % Economy.money
+	if _money_label == null:
+		return
+	if Economy.money > _shown_money and _money_label.is_inside_tree() and _money_label.text != "":
+		_settle_money.call_deferred()
+		return
+	_show_money_now()
+
+
+func _show_money_now() -> void:
+	_stop_countup()
+	_shown_money = Economy.money
+	_money_label.text = _money_text(_shown_money)
+
+
+func _settle_money() -> void:
+	if _money_label != null and not _countup_running and _shown_money != Economy.money:
+		_show_money_now()
+
+
+func _stop_countup() -> void:
+	if _countup_tween != null and _countup_tween.is_valid():
+		_countup_tween.kill()
+	_countup_running = false
+
+
+func _set_shown_money(value: float) -> void:
+	_shown_money = int(round(value))
+	_money_label.text = _money_text(_shown_money)
+
+
+## 0.3.5 item 6: the sale. Coins fly from the Sell icon to MoneyLabel; a sale inside a flight adds no coins (merged), its
+## count-up restarts from the value shown. Reduce motion shortens both (info cue); juice off shows the value at once.
+func _on_truck_sold() -> void:
+	if _money_label == null:
+		return
+	var cfg: GameConfig = Economy.config
+	var juice: Juice = Juice.instance
+	if not cfg.juice_enabled or not _money_label.is_inside_tree():
+		_show_money_now()
+		return
+	var time_scale: float = cfg.juice_reduced_seconds_scale if juice != null and juice.reduce_motion else 1.0
+	var fly: float = cfg.sale_coin_fly_seconds * time_scale
+	var delay: float = fly
+	if _coins_in_flight > 0:
+		delay = 0.0   # merged into the flight already running
+	else:
+		_fly_coins(fly, cfg)
+	_stop_countup()
+	_countup_running = true
+	_countup_tween = create_tween()
+	if delay > 0.0:
+		_countup_tween.tween_interval(delay)
+	_countup_tween.tween_method(_set_shown_money, float(_shown_money), float(Economy.money), cfg.money_countup_seconds * time_scale)
+	_countup_tween.tween_callback(func() -> void:
+		_countup_running = false
+		_show_money_now())
+
+
+func _fly_coins(fly: float, cfg: GameConfig) -> void:
+	var sell: Control = get_tree().root.find_child("SellIcon", true, false) as Control
+	var from: Vector2 = sell.get_global_rect().get_center() if sell != null else _money_label.get_global_rect().get_center()
+	var to: Vector2 = _money_label.get_global_rect().get_center()
+	while _coins.size() < cfg.sale_coin_count:
+		var coin := SaleCoin.new()
+		coin.name = "SaleCoin%d" % _coins.size()
+		add_child(coin)
+		_coins.append(coin)
+	for i in cfg.sale_coin_count:
+		var coin: SaleCoin = _coins[i]
+		coin.set_diameter(maxf(cfg.sale_coin_size_px, 28.0))   # STYLE_GUIDE minimum
+		_coins_in_flight += 1
+		coin.fly(from, to, fly, cfg.sale_coin_stagger_seconds * float(i), func() -> void: _coins_in_flight = maxi(_coins_in_flight - 1, 0))
 
 
 func _refresh_bees() -> void:

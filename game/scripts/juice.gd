@@ -234,8 +234,30 @@ func _configure(e: CPUParticles3D, preset: Dictionary, count: int) -> void:
 	var scale_value: float = float(preset.get("scale", 1.0))
 	e.scale_amount_min = scale_value * 0.7
 	e.scale_amount_max = scale_value
+	e.scale_amount_curve = _grow_curve() if bool(preset.get("grow", false)) else null   # item 6: puffs grow over their life
+	e.color_ramp = _fade_ramp() if bool(preset.get("fade", false)) else null            # and fade out (needs a material that uses vertex colour)
 	e.mesh = _mesh(str(preset.get("mesh", "sphere")))
 	e.material_override = _material(str(preset.get("material", "")))
+
+
+var _grow: Curve
+var _fade: Gradient
+
+
+func _grow_curve() -> Curve:
+	if _grow == null:
+		_grow = Curve.new()
+		_grow.add_point(Vector2(0.0, 0.3))
+		_grow.add_point(Vector2(1.0, 1.0))
+	return _grow
+
+
+func _fade_ramp() -> Gradient:
+	if _fade == null:
+		_fade = Gradient.new()
+		_fade.set_color(0, Color(1, 1, 1, 1))
+		_fade.set_color(1, Color(1, 1, 1, 0))
+	return _fade
 
 
 func _mesh(mesh_name: String) -> Mesh:
