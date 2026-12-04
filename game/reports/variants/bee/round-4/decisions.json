@@ -1,0 +1,9 @@
+{
+ "question": "bee-r4",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r4-*.json",
+ "pick": "b is the base (maybe; yaw 40 degrees off the camera)",
+ "votes": {"bee-r4-a": "no", "bee-r4-b": "maybe", "bee-r4-c": "no"},
+ "notes": {"bee-r4-b": "smile too thick, head too bgig and wings need more variation"},
+ "next": "bee-r5: from b, thinner mouth, smaller head, a different wing shape per variant; shot --iso"
+}

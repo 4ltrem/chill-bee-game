@@ -1,0 +1,10 @@
+{
+ "question": "preview-auto_sell-r5",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-autosell-preview-auto_sell-r5-*.json",
+ "pick": "d is the base (maybe)",
+ "votes": {"preview-auto_sell-r5-c": "no", "preview-auto_sell-r5-d": "maybe"},
+ "notes": {"preview-auto_sell-r5-d": "spin icon higher so it doesn't cover truck or coinstack, and remove stakcs from truck bed, keep truck full of stack idea for another upgrade"},
+ "idea": "a truck bed full of stacks: keep for another upgrade's preview (designer 12/4)",
+ "next": "preview-auto_sell-r6: from d, empty truck bed, reload icon raised clear of the truck and the coin stack; shot --iso"
+}
