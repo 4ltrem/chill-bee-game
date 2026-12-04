@@ -98,6 +98,10 @@ func _ready() -> void:
 		var music := MusicPlayer.new()
 		music.name = "MusicPlayer"
 		add_child(music)
+	if not get_children().any(func(c: Node) -> bool: return c is Juice):   # 0.3.5 item 1: the one juice player, a child "Juice" of main (no autoload)
+		var juice := Juice.new()
+		juice.name = "Juice"
+		add_child(juice)
 	if GameConfig.dev_mode_enabled():
 		var panel := DevPanel.new()
 		panel.name = "DevPanel"
