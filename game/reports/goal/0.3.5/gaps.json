@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T17:11:41-05:00",
+ "at": "2026-12-04T17:59:33-05:00",
  "unit_log": "game/reports/_runs/20261204-163037/unit.log",
  "goals": {
   "C1": {
@@ -31,14 +31,14 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -67,12 +67,36 @@
     2
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "SettingsPanel",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -81,7 +105,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -390,8 +414,8 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -447,14 +471,14 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -471,8 +495,32 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
@@ -492,7 +540,7 @@
    "depends": [
     "C1"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
@@ -503,14 +551,14 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -519,7 +567,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -566,9 +614,39 @@
    "depends": [
     "C2"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -589,8 +667,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T4.1": {
    "kind": "test",
@@ -608,8 +688,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T5.1": {
    "kind": "test",
@@ -729,8 +811,8 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -745,39 +827,6 @@
   }
  },
  "order": [
-  {
-   "id": "T2.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T3.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T5.1",
    "score": 3.84,
@@ -845,5 +894,8 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "T3.1",
+  "T4.1"
+ ]
 }

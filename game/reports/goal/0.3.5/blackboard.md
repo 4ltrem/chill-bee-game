@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: paused
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2086,14 +2086,117 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 366 registered tests match 366 functions
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 20: scan (2026-12-04T17:55:30-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 4 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (7 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | partial (built, waits on its tests) | 5/6 present: ✗ node Marker3D, ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_pla ... |
+| C2 A Reduce motion switch in Settings | change | Patricia | done | 6/6 present: ✓ node SettingsPanel, ✓ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice, ✓ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice, ✓ test t_reduce_motion_switch_default_off_and_survives_reloa ... |
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✓ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice, ✓ ledger a9060f7 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial | 9/10 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T1.1 item 1: with `juice_enabled` false, a full harvest-to-sale r | test | Quinn | done | ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ ledger 0.3.5 |
+| T2.1 item 2: Reduce motion on → an uncap adds the cell pop but no | test | Quinn | done | 5/5 present: ✓ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice, ✓ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice, ✓ test t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twi ... |
+| T11.1 item 11 (if kept): the flower material's sway amplitude is 0 | test | Quinn | partial (built, waits on its tests) | ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✓ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice, ✓ ledger 0.3.5 |
+
+No score changed.
+
+Next: **T3.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T3.1, T.1 (2026-12-04T17:55:30-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T3.1-quinn.md` (5081 chars)
+- Quinn's step skipped: every line already has its marked test (T3.1: t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice, t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice, t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice, t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice, t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice, t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice, t_sfx_hint_appear_plays_once_per_new_step_twice, t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice, t_sfx_settings_tap_plays_ui_tap_twice, t_sfx_victory_plays_once_per_farm_twice)
+- Tests this round (10): own (10): `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 15 mutations of this goal's items
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item.
+
+## Pass 21: scan (2026-12-04T17:57:14-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 4 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T3.1 item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts  | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.1: item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts and a scra
+  - Question: The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item.
+
+Next: **T4.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T4.1, T.1 (2026-12-04T17:57:14-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T4.1-quinn.md` (4693 chars)
+- Quinn's step skipped: every line already has its marked test (T4.1: t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice, t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice)
+- Tests this round (2): own (2): `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 15 mutations of this goal's items
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item.
+
+## Pass 22: scan (2026-12-04T17:59:33-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 4 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T4.1 item 4: the stream plays while `spin_speed` > 0.01 and stops | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.1: item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts and a scra
+  - Question: The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item.
+- T4.1: item 4: the stream plays while `spin_speed` > 0.01 and stops once the 
+  - Question: The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item.
+
+Next: **T5.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T5.1, T.1 (2026-12-04T17:59:33-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-quinn.md` (4854 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice, t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice, t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice, t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice)
+- Tests this round (4): own (4): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 15 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-fix1-quinn.md` (1711 chars)
+
+**Paused:** Budget guard: weekly usage is 95% (cap 95%) (reading 10 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
+Run the same command again to resume.
+
 ## Result
 
-T2.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 366 registered tests match 366 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-04T18:00:47-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
