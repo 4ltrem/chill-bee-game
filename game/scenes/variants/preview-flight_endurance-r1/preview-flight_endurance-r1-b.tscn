@@ -1,0 +1,97 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="Material" path="res://materials/bee_yellow.tres" id="m_bee"]
+[ext_resource type="Material" path="res://materials/bee_stripe.tres" id="m_stripe"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="m_wing"]
+[ext_resource type="Material" path="res://materials/flower_default.tres" id="m_blossom"]
+[ext_resource type="Material" path="res://materials/hive_body.tres" id="m_body"]
+[ext_resource type="Material" path="res://materials/hive_lid.tres" id="m_lid"]
+
+[sub_resource type="SphereMesh" id="Mesh_BeeBody"]
+material = ExtResource("m_bee")
+radius = 0.18
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="Mesh_BeeStripe"]
+material = ExtResource("m_stripe")
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.06
+
+[sub_resource type="BoxMesh" id="Mesh_BeeWing"]
+material = ExtResource("m_wing")
+size = Vector3(0.2, 0.06, 0.12)
+
+[sub_resource type="SphereMesh" id="Mesh_Dot"]
+material = ExtResource("m_stripe")
+radius = 0.06
+height = 0.12
+
+[sub_resource type="SphereMesh" id="Mesh_Blossom"]
+material = ExtResource("m_blossom")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="BoxMesh" id="Mesh_HiveBody"]
+material = ExtResource("m_body")
+size = Vector3(0.4, 0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_HiveLid"]
+material = ExtResource("m_lid")
+size = Vector3(0.5, 0.08, 0.5)
+
+[node name="FlightEndurance" type="Node3D"]
+
+[node name="Bees" type="Node3D" parent="."]
+
+[node name="Bee1" type="Node3D" parent="Bees"]
+position = Vector3(0, 0.85, 0)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee1"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee1"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee1"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee1"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Trail" type="Node3D" parent="."]
+
+[node name="Dot1" type="MeshInstance3D" parent="Trail"]
+position = Vector3(-0.55, 0.5, 0)
+mesh = SubResource("Mesh_Dot")
+
+[node name="Dot2" type="MeshInstance3D" parent="Trail"]
+position = Vector3(-0.3, 0.75, 0)
+mesh = SubResource("Mesh_Dot")
+
+[node name="Dot3" type="MeshInstance3D" parent="Trail"]
+position = Vector3(0.3, 0.75, 0)
+mesh = SubResource("Mesh_Dot")
+
+[node name="Dot4" type="MeshInstance3D" parent="Trail"]
+position = Vector3(0.55, 0.55, 0)
+mesh = SubResource("Mesh_Dot")
+
+[node name="Flower" type="Node3D" parent="."]
+
+[node name="Blossom1" type="MeshInstance3D" parent="Flower"]
+position = Vector3(-0.75, 0.2, 0)
+mesh = SubResource("Mesh_Blossom")
+
+[node name="Hive" type="Node3D" parent="."]
+
+[node name="HiveBody" type="MeshInstance3D" parent="Hive"]
+position = Vector3(0.65, 0.2, 0)
+mesh = SubResource("Mesh_HiveBody")
+
+[node name="HiveLid" type="MeshInstance3D" parent="Hive"]
+position = Vector3(0.65, 0.44, 0)
+mesh = SubResource("Mesh_HiveLid")

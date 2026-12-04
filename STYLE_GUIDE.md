@@ -61,7 +61,7 @@ Every material colour must sit near one of these tokens (script: distance in Lab
 - **Shadow** (small parts only): chassis, tyres
   - charcoal (0.25, 0.25, 0.28)
   - tyre (0.10, 0.10, 0.10)
-- **Accent** (approved one by one): the truck's paint, the crank handle; crank orange also on the heated fork head (a colour tween, never emission) and the truck's hot rod flames (designer, 2026-11-09)
+- **Accent** (approved one by one): the truck's paint, the crank handle; crank orange also on the heated fork head (a colour tween, never emission) and the truck's hot rod flames (designer, 2026-11-09); UI gold on the Auto-Sell preview's coin only (designer, 2026-12-04)
   - truck red (0.75, 0.20, 0.20)
   - crank orange (0.95, 0.50, 0.20)
 - **UI**: text, buttons, panels

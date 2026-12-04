@@ -1,0 +1,129 @@
+[gd_scene load_steps=16 format=3]
+
+[ext_resource type="Material" path="res://materials/truck_chassis.tres" id="m_chassis"]
+[ext_resource type="Material" path="res://materials/truck_paint.tres" id="m_paint"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="m_wood"]
+[ext_resource type="Material" path="res://materials/jar_amber.tres" id="m_jar"]
+[ext_resource type="Material" path="res://materials/tyre.tres" id="m_tyre"]
+[ext_resource type="Material" path="res://materials/rim_grey.tres" id="m_rim"]
+[ext_resource type="Material" path="res://materials/coin_gold.tres" id="m_coin"]
+
+[sub_resource type="BoxMesh" id="Mesh_Chassis"]
+material = ExtResource("m_chassis")
+size = Vector3(1.6, 0.1, 0.9)
+
+[sub_resource type="BoxMesh" id="Mesh_Cab"]
+material = ExtResource("m_paint")
+size = Vector3(0.5, 0.5, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_Bed"]
+material = ExtResource("m_wood")
+size = Vector3(0.95, 0.05, 0.8)
+
+[sub_resource type="BoxMesh" id="Mesh_BedSide"]
+material = ExtResource("m_wood")
+size = Vector3(0.95, 0.2, 0.05)
+
+[sub_resource type="CylinderMesh" id="Mesh_Jar"]
+material = ExtResource("m_jar")
+top_radius = 0.1
+bottom_radius = 0.1
+height = 0.22
+
+[sub_resource type="CylinderMesh" id="Mesh_Wheel"]
+material = ExtResource("m_tyre")
+top_radius = 0.2
+bottom_radius = 0.2
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="Mesh_Rim"]
+material = ExtResource("m_rim")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.02
+
+[sub_resource type="CylinderMesh" id="Mesh_Coin"]
+material = ExtResource("m_coin")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.1
+
+[node name="AutoSell" type="Node3D"]
+
+[node name="Truck" type="Node3D" parent="."]
+
+[node name="Chassis" type="MeshInstance3D" parent="Truck"]
+position = Vector3(0, 0.2, 0)
+mesh = SubResource("Mesh_Chassis")
+
+[node name="Cab" type="MeshInstance3D" parent="Truck"]
+position = Vector3(0.5, 0.5, 0)
+mesh = SubResource("Mesh_Cab")
+
+[node name="Bed" type="MeshInstance3D" parent="Truck"]
+position = Vector3(-0.3, 0.28, 0)
+mesh = SubResource("Mesh_Bed")
+
+[node name="BedSideL" type="MeshInstance3D" parent="Truck"]
+position = Vector3(-0.3, 0.38, 0.4)
+mesh = SubResource("Mesh_BedSide")
+
+[node name="BedSideR" type="MeshInstance3D" parent="Truck"]
+position = Vector3(-0.3, 0.38, -0.4)
+mesh = SubResource("Mesh_BedSide")
+
+[node name="WheelFL" type="MeshInstance3D" parent="Truck"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.55, 0.2, 0.5)
+mesh = SubResource("Mesh_Wheel")
+
+[node name="Rim" type="MeshInstance3D" parent="Truck/WheelFL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("Mesh_Rim")
+
+[node name="WheelFR" type="MeshInstance3D" parent="Truck"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.55, 0.2, -0.5)
+mesh = SubResource("Mesh_Wheel")
+
+[node name="Rim" type="MeshInstance3D" parent="Truck/WheelFR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0)
+mesh = SubResource("Mesh_Rim")
+
+[node name="WheelRL" type="MeshInstance3D" parent="Truck"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.55, 0.2, 0.5)
+mesh = SubResource("Mesh_Wheel")
+
+[node name="Rim" type="MeshInstance3D" parent="Truck/WheelRL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.075, 0)
+mesh = SubResource("Mesh_Rim")
+
+[node name="WheelRR" type="MeshInstance3D" parent="Truck"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.55, 0.2, -0.5)
+mesh = SubResource("Mesh_Wheel")
+
+[node name="Rim" type="MeshInstance3D" parent="Truck/WheelRR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.075, 0)
+mesh = SubResource("Mesh_Rim")
+
+[node name="Jars" type="Node3D" parent="."]
+
+[node name="Jar1" type="MeshInstance3D" parent="Jars"]
+position = Vector3(-0.6, 0.415, 0.15)
+mesh = SubResource("Mesh_Jar")
+
+[node name="Jar2" type="MeshInstance3D" parent="Jars"]
+position = Vector3(-0.6, 0.415, -0.15)
+mesh = SubResource("Mesh_Jar")
+
+[node name="Jar3" type="MeshInstance3D" parent="Jars"]
+position = Vector3(-0.2, 0.415, 0.15)
+mesh = SubResource("Mesh_Jar")
+
+[node name="Jar4" type="MeshInstance3D" parent="Jars"]
+position = Vector3(-0.2, 0.415, -0.15)
+mesh = SubResource("Mesh_Jar")
+
+[node name="Sign" type="Node3D" parent="."]
+
+[node name="Coin" type="MeshInstance3D" parent="Sign"]
+transform = Transform3D(0.7071, 0.7071, 0, 0, 0, -1, -0.7071, 0.7071, 0, 0.5, 0.91, 0)
+mesh = SubResource("Mesh_Coin")

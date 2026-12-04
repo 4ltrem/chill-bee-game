@@ -1,0 +1,132 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Material" path="res://materials/bee_yellow.tres" id="m_bee"]
+[ext_resource type="Material" path="res://materials/bee_stripe.tres" id="m_stripe"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="m_wing"]
+
+[sub_resource type="SphereMesh" id="Mesh_BeeBody"]
+material = ExtResource("m_bee")
+radius = 0.18
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="Mesh_BeeStripe"]
+material = ExtResource("m_stripe")
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.06
+
+[sub_resource type="BoxMesh" id="Mesh_BeeWing"]
+material = ExtResource("m_wing")
+size = Vector3(0.2, 0.06, 0.12)
+
+[node name="Swarm" type="Node3D"]
+
+[node name="Bees" type="Node3D" parent="."]
+
+[node name="Bee1" type="Node3D" parent="Bees"]
+position = Vector3(-0.35, 0.7, 0.2)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee1"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee1"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee1"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee1"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Bee2" type="Node3D" parent="Bees"]
+position = Vector3(0, 0.95, -0.2)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee2"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee2"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee2"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee2"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Bee3" type="Node3D" parent="Bees"]
+position = Vector3(0.35, 0.65, 0.25)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee3"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee3"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee3"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee3"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Bee4" type="Node3D" parent="Bees"]
+position = Vector3(0.15, 1.2, 0.5)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee4"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee4"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee4"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee4"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Bee5" type="Node3D" parent="Bees"]
+position = Vector3(-0.3, 1.1, -0.45)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee5"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee5"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee5"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee5"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="Bee6" type="Node3D" parent="Bees"]
+position = Vector3(0.45, 1.05, -0.35)
+
+[node name="Body" type="MeshInstance3D" parent="Bees/Bee6"]
+mesh = SubResource("Mesh_BeeBody")
+
+[node name="Stripe" type="MeshInstance3D" parent="Bees/Bee6"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0.05, 0, 0)
+mesh = SubResource("Mesh_BeeStripe")
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee6"]
+position = Vector3(0, 0.2, -0.1)
+mesh = SubResource("Mesh_BeeWing")
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee6"]
+position = Vector3(0, 0.2, 0.1)
+mesh = SubResource("Mesh_BeeWing")
