@@ -1,0 +1,9 @@
+{
+ "question": "preview-auto_sell-r6",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-autosell-preview-auto_sell-r6-*.json",
+ "pick": "b",
+ "votes": {"preview-auto_sell-r6-a": "maybe", "preview-auto_sell-r6-b": "yes"},
+ "notes": {},
+ "next": "Bob promotes preview-auto_sell-r6-b to game/scenes/props/previews/auto_sell.tscn; model_snap.py shoots game/assets/icons/upgrades/auto_sell.png; Rex reruns test_previews.gd"
+}

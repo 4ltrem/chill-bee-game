@@ -8,7 +8,8 @@
       {"id": "gearing", "scene": "res://scenes/props/centrifuge_gears.tscn"},
       {"id": "spigot_flow", "scene": "res://scenes/props/centrifuge.tscn"},
       {"id": "faster_delivery", "scene": "res://scenes/props/truck.tscn"},
-      {"id": "plant_patch", "scene": "res://scenes/props/flower_patch.tscn"}
+      {"id": "plant_patch", "scene": "res://scenes/props/flower_patch.tscn"},
+      {"id": "auto_sell", "scene": "res://scenes/props/previews/auto_sell.tscn"}
     ]
   },
   "upgrade_levels": {

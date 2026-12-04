@@ -1,0 +1,10 @@
+{
+ "question": "bee-r5",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r5-*.json",
+ "pick": "b kept for a gene upgrade (yes); c is the base bee (maybe)",
+ "votes": {"bee-r5-a": "no", "bee-r5-b": "yes", "bee-r5-c": "maybe"},
+ "notes": {"bee-r5-a": "weird wings", "bee-r5-b": "can be used for one of the gene upgrades", "bee-r5-c": "wings should touch body, front rings too thick, antennas need to angle"},
+ "idea": "bee-r5-b (four wings) as the look of one gene upgrade (designer 12/4)",
+ "next": "bee-r6: from c, wings meeting the body, thinner front stripe rings, antennae angled out; shot --iso"
+}
