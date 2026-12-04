@@ -1,0 +1,14 @@
+{
+ "question": "bee-r9",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r9-*.json",
+ "pick": "all three maybe, very close",
+ "votes": {"bee-r9-a": "maybe", "bee-r9-b": "maybe", "bee-r9-c": "maybe"},
+ "notes": {
+  "bee-r9-a": "very close, bands must be thinner but not clipping, band in the middle needs to match bee-r9-b, change wing angles so they dont clip into body",
+  "bee-r9-b": "very close, bands must be thinner but not clipping, band in the middle is perfect, change wing angles so they dont clip into body",
+  "bee-r9-c": "very close, bands must be thinner but not clipping, band in the middle needs to match bee-r9-b, change wing angles so they dont clip into body"
+ },
+ "idea": "all three stripe counts (3/4/5) can be used for one of the upgrades (designer 12/4)",
+ "next": "bee-r10 a/b/c = r9 a/b/c with thinner bands that do not clip, the band nearest the waist matching r9-b's, and wings angled clear of the body"
+}
