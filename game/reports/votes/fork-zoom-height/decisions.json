@@ -1,0 +1,12 @@
+{
+  "question": "fork-zoom-height: how high should the fork circle sit in the zoom?",
+  "read": "2026-12-04",
+  "source": "Design Votes artifact db, collection votes, docs forkzoom-*",
+  "votes": {
+    "D (today, 0 px)": {"vote": "no", "note": ""},
+    "A (40 px higher)": {"vote": "yes", "note": ""},
+    "B (80 px higher)": {"vote": "maybe", "note": ""},
+    "C (120 px higher)": {"vote": "no", "note": ""}
+  },
+  "picked": {"harvest_zoom_offset": -40.0}
+}

@@ -49,8 +49,13 @@ func _icon_target(ic: FloatingIcon) -> Vector2:
 	if ic.name == &"CentrifugeIcon" and ic.owner != null and int(ic.owner.get("zoom")) != 0:
 		off += float(cv("spin_zoom_offset"))
 	# goal 2a: likewise the fork circle sits harvest_zoom_offset px higher/lower in the zoom only
-	if ic.name == &"ForkIcon" and ic.owner != null and int(ic.owner.get("zoom")) != 0:
-		off += float(cv("harvest_zoom_offset"))
+	# ForkIcon is reparented at start (main.gd:85), which clears its owner in Godot 4.2: find main up the tree instead
+	if ic.name == &"ForkIcon":
+		var mn: Node = ic.get_parent()
+		while mn != null and mn.get("zoom") == null:
+			mn = mn.get_parent()
+		if mn != null and int(mn.get("zoom")) != 0:
+			off += float(cv("harvest_zoom_offset"))
 	return _cam().unproject_position(a.global_position) + ic.screen_offset + Vector2(0.0, off)
 
 
