@@ -1798,9 +1798,92 @@ No game or spec problem found, and no `(designer)` question.
 0.3.5 item 1 T1.2: a played burst pays one coin (juice changes the game)
 ```
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `paused`).
+Branch `main`: stays on it.
+
+## Pass 18: scan (2026-12-04T15:51:59-05:00)
+
+Unit results from `game/reports/_runs/20261204-001327/unit.log`. 3 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (4 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | partial (built, waits on its tests) | 5/6 present: ✗ node Marker3D, ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_pla ... |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | done | 4/4 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T1.1 item 1: with `juice_enabled` false, a full harvest-to-sale r | test | Quinn | done | ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice |
+| T1.2 item 1, the zero-time rule: the same recorded replay (`input | test | Quinn | done | ✓ test t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice |
+
+### Order: new or rescored (9 of 9)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T11.1 item 11 (if kept): the flower material's sway ampl | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 2 | T2.1 item 2: Reduce motion on → an uncap adds the cell  | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 3 | T3.1 item 3: a real drag uncapping 3 cells adds 3 `unca | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 4 | T4.1 item 4: the stream plays while `spin_speed` > 0.01 | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 5 | T5.1 item 5: the pour stream shows during a fill and is | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 6 | T6.1 item 6: right after a sale `Economy.money` already | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 7 | T7.1 item 7: a pressed button's touch rect keeps its si | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 8 | T8.1 item 8: planting adds a petal burst; the Habitat b | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 9 | T9.1 item 9: the victory adds a confetti burst and the  | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C10: Tests and shots run with juice off
+  - Question: The agents changed no file for C10 and the checks were already green, so it is not built. Their replies on the board (step C10, 2026-12-04T15:25:28-05:00) say why; answer by editing the spec item.
+
+Next: **T11.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T11.1 (2026-12-04T15:51:59-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T11.1-quinn.md` (4109 chars)
+- Budget guard for Quinn: allow (reading 5 min old)
+
+**Quinn** (404,489 tokens, 26 turns, 50 s):
+
+I couldn't run a parse check: `godot` isn't on the PATH, so nothing was run, including the tests and mutations.
+
+**Files changed**
+- `game/tests/test_flower_sway.gd` (new, extends `test_juice.gd`):
+  - `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice` toggles Reduce motion off, on, off and checks the amplitude and speed each time.
+  - `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice` checks the amplitude is 0 when `juice_enabled` is false.
+- `game/tests/run_tests.gd`: `extends` now points at `test_flower_sway.gd`, and both names are registered under the `# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code)` comment.
+- `game/tests/mutations.json`: 3 mutations added, all on `flower_patch.gd`.
+
+**Nodes and names used**
+- Group `flower_patch`, its `Blossoms` child, and `material_override`.
+- Group `settings_ui`, with `set_reduce_motion(bool)`.
+- Shader parameters `flower_sway_amplitude` and `flower_sway_speed`.
+
+**Open questions**
+- Item 11: is the amplitude meant to change live when Reduce motion is toggled mid-session, or only on the next scene load?
+- Item 11: does the shader's "0 at its base" need a test? It isn't covered; the render would have to be measured.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 12 (cap 30; CLI num_turns 26); end `success`
+
+- Tests this round (6): calls a helper changed in `tests/test_flower_sway.gd` (2): `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`; changed in `tests/run_tests.gd` (6): `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`, `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`; changed in `tests/test_flower_sway.gd` (2): `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PENDING (6 SKIPPED (budget) after 300 s; not accepted, no fix round). Rerun the same command: the next step runs only these:
+
+```
+0.3.5 item 1 T1.1: a burst ignores the live-particle cap
+0.3.5 item 1 T1.1: an off-screen burst plays although juice_cull_offscreen is on
+0.3.5 item 1 T1.2: a played burst pays one coin (juice changes the game)
+0.3.5 item 11 T11.1: Reduce motion leaves the flower sway amplitude on
+0.3.5 item 11 T11.1: sway comes back at the wrong amplitude (second run differs)
+0.3.5 item 11 T11.1: juice_enabled false leaves the flower sway on
+```
+
 ## Result
 
-Last invocation (2026-12-04T15:40:52-05:00): paused.
+Last invocation (2026-12-04T16:01:00-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
@@ -1840,4 +1923,5 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 | Quinn, C10 | 35,242 | 19,610 | 2 | 7 s |
 | Quinn, T1.1, T1.2 | 1,346,840 | 76,169 | 29 | 153 s |
 | Quinn, T1.1, T1.2 fix 1 | 208,917 | 31,443 | 9 | 26 s |
-| **Total** | **7,305,970** | | | |
+| Quinn, T11.1 | 404,489 | 41,468 | 26 | 50 s |
+| **Total** | **7,710,459** | | | |

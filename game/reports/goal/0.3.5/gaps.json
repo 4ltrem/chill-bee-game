@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T15:25:29-05:00",
+ "at": "2026-12-04T15:51:59-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -21,6 +21,30 @@
      "kind": "node",
      "name": "Marker3D",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -396,8 +420,33 @@
     "C10",
     "C11"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -415,8 +464,27 @@
    "depends": [
     "C1"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -434,8 +502,15 @@
    "depends": [
     "C1"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -615,137 +690,102 @@
  },
  "order": [
   {
-   "id": "T1.1",
-   "score": 3.83,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T1.2",
-   "score": 3.83,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T11.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T2.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T4.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T5.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T6.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T7.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T8.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T9.1",
-   "score": 3.83,
+   "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.17,
+    "cost": 0.16,
     "ready": 1,
     "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.17,
-    "ready": 0,
-    "blocked_by": [
-     "C10"
-    ]
    }
   }
  ],
