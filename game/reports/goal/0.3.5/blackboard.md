@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -1063,9 +1063,18 @@ FAIL    unit      35 passed, 1 failed  (godot exit 1, 2409 noise lines dropped) 
 
 2 fix rounds failed on C8: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept C8 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C8 fix-round edits"`.
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C8 --note main-session hand fix (designer): hint.gd shows hint_plant only when its target is wholly on screen and has not moved since last frame (C7's sheet slide moved the row after _place and started it below the view); fix round 2 kept jar_flight.gd has_meta guard on pour_stream; start + 5 touched tests green _runs/20261204-055403; play round 1 batch 1 jar count (known flake) not rerun` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C8 (2026-12-04T12:27:10-05:00)
+
+- Change (orchestrator, Process 9): main-session hand fix (designer): hint.gd shows hint_plant only when its target is wholly on screen and has not moved since last frame (C7's sheet slide moved the row after _place and started it below the view); fix round 2 kept jar_flight.gd has_meta guard on pour_stream; start + 5 touched tests green _runs/20261204-055403; play round 1 batch 1 jar count (known flake) not rerun
+- Accepted: checkpoint `eb59057` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T05:47:09-05:00): waiting-designer.
+C8 accepted with a manual fix (checkpoint `eb59057` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
