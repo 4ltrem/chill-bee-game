@@ -172,7 +172,8 @@ extends Resource
 @export var juice_enabled: bool = true                 # false (Dev and tests): nothing plays
 @export var juice_pool_size: int = 6                   # PLACEHOLDER: shared burst emitters; all busy: the oldest is reused
 @export var juice_max_live_particles: int = 60         # PLACEHOLDER (profile): halved after item 17's web CPU finding (designer 2026-12-03)
-@export var juice_cull_offscreen: bool = true          # off-screen bursts and hidden streams do not play
+@export var juice_reduced_seconds_scale: float = 0.5   # PLACEHOLDER (0.3.5 item 2): Reduce motion plays "info cue" tweens at this share of their length, no overshoot
+@export var juice_cull_offscreen: bool = true         # off-screen bursts and hidden streams do not play
 
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.

@@ -23,10 +23,12 @@ var settings_path: String = "user://settings.json"   # tests point this at a scr
 const SWITCHES: Dictionary = {
 	"sound": {"bus": "SFX", "key": "settings_sound", "switch": "SoundSwitch", "label": "SoundRowLabel"},
 	"music": {"bus": "Music", "key": "settings_music", "switch": "MusicSwitch", "label": "MusicRowLabel"},
+	# 0.3.5 item 2: Reduce motion (no bus; sets Juice.reduce_motion). Off by default.
+	"motion": {"bus": "", "key": "settings_reduce_motion", "switch": "MotionSwitch", "label": "MotionRowLabel"},
 }
 const SWITCH_MIN_SIZE: Vector2 = Vector2(120, 120)   # STYLE_GUIDE touch minimum
 const SWITCH_FONT_SIZE: int = 28                     # STYLE_GUIDE font minimum
-static var _audio_on: Dictionary = {"sound": true, "music": true}
+static var _audio_on: Dictionary = {"sound": true, "music": true, "motion": false}
 static var _audio_loaded: bool = false
 var _switch_buttons: Dictionary = {}   # id -> CheckButton
 var _switch_labels: Dictionary = {}    # id -> Label
@@ -60,6 +62,7 @@ func _ready() -> void:
 		_panel.refresh_requested.connect(_refresh_text)
 	_load_audio_settings()
 	_apply_all_mutes()
+	_apply_mute.call_deferred("motion")   # Juice may be added after this node
 	_refresh_text()
 
 
@@ -134,11 +137,24 @@ func _setup_switches() -> void:
 			_switch_labels[id] = label
 
 
+## Reduce motion on/off (saved; off by default).
+func is_reduce_motion() -> bool:
+	return is_audio_on("motion")
+
+
+func set_reduce_motion(on: bool) -> void:
+	set_audio_on("motion", on)
+
+
 func _on_switch_toggled(on: bool, id: String) -> void:
 	set_audio_on(id, on)
 
 
 func _apply_mute(id: String) -> void:
+	if id == "motion":
+		if Juice.instance != null:
+			Juice.instance.reduce_motion = is_audio_on("motion")
+		return
 	var bus: int = AudioServer.get_bus_index(String(SWITCHES[id]["bus"]))
 	if bus >= 0:
 		AudioServer.set_bus_mute(bus, not is_audio_on(id))
@@ -152,7 +168,7 @@ func _apply_all_mutes() -> void:
 ## Re-read the saved choices from settings_path, then apply mutes and the switch positions.
 func reload_audio_settings() -> void:
 	_audio_loaded = false
-	_audio_on = {"sound": true, "music": true}
+	_audio_on = {"sound": true, "music": true, "motion": false}
 	_load_audio_settings()
 	_apply_all_mutes()
 	for id: String in _switch_buttons:
