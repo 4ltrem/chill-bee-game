@@ -1,0 +1,7 @@
+{
+ "T1.1": [
+  "0.3.5 item 1 T1.1: a burst ignores the live-particle cap",
+  "0.3.5 item 1 T1.1: an off-screen burst plays although juice_cull_offscreen is on",
+  "0.3.5 item 1 T1.2: a played burst pays one coin (juice changes the game)"
+ ]
+}

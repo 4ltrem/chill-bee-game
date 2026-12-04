@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T14:30:44-05:00",
+ "at": "2026-12-04T15:25:29-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -202,10 +202,15 @@
      "kind": "node",
      "name": "SummaryModal",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "e017f69",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -325,8 +330,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C10 and the checks were already green, so it is not built. Their replies on the board (step C10, 2026-12-04T15:25:28-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C11": {
    "kind": "change",
@@ -608,28 +615,6 @@
  },
  "order": [
   {
-   "id": "C6",
-   "score": 9.55,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.45,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C10",
-   "score": 7.0,
-   "factors": {
-    "unblocks": 1,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T1.1",
    "score": 3.83,
    "factors": {
@@ -764,5 +749,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C10"
+ ]
 }

@@ -1,0 +1,17 @@
+Goal agent run `0.3.5`, spec `game/specs/0.3.5-juice-pass.md`, goal C10. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Patricia and Bob are building this change in parallel (). These existing tests read names it touches:
+- `tests/test_adversarial.gd` [unit]: `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice` (show_hint), `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice` (show_hint), `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice` (show_hint), `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice` (show_hint), `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice` (show_hint), `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice` (show_hint)
+- `tests/test_base.gd` [unit]: `_mk_main` (juice_enabled, show_hint)
+- `tests/test_helpers_10.gd` [unit]: `_adv_farm` (show_hint)
+- `tests/test_helpers_4.gd` [unit]: `_hi_setup` (show_hint)
+- `tests/test_helpers_7.gd` [unit]: `_check_panel` (show_hint)
+- `tests/test_hint.gd` [unit]: `_hi_play` (show_hint), `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice` (show_hint)
+- `tests/test_zoom_hint.gd` [unit]: `_zh_launch` (show_hint), `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice` (show_hint), `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice` (show_hint)
+
+For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+Spec text:
+10. **Tests and shots run with juice off** (proposal "Other systems"). Today tests, `ui_shots.py`, vote shots and the `model_snap.py` icon recipes run with no juice to switch off. After this change every test run sets `juice_enabled = false` the way it sets `show_hint = false`, except the juice tests; `ui_shots.py`, `model_shots.py`, `model_snap.py` and the style shots pass `--set juice_enabled=false`, so particle randomness never changes a picture. (The shot-tool flags are tooling: the main session adds them before the run.)
+
+Reply in at most 150 words: files changed, node names used, open questions.
