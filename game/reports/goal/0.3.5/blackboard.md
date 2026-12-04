@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -862,9 +862,18 @@ FAIL    unit      59 passed, 1 failed  (godot exit 1, 2861 noise lines dropped) 
 
 2 fix rounds failed on C7: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept C7 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C7 fix-round edits"`.
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C7 --note main-session hand fix (designer): modal_panel slides by shifting offset_top/offset_bottom, not position.y (centred grow-both panel was re-laid out to 1415 px); ui_press checks has_meta before get_meta (4.2 null default logs an error); start + 3 touched tests green _runs/20261204-053114` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C7 (2026-12-04T05:31:30-05:00)
+
+- Change (orchestrator, Process 9): main-session hand fix (designer): modal_panel slides by shifting offset_top/offset_bottom, not position.y (centred grow-both panel was re-laid out to 1415 px); ui_press checks has_meta before get_meta (4.2 null default logs an error); start + 3 touched tests green _runs/20261204-053114
+- Accepted: checkpoint `67b7d6c` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T05:12:37-05:00): waiting-designer.
+C7 accepted with a manual fix (checkpoint `67b7d6c` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
