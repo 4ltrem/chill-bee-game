@@ -10,6 +10,18 @@ func _hb_want(health: int) -> String:
 	return "%d/%d" % [health, int(cv("habitat_thriving"))]
 
 
+## 0.3.5 item 8: "the Habitat bar tweens to its new value over `habitat_bar_tween_seconds` (0.4; info cue)" replaces the jump, so the
+## drawn fill is read after the tween: wait that long in game time (scales with --time-scale), plus a margin, then check.
+func _hb_settle(m: Node) -> void:
+	var fill: Control = _nn(m, "HabitatFill") as Control
+	var track: Control = _nn(m, "HabitatTrack") as Control
+	var e: Node = _eco()
+	if fill == null or track == null:
+		return
+	var want: float = track.size.x * minf(float(int(e.get("habitat_health"))) / float(int(cv("habitat_thriving"))), 1.0)
+	await _until(func() -> bool: return absf(fill.size.x - want) <= 1.0, float(cv("habitat_bar_tween_seconds")) + 0.5)
+
+
 ## The fill's width share must equal min(health / thriving, 1) of the track (+-1 px); `step` names the moment.
 func _hb_check(m: Node, step: String) -> void:
 	var e: Node = _eco()
@@ -44,6 +56,7 @@ func t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice() 
 		e.call("reset")
 		await _frames(3)
 		eq(int(e.get("habitat_health")), int(cv("habitat_health_start")), "%s step start: Health is habitat_health_start" % L)
+		await _hb_settle(m)
 		_hb_check(m, "%s step start" % L)
 		if bs.has("+1 patch (free)"):
 			await _cc_press(bs["+1 patch (free)"])
@@ -51,9 +64,11 @@ func t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice() 
 			ck(false, "%s step patch: the Dev panel has '+1 patch (free)'" % L)
 		await _frames(2)
 		eq(int(e.get("habitat_health")), int(cv("habitat_health_start")) + int(cv("habitat_health_per_patch")), "%s step patch: Health is up by habitat_health_per_patch" % L)
+		await _hb_settle(m)
 		_hb_check(m, "%s step patch" % L)
 		e.call("add_habitat", thr)
 		await _frames(2)
+		await _hb_settle(m)
 		_hb_check(m, "%s step thriving" % L)
 		var track: Control = _nn(m, "HabitatTrack") as Control
 		var fill: Control = _nn(m, "HabitatFill") as Control
@@ -61,6 +76,7 @@ func t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice() 
 			ck(absf(fill.size.x - track.size.x) <= 1.0, "%s step thriving: the fill is full (fill %.1f, track %.1f)" % [L, fill.size.x, track.size.x])
 		e.call("add_habitat", thr)
 		await _frames(2)
+		await _hb_settle(m)
 		_hb_check(m, "%s step past thriving" % L)
 		if track != null and fill != null:
 			ck(fill.size.x <= track.size.x + 1.0, "%s step past thriving: the fill never overflows the track" % L)

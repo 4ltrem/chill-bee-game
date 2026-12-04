@@ -201,6 +201,9 @@ extends Resource
 @export var icon_bob_amplitude_px: float = 4.0         # the drawn part only; the touch rect stays at rest
 @export var icon_bob_seconds: float = 2.0              # one bob period
 @export var sheet_slide_seconds: float = 0.2           # a sheet slides up over the dimmed farm (info cue)
+# --- 0.3.5 item 8: patch petals and the Habitat bar tween (spec values) ---
+@export var patch_petal_count: int = 6                 # petals a planted patch bursts (small PlaneMesh, one of three materials at random)
+@export var habitat_bar_tween_seconds: float = 0.4     # the bar's fill tweens to its new value (info cue); the blossom icon bounces once
 
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.

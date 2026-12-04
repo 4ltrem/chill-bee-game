@@ -131,6 +131,8 @@ static func _pour_start(host: Node, jar: Node3D, to: Vector3) -> void:
 static func _pour_end(jar: Node3D, snap: bool) -> void:
 	if not is_instance_valid(jar):
 		return
+	if not jar.has_meta("pour_stream"):
+		return
 	var stream: Variant = jar.get_meta("pour_stream", null)
 	jar.remove_meta("pour_stream")
 	if not (stream is MeshInstance3D) or not is_instance_valid(stream):

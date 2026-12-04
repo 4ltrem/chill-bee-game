@@ -50,6 +50,15 @@ func _on_upgrade_changed(id: String, level: int) -> void:
 		_sync(level, true)
 
 
+## 0.3.5 item 8: patch_petal_count petals (PlaneMesh) in one of the three petal materials, at random, as the patch grows in.
+func _burst_petals(slot: Node3D) -> void:
+	var juice: Juice = Juice.instance
+	if juice == null:
+		return
+	var ids: Array[String] = ["petals_pink", "petals_lilac", "petals_buttercup"]
+	juice.burst_with(ids[randi() % ids.size()], slot.global_position, {"mesh": "plane", "count": Economy.config.patch_petal_count})
+
+
 ## Shows slots 0..level-1 and hides the rest. `animate` is false for the first sync (a loaded or restarted farm).
 func _sync(level: int, animate: bool) -> void:
 	var added: int = 0
@@ -64,6 +73,7 @@ func _sync(level: int, animate: bool) -> void:
 			slot.add_to_group(GROUP)
 			if animate:
 				added += 1
+				_burst_petals(slot)
 				slot.scale = Vector3.ZERO
 				var tween: Tween = slot.create_tween()
 				tween.tween_property(slot, "scale", _rest[i], Economy.config.patch_grow_seconds) \

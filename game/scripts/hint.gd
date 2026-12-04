@@ -43,6 +43,7 @@ var _sold: bool = false              # the first sale happened (a fact about the
 # 0.3.3 item 16: hint_habitat ends on a tap or after hint_habitat_seconds of showing (the timer only runs while the bubble shows)
 var _habitat_done: bool = false
 var _glow_t: float = 0.0   # seconds the hint has run, for the glow's pulse
+var _plant_last_rect: Rect2 = Rect2()   # hint_plant's target last frame: the bubble waits while the sliding sheet moves it
 var _habitat_t: float = 0.0
 var _glow: Panel                     # honey glow around HabitatPill while hint_habitat shows
 var _glow_style: StyleBoxFlat
@@ -179,6 +180,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func _make_glow() -> void:
 	_glow = Panel.new()
 	_glow.name = "HabitatGlow"
+	_glow.add_to_group("habitat_glow")   # habitat_pill.gd skips its bounce while this shows (0.3.5 item 8)
 	_glow.top_level = true
 	_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_glow.visible = false
@@ -235,6 +237,13 @@ func _process(delta: float) -> void:
 			_hide()
 		return
 	var target: Rect2 = _target_rect(next)
+	# 0.3.5 item 7: while the Shop sheet slides up, the plant row/tab moves after this _process (tweens step last) and starts below the view,
+	# so a bubble placed on it lags onto it: show hint_plant only once its target is wholly on screen and stood still for a frame
+	if next == Step.PLANT:
+		var moving: bool = target != _plant_last_rect
+		_plant_last_rect = target
+		if moving or not get_viewport_rect().encloses(target):
+			target = Rect2()
 	if target.size == Vector2.ZERO:
 		if visible:
 			_hide()

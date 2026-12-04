@@ -246,6 +246,10 @@ func _mesh(mesh_name: String) -> Mesh:
 		var q := QuadMesh.new()
 		q.size = Vector2(BASE_SIZE, BASE_SIZE)
 		m = q
+	elif mesh_name == "plane":
+		var pl := PlaneMesh.new()   # 0.3.5 item 8: petals
+		pl.size = Vector2(BASE_SIZE, BASE_SIZE)
+		m = pl
 	elif mesh_name == "prism":
 		var p := PrismMesh.new()
 		p.size = Vector3(BASE_SIZE, BASE_SIZE, BASE_SIZE * 0.3)
