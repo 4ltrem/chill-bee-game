@@ -9,6 +9,8 @@
 # --scenes=res://a.tscn,res://b.tscn instead of --prop: the same staging for any scenes, saved as <stem>.png (pick match,
 # _tools/pick_match.py: the live prop beside the designer's picked variant, one load, one camera rule).
 # --hide=Name,Name hides those nodes in the first --scenes entry only (a closed lid that would hide what's inside).
+# --cam-pitch=<deg> / --cam-yaw=<deg> replace the farm camera's angle (YXZ; a missing one keeps the farm's); --rot=x,y,z (degrees)
+# turns every variant about its origin and --offset=x,y,z moves it, both before the fit (designer 12/4).
 extends SceneTree
 
 var prop: String = ""
@@ -16,6 +18,15 @@ var scenes_arg: String = ""
 var hide_arg: String = ""
 var out_dir: String = ""
 var size_arg: float = 0.0
+var cam_pitch: float = NAN   # degrees; NAN = the farm camera's
+var cam_yaw: float = NAN
+var rot_arg := Vector3.ZERO   # degrees, every variant turned about its origin (YXZ)
+var offset_arg := Vector3.ZERO   # units, every variant moved
+
+
+func _vec3(s: String) -> Vector3:
+	var p: PackedStringArray = s.split(",")
+	return Vector3(float(p[0]), float(p[1]), float(p[2])) if p.size() == 3 else Vector3.ZERO
 
 
 func _initialize() -> void:
@@ -33,6 +44,14 @@ func _initialize() -> void:
 			scenes_arg = a.substr(9)
 		elif a.begins_with("--hide="):
 			hide_arg = a.substr(7)
+		elif a.begins_with("--cam-pitch="):
+			cam_pitch = float(a.substr(12))
+		elif a.begins_with("--cam-yaw="):
+			cam_yaw = float(a.substr(10))
+		elif a.begins_with("--rot="):
+			rot_arg = _vec3(a.substr(6))
+		elif a.begins_with("--offset="):
+			offset_arg = _vec3(a.substr(9))
 	_run()
 
 
@@ -118,7 +137,11 @@ func _run() -> void:
 	var sun_t: Transform3D = farm_sun.transform
 	var sun_color: Color = farm_sun.light_color
 	farm.free()
-	print("camera: ortho size ", zoom_size, " basis ", cam_basis)
+	if not is_nan(cam_pitch) or not is_nan(cam_yaw):   # --cam-pitch / --cam-yaw: replace the farm angle (a missing one keeps the farm's)
+		var e: Vector3 = cam_basis.get_euler()   # YXZ: x = pitch, y = yaw
+		cam_basis = Basis.from_euler(Vector3(e.x if is_nan(cam_pitch) else deg_to_rad(cam_pitch),
+				e.y if is_nan(cam_yaw) else deg_to_rad(cam_yaw), 0.0))
+	print("camera: ortho size ", zoom_size, " basis ", cam_basis, " pitch/yaw ", rad_to_deg(cam_basis.get_euler().x), "/", rad_to_deg(cam_basis.get_euler().y))
 	# one scene, one shared grid: every variant in a row along x, footprints aligned to the cells, one empty cell between them
 	var scene := Node3D.new()
 	var we := WorldEnvironment.new()
@@ -133,7 +156,11 @@ func _run() -> void:
 	var depth: int = 1
 	for fn in files:
 		var v := (load(fn) as PackedScene).instantiate() as Node3D
-		var box: AABB = _bounds(v, Transform3D.IDENTITY)
+		var turn := Basis.IDENTITY
+		if rot_arg != Vector3.ZERO:   # --rot: turned about its origin; the layout below uses the turned footprint
+			v.basis = Basis.from_euler(rot_arg * (PI / 180.0)) * v.basis
+			turn = v.basis
+		var box: AABB = _bounds(v, Transform3D(turn, Vector3.ZERO))
 		var w: int = maxi(1, int(ceil(maxf(box.size.x, 2.0 * maxf(absf(box.position.x), absf(box.end.x))) / 2.0 - 0.001)))
 		depth = maxi(depth, int(ceil(maxf(absf(box.position.z), absf(box.end.z)) / 2.0 - 0.001)) * 2 + 1)
 		variants.append([v, box, w])
@@ -141,7 +168,7 @@ func _run() -> void:
 	row += 2.0 * (variants.size() - 1)
 	var x: float = -1.0 - 2.0 * floorf(row / 4.0)   # left edge on a grid line (odd coordinate), row roughly centred
 	for e in variants:
-		e[0].position = Vector3(x + float(e[2]), 0, 0)   # footprint centre: a cell centre (odd width) or a grid line (even width)
+		e[0].position = Vector3(x + float(e[2]), 0, 0) + offset_arg   # footprint centre: a cell centre (odd width) or a grid line (even width); --offset on top
 		x += 2.0 * float(e[2]) + 2.0
 		scene.add_child(e[0])
 	var hx: float = maxf(absf(-1.0 - 2.0 * floorf(row / 4.0)), absf(x - 2.0)) + 6.0

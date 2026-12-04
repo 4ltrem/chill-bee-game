@@ -21,5 +21,5 @@ Do NOT load: `GDD.md` unless the request names a prop the style guide cannot pla
 - `game/scenes/variants/<prop>-r<N>/<prop>-r<N>-a.tscn`, `-b.tscn`, `-c.tscn` (only these; the older unnumbered folders, e.g. `hive-frames/` = round 9, stay as they are)
 
 ## Check
-- Shots and judgement are not this shelf's job. `_tools/model_shots.py <prop>-r<N>` loads all the variants once, side by side on one shared test grid, shoots each close up, and runs `_tools/style_check.py`; `_tools/compare_page.py` builds the vote page (yes / maybe / no).
+- Shots and judgement are not this shelf's job. `_tools/model_shots.py <prop>-r<N>` loads all the variants once, side by side on one shared test grid, shoots each close up (the farm camera angle by default; `--iso`, `--cam-pitch`/`--cam-yaw` change the camera and `--rot`/`--offset` turn or move every variant, so a model stays level on the ground and the shot sets the view), and runs `_tools/style_check.py`; `_tools/compare_page.py` builds the vote page (yes / maybe / no).
 - The designer's pick on the compare page ends the run. Bob then promotes the picked variant into `game/scenes/props/`.

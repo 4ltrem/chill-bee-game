@@ -1,0 +1,9 @@
+{
+ "question": "preview-auto_sell-r4",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-autosell-preview-auto_sell-r4-*.json",
+ "pick": "c and d are bases (maybe)",
+ "votes": {"preview-auto_sell-r4-a": "no", "preview-auto_sell-r4-b": "no", "preview-auto_sell-r4-c": "maybe", "preview-auto_sell-r4-d": "maybe"},
+ "notes": {"preview-auto_sell-r4-c": "truck has to be on the ground like the coins", "preview-auto_sell-r4-d": "same comment truck has to be on the ground like the coins"},
+ "next": "preview-auto_sell-r5: c and d with the truck sitting on the ground (no Pose tilt); view set with model_shots.py camera/model parameters (designer 12/4)"
+}

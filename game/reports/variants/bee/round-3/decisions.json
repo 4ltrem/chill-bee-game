@@ -1,0 +1,9 @@
+{
+ "question": "bee-r3",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r3-*.json",
+ "pick": "c is the base (maybe)",
+ "votes": {"bee-r3-a": "no", "bee-r3-b": "no", "bee-r3-c": "maybe"},
+ "notes": {"bee-r3-c": "camera angle almost right, should be isometric"},
+ "next": "bee-r4: c reshot with an isometric camera (model_shots.py camera/model parameters, designer 12/4)"
+}

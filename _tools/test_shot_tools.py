@@ -30,9 +30,11 @@ class FakeRun:
 
     def __init__(self):
         self.envs = []
+        self.cmds = []
 
     def __call__(self, cmd, **kw):
         self.envs.append(kw.get("env"))
+        self.cmds.append(cmd)
         return types.SimpleNamespace(stdout="", stderr="", returncode=1)
 
 
@@ -71,6 +73,25 @@ class ShotToolTimeScale(unittest.TestCase):
                 with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
                     model_shots.main(["pot-r1", *extra])
                 self.assertEqual(self.godot_scale(), want)
+
+    def test_model_shots_passes_view_args(self):
+        folder = self.tmp / "game" / "scenes" / "variants" / "pot-r1"
+        folder.mkdir(parents=True)
+        (folder / "pot-r1-a.tscn").write_text("", encoding="utf-8")
+        cases = (([], []),
+                 (["--iso"], ["--cam-pitch=-35.264", "--cam-yaw=45"]),
+                 (["--cam-yaw", "30"], ["--cam-yaw=30"]),
+                 (["--rot", "0,90,0", "--offset", "0,0.5,0"], ["--rot=0,90,0", "--offset=0,0.5,0"]))
+        with mock.patch.object(model_shots, "ROOT", self.tmp):
+            for extra, want in cases:
+                self.run.cmds.clear()
+                with contextlib.redirect_stdout(io.StringIO()), self.assertRaises(SystemExit):
+                    model_shots.main(["pot-r1", *extra])
+                got = [c for c in self.run.cmds[0] if c.startswith(("--cam-", "--rot=", "--offset="))]
+                self.assertEqual(got, want, extra)
+            for bad in (["--rot", "1,2"], ["--iso", "--cam-yaw", "10"]):
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+                    model_shots.main(["pot-r1", *bad])
 
     def test_model_snap_passes_time_scale(self):
         out = self.tmp / "snaps" / "a.png"
