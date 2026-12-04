@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: paused
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -533,9 +533,36 @@ Command: `goal_agent.py 0.3.5-juice-pass.md --accept C3 --note main session (bis
 - Change (orchestrator, Process 9): main session (bisect): Patricia's juice.gd burst(id, pos, overrides: Dictionary = {}) with Dictionary.merged() crashed Godot 4.2.1 at start (0xC0000005, no log line; committed code and game_config.gd alone started, juice.gd added crashed _runs/20261204-034605). Fix: burst(id, pos) back to 2 args, new burst_with(id, pos, overrides) merging with a loop; honeycomb.gd calls Juice.instance.burst_with (no static call); fire_burst back to 2 args; honeycomb.gd elif indent restored (:425). Rex: start PASS _runs/20261204-034655; C3's 27 tests PASS _runs/20261204-034702 (cell_flight.gd:82 lambda noise predates C3, seen 12/3)
 - Accepted: checkpoint `706b8c4` on `main`
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 4: scan (2026-12-04T03:49:26-05:00)
+
+Unit results from `game/reports/_runs/20261204-001327/unit.log`. 0 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 Uncapping pop | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node PrismMesh, ✗ node SphereMesh, ✓ ledger 706b8c4 |
+
+No score changed.
+
+Next: **C4** (score 9.78: 2 goal(s) wait on it; designer feature; cost 0.22 (Patricia)).
+
+### Step: C4 (2026-12-04T03:49:28-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/C4-patricia.md` (17222 chars)
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/C4-quinn.md` (4926 chars)
+
+**Paused:** Budget guard: 5-hour usage is 70% and a programmer run costs 27% on average, over the 95% cap (reading 2 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
+Run the same command again to resume.
+
 ## Result
 
-C3 accepted with a manual fix (checkpoint `706b8c4` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-04T03:49:28-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 

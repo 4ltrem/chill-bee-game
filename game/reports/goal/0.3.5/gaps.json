@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T03:17:48-05:00",
+ "at": "2026-12-04T03:49:26-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -87,10 +87,15 @@
      "kind": "node",
      "name": "SphereMesh",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "706b8c4",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -572,17 +577,6 @@
   }
  },
  "order": [
-  {
-   "id": "C3",
-   "score": 9.78,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.22,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "C4",
    "score": 9.78,
