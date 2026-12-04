@@ -348,6 +348,7 @@ func _on_jar_requested(delay: float) -> void:
 ## A jar is bottled: the jar at the spigot flies on to the truck or the crate (the truck counts it at once).
 func _on_jar_bottled(_n: int) -> void:
 	var carrier: Node3D = _trips.pop_front() if not _trips.is_empty() else null
+	JarFlight.lid_pop(carrier)   # 0.3.5 item 5: the lid pops on as the jar is bottled (null-safe)
 	_truck.receive_jar(_centrifuge.spigot_position(), 0.0, carrier)
 
 

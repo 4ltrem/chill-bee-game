@@ -6,6 +6,8 @@ extends RefCounted
 
 const JAR_SCENE_PATH := "res://scenes/props/jar.tscn"
 
+const PARTICLE_HONEY := "res://materials/particle_honey.tres"
+
 static var _scene: PackedScene
 
 
@@ -81,10 +83,105 @@ static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: f
 	tween.tween_callback(jar.show)
 	tween.tween_method(func(t: float) -> void:
 		jar.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t)), 0.0, 1.0, maxf(seconds, 0.001))
-	tween.tween_callback(func() -> void: SfxPlayer.pour_start(jar))   # 0.3.4: honey_pour starts with the fill; JarFill.set_full fades it
+	tween.tween_callback(func() -> void:
+		SfxPlayer.pour_start(jar)   # 0.3.4: honey_pour starts with the fill; JarFill.set_full fades it
+		_pour_start(host, jar, to))
 	tween.tween_method(func(f: float) -> void: JarFill.set_fraction(jar, f), 0.0, 0.999, maxf(fill_seconds, 0.001))
-	tween.tween_callback(func() -> void: JarFill.set_full(jar))
+	tween.tween_callback(func() -> void:
+		JarFill.set_full(jar)
+		_pour_end(jar, true))
 	return jar
+
+
+## 0.3.5 item 5: the pour stream, a honey CylinderMesh "PourStream" from the Spigot's tip down to the jar. It stretches down at once
+## when the fill starts and snaps up when it ends (or is freed with the jar). Radius = pour_stream_radius x the Spigot's x scale, min 0.05.
+static func _pour_start(host: Node, jar: Node3D, to: Vector3) -> void:
+	if not is_instance_valid(host) or not is_instance_valid(jar) or not jar.is_inside_tree():
+		return
+	var config: GameConfig = GameConfig.live()
+	var spigot: Node3D = host.find_child("Spigot", true, false) as Node3D
+	var top: Vector3 = to + Vector3.UP * 0.5
+	var radius: float = config.pour_stream_radius
+	if spigot != null and spigot.is_inside_tree():
+		top = spigot.global_position
+		radius = config.pour_stream_radius * spigot.scale.x
+	radius = maxf(radius, 0.05)
+	var length: float = top.y - to.y
+	if length <= 0.01:
+		return
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = radius
+	mesh.bottom_radius = radius
+	mesh.height = 1.0
+	mesh.radial_segments = 8
+	mesh.rings = 1
+	if ResourceLoader.exists(PARTICLE_HONEY):
+		mesh.material = load(PARTICLE_HONEY) as Material
+	var stream := MeshInstance3D.new()
+	stream.name = "PourStream"
+	stream.mesh = mesh
+	jar.get_parent().add_child(stream)
+	stream.global_position = Vector3(top.x, top.y - length * 0.5, top.z)
+	stream.scale = Vector3(1.0, length, 1.0)
+	jar.set_meta("pour_stream", stream)
+	jar.tree_exiting.connect(func() -> void: _pour_end(jar, false))
+
+
+## Ends the jar's pour stream: snaps it up to the spigot over a blink (`snap`), or frees it at once (the jar is leaving).
+static func _pour_end(jar: Node3D, snap: bool) -> void:
+	if not is_instance_valid(jar):
+		return
+	var stream: Variant = jar.get_meta("pour_stream", null)
+	jar.remove_meta("pour_stream")
+	if not (stream is MeshInstance3D) or not is_instance_valid(stream):
+		return
+	var s: MeshInstance3D = stream as MeshInstance3D
+	if not snap or not s.is_inside_tree():
+		s.queue_free()
+		return
+	var top_y: float = s.global_position.y + s.scale.y * 0.5
+	var tween: Tween = s.create_tween()
+	tween.tween_method(func(k: float) -> void:
+		var h: float = maxf(s.scale.y * k, 0.001)
+		s.scale.y = h
+		s.global_position.y = top_y - h * 0.5, 1.0, 0.0, 0.08)
+	tween.tween_callback(s.queue_free)
+
+
+## The seconds an info cue takes: Reduce motion plays it at juice_reduced_seconds_scale of its length (0.3.5 item 2).
+static func _cue_seconds(seconds: float) -> float:
+	var juice: Juice = Juice.instance
+	if juice != null and juice.reduce_motion:
+		return seconds * GameConfig.live().juice_reduced_seconds_scale
+	return seconds
+
+
+## 0.3.5 item 5: the lid pops on (JarLid scale up to lid_pop_scale and back over lid_pop_seconds) when the jar is bottled.
+static func lid_pop(jar: Node3D) -> void:
+	if not is_instance_valid(jar) or not jar.is_inside_tree():
+		return
+	JarFill.set_fraction(jar, 1.0)
+	var lid: Node3D = jar.get_node_or_null("JarLid") as Node3D
+	if lid == null:
+		return
+	var config: GameConfig = GameConfig.live()
+	var rest: Vector3 = lid.scale
+	var half: float = maxf(_cue_seconds(config.lid_pop_seconds) * 0.5, 0.001)
+	var tween: Tween = lid.create_tween()
+	tween.tween_property(lid, "scale", rest * config.lid_pop_scale, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(lid, "scale", rest, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+
+
+## A landing jar squashes: y down and x/z up by jar_land_squash, then back, over jar_land_seconds. Frees the jar after.
+static func _land_squash(jar: Node3D) -> void:
+	var config: GameConfig = GameConfig.live()
+	var rest: Vector3 = jar.scale
+	var half: float = maxf(_cue_seconds(config.jar_land_seconds) * 0.5, 0.001)
+	var squash: float = config.jar_land_squash
+	var tween: Tween = jar.create_tween()
+	tween.tween_property(jar, "scale", rest * Vector3(1.0 + squash, 1.0 - squash, 1.0 + squash), half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	tween.tween_property(jar, "scale", rest, half).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	tween.tween_callback(jar.queue_free)
 
 
 ## The jar from fetch() leaves from where it is to `to` after `delay` (full, with its lid), then on_land runs and it is freed.
@@ -98,6 +195,7 @@ static func send(host: Node, jar: Node3D, to: Vector3, seconds: float, arc: floa
 	if old is Tween and (old as Tween).is_valid():
 		(old as Tween).kill()
 	JarFill.set_full(jar)
+	_pour_end(jar, false)
 	jar.show()
 	var from: Vector3 = jar.global_position
 	var from_scale: float = jar.scale.x
@@ -111,4 +209,4 @@ static func send(host: Node, jar: Node3D, to: Vector3, seconds: float, arc: floa
 		SfxPlayer.fire("jar_clink")   # 0.3.4: a full jar lands on the truck bed or in the crate
 		if is_instance_valid(host) and on_land.is_valid():
 			on_land.call()
-		jar.queue_free())
+		_land_squash(jar))   # 0.3.5 item 5: squash, then free

@@ -187,6 +187,13 @@ extends Resource
 @export var uncap_particle_lifetime: float = 0.5       # PLACEHOLDER (s): particles fall this long; never hide a cell longer (V14)
 @export var uncap_burst_cap_per_sweep: int = 20        # PLACEHOLDER (profile): most particles one drag or Long Fork sweep spawns
 
+# --- 0.3.5 item 5: pour stream, lid pop, jar landing (spec values) ---
+@export var pour_stream_radius: float = 0.05           # m, times the Spigot's x scale (0.3.3 item 19), never under 0.05
+@export var lid_pop_scale: float = 1.2                 # the lid's scale peak on jar_bottled (info cue)
+@export var lid_pop_seconds: float = 0.15
+@export var jar_land_squash: float = 0.15              # a landing jar: y shrinks and x/z grow by this share
+@export var jar_land_seconds: float = 0.12
+
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.
 ## Not exported: the Dev panel's generic rows only handle bool/int/float.
