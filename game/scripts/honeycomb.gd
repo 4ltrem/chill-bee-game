@@ -28,8 +28,9 @@ const DEFAULT_CELL_PITCH: float = 1.85   # PLACEHOLDER: 1.95 overshot the inner 
 const STATE_Y: Array[float] = [0.12, 0.0, -0.12]   # capped raised, uncapped flush, extracted recessed
 const SWEEP_STEP_PX: float = 16.0                   # fast drags are sampled at this screen spacing
 const RAY_LENGTH: float = 200.0
-## The pop's length in `_pop` below. A cell leaves the frame this long after its scrape. Must match `_pop`.
-const POP_SECONDS: float = 0.18
+# 0.3.5 item 3: the pop's scale and length are config (`cell_pop_scale`, `cell_pop_seconds`); a cell leaves the frame
+# `cell_pop_seconds` after its scrape, which is also the length of `_pop`.
+var _sweep_particles: int = 0   # particles spawned since the last press (one drag or Long Fork sweep)
 
 @export var config: GameConfig = GameConfig.live()
 @export var cell_radius: float = 0.46
@@ -180,7 +181,7 @@ func uncap_at(cell: int) -> bool:
 	if hive != null:
 		jar_value = hive.scrape(frame_index, cell) * post_auto_yield_multiplier()
 	cell_scraped.emit(cell, jar_value, _cell_world_position(cell))
-	_departures.append({"cell": cell, "t": POP_SECONDS})
+	_departures.append({"cell": cell, "t": config.cell_pop_seconds})
 	if all_uncapped():
 		all_cells_uncapped.emit()
 	return true
@@ -348,9 +349,27 @@ func _pop(index: int) -> void:
 		return
 	var visual: MeshInstance3D = _cell_meshes[index]
 	var rest: Vector3 = Vector3.ONE * config.frame_scale
-	visual.scale = Vector3(1.3, 1.0, 1.3) * config.frame_scale
+	visual.scale = Vector3(config.cell_pop_scale, 1.0, config.cell_pop_scale) * config.frame_scale
 	var tween: Tween = create_tween()
-	tween.tween_property(visual, "scale", rest, 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(visual, "scale", rest, config.cell_pop_seconds).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	_burst_particles(index)
+
+
+## 0.3.5 item 3: wax flakes (prism) and honey droplets (sphere) burst from the cell through the Juice player; they are not
+## children of the grid. One sweep spawns at most `uncap_burst_cap_per_sweep` particles.
+func _burst_particles(index: int) -> void:
+	var room: int = config.uncap_burst_cap_per_sweep - _sweep_particles
+	var flakes: int = clampi(config.uncap_flake_count, 0, maxi(room, 0))
+	var droplets: int = clampi(config.uncap_droplet_count, 0, maxi(room - flakes, 0))
+	var life: float = config.uncap_particle_lifetime
+	var speed: float = config.uncap_particle_spread / maxf(life, 0.01)   # scatter distance over the fall time
+	var at: Vector3 = _cell_world_position(index)
+	var juice: Juice = Juice.instance   # the pattern dev_panel and settings_ui use; no static call (Godot 4.2.1 start crash, 12/4)
+	if juice != null and flakes > 0:
+		juice.burst_with("wax_chips", at, {"mesh": "prism", "count": flakes, "lifetime": life, "speed": speed})
+	if juice != null and droplets > 0:
+		juice.burst_with("honey_drops", at, {"mesh": "sphere", "count": droplets, "lifetime": life, "speed": speed})
+	_sweep_particles += flakes + droplets
 
 
 # --- drag input ---
@@ -387,6 +406,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_dragging = event.pressed
 		_held = event.pressed
 		if _dragging:
+			_sweep_particles = 0
 			_last_pos = event.position
 			_probe(event.position)
 		else:
@@ -399,6 +419,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging = event.pressed
 			_held = event.pressed
 			if _dragging:
+				_sweep_particles = 0
 				_last_pos = event.position
 				_probe(event.position)
 			else:

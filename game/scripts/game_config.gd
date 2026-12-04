@@ -175,6 +175,15 @@ extends Resource
 @export var juice_reduced_seconds_scale: float = 0.5   # PLACEHOLDER (0.3.5 item 2): Reduce motion plays "info cue" tweens at this share of their length, no overshoot
 @export var juice_cull_offscreen: bool = true         # off-screen bursts and hidden streams do not play
 
+# --- 0.3.5 item 3: uncapping pop and particles ---
+@export var cell_pop_scale: float = 1.3                # today's pop (designer 2026-12-04: keep): x and z scale times frame_scale
+@export var cell_pop_seconds: float = 0.18             # today's pop length; the cell leaves the frame this long after its scrape
+@export var uncap_flake_count: int = 3                 # PLACEHOLDER: wax flakes per scraped cell
+@export var uncap_droplet_count: int = 1               # PLACEHOLDER: honey droplets per scraped cell
+@export var uncap_particle_spread: float = 0.3         # PLACEHOLDER: how far (m) particles scatter
+@export var uncap_particle_lifetime: float = 0.5       # PLACEHOLDER (s): particles fall this long; never hide a cell longer (V14)
+@export var uncap_burst_cap_per_sweep: int = 20        # PLACEHOLDER (profile): most particles one drag or Long Fork sweep spawns
+
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.
 ## Not exported: the Dev panel's generic rows only handle bool/int/float.

@@ -67,9 +67,17 @@ func live_particles() -> int:
 
 ## Plays the burst preset `id` at `world_position`. Returns true when it played.
 func burst(id: String, world_position: Vector3) -> bool:
-	var preset: Dictionary = _preset(id, "burst")
+	return burst_with(id, world_position, {})
+
+
+## Like `burst`, but `overrides` replace preset keys for this call (e.g. count, lifetime, mesh), so a spec's config values
+## drive the effect. No Dictionary default argument and no `merged()`: the 0.3.5 C3 version crashed Godot 4.2.1 at start (12/4).
+func burst_with(id: String, world_position: Vector3, overrides: Dictionary) -> bool:
+	var preset: Dictionary = _preset(id, "burst").duplicate()
 	if preset.is_empty() or not _allowed():
 		return false
+	for key: Variant in overrides:
+		preset[key] = overrides[key]
 	if _cfg().juice_cull_offscreen and not _on_screen(world_position):
 		return false
 	var emitter: CPUParticles3D = _take_emitter()
@@ -219,6 +227,10 @@ func _mesh(mesh_name: String) -> Mesh:
 		var q := QuadMesh.new()
 		q.size = Vector2(BASE_SIZE, BASE_SIZE)
 		m = q
+	elif mesh_name == "prism":
+		var p := PrismMesh.new()
+		p.size = Vector3(BASE_SIZE, BASE_SIZE, BASE_SIZE * 0.3)
+		m = p
 	else:
 		var s := SphereMesh.new()
 		s.radius = BASE_SIZE * 0.5
