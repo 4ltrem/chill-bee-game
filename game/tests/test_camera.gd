@@ -48,6 +48,9 @@ func _icon_target(ic: FloatingIcon) -> Vector2:
 	# 0.1.4 item 22: the one per-view exception: Spin sits spin_zoom_offset px lower in the first zoom (main.zoom != NONE)
 	if ic.name == &"CentrifugeIcon" and ic.owner != null and int(ic.owner.get("zoom")) != 0:
 		off += float(cv("spin_zoom_offset"))
+	# goal 2a: likewise the fork circle sits harvest_zoom_offset px higher/lower in the zoom only
+	if ic.name == &"ForkIcon" and ic.owner != null and int(ic.owner.get("zoom")) != 0:
+		off += float(cv("harvest_zoom_offset"))
 	return _cam().unproject_position(a.global_position) + ic.screen_offset + Vector2(0.0, off)
 
 
@@ -304,6 +307,23 @@ func t_camera_first_zoom_cells() -> void:
 	eq(n, _cpf(), "all %d cells of the risen frame were measured" % _cpf())
 	ck(n > 0 and lo >= float(cv("min_cell_px")), "the smallest cell is at least min_cell_px wide: %.1f px >= %s (zoom_size %s)" % [lo, str(cv("min_cell_px")), str(cv("zoom_size"))])
 	ck(float(cv("min_cell_px")) >= 20.0, "min_cell_px is at least 20 (STYLE V14, designer 2026-11-05)")
+	_fin()
+
+
+# goal 2a: harvest_zoom_offset moves the fork circle in the zoom only (negative = up), like spin_zoom_offset.
+func t_camera_harvest_zoom_offset_moves_fork() -> void:
+	var z: Dictionary = await _first_zoom_setup()
+	if z.is_empty():
+		_fin()
+		return
+	var ic: FloatingIcon = (z["p"] as Dictionary)["ForkIcon"] as FloatingIcon
+	_set_cfg("harvest_zoom_offset", 0.0)
+	await _wait(0.5)
+	var y0: float = ic.get_global_rect().get_center().y
+	_set_cfg("harvest_zoom_offset", -60.0)
+	await _wait(0.5)
+	var y1: float = ic.get_global_rect().get_center().y
+	near(y0 - y1, 60.0, 2.0, "the ForkIcon centre sits 60 px higher in the zoom with harvest_zoom_offset = -60 (%.1f -> %.1f; clamping aside)" % [y0, y1])
 	_fin()
 
 

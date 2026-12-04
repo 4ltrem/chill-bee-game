@@ -257,6 +257,7 @@ func _process(delta: float) -> void:
 				_centrifuge.crank_enabled = not _crank_paused
 	if _fork_icon != null:
 		_fork_icon.disabled = not fork_available()   # the hive fills between state changes
+		_fork_icon.view_offset_y = Economy.config.harvest_zoom_offset if zoom != Zoom.NONE else 0.0   # goal 2a: fork circle height in the zoom only
 	if _centrifuge_icon != null:   # 0.1.4 item 22: Spin's per-view size (farm view) and offset (first zoom), live in Dev mode
 		var cfg: GameConfig = Economy.config
 		_centrifuge_icon.view_visual_px = cfg.spin_farm_visual_px if zoom == Zoom.NONE and not _at_second_stop else -1

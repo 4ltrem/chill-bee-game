@@ -77,7 +77,7 @@ func _run() -> void:
 			# 0.1.3b layout (written from game/specs/0.1.3-next-revision.md before the code)
 			"t_layout_no_jar_outside_crate", "t_layout_truck_wheels_on_ground", "t_layout_hive_scale_follows_config", "t_layout_objects_on_cells",
 			# 0.1.3c camera (written from game/specs/0.1.3-next-revision.md before the code)
-			"t_camera_first_zoom_cells", "t_camera_first_zoom_in_frame", "t_camera_first_zoom_v7", "t_camera_second_stop_in_frame",
+			"t_camera_first_zoom_cells", "t_camera_harvest_zoom_offset_moves_fork", "t_camera_first_zoom_in_frame", "t_camera_first_zoom_v7", "t_camera_second_stop_in_frame",
 			"t_camera_second_stop_hive_share", "t_camera_second_stop_hud_clear", "t_camera_back_from_second_stop", "t_camera_pan_seconds",
 			"t_camera_pan_follows_time_scale", "t_camera_helpers_can_fail", "t_camera_lid_lean_matches_hive", "t_camera_lid_component_shared",
 			# 0.1.3c second-stop input paths (real taps)
