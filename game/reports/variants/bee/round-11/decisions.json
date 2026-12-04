@@ -1,0 +1,9 @@
+{
+ "question": "bee-r11",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r11-*.json",
+ "pick": "a (wings 0.04 down) maybe; lower wings no",
+ "votes": {"bee-r11-a": "maybe", "bee-r11-b": "no", "bee-r11-c": "no"},
+ "notes": {"bee-r11-a": "needs to be more close to the middle band"},
+ "next": "bee-r12: wing-forward row on r11-a by compose_variant.py, wings moved toward the waist band (dx, dy) a 0.06/-0.006, b 0.12/-0.025, c 0.18/-0.06 (dy follows the abdomen top)"
+}
