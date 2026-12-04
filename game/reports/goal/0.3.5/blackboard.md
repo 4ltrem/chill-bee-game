@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2072,9 +2072,28 @@ mutate 4/4: 0.3.5 item 2 T2.1: the open sheet's Reduce motion row never refreshe
 
 2 fix rounds failed on T2.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T2.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T2.1, T.1 fix-round edits"`.
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T2.1 --note Patricia fix 2 (no coins with Reduce motion) green; the French-text mutation was MISSED only because csv edits can't reach the imported .translation, retargeted to settings_ui.gd and CAUGHT (Rex), checkpoint d92b229` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T2.1 (2026-12-04T17:49:24-05:00)
+
+- Change (orchestrator, Process 9): Patricia fix 2 (no coins with Reduce motion) green; the French-text mutation was MISSED only because csv edits can't reach the imported .translation, retargeted to settings_ui.gd and CAUGHT (Rex), checkpoint d92b229
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 366 registered tests match 366 functions
+
 ## Result
 
-Last invocation (2026-12-04T17:42:05-05:00): waiting-designer.
+T2.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 366 registered tests match 366 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
