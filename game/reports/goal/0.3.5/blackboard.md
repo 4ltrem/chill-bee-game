@@ -1904,9 +1904,23 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 362 registered tests match 362 functions
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T11.1 --note Tests pass (15:51 run). Mutations run by hand without the budget (16:14): all 3 T11.1 mutations CAUGHT.` (the run had stopped: `stopped`).
+
+### Manual fix: T11.1 (2026-12-04T16:21:21-05:00)
+
+- Change (orchestrator, Process 9): Tests pass (15:51 run). Mutations run by hand without the budget (16:14): all 3 T11.1 mutations CAUGHT.
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 362 registered tests match 362 functions
+
 ## Result
 
-T1.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+T11.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
 docs agree with code and config
 contract: 142 lookups in 133 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
