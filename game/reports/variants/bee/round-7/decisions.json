@@ -1,0 +1,18 @@
+{
+ "question": "bee-r7",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r7-*.json",
+ "pick": "none yet; c maybe (almost there)",
+ "votes": {"bee-r7-a": "no", "bee-r7-b": "no", "bee-r7-c": "maybe"},
+ "notes": {"bee-r7-c": "almost there, look at all my maybe and votes for all the bee variations and combine them"},
+ "kept_from_maybes": {
+  "r1-c": "more, thin stripes; compact egg body (smile rejected: creepy)",
+  "r3-c": "'o' mouth, 3/4 front; isometric camera",
+  "r4-b": "one continuous body, no waist, 3 thin abdomen stripes (smile too thick, head too big)",
+  "r5-c": "round V wings, touching the body (rings too thick, antennae straight)",
+  "r7-c": "solid thin head ring, bent forward antennae, small head"
+ },
+ "rejected": "dot smiles (r1, r2), thick smile (r4), big head (r4), long teardrop wings (r5-a), sideways antennae (r6)",
+ "finding": "compose_variant.py r8 (designer: use the script) came out identical: Abdomen and Stripe1-3 meshes are the same in r1-c, r4-b and r7-c; earlier differences were camera angle and head radius (0.42 in r1/r4, 0.34 since r5). r7-c already holds every maybe part. r8 removed unshown.",
+ "next": "designer quiz 12/4: designer gives notes on what still feels off in r7-c; build r8 from those"
+}

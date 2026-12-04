@@ -243,6 +243,11 @@ def move(base, spec):
     except (ValueError, AssertionError):
         sys.exit(f"--move '{spec}': use NODE=DX,DY,DZ")
     for n in base.match(pattern, "--move"):
+        p = re.search(r"^position = Vector3\(([^)]*)\)$", n[2], re.M)
+        if p:  # nodes written with position/rotation: shift the position, keep the rotation
+            v = [round(float(x) + d[k], 6) for k, x in enumerate(p.group(1).split(","))]
+            n[2] = n[2].replace(p.group(0), "position = Vector3(" + ", ".join(f"{x:g}" for x in v) + ")")
+            continue
         m = re.search(r"^transform = Transform3D\(([^)]*)\)$", n[2], re.M)
         v = [float(x) for x in m.group(1).split(",")] if m else [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0]
         for k in range(3):
