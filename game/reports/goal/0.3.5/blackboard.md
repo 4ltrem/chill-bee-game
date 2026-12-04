@@ -1918,14 +1918,18 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 362 registered tests match 362 functions
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T1.2 --note Spec line 73 changed by the designer 12/4: live twin runs instead of a recorded replay (replay_core.gd doesn't reproduce scraping: 0 cells). Test rewritten by Quinn plus a discarded warm-up pass (the first pair differed ~5 s either way); replay_core.gd now keeps a recording's juice_enabled (no_welcome forced it off). Test PASS _runs/20261204-164200; coin mutation CAUGHT.` (the run had stopped: `stopped`).
+
+### Manual fix: T1.2 (2026-12-04T16:49:35-05:00)
+
+- Change (orchestrator, Process 9): Spec line 73 changed by the designer 12/4: live twin runs instead of a recorded replay (replay_core.gd doesn't reproduce scraping: 0 cells). Test rewritten by Quinn plus a discarded warm-up pass (the first pair differed ~5 s either way); replay_core.gd now keeps a recording's juice_enabled (no_welcome forced it off). Test PASS _runs/20261204-164200; coin mutation CAUGHT.
+- Accepted: checkpoint `1a5628d` on `main`
+
 ## Result
 
-T11.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 362 registered tests match 362 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+T1.2 accepted with a manual fix (checkpoint `1a5628d` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
