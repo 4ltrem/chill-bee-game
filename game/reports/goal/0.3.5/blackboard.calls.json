@@ -102,5 +102,77 @@
   "turns": 6,
   "seconds": 14,
   "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C4",
+  "tokens": 35338,
+  "final": 18777,
+  "turns": 2,
+  "seconds": 7,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C4",
+  "tokens": 357243,
+  "final": 46835,
+  "turns": 16,
+  "seconds": 62,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C5",
+  "tokens": 77767,
+  "final": 21212,
+  "turns": 6,
+  "seconds": 14,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C5",
+  "tokens": 515411,
+  "final": 51589,
+  "turns": 24,
+  "seconds": 70,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C7",
+  "tokens": 174773,
+  "final": 29444,
+  "turns": 12,
+  "seconds": 29,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C7",
+  "tokens": 948658,
+  "final": 72674,
+  "turns": 31,
+  "seconds": 159,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Patricia, C7 fix 1",
+  "tokens": 68221,
+  "final": 18491,
+  "turns": 4,
+  "seconds": 10,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C7 fix 1",
+  "tokens": 197968,
+  "final": 35090,
+  "turns": 9,
+  "seconds": 29,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, C7 fix 2",
+  "tokens": 209969,
+  "final": 26779,
+  "turns": 12,
+  "seconds": 27,
+  "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
  }
 ]
