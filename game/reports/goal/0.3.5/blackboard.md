@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -1576,9 +1576,18 @@ FAIL    play      245 passed, 1 failed  (godot exit 1, 1 noise lines dropped)  g
 
 C6: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C6`, or leave it out with `--goal` (the other goals in order).
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C6 --note Built by Patricia in the runs stopped by low memory (13:31, 13:53); the 14:30 run held it as unchanged after contract and 245/246 play checks passed. The one failure is the known flaky play 'round 1 batch 1' jar count (last jar still in flight; failed the same way in 9 runs since 12/2). Style not yet run for C6; the run's final suite re-checks it.` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C6 (2026-12-04T14:39:43-05:00)
+
+- Change (orchestrator, Process 9): Built by Patricia in the runs stopped by low memory (13:31, 13:53); the 14:30 run held it as unchanged after contract and 245/246 play checks passed. The one failure is the known flaky play 'round 1 batch 1' jar count (last jar still in flight; failed the same way in 9 runs since 12/2). Style not yet run for C6; the run's final suite re-checks it.
+- Accepted: checkpoint `e017f69` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T14:37:06-05:00): waiting-designer.
+C6 accepted with a manual fix (checkpoint `e017f69` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
