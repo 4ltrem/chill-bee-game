@@ -80,6 +80,12 @@ const TAB_OF: Dictionary = {
 	"plant_patch": "habitat",
 }
 const TAB_NODES: Dictionary = {"bees": "TabBees", "hive": "TabHive", "habitat": "TabHabitat", "research": "TabResearch", "refinery": "TabRefinery"}
+var _slide_tween: Tween
+var _slide_offset: float = 0.0:   # 0.3.5 item 7: px below SHEET_TOP while the sheet slides up
+	set(value):
+		_slide_offset = value
+		if _open and top_level:
+			position.y = SHEET_TOP + value
 const SHEET_TOP: float = 168.0   # px below the screen top (placeholder; designer confirms at play-test)
 const TAB_HEIGHT: float = 120.0  # V11
 const SHEET_FONT: int = 28       # V12
@@ -156,6 +162,16 @@ func set_sheet_open(on: bool) -> void:
 	_sync_visibility()
 	for dev_layer in get_tree().get_nodes_in_group("dev_button_layer") if is_inside_tree() else []:
 		(dev_layer as CanvasLayer).visible = not _open   # Dev sits on CanvasLayer 50, above any z_index here; hidden it neither draws nor takes presses
+	if _open and not was_open:   # 0.3.5 item 7: slides up over the dim; _fit_sheet adds the offset, so the deferred re-measure keeps it
+		if _slide_tween != null and _slide_tween.is_valid():
+			_slide_tween.kill()
+		_slide_offset = maxf(get_viewport_rect().size.y - SHEET_TOP, 0.0)
+		_slide_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+		_slide_tween.tween_property(self, "_slide_offset", 0.0, ModalPanel.slide_seconds())
+	elif not _open:
+		if _slide_tween != null and _slide_tween.is_valid():
+			_slide_tween.kill()
+		_slide_offset = 0.0
 	if _open:
 		_to_front()
 		_place_sheet()
@@ -234,7 +250,7 @@ func _place_sheet() -> void:
 ## The sheet runs from SHEET_TOP to the bottom of the view, full width.
 func _fit_sheet() -> void:
 	var view: Vector2 = get_viewport_rect().size
-	position = Vector2(0.0, SHEET_TOP)
+	position = Vector2(0.0, SHEET_TOP + _slide_offset)
 	size = Vector2(view.x, maxf(view.y - SHEET_TOP, 0.0))
 
 

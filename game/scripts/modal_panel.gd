@@ -17,6 +17,14 @@ const DIM_COLOR: Color = Color(0.0, 0.0, 0.0, 0.35)   # same dim as the Shop she
 @export var with_dim: bool = false
 
 var _dim: ColorRect
+var _slide_tween: Tween
+var _slide_offset: float = 0.0:   # px below the rest position; tweened to 0 by _slide_in
+	set(value):
+		# Shift both vertical offsets by the change: writing position.y on this centred, grow-both panel re-laid out its size (1415 px tall).
+		var delta: float = value - _slide_offset
+		_slide_offset = value
+		offset_top += delta
+		offset_bottom += delta
 
 
 func _ready() -> void:
@@ -46,11 +54,34 @@ func open() -> void:
 	refresh_requested.emit()
 	visible = true
 	SfxPlayer.fire("panel_open")   # 0.3.4 item 3
+	_slide_in()
+
+
+## 0.3.5 item 7: the sheet slides up from below the view over sheet_slide_seconds (info cue); input is never switched off during it.
+func _slide_in() -> void:
+	if _slide_tween != null and _slide_tween.is_valid():
+		_slide_tween.kill()
+	var rest_y: float = position.y - _slide_offset   # a reopen mid-slide keeps the true rest
+	_slide_offset = maxf(get_viewport_rect().size.y - rest_y, 0.0)   # first frame already off the bottom
+	_slide_tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_slide_tween.tween_property(self, "_slide_offset", 0.0, slide_seconds())
+
+
+## sheet_slide_seconds, scaled by Reduce motion (juice_reduced_seconds_scale); shared with ShopUI.
+static func slide_seconds() -> float:
+	var cfg: GameConfig = GameConfig.live()
+	var seconds: float = cfg.sheet_slide_seconds
+	if Juice.instance != null and Juice.instance.reduce_motion:
+		seconds *= cfg.juice_reduced_seconds_scale
+	return maxf(seconds, 0.001)
 
 
 func close() -> void:
 	if not visible:
 		return
+	if _slide_tween != null and _slide_tween.is_valid():
+		_slide_tween.kill()
+	_slide_offset = 0.0
 	visible = false
 	_show_dim(false)
 	SfxPlayer.fire("panel_close")

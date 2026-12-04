@@ -38,7 +38,9 @@ func t_settings_gear_opens_panel_languages_close_dim_twice() -> void:
 		ck(_shown(gear), "%s step start: the gear shows in the farm view" % L)
 		await _pt_tap(gear)
 		ck(panel.is_visible_in_tree(), "%s step gear: a real tap on SettingsButton opens SettingsPanel" % L)
-		ck(_vp().encloses(panel.get_global_rect()), "%s step gear: the sheet is whole on screen" % L)
+		# spec 0.3.5 item 7: "a sheet ... slides up over the dimmed farm over `sheet_slide_seconds` (0.2; info cue) and takes input from its first frame"
+		await _sheet_settle()
+		ck(_vp().encloses(panel.get_global_rect()), "%s step gear: the sheet is whole on screen | diag: sheet %s, viewport %s, scale %s, pivot %s, pos %s" % [L, str(panel.get_global_rect()), str(_vp()), str(panel.scale), str(panel.pivot_offset), str(panel.global_position)])
 		var dim: Control = m.find_child("SettingsDim", true, false) as Control
 		ck(dim != null and dim.is_visible_in_tree(), "%s step gear: a dim stands behind the sheet" % L)
 		eq(title.text, en_title, "%s step gear: the title reads English" % L)
@@ -148,6 +150,10 @@ func t_fork_fill_covers_whole_circle_at_full_hive() -> void:
 	ck(_shown(fork), "Harvest shows in the farm view")
 	ck(_shown(fill), "HarvestFill shows at a full hive (it hid at full and left the white circle)")
 	var circle: Rect2 = fork.visible_global_rect()
+	# spec 0.3.5 item 7: "the bob moves the drawn part only": the fill sits under VisualRoot, so the drawn circle is the rest circle plus the bob offset
+	var vroot: Control = fork.find_child("VisualRoot", true, false) as Control
+	if vroot != null:
+		circle.position += vroot.get_global_rect().position - fork.get_global_rect().position
 	var r: Rect2 = fill.get_global_rect()
 	ck(r.grow(1.0).encloses(circle), "the fill %s covers the whole drawn circle %s" % [str(r), str(circle)])
 	var shape: Control = fill.find_child("FillShape", true, false) as Control

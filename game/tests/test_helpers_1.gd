@@ -170,6 +170,12 @@ func _zoom_settle() -> float:
 	return float(cv("zoom_seconds")) + _lid_t() + float(cv("slide_seconds")) + 0.5
 
 
+## Game seconds for a sheet's slide-up to finish (0.3.5 item 7: "a sheet slides up ... over `sheet_slide_seconds` (0.2)"; it takes input from its first frame,
+## but rect checks on its rows wait for the slide). The one place every sheet-open helper waits.
+func _sheet_settle() -> void:
+	await _wait(float(cv("sheet_slide_seconds")) + 0.05)
+
+
 ## True when the button's rect at its anchor (no nudge) would overlap another visible anchored button or an avoided control,
 ## and its actual rect overlaps none of them: the spec's "nudged clear" (0.1.4 item 2).
 func _nudged_clear(icon: Control) -> bool:

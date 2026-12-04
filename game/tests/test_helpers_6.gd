@@ -45,6 +45,7 @@ func _pt_open_shop(m: Node) -> bool:
 	if sb == null or not sb.is_visible_in_tree():
 		return false
 	await _pt_tap(sb)
+	await _sheet_settle()   # 0.3.5 item 7: the sheet slides up over sheet_slide_seconds
 	return _tl_sheet_open()
 
 

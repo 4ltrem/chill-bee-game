@@ -36,7 +36,13 @@ var view_visual_px: int = -1:
 			_shape.queue_redraw()
 		view_visual_px = value
 var view_offset_y: float = 0.0
-var _icon_blocker_n: int = 0   # how many of _blockers()'s rects are other icons' drawn circles
+var _visual: Control
+var _text_label: Label
+var _press: float = 1.0   # press squash factor, tweened by button_down / button_up
+var _press_tween: Tween
+var _pop_t: float = 0.0
+var _shown_last: bool = false
+var _icon_blocker_n: int = 0  # how many of _blockers()'s rects are other icons' drawn circles
 var view_offset_x: float = 0.0  # 0.3.1: Spin's sideways shift in the farm view (main.gd, spin_farm_offset_x)
 
 
@@ -60,6 +66,87 @@ func _ready() -> void:
 	_shape.draw.connect(_draw_shape)
 	add_child(_shape)
 	move_child(_shape, 0)   # 0.1.4: the shape draws first, so a show_behind_parent child (ForkIcon/HarvestFill) draws over it, under the text
+	_build_visual_root()
+	button_down.connect(_on_press_down)
+	button_up.connect(_on_press_up)
+
+
+## 0.3.5 item 7: everything drawn (the shape, HarvestFill, glyphs, a mirror of the text) sits under VisualRoot, which squashes, pops and
+## bobs. The Button itself never moves or scales, so its touch rect, global_position and the hint tail anchor stay at rest (V11, V13).
+func _build_visual_root() -> void:
+	var kids: Array[Node] = get_children()
+	_visual = Control.new()
+	_visual.name = "VisualRoot"
+	_visual.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_visual.show_behind_parent = true
+	_visual.set_anchors_preset(Control.PRESET_FULL_RECT)
+	add_child(_visual)
+	move_child(_visual, 0)
+	for kid: Node in kids:
+		kid.reparent(_visual, false)
+	_visual.pivot_offset = size * 0.5
+
+
+## The Button's own text is drawn by the Button and cannot move, so a Label under VisualRoot draws it and the Button's own colours go clear.
+func _sync_text() -> void:
+	if text == "" and _text_label == null:
+		return
+	if _text_label == null:
+		_text_label = Label.new()
+		_text_label.name = "TextMirror"
+		_text_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_text_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+		_text_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_text_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		_text_label.add_theme_color_override("font_color", get_theme_color("font_color"))
+		_text_label.add_theme_font_size_override("font_size", get_theme_font_size("font_size"))
+		for color_name in ["font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color", "font_disabled_color"]:
+			add_theme_color_override(color_name, Color(0.0, 0.0, 0.0, 0.0))
+		_visual.add_child(_text_label)
+	if _text_label.text != text:
+		_text_label.text = text
+
+
+## Seconds of an info cue: Reduce motion plays it at juice_reduced_seconds_scale of its length, with no overshoot (0.3.5 item 2).
+func _cue(seconds: float) -> float:
+	return seconds * config.juice_reduced_seconds_scale if _reduced() else seconds
+
+
+func _reduced() -> bool:
+	return Juice.instance != null and Juice.instance.reduce_motion
+
+
+func _on_press_down() -> void:
+	_press_to(config.button_press_scale)
+
+
+func _on_press_up() -> void:
+	_press_to(1.0)
+
+
+func _press_to(target: float) -> void:
+	if _press_tween != null and _press_tween.is_valid():
+		_press_tween.kill()
+	_press_tween = create_tween()
+	_press_tween.tween_property(self, "_press", target, maxf(_cue(config.button_press_seconds), 0.001))
+
+
+## Pop-in (ease-out-back overshoot over icon_pop_in_seconds), then the bob; all icons share one phase so two circles never close up.
+func _tick_visual(delta: float) -> void:
+	var dur: float = maxf(_cue(config.icon_pop_in_seconds), 0.001)
+	_pop_t = minf(_pop_t + delta, dur)
+	var x: float = _pop_t / dur
+	var pop: float = x if _reduced() else 1.0 + 2.70158 * pow(x - 1.0, 3.0) + 1.70158 * pow(x - 1.0, 2.0)
+	var bob: float = 0.0
+	if x >= 1.0 and not _reduced() and config.juice_enabled:
+		bob = config.icon_bob_amplitude_px * sin(TAU * float(Time.get_ticks_msec()) * 0.001 / maxf(config.icon_bob_seconds, 0.01))
+	var s: float = pop * _press
+	if _visual.scale.x != s:
+		_visual.scale = Vector2(s, s)
+	if _visual.position.y != bob:
+		_visual.position = Vector2(0.0, bob)
+	if _visual.pivot_offset != size * 0.5:
+		_visual.pivot_offset = size * 0.5
 
 
 ## Antialiases every drawn line and polygon under the icon (the fork and Spin glyphs are Line2D / Polygon2D).
@@ -122,6 +209,7 @@ func set_wanted(value: bool) -> void:
 	_wanted = value
 	if not value:
 		visible = false
+		_shown_last = false
 
 
 func is_wanted() -> bool:
@@ -222,8 +310,17 @@ func _resolve_anchor() -> Node3D:
 
 func _process(_delta: float) -> void:
 	if not _wanted:
+		_shown_last = false
 		return
 	visible = place()
+	var shown: bool = is_visible_in_tree()
+	if shown and not _shown_last:   # 0.3.5 item 7: every show pops in again
+		_pop_t = 0.0
+		_press = 1.0
+	_shown_last = shown
+	if shown:
+		_sync_text()
+		_tick_visual(_delta)
 	if _shape != null and (get_draw_mode() != _last_mode or config.icon_visual_px != _last_px):
 		_last_mode = get_draw_mode()
 		_last_px = config.icon_visual_px

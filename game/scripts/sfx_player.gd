@@ -556,6 +556,7 @@ func _hook_button(button: BaseButton) -> void:
 	if _main == null or not _main.is_ancestor_of(button) or button.has_meta("sfx_tap"):
 		return
 	button.set_meta("sfx_tap", true)
+	UiPress.hook(button)   # 0.3.5 item 7: the press squash
 	button.pressed.connect(_on_button_pressed.bind(button))
 
 

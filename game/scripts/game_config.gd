@@ -194,6 +194,14 @@ extends Resource
 @export var jar_land_squash: float = 0.15              # a landing jar: y shrinks and x/z grow by this share
 @export var jar_land_seconds: float = 0.12
 
+# --- 0.3.5 item 7: UI press, icon pop-in and bob, sheet slide (spec values) ---
+@export var button_press_scale: float = 0.95           # a pressed button's drawn part; the touch rect never shrinks (V11)
+@export var button_press_seconds: float = 0.08         # down, and again back up
+@export var icon_pop_in_seconds: float = 0.18          # a floating icon's overshoot pop-in (info cue)
+@export var icon_bob_amplitude_px: float = 4.0         # the drawn part only; the touch rect stays at rest
+@export var icon_bob_seconds: float = 2.0              # one bob period
+@export var sheet_slide_seconds: float = 0.2           # a sheet slides up over the dimmed farm (info cue)
+
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.
 ## Not exported: the Dev panel's generic rows only handle bool/int/float.

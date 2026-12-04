@@ -41,6 +41,7 @@ func _au_open(m: Node) -> bool:
 	if gear == null:
 		return false
 	await _pt_tap(gear)
+	await _sheet_settle()   # 0.3.5 item 7: the sheet slides up over sheet_slide_seconds
 	return (_nn(m, "SettingsPanel") as Control).is_visible_in_tree()
 
 

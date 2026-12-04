@@ -89,6 +89,7 @@ func _tl_open_check(m: Node, second: bool, label: String) -> void:
 		return
 	await fi.tap_at(_tl_btn().get_global_rect().get_center())
 	await _frames(3)
+	await _sheet_settle()   # 0.3.5 item 7: the sheet slides up over sheet_slide_seconds
 	ck(_tl_sheet_open(), "%s step open: a real tap on Tools opens the sheet over the zoom" % label)
 	eq(_tl_row_ids(), _tl_want_ids(second), "%s step open: exactly the rows of the machine in view" % label)
 	for tab in _TL_TABS:
