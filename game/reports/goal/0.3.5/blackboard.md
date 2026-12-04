@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -245,9 +245,18 @@ FAIL    unit      20 passed, 1 failed  (godot exit 1, 691 noise lines dropped)  
 
 2 fix rounds failed on C1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept C1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C1 fix-round edits"`.
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C1 --note main session: main.gd _fork_icon_world sets ForkIcon.view_offset_y for the current zoom before place(), so at zoom end the fork returns to the farm-view Harvest icon, not its harvest_zoom_offset (-40) spot (bug from goal 2a, 12/4; L65-type old failure). Rex: start PASS _runs/20261204-031150; 5 tests incl. t_fork_returns_to_icon_twice PASS _runs/20261204-031157` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C1 (2026-12-04T03:12:33-05:00)
+
+- Change (orchestrator, Process 9): main session: main.gd _fork_icon_world sets ForkIcon.view_offset_y for the current zoom before place(), so at zoom end the fork returns to the farm-view Harvest icon, not its harvest_zoom_offset (-40) spot (bug from goal 2a, 12/4; L65-type old failure). Rex: start PASS _runs/20261204-031150; 5 tests incl. t_fork_returns_to_icon_twice PASS _runs/20261204-031157
+- Accepted: checkpoint `05f72f1` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T03:10:52-05:00): waiting-designer.
+C1 accepted with a manual fix (checkpoint `05f72f1` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
