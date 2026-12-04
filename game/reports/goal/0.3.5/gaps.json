@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T02:35:23-05:00",
+ "at": "2026-12-04T03:17:48-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -15,16 +15,21 @@
     1
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "Marker3D",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "05f72f1",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -44,10 +49,15 @@
      "kind": "node",
      "name": "SettingsPanel",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "04c25b9",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -563,28 +573,6 @@
  },
  "order": [
   {
-   "id": "C1",
-   "score": 12.54,
-   "factors": {
-    "unblocks": 3,
-    "value": 2,
-    "cost": 0.46,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C2",
-   "score": 9.78,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.22,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C3",
    "score": 9.78,
    "factors": {
@@ -679,6 +667,28 @@
     "unblocks": 1,
     "value": 2,
     "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T1.1",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T1.2",
+   "score": 3.83,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.17,
     "ready": 1,
     "blocked_by": []
    }
@@ -780,35 +790,8 @@
     "cost": 0.17,
     "ready": 0,
     "blocked_by": [
-     "C1",
      "C10",
      "C11"
-    ]
-   }
-  },
-  {
-   "id": "T1.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 0,
-    "blocked_by": [
-     "C1"
-    ]
-   }
-  },
-  {
-   "id": "T1.2",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.17,
-    "ready": 0,
-    "blocked_by": [
-     "C1"
     ]
    }
   },
