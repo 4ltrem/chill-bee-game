@@ -129,6 +129,25 @@ func stream(id: String, on: bool, at: Node3D = null) -> void:
 	_apply_stream(s)
 
 
+## Sets a running stream's rate (particles per second) and particle lifetime (0.3.5 item 4); amount is only written when it changes.
+func stream_rate(id: String, per_second: float, lifetime: float) -> void:
+	if not _streams.has(id):
+		return
+	var e: CPUParticles3D = (_streams[id] as Dictionary)["emitter"]
+	var want: int = maxi(ceili(per_second * lifetime), 1)
+	if e.amount != want:
+		e.amount = want
+	if not is_equal_approx(e.lifetime, lifetime):
+		e.lifetime = lifetime
+
+
+## The emitter of stream `id` (null before its first start), so a script can place it.
+func stream_emitter(id: String) -> CPUParticles3D:
+	if not _streams.has(id):
+		return null
+	return (_streams[id] as Dictionary)["emitter"]
+
+
 ## Plays the tween preset `id` on `node` (a pulse of `property` to `to` times its value and back over `lifetime`).
 func tween(id: String, node: Node) -> Tween:
 	var preset: Dictionary = _preset(id, "tween")
@@ -207,7 +226,7 @@ func _configure(e: CPUParticles3D, preset: Dictionary, count: int) -> void:
 	e.amount = maxi(count, 1)
 	e.lifetime = float(preset.get("lifetime", 0.6))
 	e.explosiveness = 1.0 if str(preset.get("kind", "burst")) == "burst" else 0.0
-	e.direction = Vector3.UP
+	e.direction = preset.get("direction", Vector3.UP)
 	e.spread = float(preset.get("spread", 45.0))
 	e.gravity = Vector3(0.0, float(preset.get("gravity", -9.8)), 0.0)
 	e.initial_velocity_min = float(preset.get("speed", 1.5)) * 0.6

@@ -66,7 +66,10 @@ var _crank_queued: bool = false    # begin_crank came before the lid landed: sta
 var _stop_left: float = 0.0   # seconds of the barrel's ease-out still to run before the lid lifts
 var _stop_w0: float = 0.0
 var _stop_total: float = 0.0
-var _crank_sounding: bool = false   # 0.3.4 item 5: the crank_loop sound is on
+var _stream_on: bool = false        # 0.3.5 item 4: the honey stream is running
+var _wobbled: bool = false
+var _clock_wobble: float = 0.0
+var _crank_sounding: bool = false  # 0.3.4 item 5: the crank_loop sound is on
 var _stop_k: float = 0.0
 var _stop_start: float = 0.0
 var _stop_target: float = 0.0
@@ -653,6 +656,39 @@ func _process(delta: float) -> void:
 	_update_heap()
 	_update_honey_level()
 	_update_spigot_jar(delta)
+	_update_spin_stream()
+
+
+## 0.3.5 item 4: while spin_speed > 0.01 and the centrifuge is in view, honey droplets leave the comb for the glass (Juice stream,
+## rate = spin_stream_rate_max * spin_speed / spin_max) and the barrel wobbles by spin_bucket_wobble degrees at top speed.
+## Visual only: nothing here writes spin_speed.
+func _update_spin_stream() -> void:
+	var juice: Juice = Juice.instance
+	var ratio: float = clampf(spin_speed / maxf(config.spin_max, 0.001), 0.0, 1.0)
+	var spinning: bool = spin_speed > 0.01 and juice != null and not juice.reduce_motion and _in_view()
+	if spinning != _stream_on and juice != null:
+		_stream_on = spinning
+		juice.stream("honey_stream", spinning, _spinner if _spinner != null else self)
+	if spinning:
+		juice.stream_rate("honey_stream", config.spin_stream_rate_max * ratio, config.spin_stream_lifetime)
+		var e: CPUParticles3D = juice.stream_emitter("honey_stream")
+		if e != null and _heap_root != null:
+			e.global_position = _heap_root.global_position
+	if _spinner != null:
+		var wobble: float = deg_to_rad(config.spin_bucket_wobble) * ratio if spinning else 0.0
+		if wobble > 0.0 or _wobbled:
+			_clock_wobble += get_process_delta_time()
+			_spinner.rotation.x = sin(_clock_wobble * 23.0) * wobble
+			_spinner.rotation.z = cos(_clock_wobble * 19.0) * wobble
+			_wobbled = wobble > 0.0
+
+
+func _in_view() -> bool:
+	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null:
+		return true
+	var point: Vector3 = global_position
+	return not camera.is_position_behind(point) and get_viewport().get_visible_rect().has_point(camera.unproject_position(point))
 
 
 ## 0.2 item 4 look: Gear1..Gear(N + 1) show at Gearing N. Each gear turns about its own Y with the crank (spin_speed); neighbours mesh,
