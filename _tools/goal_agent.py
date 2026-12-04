@@ -1445,6 +1445,19 @@ def skipped_store(folder, goal_id, names=None):
     return names
 
 
+def pending_store(folder, goal_id, states=None):
+    """L69: the build files a step changed so far, {path: sha1}, in the run folder's pending-work.json: read (states
+    None, `{}` if none) or write (`{}` removes the goal). A rerun after a kill commits them if nothing moved since."""
+    path = folder / "pending-work.json"
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    if states is None:
+        return data.get(goal_id, {})
+    data[goal_id] = states
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({k: v for k, v in data.items() if v}, indent=1), encoding="utf-8")
+    return states
+
+
 def summary_of(output, n=12):
     keep = [l for l in output.splitlines() if re.match(r"^(FAIL|RESULT|----|ERROR|SCRIPT ERROR|MISSING|NOT CAUGHT|"
                                                         r"\S+\.gd:\d+|ui_shots|mutate)", l.strip())]
@@ -1739,6 +1752,7 @@ def checkpoint(spec, batch, run, folder, ledger_path):
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {}
     for b in batch:
         ledger.setdefault(spec["file"], {})[b["id"]] = {"run": run, "at": now()}
+        pending_store(folder, b["id"], {})   # L69: built or accepted, so no stopped run's work is left to resume
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
     paths = BUILD_PATHS   # queue #5: the run's state (ledger, blackboard, gaps) goes in one commit at the run's end
@@ -1809,6 +1823,14 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
     start_snap = change_snapshot()   # L42: the tests a round runs follow what the step changed since here
     needs_red = [b["id"] for b in batch if b["kind"] == "test" and FAIL_FIRST.search(b["text"])]
     resumed = skipped_store(folder, goal["id"])   # criterion 5: the last step left these mutations SKIPPED (budget)
+
+    def keep_pending():   # L69: after each agent call, the files this step changed so far, over a stopped run's
+        moved = {p: h for p, h in file_states().items() if start_files.get(p) != h}
+        pending_store(folder, goal["id"], {**pending_store(folder, goal["id"]), **moved})
+
+    def stop(result):   # L69: a designer stop or failure clears the entry, so a rerun never commits past the stop
+        pending_store(folder, goal["id"], {})
+        return result
     seen_red = set()
     lines = [b for b in batch if b["kind"] == "test" and not re.search(r"\bmutations?\b", b["text"], re.I)]
     written = goal["kind"] == "test" and lines and all(marked_tests(b["id"], spec["version"]) for b in lines)
@@ -1817,8 +1839,11 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                    + ", ".join(f"{b['id']}: {', '.join(marked_tests(b['id'], spec['version']))}" for b in lines) + ")\n")   # ~800k saved)
     said = []   # L52: every reply of the step, first round and fix rounds, for the assumption stop at green
     first = {}
-    if not written and not call_agents(plan, board, usage, run, ids, max_turns=BUILD_MAX_TURNS, replies=first):
-        return "paused"
+    if not written:
+        ok = call_agents(plan, board, usage, run, ids, max_turns=BUILD_MAX_TURNS, replies=first)
+        keep_pending()
+        if not ok:
+            return "paused"
     said += first.items()
     rounds = MAX_FIX_ROUNDS + (1 if needs_red else 0)   # one round may go to Quinn alone, to reproduce the bug
     scope_rows = []   # files the last fix round changed outside its owners' folders
@@ -1962,14 +1987,14 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
             g.waiting(board, f"{ids}: the agents changed no file, so the failing tests above were already failing "
                       "before this step and are not this goal's. No fix round. The designer decides: build the goal by "
                       f"hand and `--accept {goal['id']}`, or leave it out with `--goal` (the other goals in order).")
-            return "waiting-designer"
+            return stop("waiting-designer")
         if rnd >= rounds + extra:
             g.waiting(board, f"{rounds} fix rounds failed on {ids}: " + ", ".join(f"`{l}`" for l, _ in failed)
                       + " still fail (output above). The designer decides: change the spec or the test, or fix it "
                       f"by hand and record it with `goal_agent.py {spec['file']} --accept {goal['id']} --note "
                       f"\"<the change>\"`. Then rerun the same command to go on. The fix rounds' edits are not "
                       f"committed: keep them with `python -I _tools/checkpoint.py \"{ids} fix-round edits\"`.")
-            return "waiting-designer"
+            return stop("waiting-designer")
         quinn = quinn_round(goal, failed, prev_failed, wrote, replies, last_fix)
         fix = fix_briefs(spec, goal, batch, failed, run, branch, rnd + 1, quinn=quinn, replies=replies,
                          answers=earlier_answers(board))
@@ -1977,7 +2002,9 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                    + (f" ({quinn})" if quinn else "") + "\n\n")
         keep_briefs(folder, board, fix, f"{goal['id']}-fix{rnd + 1}")
         states, looks_before, replies, last_fix = file_states(), visual_lines(), {}, list(fix)
-        if not call_agents(fix, board, usage, run, f"{ids} fix {rnd + 1}", max_turns=FIX_MAX_TURNS, replies=replies):
+        ok = call_agents(fix, board, usage, run, f"{ids} fix {rnd + 1}", max_turns=FIX_MAX_TURNS, replies=replies)
+        keep_pending()
+        if not ok:
             return "paused"
         said += replies.items()
         if not extra and passed_on(fix, states, file_states(), replies):
@@ -2010,25 +2037,40 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                       f"`goal_agent.py {spec['file']} --note \"<the pick>\"`." + table(votes, "Row")
                       + (f"\n\nAlso a question on behaviour (not a vote): answer it in the spec item."
                          + table(asks, "Question") if asks else "") + "\n\nComparison pages:\n")
-            return "waiting-designer"
+            return stop("waiting-designer")
         if asks:   # L42: a behaviour question (T9.1: keep or reset the paused crank) is not a Design Votes row
             g.waiting(board, f"Fix round {rnd + 1} on {ids} raised a question the spec does not answer, about how the "
                       f"game behaves (no visual number, so no Design Votes row). Answer it in the spec item, then rerun "
                       f"`goal_agent.py {spec['file']} --note \"<the answer>\"`. The fix rounds' edits are not committed: "
                       f"keep them with `python -I _tools/checkpoint.py \"{ids} fix-round edits\"`."
                       + table(asks, "Question"))
-            return "waiting-designer"
+            return stop("waiting-designer")
         if stray:
             scope_rows.append(f"Fix round {rnd + 1} ({', '.join(g.NAMES[a] for a in fix)}) changed these files outside "
                               f"its folder: " + ", ".join(f"`{p}`" for p in stray) + ". If one is in your folder, "
                               "keep the change only if the spec text asks for it, else undo it, and say which.")
     if goal["kind"] == "handoff" and not [h for h in scan_handoffs() if h.startswith(spec["version"])]:
         say(board, "\n**Stop:** Patricia's reply came back without the handoff file.\n")
-        return "failed"
-    if goal["kind"] != "handoff" and tree_state() == before and not resumed:   # green only because nothing moved
-                                                                  # (a resumed step's build is the earlier step's)
+        return stop("failed")
+    unmoved = goal["kind"] != "handoff" and tree_state() == before and not resumed   # green only because nothing
+    left_work = pending_store(folder, goal["id"]) if unmoved else {}                 # moved (a resumed step's build
+    why = ""                                                                          # is the earlier step's)
+    if left_work:   # L69: a killed run's work, unchanged since and alone in the tree, is committed
+        now_files = file_states()
+        moved = sorted(p for p, h in left_work.items() if now_files.get(p) != h)   # 6(b): hashes, never tree_state
+        others = sorted(set(now_files) - set(left_work))                           # 6(c): no other build file
+        why = (f"{', '.join(f'`{p}`' for p in moved)} changed since it stopped" if moved else
+               f"other build files are uncommitted too ({', '.join(f'`{p}`' for p in others)})" if others else "")
+        if not why:
+            say(board, f"- Resumed: work a stopped run left on disk: {', '.join(f'`{p}`' for p in sorted(left_work))}\n")
+            unmoved = False
+    if unmoved:
         question = (f"The agents changed no file for {ids} and the checks were already green, so it is not built. "
                     f"Their replies on the board (step {ids}, {now()}) say why; answer by editing the spec item.")
+        if left_work:
+            question += (f" A stopped run left work for {', '.join(f'`{p}`' for p in sorted(left_work))}, but {why}; "
+                         f"check it, then `--accept {goal['id']}`.")
+        pending_store(folder, goal["id"], {})
         hold(spec, goal, run, folder.parent / "ledger.json", question)
         say(board, f"- **Held:** no file changed in {', '.join(BUILD_PATHS)}; not committed. {question}\n")
         return "held"
@@ -2036,6 +2078,7 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
         question = (f"{', '.join(needs_red)} report a bug the designer saw, but only tests changed: no file in "
                     f"{', '.join(CODE_PATHS)} moved, so the bug is not fixed. Check the test against the game, "
                     f"then answer by editing the spec item, or `--accept` with a note if it really was fixed earlier.")
+        pending_store(folder, goal["id"], {})
         for b in batch:
             hold(spec, b, run, folder.parent / "ledger.json", question)
         say(board, f"- **Held:** {question}\n")

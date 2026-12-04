@@ -11,6 +11,7 @@ Claude account, Godot or git is touched. What this proves is the script's logic,
 Standard library only.
 """
 import contextlib
+import hashlib
 import io
 import json
 import re
@@ -510,6 +511,93 @@ class Loop(unittest.TestCase):
         steps = [l for l in board.splitlines() if l.startswith("### Step:")]
         self.assertEqual(len(steps), len(set(steps)))                       # a held goal is not retried in the same run
 
+    def left_work(self, saved_hash=None, extra=""):
+        """L69: C3's step with `game/scripts/x.gd` uncommitted; a pending entry with `saved_hash` (None: x.gd's own)."""
+        (self.tmp / "game" / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
+        x = self.tmp / "game" / "scripts" / "x.gd"
+        x.write_text("extends Node\n", encoding="utf-8")
+        (self.tmp / "game" / "scripts" / "y.gd").write_text("extends Node2D\n", encoding="utf-8")
+        h = hashlib.sha1(x.read_bytes()).hexdigest()                       # file_states()'s scheme
+        if saved_hash is not False:
+            folder = self.tmp / "game" / "reports" / "goal" / "t"
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / "pending-work.json").write_text(json.dumps(
+                {"C3": {"game/scripts/x.gd": saved_hash or h}}), encoding="utf-8")
+        self.scope_rows = [" M game/scripts/x.gd\n" + extra] * 12
+        return h
+
+    def pending(self):
+        p = self.tmp / "game" / "reports" / "goal" / "t" / "pending-work.json"
+        return json.loads(p.read_text(encoding="utf-8")) if p.is_file() else {}
+
+    def ledger(self):
+        return json.loads((self.tmp / "game" / "reports" / "goal" / "ledger.json").read_text(encoding="utf-8"))
+
+    def test_pending_work_is_saved_after_agents_and_cleared_on_green(self):
+        h = self.left_work(saved_hash=False)
+        self.scope_rows = [""] + self.scope_rows                            # x.gd appears after the first round
+        fake = self.fake_agent
+        def agent(a, p, max_turns=None):
+            raise ga.g.AgentError("ECONNRESET")                             # twice: the first round pauses mid-step
+        ga.run_agent = agent
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertIn("**Paused:**", board)
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertEqual(self.pending().get("C3"), {"game/scripts/x.gd": h})
+        ga.run_agent = fake
+        self.scope_rows = [" M game/scripts/x.gd\n"] * 12
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertNotIn("C3", self.pending())                              # green: nothing left to resume
+
+    def test_unchanged_work_left_by_a_killed_run_is_committed_not_held(self):
+        self.left_work()
+        self.idle = True                                                    # the rerun's agents found it done
+        calls = []
+        states = ga.file_states
+        ga.file_states = lambda: calls.append(1) or states()
+        try:
+            code, out, board = self.run_main("--max-goals", "1")
+        finally:
+            ga.file_states = states
+        self.assertGreaterEqual(len(calls), 3)                              # step start, after the agents, the hold check
+        self.assertLessEqual(len(calls), 12)                                # every call got the x.gd row
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertIn("- Resumed:", board)
+        self.assertIn("game/scripts/x.gd", next(l for l in board.splitlines() if l.startswith("- Resumed:")))
+        self.assertNotIn("**Held:**", board)
+        self.assertNotIn("held", self.ledger()["9.9-fixture.md"]["C3"])
+        self.assertNotIn("C3", self.pending())
+
+    def test_left_work_that_changed_since_is_still_held(self):
+        self.left_work(saved_hash="0" * 40)                                 # x.gd moved since the stopped run saved it
+        self.idle = True
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertNotIn("- Resumed:", board)
+        self.assertIn("**Held:**", board)
+        self.assertIn("A stopped run left work", board)
+        self.assertIn("A stopped run left work", self.ledger()["9.9-fixture.md"]["C3"]["held"])
+        self.assertNotIn("C3", self.pending())
+
+    def test_left_work_with_other_uncommitted_files_is_still_held(self):
+        self.left_work(extra=" M game/scripts/y.gd\n")                       # another goal's file would join the commit
+        self.idle = True
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertNotIn("- Resumed:", board)
+        self.assertIn("**Held:**", board)
+        self.assertIn("A stopped run left work", board)
+        self.assertIn("held", self.ledger()["9.9-fixture.md"]["C3"])
+
+    def test_a_designer_stop_clears_pending_work(self):
+        self.left_work(saved_hash=False)
+        self.scope_rows = [""] + self.scope_rows
+        self.check_codes = [1, 1, 1]                                        # two fix rounds fail: waiting-designer
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertIn("result: waiting-designer", board)
+        self.assertNotIn("C3", self.pending())                              # a rerun must stop again, not resume
+
     def test_a_held_goal_waits_until_its_spec_text_changes(self):
         spec = ga.parse_spec(SPEC)
         found = ga.scan(FIX / "game", ledger_path=FIX / "none.json")
@@ -591,7 +679,7 @@ class Loop(unittest.TestCase):
     def test_a_fix_round_that_strays_gets_a_scope_row_next_round(self):
         (self.tmp / "game" / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
         self.check_codes = [1, 0, 0, 0]                                     # contract fails once, then green
-        self.scope_rows = ["", " M game/tests/test_frames.gd\n"]            # before and after fix round 1
+        self.scope_rows = ["", "", " M game/tests/test_frames.gd\n"]        # step start, L69's save, fix round 1
         code, out, board = self.run_main("--max-goals", "1")
         self.assertIn("Check `scope`: FAIL (`game/tests/test_frames.gd` changed outside", board)
         fix2 = next(p for a, p in self.calls if "fix round 2" in p)
