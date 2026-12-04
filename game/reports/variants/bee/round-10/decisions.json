@@ -1,0 +1,9 @@
+{
+ "question": "bee-r10",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r10-*.json",
+ "pick": "all three maybe; bands accepted, wings to fix",
+ "votes": {"bee-r10-a": "maybe", "bee-r10-b": "maybe", "bee-r10-c": "maybe"},
+ "notes": {"bee-r10-a": "wings are not touching body, they can clip a bit as long as most of them are in the air", "bee-r10-b": "same", "bee-r10-c": "same"},
+ "next": "bee-r11: wing-height row on r10-b by compose_variant.py, wings lowered and moved in (dy, dz) a -0.04/0.028, b -0.07/0.049, c -0.10/0.07; the picked offset then applies to all three stripe counts"
+}
