@@ -1,0 +1,9 @@
+{
+ "question": "bee-r6",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r6-*.json",
+ "pick": "none (all three no, no notes)",
+ "votes": {"bee-r6-a": "no", "bee-r6-b": "no", "bee-r6-c": "no"},
+ "notes": {},
+ "next": "designer quiz 12/4: fix r6 artifacts. bee-r7 keeps r6's changes, the front ring becomes a thin band (no z-fighting dots), b's near antenna no longer crosses the face"
+}
