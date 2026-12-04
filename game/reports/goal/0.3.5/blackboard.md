@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -524,9 +524,18 @@ FAIL    ui        no total line  (godot exit 3221225477, 0 noise lines dropped) 
 
 2 fix rounds failed on C3: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept C3 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C3 fix-round edits"`.
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C3 --note main session (bisect): Patricia's juice.gd burst(id, pos, overrides: Dictionary = {}) with Dictionary.merged() crashed Godot 4.2.1 at start (0xC0000005, no log line; committed code and game_config.gd alone started, juice.gd added crashed _runs/20261204-034605). Fix: burst(id, pos) back to 2 args, new burst_with(id, pos, overrides) merging with a loop; honeycomb.gd calls Juice.instance.burst_with (no static call); fire_burst back to 2 args; honeycomb.gd elif indent restored (:425). Rex: start PASS _runs/20261204-034655; C3's 27 tests PASS _runs/20261204-034702 (cell_flight.gd:82 lambda noise predates C3, seen 12/3)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C3 (2026-12-04T03:48:54-05:00)
+
+- Change (orchestrator, Process 9): main session (bisect): Patricia's juice.gd burst(id, pos, overrides: Dictionary = {}) with Dictionary.merged() crashed Godot 4.2.1 at start (0xC0000005, no log line; committed code and game_config.gd alone started, juice.gd added crashed _runs/20261204-034605). Fix: burst(id, pos) back to 2 args, new burst_with(id, pos, overrides) merging with a loop; honeycomb.gd calls Juice.instance.burst_with (no static call); fire_burst back to 2 args; honeycomb.gd elif indent restored (:425). Rex: start PASS _runs/20261204-034655; C3's 27 tests PASS _runs/20261204-034702 (cell_flight.gd:82 lambda noise predates C3, seen 12/3)
+- Accepted: checkpoint `706b8c4` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T03:23:47-05:00): waiting-designer.
+C3 accepted with a manual fix (checkpoint `706b8c4` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
