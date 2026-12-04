@@ -1,0 +1,9 @@
+{
+ "question": "bee-r8",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r8-*.json",
+ "pick": "a (head 0.34) maybe; bigger heads no",
+ "votes": {"bee-r8-a": "maybe", "bee-r8-b": "no", "bee-r8-c": "no"},
+ "notes": {"bee-r8-a": "more stripes in middle section"},
+ "next": "bee-r9 from r8-a by compose_variant.py + radius Edits: abdomen stripes a 3 even (-0.5/-0.3/-0.1), b 4 (-0.48/-0.36/-0.24/-0.12, Stripe1 radius 0.252), c 5 thin (every 0.1, height 0.04, new Mesh_StripeMid 0.295)"
+}
