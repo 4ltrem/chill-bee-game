@@ -958,12 +958,16 @@ class Loop(unittest.TestCase):
     def test_skipped_mutations_leave_the_goal_pending_then_the_next_step_runs_only_them(self):
         """Criterion 5: SKIPPED (budget) is never a pass and never a miss: no ledger line, no commit, no fix round."""
         self.written_fixture()
-        self.check_codes = [0, 0, 0]
+        self.check_codes = [0, 0, 0, 0]                                      # contract, tests, two tries
         self.mut_outs = ["CAUGHT  a: failed: t_frames_scale\nSKIPPED (budget) b two\n"
-                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n"]
+                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n",
+                         "SKIPPED (budget) b two\nmutate: 0 of 0 caught, 1 SKIPPED (budget)\n"]   # no progress
         code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        self.assertEqual(len(self.mutate_cmds()), 2)
         self.assertIn("Check `mutations`: PENDING (1 SKIPPED (budget)", board)
+        self.assertIn("after 2 tries", board)
         self.assertIn("result: paused", board)
+        self.assertEqual(ga.skipped_store(self.tmp / "game" / "reports" / "goal" / "t", "T3.1"), ["b two"])
         self.assertFalse([p for _, p in self.calls if "fix round" in p])
         self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
         ledger = json.loads((self.tmp / "game" / "reports" / "goal" / "ledger.json").read_text(encoding="utf-8"))
@@ -977,6 +981,67 @@ class Loop(unittest.TestCase):
         self.assertNotIn("--since", cmd)
         self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
         self.assertEqual(ga.skipped_store(self.tmp / "game" / "reports" / "goal" / "t", "T3.1"), [])
+
+    def test_budget_skipped_mutations_rerun_in_the_same_step_until_none_left(self):
+        """L69: 0.3.5 T1.1/T1.2 went green but paused on `SKIPPED (budget)`; the fix was only to rerun the command."""
+        self.written_fixture()
+        self.check_codes = [0, 0, 0, 0, 0]                                   # contract, tests, three tries
+        self.mut_outs = ["CAUGHT  a: failed: t_frames_scale\nSKIPPED (budget) b\nSKIPPED (budget) c\n"
+                         "mutate: 1 of 1 caught, 2 SKIPPED (budget)\n",
+                         "CAUGHT  b: failed: t_frames_scale\nSKIPPED (budget) c\n"
+                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n",
+                         "CAUGHT  c: failed: t_frames_scale\nmutate: 1 of 1 caught, 0 SKIPPED (budget)\n"]
+        fake = self.fake_cmd                    # this fixture skips Quinn: stand in for the round's edit, so the
+        def edited(cmd, env=None, timeout=0):   # green step is committed rather than held as no-change
+            code, out = fake(cmd, env, timeout)
+            if cmd[0] == "git" and cmd[1] in ("status", "diff") and "-uall" not in cmd and self.mutate_cmds():
+                out += " M game/scripts/y.gd\n"
+            return code, out
+        ga.run_cmd = edited
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        first, second, third = self.mutate_cmds()
+        self.assertEqual(second[3:6], ["b", "c", "--budget"])
+        self.assertEqual(third[3:5], ["c", "--budget"])
+        for cmd in (first, second, third):
+            self.assertEqual(cmd[cmd.index("--budget") + 1], "300")
+            self.assertEqual(cmd[cmd.index("--tests") + 1], "t_frames_scale")
+        self.assertFalse([p for _, p in self.calls if "fix round" in p])    # no agent after the first round
+        self.assertEqual(len([c for c in self.godot_cmds() if "--only" in c]), 1)   # and no step test rerun
+        self.assertIn("running only those again (try 2 of 3)", board)
+        self.assertNotIn("PENDING", board)
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertEqual(ga.skipped_store(self.tmp / "game" / "reports" / "goal" / "t", "T3.1"), [])
+
+    def test_budget_retries_stop_at_three_tries(self):
+        self.written_fixture()
+        self.check_codes = [0, 0, 0, 0, 0, 0]                                # contract, tests, tries (one spare)
+        self.mut_outs = ["CAUGHT  a: failed: t_frames_scale\nSKIPPED (budget) b\nSKIPPED (budget) c\n"
+                         "SKIPPED (budget) d\nmutate: 1 of 1 caught, 3 SKIPPED (budget)\n",
+                         "CAUGHT  b: failed: t_frames_scale\nSKIPPED (budget) c\nSKIPPED (budget) d\n"
+                         "mutate: 1 of 1 caught, 2 SKIPPED (budget)\n",
+                         "CAUGHT  c: failed: t_frames_scale\nSKIPPED (budget) d\n"
+                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n",
+                         "CAUGHT  d: failed: t_frames_scale\nmutate: 1 of 1 caught, 0 SKIPPED (budget)\n"]
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        self.assertEqual(len(self.mutate_cmds()), 3)
+        self.assertIn("Check `mutations`: PENDING (1 SKIPPED (budget)", board)
+        self.assertIn("after 3 tries", board)
+        self.assertIn("result: paused", board)
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+        self.assertEqual(ga.skipped_store(self.tmp / "game" / "reports" / "goal" / "t", "T3.1"), ["d"])
+
+    def test_a_mutation_missed_on_a_retry_gets_a_fix_round(self):
+        self.written_fixture()
+        self.check_codes = [0, 0, 0, 1, 0, 0, 0]                             # contract, tests, try 1, try 2; round 2
+        self.mut_outs = ["CAUGHT  a: failed: t_frames_scale\nSKIPPED (budget) b\n"
+                         "mutate: 1 of 1 caught, 1 SKIPPED (budget)\n",
+                         "MISSED  b: every test passed\nmutate: 0 of 1 caught, 0 SKIPPED (budget)\n",
+                         "CAUGHT  a: failed: t_frames_scale\nCAUGHT  b: failed: t_frames_scale\n"
+                         "mutate: 2 of 2 caught, 0 SKIPPED (budget)\n"]       # the fix round's full rerun
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        self.assertTrue([p for _, p in self.calls if "fix round" in p])
+        self.assertNotIn("PENDING", board)
+        self.assertGreaterEqual(len(self.mutate_cmds()), 3)
 
     def test_a_timeout_with_a_failing_test_still_gets_a_fix_round(self):
         self.assertTrue(ga.timed_out(self.TIMEOUT))

@@ -131,8 +131,11 @@ SUITE_FILES = {"play_loop.gd": "play", "r4_measure.gd": "measure", "snapshot_pop
 UNIT_FILES = re.compile(r"^(test_\w+|farm_input)\.gd$")   # the unit chain (run_tests.gd only lists names); shot scripts are not checks
 FULL_SUITE = ["all", "--time-scale", "6", "--skip-x1", "--shards", "4"]   # the end-of-run check: every suite, as at a checkpoint
 # plan-fast-tests criterion 5: a step's mutation run proves only its own tests and stops starting mutations after this
-# many seconds (the baseline run included); the rest print `SKIPPED (budget)` and the goal stays pending.
+# many seconds (counted after the copy and baseline, L69); the rest print `SKIPPED (budget)` and the goal stays pending.
 MUTATE_BUDGET_S = 300
+# L69: budget-skipped mutations rerun in the same step (only those names) while each try skips fewer, up to this many
+# tries in all; the goal pauses as pending only when names are still skipped after that.
+MUTATE_TRIES = 3
 # L40 (obstacles item 18): each round reran all ~200 unit tests (~12.5 min; T12.1 ran three for 2 min of agents), since
 # L39 only added suites. A round now runs the goal's own tests plus last round's failures (`--only`); L42 added the
 # tests the step's changes impact and dropped the step's full unit gate (the run's end runs every suite: final_suite()).
@@ -1862,11 +1865,23 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                     code, out = run_cmd([sys.executable, "-I", "_tools/mutate.py", *names, "--budget",
                                          str(MUTATE_BUDGET_S), *(["--tests", ",".join(own)] if own else [])], env=env)
             if label == "mutations":   # criterion 5: SKIPPED is never a pass nor a miss: the goal stays pending
-                left = skipped_store(folder, goal["id"], mutate_skipped(out))
+                left, tries = mutate_skipped(out), 1
+                while left and not code and tries < MUTATE_TRIES:   # L69: rerun only the skipped while each try skips fewer
+                    say(board, f"- Check `mutations`: {len(left)} SKIPPED (budget); running only those again "
+                               f"(try {tries + 1} of {MUTATE_TRIES})\n")
+                    code2, out2 = run_cmd([sys.executable, "-I", "_tools/mutate.py", *left, "--budget",
+                                           str(MUTATE_BUDGET_S), *(["--tests", ",".join(own)] if own else [])], env=env)
+                    out, code, tries = out + "\n" + out2, code or code2, tries + 1
+                    new = mutate_skipped(out2)
+                    shrank = len(new) < len(left)
+                    left = new
+                    if code2 or not shrank:   # a MISSED/BROKEN row goes to the fix-round handling below
+                        break
+                left = skipped_store(folder, goal["id"], left)   # the last try's list: a joined `out` re-lists caught names
                 rows = re.findall(r"^(?:CAUGHT|MISSED|BROKEN)\s.*$", out, re.M)
                 if left and all(r.startswith("CAUGHT") or STALE_FIND.search(r) for r in rows):
-                    say(board, f"- Check `mutations`: PENDING ({len(left)} SKIPPED (budget) after "
-                               f"{MUTATE_BUDGET_S} s; not accepted, no fix round). Rerun the same command: the next "
+                    say(board, f"- Check `mutations`: PENDING ({len(left)} SKIPPED (budget) after {tries} "
+                               f"{'try' if tries == 1 else 'tries'} of {MUTATE_BUDGET_S} s; not accepted, no fix round). Rerun the same command: the next "
                                f"step runs only these:\n\n```\n" + "\n".join(left) + "\n```\n")
                     return "paused"
             if code and label == "mutations":   # only stale `find` strings left: warn, the code moved, not the tests

@@ -22,8 +22,9 @@ the CB_ONLY env var of run_tests.gd (minutes saved per mutation); without `expec
 Each mutation logs to its own file. Exit 0 only when every mutation that ran was caught. Standard library only.
 
 --tests a,b keeps only the entries whose `expect` names one of those tests (after the name and --since filters;
-an entry with no `expect` runs its whole suite, so --tests drops it). --budget SECONDS (from the start of the run)
-is checked before each mutation; the ones not started print `SKIPPED (budget)`. SKIPPED is neither CAUGHT nor
+an entry with no `expect` runs its whole suite, so --tests drops it). --budget SECONDS (counted from after the game
+copy and the baseline) is checked before each mutation; the first mutation of a call always starts, so every retry
+makes progress; the ones not started print `SKIPPED (budget)`. SKIPPED is neither CAUGHT nor
 MISSED: it alone never makes the exit code non-zero, and the summary line counts it apart:
 `mutate: C of R caught, S SKIPPED (budget)` (R = mutations run).
 """
@@ -117,9 +118,9 @@ def main(argv=None):
     ap.add_argument("--root", default=os.path.join(REPO, "game"))
     ap.add_argument("--timeout", type=int, default=900)
     ap.add_argument("--tests", help="comma-separated test names: keep only mutations whose `expect` names one")
-    ap.add_argument("--budget", type=float, help="seconds; mutations not started by then are SKIPPED (budget)")
+    ap.add_argument("--budget", type=float, help="seconds, counted from after the copy and baseline; mutations not started by "
+                    "then are SKIPPED (budget); the first mutation always starts")
     args = ap.parse_args(argv)
-    run_start = time.time()
     mutations = json.load(open(args.file, encoding="utf-8"))
     if args.names:
         mutations = [m for m in mutations if m["name"] in args.names]
@@ -153,8 +154,9 @@ def main(argv=None):
             red_before = failed_tests(base) if base["status"] != "TIMEOUT" else set(expected)
             print(f"mutate baseline: {len(expected)} expected tests, {len(red_before)} already failing",
                   file=sys.stderr, flush=True)
+        run_start, ran = time.time(), 0   # the budget counts from here: after the copy and the baseline (L69)
         for i, m in enumerate(mutations, 1):
-            if args.budget is not None and time.time() - run_start >= args.budget:
+            if args.budget is not None and ran and time.time() - run_start >= args.budget:
                 rows.append((m["name"], "SKIPPED", "budget"))
                 continue
             path = os.path.join(copy, m["file"])
@@ -167,7 +169,7 @@ def main(argv=None):
             open(path, "w", encoding="utf-8", newline="").write(original.replace(m["find"], m["replace"]))
             suite = args.suite or m.get("suite", "unit")
             slug = re.sub(r"[^a-z0-9]+", "-", m["name"].lower()).strip("-")[:40]
-            started = time.time()
+            started, ran = time.time(), ran + 1   # the first started mutation always runs, whatever the budget
             try:
                 result = godot_run.run_suite(suite, copy, logdir, args.timeout, env=mutation_env(m, suite),
                                              log_name=f"{suite}-{i}-{slug}")
