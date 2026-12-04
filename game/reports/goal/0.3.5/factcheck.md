@@ -1,13 +1,13 @@
 ---
 spec: 0.3.5-juice-pass.md
-spec_hash: 46c322e46f45
+spec_hash: cf835d1ce48f
 claims: 36
 untrue: 0
 unclear: 0
 ---
 # Fact-check: 0.3.5-juice-pass.md
 
-Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Doris: 63,673 tokens, 7 turns. 33 unchanged claims kept their earlier verdicts; 3 checked now.
+Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Every claim kept its earlier verdict. 36 unchanged claims kept their earlier verdicts; 0 checked now.
 
 | # | Verdict | Evidence | Why | Item | Claim |
 |---|---|---|---|---|---|

@@ -1,8 +1,8 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T15:51:59-05:00",
- "unit_log": "game/reports/_runs/20261204-001327/unit.log",
+ "at": "2026-12-04T17:11:41-05:00",
+ "unit_log": "game/reports/_runs/20261204-163037/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -31,14 +31,14 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
@@ -350,14 +350,18 @@
     10
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C10 and the checks were already green, so it is not built. Their replies on the board (step C10, 2026-12-04T15:25:28-05:00) say why; answer by editing the spec item."
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "870dd18",
+     "ok": true
+    }
    ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "C11": {
    "kind": "change",
@@ -376,6 +380,18 @@
      "kind": "node",
      "name": "Marker3D",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice",
+     "ok": false,
+     "result": "not run"
+    },
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -420,7 +436,7 @@
     "C10",
     "C11"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
@@ -431,20 +447,32 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice",
+     "ok": false,
+     "result": "not run"
+    },
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
+     "ok": false,
+     "result": "not run"
     }
    ],
    "built": false,
@@ -464,7 +492,7 @@
    "depends": [
     "C1"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
@@ -475,24 +503,29 @@
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
   "T1.2": {
    "kind": "test",
-   "title": "item 1, the zero-time rule: the same recorded replay (`input_recorder.",
+   "title": "item 1, the zero-time rule: the same deterministic harvest-to-sale pas",
    "owners": [
     "Quinn"
    ],
@@ -509,9 +542,14 @@
      "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "1a5628d",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -680,26 +718,33 @@
    "depends": [
     "C11"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice",
+     "ok": false,
+     "result": "not run"
+    },
+    {
+     "kind": "test",
+     "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
+     "ok": false,
+     "result": "not run"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   }
  },
  "order": [
-  {
-   "id": "T11.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T2.1",
    "score": 3.84,
@@ -787,9 +832,18 @@
     "ready": 1,
     "blocked_by": []
    }
+  },
+  {
+   "id": "T.1",
+   "score": 1.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
   }
  ],
- "ambiguous": [
-  "C10"
- ]
+ "ambiguous": []
 }

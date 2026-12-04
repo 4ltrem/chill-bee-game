@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -1927,9 +1927,154 @@ Command: `goal_agent.py 0.3.5-juice-pass.md --accept T1.2 --note Spec line 73 ch
 - Change (orchestrator, Process 9): Spec line 73 changed by the designer 12/4: live twin runs instead of a recorded replay (replay_core.gd doesn't reproduce scraping: 0 cells). Test rewritten by Quinn plus a discarded warm-up pass (the first pair differed ~5 s either way); replay_core.gd now keeps a recording's juice_enabled (no_welcome forced it off). Test PASS _runs/20261204-164200; coin mutation CAUGHT.
 - Accepted: checkpoint `1a5628d` on `main`
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 19: scan (2026-12-04T17:11:41-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 1 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (7 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | partial (built, waits on its tests) | 3/6 present: ✗ node Marker3D, ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cu ... |
+| C10 Tests and shots run with juice off | change | - | partial (built, waits on its tests) | ✓ ledger 870dd18 |
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✗ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice (not run), ✓ ledger a9060f7 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial | 2/6 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twic ... |
+| T1.1 item 1: with `juice_enabled` false, a full harvest-to-sale r | test | Quinn | partial (built, waits on its tests) | ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice (not run), ✓ ledger 0.3.5 |
+| T1.2 item 1, the zero-time rule: the same deterministic harvest-t | test | Quinn | done | ✓ test t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice, ✓ ledger 1a5628d |
+| T11.1 item 11 (if kept): the flower material's sway amplitude is 0 | test | Quinn | partial (built, waits on its tests) | ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✗ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice (not run), ✓ ledger 0.3.5 |
+
+### Order: new or rescored (1 of 9)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 9 | T.1 every test run sets `show_hint = false` and `juice | 1.84 | 0 | 1 | 0.16 | 1 | housekeeping/handoff; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T2.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T2.1, T.1 (2026-12-04T17:11:41-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T2.1-quinn.md` (4923 chars)
+- Budget guard for Quinn: allow (reading 4 min old)
+
+**Quinn** (1,629,696 tokens, 41 turns, 194 s):
+
+Four Reduce motion tests (T2.1) are written and registered. The `--check-only` parse of the whole chain printed no errors, and `test_registry.py` reports 366 registered tests matching 366 functions. I ran no tests or mutations.
+
+**Files changed**
+- `tests/test_reduce_motion.gd` (new, 4 tests, each with `# goal T2.1`)
+- `tests/test_helpers_13.gd` (shared helpers added)
+- `tests/run_tests.gd` (`extends` line and the `# 0.3.5 item 2 (written from …)` group)
+- `tests/mutations.json` (9 mutations, two per sequence test)
+
+**Node names used:** `MotionSwitch`, `SettingsPanel`, `MoneyLabel`, `Juice`, `LangFrenchButton`, `LangEnglishButton`, and nodes named `*Coin*`.
+
+**Open questions**
+- Item 2: the spec names no node for the switch or the coins. I took `MotionSwitch` and `*Coin*` from `settings_ui.gd` and `farm_ui.gd`.
+- Item 2: the spec names no reload method or settings path. I used `reload_audio_settings()` and `settings_path`.
+- Item 2: does a sale's count-up reach the value after `money_countup_seconds` exactly, or after the fly delay too?
+- `farm_ui.gd` still flies shortened coins under Reduce motion, so the sale test should fail on that.
+- The two mutations for the reload and French tests break run 1 as well, so they are not strictly twice-only.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 26 (cap 30; CLI num_turns 41); end `success`
+
+- Tests this round (9): calls a helper changed in `tests/test_helpers_13.gd` (8): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/run_tests.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/test_reduce_motion.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      8 passed, 1 failed  (godot exit 1, 525 noise lines dropped)  game/reports/_runs/20261204-171507/unit.log
+    FAIL  t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice  run 1 reduce off step sale: MoneyLabel reads the new value after money_countup_seconds: expected 30 got 1 | run 1 reduce on step sale: no coin was ever shown: expec
+    ERROR: Parameter "m" TIME  t_camera_pan_follows_time_scale  23643 ms wall
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T2.1-fix1-quinn.md` (3212 chars)
+- Budget guard for Quinn: allow (reading 13 min old)
+
+**Quinn** (156,025 tokens, 9 turns, 21 s):
+
+I fixed the failing sale test in `game/tests/test_reduce_motion.gd`. I did not run anything.
+
+- **Cause:** `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice` checked `MoneyLabel` at `money_countup_seconds` + 0.1 s after the sale. `farm_ui.gd` (lines 441-453) starts the count-up only after the coin flight (`sale_coin_fly_seconds`), so the label was still counting (it read 1). This is a wrong expectation in the test, not a game defect.
+- **Fix:** the test now samples at (`sale_coin_fly_seconds` + `money_countup_seconds`) + 0.2 s. With Reduce motion on, that sum is multiplied by `juice_reduced_seconds_scale`. This follows the spec's "info cue plays in its short form" (item 2).
+- **Not touched:**
+  - `t_camera_pan_follows_time_scale` appears in the output only as a timing line (23643 ms wall), with no failure message, so I changed nothing for it.
+  - The `ERROR: Parameter "m"` line has no test attached. I changed nothing for it either.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 9); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (9): calls a helper changed in `tests/test_helpers_13.gd` (8): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/run_tests.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/test_reduce_motion.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; last failures (1): `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      8 passed, 1 failed  (godot exit 1, 525 noise lines dropped)  game/reports/_runs/20261204-172040/unit.log
+    FAIL  t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice  run 1 reduce on step sale: no coin was ever shown: expected 0 got 4 | run 2 reduce on step sale: no coin was ever shown: expected 0 got 4  (31219 ms)
+    ERROR: Parameter "m" TIME  t_camera_pan_follows_time_scale  23651 ms wall
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/T2.1-fix2-patricia.md` (3483 chars)
+- Budget guard for Patricia: allow (reading 18 min old)
+
+**Patricia** (120,925 tokens, 9 turns, 18 s):
+
+I fixed the failing unit test, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`. I haven't run any checks, as instructed.
+
+**Cause:** with Reduce motion on, `_on_truck_sold` in `game/scripts/farm_ui.gd` still flew the coins, only shorter. The test and the spec's verification line for item 2 say a sale adds no coins.
+
+**Fix:** when `Juice.reduce_motion` is on, the sale no longer calls `_fly_coins`. The count-up delay (`fly`, already scaled by `juice_reduced_seconds_scale`) and the count-up itself are unchanged. The label should still reach the new value at the same time.
+
+**`t_camera_pan_follows_time_scale`:** the log line `ERROR: Parameter "m" TIME` isn't tied to any failing row, and the pan test isn't marked as failed. I changed nothing for it. If it fails again, I'd need `diag needed` output from Quinn.
+
+I added no placeholders and changed no sizes or fonts.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 9); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (16): calls a helper changed in `tests/test_helpers_13.gd` (8): `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/run_tests.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; changed in `tests/test_reduce_motion.gd` (4): `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; impacted by `scripts/farm_ui.gd` (via `FarmUI`, `Juice`, `farm_ui`, `juice_enabled`, `juice_reduced_seconds_scale`, `money_countup_seconds`, `sale_coin_fly_seconds`) (12): `t_camera_back_from_second_stop`, `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_no_continue_button`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`, `t_spin_placed_by_scene`, `t_zoom_ui_and_camera`; last failures (1): `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: 4 SKIPPED (budget); running only those again (try 2 of 3)
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 4 of 4 caught, 4 SKIPPED (budget)
+mutate baseline: 4 expected tests, 0 already failing
+mutate 1/8: 0.3.5 item 2 T2.1: Reduce motion still plays the uncap flake and droplet bursts (leave step) ... CAUGHT in 32s
+mutate 2/8: 0.3.5 item 2 T2.1: the per-sweep particle count is never reset, so the second uncap run plays no burst (twice step) ... CAUGHT in 33s
+mutate 3/8: 0.3.5 item 2 T2.1: the money label counts up ten times too slowly, so it misses the new value in time (sale step) ... CAUGHT in 166s
+mutate 4/8: 0.3.5 item 2 T2.1: a coin flight is never counted as finished, so the second sale flies no coins (twice step) ... CAUGHT in 166s
+mutate: 3 of 4 caught, 0 SKIPPED (budget)
+mutate baseline: 2 expected tests, 0 already failing
+mutate 1/4: 0.3.5 item 2 T2.1: a reload of settings.json ignores the saved Reduce motion choice (leave/come back step) ... CAUGHT in 4s
+mutate 2/4: 0.3.5 item 2 T2.1: settings.json is written only the first time, so a later choice is lost on reload (twice step) ... CAUGHT in 4s
+mutate 3/4: 0.3.5 item 2 T2.1: the French text of the Reduce motion key is the English one ... MISSED in 5s
+mutate 4/4: 0.3.5 item 2 T2.1: the open sheet's Reduce motion row never refreshes on a language switch (twice step) ... CAUGHT in 5s
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T2.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T2.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T2.1, T.1 fix-round edits"`.
+
 ## Result
 
-T1.2 accepted with a manual fix (checkpoint `1a5628d` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-04T17:42:05-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
@@ -1970,4 +2115,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 | Quinn, T1.1, T1.2 | 1,346,840 | 76,169 | 29 | 153 s |
 | Quinn, T1.1, T1.2 fix 1 | 208,917 | 31,443 | 9 | 26 s |
 | Quinn, T11.1 | 404,489 | 41,468 | 26 | 50 s |
-| **Total** | **7,710,459** | | | |
+| Quinn, T2.1, T.1 | 1,629,696 | 84,254 | 41 | 194 s |
+| Quinn, T2.1, T.1 fix 1 | 156,025 | 28,213 | 9 | 21 s |
+| Patricia, T2.1, T.1 fix 2 | 120,925 | 23,080 | 9 | 18 s |
+| **Total** | **9,617,105** | | | |
