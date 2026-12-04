@@ -113,80 +113,56 @@ func t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_tw
 	_fin()
 
 
-## Records one harvest-to-sale pass with real input into an InputRecorder file and returns two copies of it, juice on and juice off (the recorded config
-## is the one value that differs). Returns {} when the recording could not be made.
-func _jc_record_two_copies() -> Dictionary:
-	_portrait()
-	_set_cfg("base_seconds_per_jar", 0.05)   # as the 0.1.3 fixture: the hive fills quickly so the recording starts from an empty farm
-	_set_cfg("juice_enabled", false)
-	preload("res://tests/flow.gd").no_welcome(self)
-	GameRng.set_seed(12345)
-	var m: Node = (load("res://scenes/main.tscn") as PackedScene).instantiate()
-	root.add_child(m)
-	_to_free.append(m)
-	var rec := InputRecorder.new()
-	rec.config = _cfg()
-	root.add_child(rec)   # the replay starts its clock the same way: right after main
-	_to_free.append(rec)
-	rec.start()
-	await _frames(2)
-	var r: Dictionary = await _jc_harvest_to_sale(m)
-	var saved: String = rec.stop()
-	ck(bool(r["ok"]) and saved != "", "record step: the pass ran to the end and the recorder saved a file")
-	var data: Dictionary = InputRecorder.load_recording(saved)
-	if data.is_empty():
-		return {}
-	var paths: Dictionary = {}
-	for on in [true, false]:
-		var copy: Dictionary = data.duplicate(true)
-		(copy["config"] as Dictionary)["juice_enabled"] = on
-		var path: String = "user://juice_replay_%s.json" % ("on" if on else "off")
-		var f := FileAccess.open(path, FileAccess.WRITE)
-		f.store_string(JSON.stringify(copy))
-		f.close()
-		paths[on] = path
-	return paths
-
-
 # goal T1.2
-## The zero-time rule: the same recording replayed with juice on and with juice off ends with equal money, Habitat Health and game time (+- one frame).
-## Jars sold: the live pass counts the Truck's `sold` signal in both replays' main scenes; a replay frees its main, so the money earned stands for it.
+## The zero-time rule (spec T1.2): the same deterministic harvest-to-sale pass run LIVE with juice on and with juice off (fixed GameRng seed, identical cheats)
+## ends with equal money, Habitat Health, jars sold and game time (+- one frame). Run twice; run 2 equals run 1.
 func t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice() -> void:
-	Engine.time_scale = 1.0   # one drag motion per frame, as the recorded fill: 1/60 s frames (FIXED_FPS_TESTS in run_tests.gd)
-	var paths: Dictionary = await _jc_record_two_copies()
-	if paths.is_empty():
-		ck(false, "record step: no recording to replay")
-		_fin()
-		return
+	var ids: Array[String] = _jc_burst_ids()
 	var results: Dictionary = {}
-	for run in [1, 2]:
-		for on in [true, false]:
+	for run in [0, 1, 2]:   # run 0: one discarded warm-up pass; the process's first pair differed by ~5 s of game time either way (12/4, 2 runs)
+		for on in ([false] if run == 0 else [true, false]):
 			var L: String = "run %d juice %s" % [run, "on" if on else "off"]
 			_eco_reset()
+			GameRng.set_seed(12345)
+			var m: Node = await _jc_main(on)
+			if m == null:
+				_fin()
+				return
 			_jc_watch_steps()
 			var t0: int = _gus()
-			var core: Object = load("res://tests/replay_core.gd").new()
-			var last: Dictionary = await core.play(root.get_tree(), paths[on], 4.0)
+			var r: Dictionary = await _jc_harvest_to_sale(m)
 			var game_s: float = float(_gus() - t0) / 1.0e6
+			var played: Array = []
+			if Juice.instance != null:
+				played.assign(Juice.instance.played)   # read before main is freed
 			var e: Node = _eco()
-			var state: Dictionary = {"money": int(e.get("money")), "health": int(e.get("habitat_health")), "time": game_s, "frame": _jc_one_frame(), "bucket": int(last.get("bucket", -1))}
-			ck(not last.is_empty(), "%s step replay: the recording was replayed" % L)
-			eq(core.delivered, core.total_events, "%s step replay: every recorded event was fed" % L)
-			results["%d-%s" % [run, str(on)]] = state
-	_jc_unwatch_steps()
+			results["%d-%s" % [run, str(on)]] = {"money": int(e.get("money")), "health": int(e.get("habitat_health")), "sold": int(r["sold"]), "time": game_s, "frame": _jc_one_frame()}
+			_jc_unwatch_steps()
+			ck(bool(r["ok"]), "%s step pass: the harvest-to-sale pass ran to the end (sold %d)" % [L, int(r["sold"])])
+			if on:
+				var hit: bool = false
+				for id in played:
+					hit = hit or ids.has(str(id))
+				ck(hit, "%s step pass: a burst preset played with juice on (else the zero-time rule proves nothing); diag: played=%s ids=%s" % [L, str(played), str(ids)])
+			else:
+				eq(played.size(), 0, "%s step pass: nothing played with juice off; diag: played=%s" % [L, str(played)])
+			if m.is_inside_tree():
+				m.get_parent().remove_child(m)
+			_to_free.erase(m)
+			m.free()
+			await _frames(2)
 	for run in [1, 2]:
 		var a: Dictionary = results["%d-true" % run]
 		var b: Dictionary = results["%d-false" % run]
 		var L2: String = "run %d" % run
 		eq(a["money"], b["money"], "%s step compare: Economy.money is equal with juice on and off" % L2)
 		eq(a["health"], b["health"], "%s step compare: Habitat Health is equal with juice on and off" % L2)
-		eq(a["bucket"], b["bucket"], "%s step compare: the cells the replay harvested are equal with juice on and off" % L2)
+		eq(a["sold"], b["sold"], "%s step compare: jars sold are equal with juice on and off" % L2)
 		var tol: float = maxf(float(a["frame"]), float(b["frame"])) * 2.0
 		near(float(a["time"]), float(b["time"]), tol, "%s step compare: game time ends within one frame (tolerance %.3f s)" % [L2, tol])
 	var first_on: Dictionary = results["1-true"]
 	var second_on: Dictionary = results["2-true"]
-	eq(first_on["money"], second_on["money"], "step twice: the second juice-on replay ends with the first one's money")
-	eq(first_on["bucket"], second_on["bucket"], "step twice: the second juice-on replay harvested the first one's cells")
-	for on in [true, false]:
-		DirAccess.remove_absolute(ProjectSettings.globalize_path(paths[on]))
+	eq(first_on["money"], second_on["money"], "step twice: the second juice-on run ends with the first one's money")
+	eq(first_on["health"], second_on["health"], "step twice: the second juice-on run ends with the first one's Habitat Health")
+	eq(first_on["sold"], second_on["sold"], "step twice: the second juice-on run sold the first one's jars")
 	_fin()

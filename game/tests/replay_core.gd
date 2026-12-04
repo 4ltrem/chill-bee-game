@@ -66,6 +66,9 @@ func play(tree: SceneTree, path: String, tail: float = 4.0) -> Dictionary:
 		saved[n] = cfg.get(n)
 	InputRecorder.apply(rec, cfg)
 	preload("res://tests/flow.gd").no_welcome(tree)   # 0.3 item 1: a replay plays the farm, not the welcome overlay
+	var rcfg: Dictionary = rec.get("config", {}) as Dictionary
+	if rcfg.has("juice_enabled"):   # 0.3.5 T1.2: no_welcome turns juice off (item 10); the recording's own value wins
+		cfg.set("juice_enabled", bool(rcfg["juice_enabled"]))
 	var root: Window = tree.root
 	var evs: Array = InputRecorder.events(rec)
 	var view: Vector2 = Vector2(root.get_visible_rect().size)

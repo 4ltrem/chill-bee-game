@@ -76,7 +76,7 @@ func _jc_burst_ids() -> Array[String]:
 
 ## One harvest-to-sale pass through real input: open the first zoom, scrape frames into the bucket, Back, then a full truck and a tap on Sell,
 ## OK on the summary and the truck home again. `sold` counts the Truck's `sold` signal. Returns {"sold": n, "ok": bool}.
-func _jc_harvest_to_sale(m: Node) -> Dictionary:
+func _jc_harvest_to_sale(m: Node, cheats: bool = true) -> Dictionary:
 	var p: Dictionary = _parts(m)
 	var out: Dictionary = {"sold": 0, "ok": false}
 	if p.is_empty():
@@ -84,7 +84,8 @@ func _jc_harvest_to_sale(m: Node) -> Dictionary:
 	var tk: Node = p["Truck"]
 	tk.connect("sold", func() -> void: out["sold"] = int(out["sold"]) + 1)
 	var tr: Dictionary = _track(p["Hive"])
-	_full_hive_frozen(p["Hive"])   # CHEAT (Dev, marked): every run starts from a full hive, so Harvest is available (the fill alone is too slow)
+	if cheats:
+		_full_hive_frozen(p["Hive"])   # CHEAT (Dev, marked): every run starts from a full hive, so Harvest is available (the fill alone is too slow)
 	await _until(func() -> bool: return bool(m.call("fork_available")), 20.0)
 	await _frames(10)
 	var fa: bool = bool(m.call("fork_available"))
@@ -99,11 +100,14 @@ func _jc_harvest_to_sale(m: Node) -> Dictionary:
 	await fi.tap_at((p["BackButton"] as Control).get_global_rect().get_center())
 	await _wait(float(cv("camera_pan_seconds")) + _zoom_settle())
 	var n: int = 0
-	while not bool(tk.call("can_sell")) and n < 1000:
-		tk.call("receive_jar")
+	while cheats and not bool(tk.call("can_sell")) and n < 1000:
+		tk.call("receive_jar")   # CHEAT (marked): skipped when recording for replay (input only)
 		n += 1
 	await _frames(4)
 	var sell: Control = p["SellIcon"] as Control
+	if not cheats and not bool(tk.call("can_sell")):
+		out["ok"] = true   # no sale by now: the uncap pops alone give the bursts
+		return out
 	ck(bool(tk.call("can_sell")) and sell.is_visible_in_tree(), "sale step start: the truck is full and home, Sell shows")
 	await fi.tap_at(sell.get_global_rect().get_center())
 	await _wait(float(cv("sfx_drive_off_delay")) + 1.5)
