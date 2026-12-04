@@ -1,0 +1,9 @@
+{
+ "question": "bee-r1",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r1-*.json",
+ "pick": "none; c is the base (maybe)",
+ "votes": {"bee-r1-a": "no", "bee-r1-b": "no", "bee-r1-c": "maybe"},
+ "notes": {"bee-r1-c": "smile is creepy"},
+ "next": "bee-r2: from c, friendlier smile (Milo)"
+}

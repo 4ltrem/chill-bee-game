@@ -1,0 +1,9 @@
+{
+ "question": "preview-auto_sell-r2",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-autosell-preview-auto_sell-r2-*.json",
+ "pick": "none",
+ "votes": {"preview-auto_sell-r2-a": "no", "preview-auto_sell-r2-b": "no"},
+ "notes": {"preview-auto_sell-r2-b": "just try the truck with a stack of coins with variating x y positions and a reload icon in the foreground of the shot"},
+ "next": "preview-auto_sell-r3: the truck + a coin stack with varied x/y per coin + a reload icon in the foreground (Milo)"
+}
