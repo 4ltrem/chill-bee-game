@@ -102,7 +102,27 @@ func _show() -> void:
 	_queued = false
 	_done = true
 	visible = true
+	_confetti()
 	shown.emit()
+
+
+## 0.3.5 item 9: victory_confetti_count petals (three petal materials) drift down from the top of the screen for
+## victory_confetti_seconds. The overlay layer draws above the 3D pieces; nothing here changes the show timing.
+func _confetti() -> void:
+	var juice: Juice = Juice.instance
+	var camera: Camera3D = get_viewport().get_camera_3d()
+	if juice == null or camera == null:
+		return
+	var cfg: GameConfig = Economy.config
+	var size: Vector2 = get_viewport().get_visible_rect().size
+	var mats: Array[String] = ["pink", "lilac", "buttercup"]
+	var total: int = cfg.victory_confetti_count
+	for i in mats.size():
+		var part: int = total / mats.size() + (1 if i < total % mats.size() else 0)
+		if part <= 0:
+			continue
+		var at: Vector3 = camera.project_position(Vector2(size.x * (0.25 + 0.25 * i), size.y * 0.05), cfg.victory_confetti_depth)
+		juice.burst_with("confetti", at, {"material": GameConfig.PARTICLE_DIR + "particle_petal_" + mats[i] + ".tres", "count": part, "lifetime": cfg.victory_confetti_seconds})
 
 
 ## 0.3.1 item 5 (Dev "Show victory"): shows it now, skipping the delay and the farm-view wait.

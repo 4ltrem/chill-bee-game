@@ -204,6 +204,10 @@ extends Resource
 # --- 0.3.5 item 8: patch petals and the Habitat bar tween (spec values) ---
 @export var patch_petal_count: int = 6                 # petals a planted patch bursts (small PlaneMesh, one of three materials at random)
 @export var habitat_bar_tween_seconds: float = 0.4     # the bar's fill tweens to its new value (info cue); the blossom icon bounces once
+# --- 0.3.5 item 9: victory confetti ---
+@export var victory_confetti_count: int = 20           # (profile) petal pieces over the three petal materials; capped by juice_max_live_particles
+@export var victory_confetti_seconds: float = 2.0      # how long the pieces drift down
+@export var victory_confetti_depth: float = 8.0        # PLACEHOLDER: metres in front of the camera of the emitter row at the top of the screen
 
 ## 0.3.5 item 1: one preset per effect id (Type Object). kind burst/stream/tween; burst/stream: mesh (sphere/quad), material,
 ## count, lifetime (s), spread (deg), speed, gravity, scale; tween: property, to (multiplier), lifetime. All PLACEHOLDERS.
@@ -216,6 +220,7 @@ var juice_presets: Dictionary = {
 	"petals_pink": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_pink.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
 	"petals_lilac": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_lilac.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
 	"petals_buttercup": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_buttercup.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
+	"confetti": {"kind": "burst", "mesh": "plane", "material": PARTICLE_DIR + "particle_petal_pink.tres", "count": 7, "lifetime": 2.0, "spread": 75.0, "speed": 1.2, "gravity": -1.0, "scale": 1.0, "direction": Vector3(0.0, -1.0, 0.0)},   # item 9; material, count, lifetime set per call
 	"pulse": {"kind": "tween", "property": "scale", "to": 1.15, "lifetime": 0.25},
 }
 
