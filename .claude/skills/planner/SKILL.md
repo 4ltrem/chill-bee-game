@@ -39,6 +39,7 @@ Group tasks into checkpoints that each work on their own, each with a named chec
 - Godot test, build, mutation and shot runs go to Rex ([[rex-runs-scripts]]) with `--time-scale 6` ([[test-speed-fixes]]); tooling tests (`test_goal_agent.py`, `test_generate.py`, `links.py`, `consistency.py`) the lead runs by path with `python -I`, never inline Python ([[no-inline-python]]).
 - Anything unplanned is written into the plan before anyone builds it. Something that broke gets an L-number record in `_meta/learnings/` (see its `CONTEXT.md`).
 - If the context is half full after a checkpoint, write the next checkpoint into **Progress** and stop for a fresh session.
+- After the last checkpoint, before the final report: the lead rewrites `_meta/memory/session-handoff.md` (NEXT and Still open) itself, even if a subagent already touched it, commits it, and ends the report by telling the designer to `/clear` (AGENTS.md, Session flow).
 
 ## 6. Define the proof (goes into the plan)
 
