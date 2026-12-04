@@ -1,7 +1,7 @@
 ---
 author: orchestrator
 type: plan
-status: draft
+status: done
 description: goal_agent.py keeps going on its own after two stops that need no designer - a mutation check cut by its time budget, and work a killed run left on disk
 ---
 
@@ -126,4 +126,8 @@ Pitfalls:
 - **Real entry point:** `python -I _tools/goal_agent.py 0.3.5-juice-pass.md --plan` runs and prints the order with no build. Then `--dry-run` prints the next step's briefs and checks. The live behaviour is confirmed the next time a run hits either stop. Note it in the handoff as an open check.
 
 ## Progress
+
+- 12/4: no lock, run not live. No test file imports `mutate.py`, so A3 creates `_tools/test_mutate.py` (stubs `godot_run.run_suite` and the copy).
+- 12/4: checkpoint 1 done, `c0d95c1`. 95 goal_agent tests + test_mutate + test_generate OK; breaking edits for proofs 1, 3a, 3b, 4 each failed their test, then reverted. A3's breaking edit was checked by its subagent. Checkpoint 2 started.
+- 12/4: checkpoint 2 done, `7a2a7bb`. 100 tests OK, links/consistency/pre-commit green. Breaking edits 5, 6, 6b, 6c and the designer-stop clear each failed their test, then reverted. Unplanned: test 5's budget-deny stop passed through the fix-round save, not the first-round one, so it now pauses with a twice-failed network error in the first round. `--plan` and `--dry-run` run clean. Open: live behaviour, confirmed the next time a run hits either stop.
 
