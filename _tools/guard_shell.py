@@ -13,8 +13,9 @@ Each refusal names the rule and the right way to do it, so the caller rewrites t
      the cwd is already the repo, and absolute paths trip the permission check.
   4. drafts-folder: no Write/Edit outside the repo (temp, scratchpad) except Claude Code's plan files.
      Work a later session needs goes in `_meta/drafts/<version>/`; throwaway output in `game/reports/_runs/`.
-  5. one Design Votes page: a `game/reports/votes/` or `variants/` page is published only to the Design Votes
-     artifact, and that artifact is never opened in the browser (give the link instead).
+  5. one Design Votes page: since 2026-12-04 it is local (`game/reports/votes/design-votes.html`, sections added
+     with `compare_page.py add`, served by `votes_server.py`), so a `game/reports/votes/` or `variants/` page is
+     never published as an artifact; the old online artifact is read-only history.
   6. goal-run-owns-game: while `_meta/usage/goal-run.lock` exists (goal_agent writes it for a build run and
      removes it at the end), the main session may not Write or Edit in game/scripts, scenes, materials, tests or
      specs: every change goes through the run and its record (2026-11-08, approved C; the main session fixed a
@@ -41,7 +42,8 @@ import sys
 import time
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DESIGN_VOTES = "https://claude.ai/artifact/17i3YsGsf9zD7NowGxtDSa"
+DESIGN_VOTES = "https://claude.ai/artifact/17i3YsGsf9zD7NowGxtDSa"   # the old online page: read-only history
+LOCAL_PAGE = "game/reports/votes/design-votes.html"                    # served by votes_server.py
 LOCK = "_meta/usage/goal-run.lock"
 RUN_OWNS = ("game/scripts/", "game/scenes/", "game/materials/", "game/tests/", "game/specs/")
 STALE = 12 * 3600
@@ -119,14 +121,12 @@ def write(tool, path, repo):
 
 def artifact(inp):
     action = inp.get("action") or "publish"
-    url = (inp.get("url") or "").rstrip("/")
-    if action == "open" and url == DESIGN_VOTES:
-        return "one Design Votes page: don't open it in the browser; give the designer the link."
     path = norm(inp.get("file_path") or "")
-    if (action == "publish" and re.search(r"game/reports/(votes|variants)/", path) and not inp.get("asset")
-            and url != DESIGN_VOTES):
-        return (f"one Design Votes page: add a section with compare_page.py add and publish to {DESIGN_VOTES}; "
-                "never a separate artifact.")
+    if action == "publish" and re.search(r"game/reports/(votes|variants)/", path) and not inp.get("asset"):
+        return ("one Design Votes page, local since 2026-12-04: add a section with `python -I _tools/compare_page.py add "
+                f"{LOCAL_PAGE} {LOCAL_PAGE} ...` and serve it with `python -I _tools/votes_server.py` (background, "
+                f"http://127.0.0.1:8765/); never a separate artifact, and nothing is published ({DESIGN_VOTES} is "
+                "read-only history).")
     return None
 
 

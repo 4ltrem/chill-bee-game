@@ -12,7 +12,7 @@ refused unless --unnumbered, so one round can't overwrite another). This script 
   2. runs style_check.py on each variant alone (its scene and the materials it uses), and writes
      checks.json and checks.md there;
   3. builds the yes / maybe / no vote page (compare_page.py variants, at most 9 shots) as
-     game/reports/variants/PROP/round-N/vote.html, for the orchestrator to publish.
+     game/reports/variants/PROP/round-N/vote.html, for the orchestrator to add to the local Design Votes page (`compare_page.py add`).
 --size fixes the camera's orthographic size; by default (0) the camera zooms in close on each
 variant, fitted to its bounds (designer, 2026-11-05). Exit 0 when the page is built, whatever the checks say: a variant
 that fails is shown with its FAIL pill so the designer can still pick it and Bob fixes it on

@@ -1218,8 +1218,8 @@ class BuildToolsTest(unittest.TestCase):
             art = lambda **k: gs.decide("Artifact", k, repo)
             self.assertIsNotNone(art(file_path="game/reports/votes/design-votes.html"))
             self.assertIsNotNone(art(file_path="game/reports/variants/fork/round-4/vote.html"))
-            self.assertIsNone(art(file_path="game/reports/votes/design-votes.html", url=gs.DESIGN_VOTES))
-            self.assertIsNotNone(art(action="open", url=gs.DESIGN_VOTES))
+            self.assertIn("votes_server.py", art(file_path="game/reports/votes/design-votes.html", url=gs.DESIGN_VOTES))
+            self.assertIsNone(art(action="open", url=gs.DESIGN_VOTES))           # old page: read-only history
             self.assertIsNone(art(file_path="report.html"))
             self.assertIsNone(wr("game/tests/t.gd", "Edit"))                     # no goal run: the main session may edit
             lock = Path(repo) / gs.LOCK

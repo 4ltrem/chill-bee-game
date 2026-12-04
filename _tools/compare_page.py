@@ -12,7 +12,8 @@ page:  SPEC.json {title, eyebrow, h1, brief, min_px, options:[{letter,title,shot
 round: ROUND.json [{file, option, label, change, zoom_size, min_cell_px|null}, ...];
        SPEC.json {title, eyebrow, h1, brief, prefix, rows:{"A": "row title"}, history}. Earlier rounds from PREVIOUS_PAGE
        (from its "Round 2" section on) are kept collapsed, without their scripts.
-votes: the 3 x 3 grid-zoom vote page; votes live in the artifact db collection "votes", one doc per shot id.
+votes: the 3 x 3 grid-zoom vote page; votes live in collection "votes", one doc per shot id (served locally by
+       votes_server.py: game/reports/votes/design-votes-db/votes/<id>.json; the artifact db on the old claude.ai page).
 stop:  one designer-stop row of the latest "## Waiting for the designer" table (| # | Rule | Where | Finding | Fix |),
        Fix = "A: ...; B: ..."; each option's NAME PNG comes from its folder, px = that folder's measure.json cell_px_min.
 """
