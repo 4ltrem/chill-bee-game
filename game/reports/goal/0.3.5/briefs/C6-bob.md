@@ -1,0 +1,19 @@
+Goal agent run `0.3.5`, spec `game/specs/0.3.5-juice-pass.md`, goal C6. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Build your part (scenes/ and materials/) of this change. Patricia works on the scripts in parallel; the handoff is your contract. Run `python -I _tools/contract_check.py` before you finish. Where a panel sits, how it opens and what fits on screen come from the designer's Claude Design canvas: read `UI_DESIGN.md` and the matching board in `proposals/design/ui-screens-mockup/project/` for the look and placement of what the spec item asks for. Build only what the spec asks (a board part it does not name, like tabs, waits for a later revision); where the spec text differs, the spec wins. Before writing any `(designer)` row, look for the answer in `UI_DESIGN.md`, the canvas boards, `README.md` (Outstanding TBDs), `proposals/design/ui-screens.md` and `_meta/sessions/*/decisions.md`: if one answers it, apply that answer and cite the file. If the topic is already a listed TBD, build the placeholder, name the TBD and go on; it is not a question. Ask only when none of them covers it. STYLE_GUIDE minimums are approved values, not votes: raise a touch target below 120 px to 120 and a font below 28 px to 28 without asking, and say so in your reply. 
+
+Your contract lines:
+- - **Bob (`scenes/` and `materials/`):** item 1's five particle materials from the STYLE_GUIDE tokens (V1, V2: only `particle_honey` emits); the truck's exhaust stack point (a `Marker3D`) for item 6; item 11's flower shader on `flower_default.tres` if kept.
+
+Spec text:
+6. **The sale: coins, count-up, truck bob and exhaust** (rank 4; row 5 as amended 2026-11-30; proposal Decision 3a). Today a sale credits money at once (`truck.gd` `sold`) and `MoneyLabel` jumps to the new value; the truck drives off with no motion of its own. After this change:
+   - `sale_coin_count` (5) 2D coin icons (UI tokens **gold** fill, **gold dark** rim, drawn circles) fly from the Sell icon to `MoneyLabel` over `sale_coin_fly_seconds` (0.6 s), staggered; Auto-Sell sales inside one flight merge into one (Event Queue).
+   - `MoneyLabel` counts up from the old value to the new over `money_countup_seconds` (0.5 s; info cue), in the house price format ("%d $" in French). **`Economy.money` updates at once, as today**; only the label animates. Purchases stay enabled by the real value.
+   - The truck bounces once on leaving (`truck_depart_bounce` 0.08 units), then bobs up and down (`truck_bob_amplitude` 0.04 units, period `truck_bob_seconds` 0.35) while it drives off and back, with exhaust puffs (`SphereMesh`, `particle_wax`, one every `truck_exhaust_puff_seconds` 0.4 s, each growing and fading out over 0.8 s) from the exhaust stack, and `truck_dust_count` (3) dust puffs (`particle_wax`) at the tyres on leaving. The trip's time and path are unchanged; the bob offsets only the truck's mesh, not its node's position the trip reads.
+   - `SummaryModal` draws over the coins (0.3.3 item 23).
+
+Recipes: `game/RECIPES.md` says how to add what the game already has (a panel, a corner icon, a translated label, a config value, a Dev button, a toast, their tests). Follow the one that fits instead of working it out again.
+
+Code map: run `python -I _tools/code_map.py --for Marker3D,MoneyLabel,SphereMesh,SummaryModal,cell_scraped,farm_ui,flower_default,jar_bottled,jar_flight,modal_panel,money_countup_seconds,particle_honey,particle_wax,patch_slots,sale_coin_count,sale_coin_fly_seconds,spin_speed,truck_bob_amplitude,truck_bob_seconds,truck_depart_bounce,truck_dust_count,truck_exhaust_puff_seconds,victory_overlay` (too long to inline) and read it before opening any script.
+
+Reply in at most 150 words: files changed, node names used, open questions.

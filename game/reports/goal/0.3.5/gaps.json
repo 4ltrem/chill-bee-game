@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-04T05:32:04-05:00",
+ "at": "2026-12-04T13:31:28-05:00",
  "unit_log": "game/reports/_runs/20261204-001327/unit.log",
  "goals": {
   "C1": {
@@ -273,10 +273,15 @@
      "kind": "node",
      "name": "PlaneMesh",
      "ok": false
+    },
+    {
+     "kind": "ledger",
+     "name": "eb59057",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -296,10 +301,15 @@
      "kind": "node",
      "name": "MoneyLabel",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "e1c863c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -339,8 +349,10 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-04T13:31:26-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T.1": {
    "kind": "test",
@@ -593,45 +605,12 @@
  },
  "order": [
   {
-   "id": "C8",
-   "score": 9.78,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.22,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C9",
-   "score": 9.78,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.22,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C11",
-   "score": 9.54,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.46,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C6",
-   "score": 9.54,
+   "score": 9.55,
    "factors": {
     "unblocks": 2,
     "value": 2,
-    "cost": 0.46,
+    "cost": 0.45,
     "ready": 1,
     "blocked_by": []
    }
@@ -785,5 +764,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C11"
+ ]
 }
