@@ -15,6 +15,8 @@ Seen 2026-12-04 in the 0.3.5 run:
 - **Mutation budget.** T1.1/T1.2 went green, but `mutate.py --budget 300` started only some mutations. The run printed `Check mutations: PENDING (3 SKIPPED (budget))` and exited `paused` (`_tools/goal_agent.py:1864-1871`). Nothing had failed, and the only fix was to rerun the same command.
 - **Held after a kill.** Claude Code killed the background run under low memory three times. Each killed step's edits stayed on disk. On the rerun, the agents found the work already done and changed nothing. `tree_state() == before`, so the goal was held for the designer (`_tools/goal_agent.py:2013-2019`). This happened to C11, C6 and C10, and each needed a hand `--accept`.
 
+- **Budget eaten by setup (12/4 16:14, Rex).** T11.1's check started 0 of 6 mutations in 300 s. Run by hand with no budget: start 16:14:44, then `mutate baseline:` at 16:17:03, so copying `game/` plus the baseline took 139 s. The 6 mutations then took about 150 s (5 CAUGHT, 1 MISSED). `run_start` is set at `_tools/mutate.py:122`, before the copy (`:135`) and the baseline (`:150-155`). On a loaded machine, setup alone used up the budget, and a retry of the same call would make no progress either.
+
 Out of scope: test-timeout pauses. They already retry once (`run_tests_once_more`, `_tools/goal_agent.py:1542`, L41), and a second timeout is a real limit to raise.
 
 Acceptance criteria:
@@ -29,6 +31,7 @@ Acceptance criteria:
    - (c) no other build file is uncommitted (`set(file_states())` equals the entry's paths).
 
    The board says `- Resumed: …`, naming the files. Otherwise it is held as today, and the hold question adds a sentence when an entry existed but (b) or (c) failed.
+6d. `mutate.py --budget` counts from after the copy and the baseline. Move `run_start` to just before the mutation loop (`_tools/mutate.py:156`), and update the docstring at `:25` and the `--budget` help at `:120`. The first mutation of a call always starts, whatever the budget, so every try makes progress.
 7. The bug hold (`needs_red`, `_tools/goal_agent.py:2020-2027`), the assumption stop and every other stop are unchanged.
 8. `GOAL_AGENT.md` step 5 and the `goal_agent.py` row of `_tools/CONTEXT.md` describe both behaviours. Learnings record L69 says how this was noticed (12/4: three held goals, one paused run) and names the tests that now prevent it.
 
@@ -64,6 +67,7 @@ Acceptance criteria:
 | A2 | `_tools/test_goal_agent.py` | Tests for criteria 1-4 (see Proof). Edit the existing test at `:958` as described in Read first. | general-purpose subagent | same |
 | B1 | `_tools/goal_agent.py` | Criteria 5-7. Add `pending_store(folder, goal_id, states=None)`: read with `states=None`; write the dict, where `{}` removes the key. Same file handling as `skipped_store`, file `pending-work.json`. In `step()`, after the first `call_agents` and after each fix-round `call_agents`, save `{p: h for p, h in file_states().items() if start_files.get(p) != h}` merged over the existing entry. Clear the entry in `checkpoint()` callers' green path, in `hold()`, and in `--accept`. At `:2013`, before holding, run the 6(a-c) test. If it passes, write the Resumed line and fall through to the checkpoint. If an entry existed but failed, add to the question: "A stopped run left work for {ids}, but {reason}; check it, then `--accept {id}`." | general-purpose subagent | `python -I _tools/test_goal_agent.py` |
 | B2 | `_tools/test_goal_agent.py` | Tests for criteria 5-7 (see Proof). | general-purpose subagent | same |
+| A3 | `_tools/mutate.py` | Criterion 6d. Runs in checkpoint 1, in parallel with A1 and A2 (its own file). | general-purpose subagent | the mutate tests in `_tools/` (grep `test_mutate`; if there are none, add `test_budget_starts_after_setup_and_first_mutation_always_runs` to the file that tests `mutate.py`, stubbing `godot_run.run_suite`). Breaking edit: move `run_start` back above the copy. |
 | D1 | `GOAL_AGENT.md`, `_tools/CONTEXT.md`, `_meta/learnings/L69-*.md`, `_meta/learnings/_index.md` | Criterion 8. One bullet each in GOAL_AGENT.md step 5, one clause each in the CONTEXT row, and the L69 record and index line. Edit only these lines. | general-purpose subagent (Haiku is enough) | `python -I _tools/links.py` |
 
 **Plan review (12/4) changed A1 and B1 as follows. These points override the table above:**
