@@ -1,0 +1,9 @@
+{
+ "question": "bee-r2",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-bee-bee-r2-*.json",
+ "pick": "none",
+ "votes": {"bee-r2-a": "no", "bee-r2-b": "no", "bee-r2-c": "no"},
+ "notes": {"bee-r2-c": "NO dot smile, and wrong camera angle"},
+ "next": "bee-r3: no dot smiles; shot from a different camera angle (to confirm with the designer)"
+}

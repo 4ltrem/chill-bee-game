@@ -1,0 +1,10 @@
+{
+ "question": "preview-auto_sell-r3",
+ "read": "2026-12-04",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/upgrade-previews-autosell-preview-auto_sell-r3-*.json",
+ "pick": "a is the base (maybe)",
+ "votes": {"preview-auto_sell-r3-a": "maybe"},
+ "notes": {"preview-auto_sell-r3-a": "truck change angle to flat and rotate 3.4 view facing cmaera and make variations for the spin placements"},
+ "unvoted": ["preview-auto_sell-r3-b"],
+ "next": "preview-auto_sell-r4: from a, camera flat (low, side-on) with the truck turned to a 3/4 view facing the camera; variants differ in where the reload (spin) icon sits"
+}

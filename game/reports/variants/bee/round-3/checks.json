@@ -1,0 +1,26 @@
+{
+ "bee-r3-a.png": {
+  "pass": true,
+  "summary": "no rows",
+  "rows": []
+ },
+ "bee-r3-b.png": {
+  "pass": true,
+  "summary": "no rows",
+  "rows": []
+ },
+ "bee-r3-c.png": {
+  "pass": false,
+  "summary": "V6 `Mesh_Mouth` is 0.04 units thin (< 0.05) and is not a rim or handle",
+  "rows": [
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-r3/bee-r3-c.tscn:46",
+    "finding": "`Mesh_Mouth` is 0.04 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   }
+  ]
+ }
+}
