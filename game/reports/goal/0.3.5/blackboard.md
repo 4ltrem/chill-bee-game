@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: paused
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -1881,9 +1881,18 @@ I couldn't run a parse check: `godot` isn't on the PATH, so nothing was run, inc
 0.3.5 item 11 T11.1: juice_enabled false leaves the flower sway on
 ```
 
+## Resumed 2026-12-04
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept C10 --note Test edits made by Quinn in the run killed at 15:10 (flow.gd, test_base.gd set juice_enabled false); the 15:18 rerun held it as unchanged with contract and tests PASS. Committed together with the T1.1/T1.2/T11.1 test files, whose tests pass.` (the run had stopped: `paused`).
+
+### Manual fix: C10 (2026-12-04T16:20:28-05:00)
+
+- Change (orchestrator, Process 9): Test edits made by Quinn in the run killed at 15:10 (flow.gd, test_base.gd set juice_enabled false); the 15:18 rerun held it as unchanged with contract and tests PASS. Committed together with the T1.1/T1.2/T11.1 test files, whose tests pass.
+- Accepted: checkpoint `870dd18` on `main`
+
 ## Result
 
-Last invocation (2026-12-04T16:01:00-05:00): paused.
+C10 accepted with a manual fix (checkpoint `870dd18` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 
