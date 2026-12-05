@@ -1515,7 +1515,17 @@ def bare_mark_is_new(path, lineno, version):
     sha = (git("blame", "--porcelain", "-L", f"{lineno},{lineno}", "--", str(Path(path).relative_to(ROOT)))[1].split() or ["0"])[0]
     if set(sha) <= {"0"}:   # not committed yet: written in this run
         return True
+    if other_version(git("log", "-1", "--format=%s", sha)[1], version):   # L70: 0.3.4's marks landed after 0.3.5's spec
+        return False
     return run_cmd(["git", "merge-base", "--is-ancestor", base, sha])[0] == 0
+
+
+def other_version(subject, version):
+    """Pure, L70: True when a commit subject starts with another spec's version (`0.3.4 goal T3.1: ...` for 0.3.5).
+    Specs can be written ahead, so 0.3.4's marks were committed after 0.3.5's spec arrived and passed L62's date rule.
+    A shorter parent version (checkpoint.py's `0.3 checkpoint`) is not another version."""
+    m = re.match(r"\s*(\d+\.\d+(?:\.\d+)?)\s", subject or "")
+    return bool(m) and m.group(1) != version and not version.startswith(m.group(1) + ".")
 
 
 def red_tests(partial=False):

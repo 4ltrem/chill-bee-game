@@ -146,6 +146,15 @@ class Gaps(unittest.TestCase):
         self.assertEqual(report["T1.1"]["status"], "done")
         self.assertEqual(plan(ledger=["T3.1"])[1]["T1.1"]["status"], "done")   # no ledgered sibling: old rule
 
+    def test_other_version_subject_hides_an_old_specs_bare_mark(self):
+        # L70: 0.3.4 goal T3.1's mark was committed after 0.3.5's spec arrived, so 0.3.5 took it as its own T3.1 test
+        self.assertTrue(ga.other_version("0.3.4 goal T3.1: item 3: a real drag", "0.3.5"))
+        self.assertTrue(ga.other_version("0.3.5 goal C1: juice", "0.3.4"))
+        self.assertFalse(ga.other_version("0.3.5 goal T5.1: item 5", "0.3.5"))
+        self.assertFalse(ga.other_version("0.3 checkpoint: T2.1 fix-round edits", "0.3.5"))   # checkpoint.py's prefix
+        self.assertFalse(ga.other_version("handoff: goal-run resume plan done", "0.3.5"))
+        self.assertTrue(ga.other_version("0.3.50 goal X", "0.3.5"))
+
     def test_marked_tests_are_a_lines_only_evidence(self):
         # 0.2: T1.1 rode with the mutations line, its group comment named every item, and all 12 lines read as done
         spec = ga.parse_spec(SPEC)

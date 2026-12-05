@@ -843,18 +843,6 @@
   "T2.1": {
    "run": "0.3.5",
    "at": "2026-12-04T17:49:24-05:00"
-  },
-  "T3.1": {
-   "run": "0.3.5",
-   "at": "2026-12-04T17:57:11-05:00",
-   "held": "The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item.",
-   "text": "91b7e83037a2"
-  },
-  "T4.1": {
-   "run": "0.3.5",
-   "at": "2026-12-04T17:59:31-05:00",
-   "held": "The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item.",
-   "text": "3292aa5d5b9f"
   }
  }
 }
