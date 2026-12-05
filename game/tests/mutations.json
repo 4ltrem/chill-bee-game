@@ -3955,5 +3955,53 @@
   "replace": "\t\t_stream_on = spinning\n\t\tjuice.stream(\"honey_stream\", spinning, _spinner if _spinner != null else self)\n\t\tif not spinning:\n\t\t\tEngine.set_meta(\"q45\", true)\n\tif spinning:\n\t\tjuice.stream_rate(\"honey_stream\", config.spin_stream_rate_max * ratio * (4.0 if Engine.has_meta(\"q45\") else 1.0), config.spin_stream_lifetime)\n",
   "expect": ["t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: the count-up takes twice money_countup_seconds",
+  "file": "scripts/farm_ui.gd",
+  "find": "float(Economy.money), cfg.money_countup_seconds * time_scale)",
+  "replace": "float(Economy.money), cfg.money_countup_seconds * 2.0 * time_scale)",
+  "expect": ["t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: one coin too few flies",
+  "file": "scripts/farm_ui.gd",
+  "find": "\tfor i in cfg.sale_coin_count:\n\t\tvar coin: SaleCoin = _coins[i]",
+  "replace": "\tfor i in cfg.sale_coin_count - 1:\n\t\tvar coin: SaleCoin = _coins[i]",
+  "expect": ["t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: the flight count never goes down, so the second sale merges into it and flies no coins - twice step",
+  "file": "scripts/farm_ui.gd",
+  "find": "func() -> void: _coins_in_flight = maxi(_coins_in_flight - 1, 0))",
+  "replace": "func() -> void: _coins_in_flight = _coins_in_flight)",
+  "expect": ["t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: the bob is twice the amplitude",
+  "file": "scripts/truck.gd",
+  "find": "offset = config.truck_bob_amplitude * sin(",
+  "replace": "offset = 2.0 * config.truck_bob_amplitude * sin(",
+  "expect": ["t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: the bob also lifts the truck node, which the trip reads",
+  "file": "scripts/truck.gd",
+  "find": "\t_set_body_offset(offset)\n\n\n## Lifts every child",
+  "replace": "\t_set_body_offset(offset)\n\tposition.y += offset * 5.0\n\n\n## Lifts every child",
+  "expect": ["t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 6 T6.1: the bob stops working from the second sale on - twice step",
+  "file": "scripts/truck.gd",
+  "find": "\t_was_away = away\n\tvar offset: float = 0.0\n\tif allowed and away:",
+  "replace": "\tif allowed and away and not _was_away:\n\t\tEngine.set_meta(\"q6\", int(Engine.get_meta(\"q6\", 0)) + 1)\n\t_was_away = away\n\tvar offset: float = 0.0\n\tif allowed and away and int(Engine.get_meta(\"q6\", 0)) < 2:",
+  "expect": ["t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice"],
+  "suite": "unit"
  }
 ]
