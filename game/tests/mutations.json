@@ -4007,8 +4007,8 @@
  {
   "name": "0.3.5 item 8 T8.1: no petal burst when a patch is planted",
   "file": "scripts/patch_slots.gd",
-  "find": "\t\t\t\t\t_burst_petals(slot)",
-  "replace": "\t\t\t\t\tpass",
+  "find": "\t\t\t\t_burst_petals(slot)",
+  "replace": "\t\t\t\tpass",
   "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
   "suite": "unit"
  },
@@ -4023,8 +4023,8 @@
  {
   "name": "0.3.5 item 8 T8.1: the petals burst only for the first planting - twice step",
   "file": "scripts/patch_slots.gd",
-  "find": "\t\t\t\t\t_burst_petals(slot)",
-  "replace": "\t\t\t\t\tif not has_meta(\"pb\"):\n\t\t\t\t\t\t_burst_petals(slot)\n\t\t\t\t\tset_meta(\"pb\", true)",
+  "find": "\t\t\t\t_burst_petals(slot)",
+  "replace": "\t\t\t\tif not has_meta(\"pb\"):\n\t\t\t\t\t_burst_petals(slot)\n\t\t\t\tset_meta(\"pb\", true)",
   "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
   "suite": "unit"
  },
