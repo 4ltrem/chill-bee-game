@@ -1508,7 +1508,10 @@ def bare_mark_is_new(path, lineno, version):
     if version not in _SPEC_BASE:
         specs = sorted((ROOT / "game" / "specs").glob(f"{version}-*.md"))
         added = git("log", "--diff-filter=A", "--format=%H", "--", str(specs[0].relative_to(ROOT)))[1].split() if specs else []
-        _SPEC_BASE[version] = added[-1] if added else None
+        # L70: specs are written ahead (0.3.5's arrived before 0.3.4's tests), and checkpoint.py commits say `0.3 checkpoint`
+        # whatever the version, so the base is this version's first `<version> goal` commit (its run's start) when there is one
+        first_goal = git("log", "--reverse", "--format=%H", "-E", f"--grep=^{re.escape(version)} goal ")[1].split()
+        _SPEC_BASE[version] = first_goal[0] if first_goal else (added[-1] if added else None)
     base = _SPEC_BASE[version]
     if base is None:   # no committed spec to compare with: keep the old behaviour
         return True
