@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_sale.gd"
+extends "res://tests/test_patch.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -294,6 +294,10 @@ func _run() -> void:
 		"t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
 		# 0.3.5 item 6 (written from game/specs/0.3.5-juice-pass.md before the code; test_sale.gd, helpers in test_helpers_15.gd): the sale: coins, count-up, truck bob (T6.1)
 		"t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice", "t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice",
+		# 0.3.5 item 8 (written from game/specs/0.3.5-juice-pass.md before the code; test_patch.gd, helpers in test_helpers_16.gd): patch petals and the Habitat bar tween (T8.1)
+		"t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice",
+		"t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice",
+		"t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

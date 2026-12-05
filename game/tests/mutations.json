@@ -4003,5 +4003,69 @@
   "replace": "\tif allowed and away and not _was_away:\n\t\tEngine.set_meta(\"q6\", int(Engine.get_meta(\"q6\", 0)) + 1)\n\t_was_away = away\n\tvar offset: float = 0.0\n\tif allowed and away and int(Engine.get_meta(\"q6\", 0)) < 2:",
   "expect": ["t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: no petal burst when a patch is planted",
+  "file": "scripts/patch_slots.gd",
+  "find": "\t\t\t\t\t_burst_petals(slot)",
+  "replace": "\t\t\t\t\tpass",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the petal count is a hard-coded 3, not patch_petal_count",
+  "file": "scripts/patch_slots.gd",
+  "find": "\"count\": Economy.config.patch_petal_count",
+  "replace": "\"count\": 3",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the petals burst only for the first planting - twice step",
+  "file": "scripts/patch_slots.gd",
+  "find": "\t\t\t\t\t_burst_petals(slot)",
+  "replace": "\t\t\t\t\tif not has_meta(\"pb\"):\n\t\t\t\t\t\t_burst_petals(slot)\n\t\t\t\t\tset_meta(\"pb\", true)",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the Habitat bar jumps to its new value (no tween)",
+  "file": "scripts/habitat_pill.gd",
+  "find": "\tif juice == null or juice.reduce_motion or not Economy.config.juice_enabled or secs <= 0.0 or not is_inside_tree():",
+  "replace": "\tif true:",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the Habitat bar tween lasts a hard-coded 1.2 s, not habitat_bar_tween_seconds",
+  "file": "scripts/habitat_pill.gd",
+  "find": "\"size:x\", to_x, secs)",
+  "replace": "\"size:x\", to_x, 1.2)",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the bar tweens only the first time - twice step",
+  "file": "scripts/habitat_pill.gd",
+  "find": "\tif is_equal_approx(from_x, to_x):",
+  "replace": "\tif has_meta(\"t\"):\n\t\treturn\n\tset_meta(\"t\", true)\n\tif is_equal_approx(from_x, to_x):",
+  "expect": ["t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice", "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the blossom icon does not bounce",
+  "file": "scripts/habitat_pill.gd",
+  "find": "juice.tween(\"pulse\", _icon)",
+  "replace": "pass",
+  "expect": ["t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 8 T8.1: the blossom icon bounces only the first time - twice step",
+  "file": "scripts/habitat_pill.gd",
+  "find": "juice.tween(\"pulse\", _icon)",
+  "replace": "if not has_meta(\"b\"):\n\t\t\t\tjuice.tween(\"pulse\", _icon)\n\t\t\tset_meta(\"b\", true)",
+  "expect": ["t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice"],
+  "suite": "unit"
  }
 ]
