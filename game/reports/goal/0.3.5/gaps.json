@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T17:03:51-05:00",
+ "at": "2026-12-05T17:15:53-05:00",
  "unit_log": "game/reports/_runs/20261205-162819/unit.log",
  "goals": {
   "C1": {
@@ -370,6 +370,24 @@
      "ok": false
     },
     {
+     "kind": "test",
+     "name": "t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "eb59057",
      "ok": true
@@ -607,6 +625,24 @@
      "result": "PASS"
     },
     {
+     "kind": "test",
+     "name": "t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "c2b64b0",
      "ok": true
@@ -827,13 +863,16 @@
      "name": "t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "223b20b",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-12-05T17:03:01-05:00) say why; answer by editing the spec item."
-   ],
+   "questions": [],
    "ambiguous": false
   },
   "T6.1": {
@@ -889,10 +928,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-12-05T17:03:49-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T8.1": {
    "kind": "test",
@@ -906,8 +943,27 @@
    "depends": [
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -972,7 +1028,7 @@
  },
  "order": [
   {
-   "id": "T8.1",
+   "id": "T7.1",
    "score": 3.84,
    "factors": {
     "unblocks": 0,
@@ -994,7 +1050,5 @@
    }
   }
  ],
- "ambiguous": [
-  "T7.1"
- ]
+ "ambiguous": []
 }

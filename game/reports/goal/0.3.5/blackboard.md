@@ -3007,9 +3007,28 @@ Command: `goal_agent.py 0.3.5-juice-pass.md --accept T5.1 --note test_pour.gd po
 - Change (orchestrator, Process 9): test_pour.gd pour + lid-pop tests green in the run; 5/5 mutations CAUGHT (Rex 12/5); held only because the tests were written in fix rounds before this step
 - Accepted: checkpoint `223b20b` on `main`
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T8.1 --note Quinn's petal-emitter helper kept; main session turned culling off in the skip test (2 of 6 patches off screen, culled per item 1) and fixed two mutation tabs; 2 tests green _runs/20261205-171420; 6/6 mutations CAUGHT (Rex)` (the run had stopped: `stopped`).
+
+### Manual fix: T8.1 (2026-12-05T17:17:43-05:00)
+
+- Change (orchestrator, Process 9): Quinn's petal-emitter helper kept; main session turned culling off in the skip test (2 of 6 patches off screen, culled per item 1) and fixed two mutation tabs; 2 tests green _runs/20261205-171420; 6/6 mutations CAUGHT (Rex)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 376 registered tests match 376 functions
+
 ## Result
 
-T5.1 accepted with a manual fix (checkpoint `223b20b` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+T8.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 376 registered tests match 376 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
