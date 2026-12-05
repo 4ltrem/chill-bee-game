@@ -366,7 +366,7 @@ func _burst_particles(index: int) -> void:
 	var at: Vector3 = _cell_world_position(index)
 	var juice: Juice = Juice.instance   # the pattern dev_panel and settings_ui use; no static call (Godot 4.2.1 start crash, 12/4)
 	if juice != null and flakes > 0:
-		juice.burst_with("wax_chips", at, {"mesh": "prism", "count": flakes, "lifetime": life, "speed": speed})
+		juice.burst_with("uncap", at, {"mesh": "prism", "count": flakes, "lifetime": life, "speed": speed})
 	if juice != null and droplets > 0:
 		juice.burst_with("honey_drops", at, {"mesh": "sphere", "count": droplets, "lifetime": life, "speed": speed})
 	_sweep_particles += flakes + droplets

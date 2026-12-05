@@ -232,6 +232,7 @@ const PARTICLE_DIR: String = "res://materials/"
 var juice_presets: Dictionary = {
 	"wax_chips": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_wax.tres", "count": 6, "lifetime": 0.6, "spread": 50.0, "speed": 1.5, "gravity": -9.8, "scale": 1.0},
 	"honey_drops": {"kind": "burst", "mesh": "sphere", "material": PARTICLE_DIR + "particle_honey.tres", "count": 8, "lifetime": 0.7, "spread": 40.0, "speed": 1.5, "gravity": -9.8, "scale": 1.0},
+	"uncap": {"kind": "burst", "mesh": "prism", "material": PARTICLE_DIR + "particle_wax.tres", "count": 3, "lifetime": 0.5, "spread": 50.0, "speed": 0.6, "gravity": -9.8, "scale": 1.0},   # item 3: the wax flakes of one scraped cell (count/lifetime/speed overridden from uncap_* config)
 	"honey_stream": {"kind": "stream", "mesh": "sphere", "material": PARTICLE_DIR + "particle_honey.tres", "count": 12, "lifetime": 0.6, "spread": 12.0, "speed": 1.2, "gravity": -4.0, "scale": 0.8, "direction": Vector3(1.0, 0.0, 0.0)},   # direction + speed + gravity: PLACEHOLDER (centrifuge: thrown outward, slides down)
 	"petals_pink": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_pink.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},
 	"petals_lilac": {"kind": "burst", "mesh": "quad", "material": PARTICLE_DIR + "particle_petal_lilac.tres", "count": 8, "lifetime": 1.2, "spread": 60.0, "speed": 1.0, "gravity": -1.5, "scale": 1.0},

@@ -3899,5 +3899,37 @@
   "replace": "\ttween.tween_property(lid, \"scale\", rest * config.lid_pop_scale, half)",
   "expect": ["t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 3 T3.1: the cell pop peaks at a hard-coded 1.5, not cell_pop_scale",
+  "file": "scripts/honeycomb.gd",
+  "find": "\tvisual.scale = Vector3(config.cell_pop_scale, 1.0, config.cell_pop_scale) * config.frame_scale",
+  "replace": "\tvisual.scale = Vector3(1.5, 1.0, 1.5) * config.frame_scale",
+  "expect": ["t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 3 T3.1: no flake burst at a scrape (the uncap burst is missing)",
+  "file": "scripts/honeycomb.gd",
+  "find": "\tif juice != null and flakes > 0:",
+  "replace": "\tif false and flakes > 0:",
+  "expect": ["t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 3 T3.1: the per-sweep cap is gone (a sweep spawns without limit)",
+  "file": "scripts/honeycomb.gd",
+  "find": "\tvar room: int = config.uncap_burst_cap_per_sweep - _sweep_particles",
+  "replace": "\tvar room: int = 100000 - _sweep_particles",
+  "expect": ["t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 3 T3.1: a new press never resets the sweep's budget (twice step: the second sweep spawns nothing)",
+  "file": "scripts/honeycomb.gd",
+  "find": "\t\t\tif _dragging:\n\t\t\t\t_sweep_particles = 0\n",
+  "replace": "\t\t\tif _dragging:\n",
+  "expect": ["t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice"],
+  "suite": "unit"
  }
 ]
