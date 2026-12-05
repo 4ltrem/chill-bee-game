@@ -302,5 +302,21 @@
   "turns": 9,
   "seconds": 18,
   "transcripts": "_meta/sessions/runs/2026-12-04-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, T5.1, T.1 fix 1",
+  "tokens": 385330,
+  "final": 41685,
+  "turns": 16,
+  "seconds": 69,
+  "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, T5.1, T.1 fix 2",
+  "tokens": 235098,
+  "final": 31129,
+  "turns": 19,
+  "seconds": 41,
+  "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
  }
 ]

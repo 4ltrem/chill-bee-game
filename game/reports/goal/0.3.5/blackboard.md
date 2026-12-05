@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: paused
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2194,11 +2194,119 @@ mutate: no mutations to run
 **Paused:** Budget guard: weekly usage is 95% (cap 95%) (reading 10 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
 Run the same command again to resume.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `paused`).
+Branch `main`: stays on it.
+
+## Pass 23: scan (2026-12-05T06:03:29-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 4 of 23 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T3.1: item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts and a scra
+  - Question: The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item.
+- T4.1: item 4: the stream plays while `spin_speed` > 0.01 and stops once the 
+  - Question: The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item.
+
+Next: **T5.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T5.1, T.1 (2026-12-05T06:03:29-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-quinn.md` (4854 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice, t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice, t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice, t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice)
+- Tests this round (4): own (4): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 15 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-fix1-quinn.md` (1711 chars)
+- Budget guard for Quinn: allow (reading 734 min old)
+
+**Quinn** (385,330 tokens, 16 turns, 69 s):
+
+I added the item 5 test and three mutations for it. I ran nothing, so none of it is checked yet.
+
+The failing check said "mutate: no mutations to run". The suite had no test for item 5 (pour stream, landing squash), and so no mutation for one.
+
+- **Test:** `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice` is in the new `game/tests/test_pour.gd`. It runs at Spigot Flow level 3 and does the following, twice:
+  - **Stream:** it checks the stream exists during a fill, with radius `pour_stream_radius` × the Spigot's x scale (never under 0.05), and is gone after the fill.
+  - **Landing:** it checks the landing jar's y scale dips by `jar_land_squash` (± 0.02). It samples that dip at time scale 1, because at `--time-scale 6` a frame could skip the 0.12 s squash.
+- **Registered in `run_tests.gd`:** the name is in the list, and `run_tests.gd` now extends `test_pour.gd`.
+- **Mutations in `mutations.json`:** one removes the squash, one ignores the Spigot's x scale, and one stops the stream snapping away after the fill. All three expect this test to fail.
+
+The squash sampling is the likeliest thing to fail. If it does, the failure message prints the measured dip.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 13 (cap 15; CLI num_turns 16); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (5): own (4): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; calls a helper changed in `tests/test_pour.gd` (1): `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`; changed in `tests/run_tests.gd` (1): `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`; changed in `tests/test_pour.gd` (1): `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 18 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-fix2-quinn.md` (1711 chars)
+- Budget guard for Quinn: allow (reading 736 min old)
+
+**Quinn** (235,098 tokens, 19 turns, 41 s):
+
+The failure only said `mutate: no mutations to run`, so I changed nothing but the lid-pop test, its registration and its mutations. I ran nothing, as instructed.
+
+The only item-5 test, `t_pour_stream_follows…`, covered the pour stream and the landing squash. No test covered the lid pop, so I added one:
+
+- **New test:** `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`, in `game/tests/test_pour.gd`. It reads `lid_pop_scale` and `lid_pop_seconds` from the config and waits in game time. Each of its two runs checks that the lid peaks at `lid_pop_scale` and is back at rest afterwards.
+- **Registration:** I added the name to `game/tests/run_tests.gd`.
+- **Mutations:** I added two to `game/tests/mutations.json`. One means the lid never pops, so the peak check should fail. The other means the lid never returns to rest, so the rest check should fail.
+
+Two risks: the new test assumes `lid_pop` works on a jar from `fetch`. Reduce motion is also assumed off, because it shortens the cue.
+
+I haven't checked that the three `jar_flight.gd` mutations (`squash`, `radius`, `queue_free`) from the earlier round are still unique matches in the file. That is unverified until the goal agent's mutate run.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 10 (cap 15; CLI num_turns 19); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (6): own (4): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`; calls a helper changed in `tests/test_pour.gd` (1): `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`; changed in `tests/run_tests.gd` (2): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`; changed in `tests/test_pour.gd` (2): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since 1a5628d` found none (committed earlier): running the 20 mutations of this goal's items
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: no mutations to run
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T5.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T5.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T5.1, T.1 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-04T18:00:47-05:00): paused.
+Last invocation (2026-12-05T06:08:15-05:00): waiting-designer.
 
-Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
+Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
 | Call | Total processed | Final context | Turns | Duration |
 |---|---|---|---|---|
@@ -2240,4 +2348,6 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`
 | Quinn, T2.1, T.1 | 1,629,696 | 84,254 | 41 | 194 s |
 | Quinn, T2.1, T.1 fix 1 | 156,025 | 28,213 | 9 | 21 s |
 | Patricia, T2.1, T.1 fix 2 | 120,925 | 23,080 | 9 | 18 s |
-| **Total** | **9,617,105** | | | |
+| Quinn, T5.1, T.1 fix 1 | 385,330 | 41,685 | 16 | 69 s |
+| Quinn, T5.1, T.1 fix 2 | 235,098 | 31,129 | 19 | 41 s |
+| **Total** | **10,237,533** | | | |
