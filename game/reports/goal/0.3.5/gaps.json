@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T17:15:53-05:00",
+ "at": "2026-12-05T17:29:33-05:00",
  "unit_log": "game/reports/_runs/20261205-162819/unit.log",
  "goals": {
   "C1": {
@@ -962,9 +962,14 @@
      "name": "t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false

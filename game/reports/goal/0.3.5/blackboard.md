@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -3021,14 +3021,134 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 376 registered tests match 376 functions
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 31: scan (2026-12-05T17:29:33-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 3 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (5 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C8 Patch petals and the Habitat bar tween | change | Patricia | partial (built, waits on its tests) | 5/6 present: ✓ node MoneyLabel, ✗ node PlaneMesh, ✓ test t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice, ✓ test t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice, ✓ test t_patch_bar_blosso ... |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 7/21 present: ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_ ... |
+| T5.1 item 5: the pour stream shows during a fill and is gone afte | test | Quinn | done | ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice, ✓ ledger 223b20b |
+| T7.1 item 7: a pressed button's touch rect keeps its size during  | test | Quinn | missing | none found |
+| T8.1 item 8: planting adds a petal burst; the Habitat bar reaches | test | Quinn | done | ✓ test t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice, ✓ test t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice, ✓ test t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice, ✓ ledger 0.3.5 |
+
+### Order: new or rescored (1 of 2)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T7.1 item 7: a pressed button's touch rect keeps its si | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T7.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T7.1 (2026-12-05T17:29:33-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T7.1-quinn.md` (4800 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (2,526,678 tokens, 31 turns, 352 s):
+
+(stopped at the 30-turn cap before a reply)
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 30 (cap 30; CLI num_turns 31); end `error_max_turns`
+
+- Tests this round (3): calls a helper changed in `tests/test_helpers_17.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/run_tests.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/test_ui_press.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 2 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-173541/unit.log
+    FAIL  t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice  run 1 ShopButton step hold: the touch rect kept its size (120, 96) (smallest seen 114.0 x 91.2) | run 1 ShopButton step hold: the touch rect stayed in place 
+    FAIL  t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice  run 2 step bob: both circles really bobbed to the amplitude within one period (Harvest 3.42, Spin 3.42)  (4748 ms)
+    ERROR: Parameter "m" TIME  t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice  4793 ms wall
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T7.1-fix1-quinn.md` (3669 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (109,295 tokens, 7 turns, 19 s):
+
+I changed nothing: both failures come from game code, and neither is a wrong expectation in the tests.
+
+1. **`t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`: game bug in `game/scripts/ui_press.gd:28-31`.**
+   - **Cause:** `UiPress` tweens the `ShopButton` node's own `scale`. That shrinks its touch rect to 114.0 × 91.2 from 120 × 96, and the touch rect moved too.
+   - **Spec:** "a pressed button's drawn part squashes… its touch rect never shrinks (V11)".
+   - **Proposed fix:** for a Button with no drawn child, squash a child visual, as `FloatingIcon` does with `VisualRoot`. Leave the Button's transform alone.
+
+2. **`t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`: game bug in `game/scripts/floating_icon.gd:142`.**
+   - **Cause:** the bob phase comes from `Time.get_ticks_msec()`, which is wall time. At `--time-scale 6`, the test's full game-time period covers only about a sixth of the sine. The peak therefore reads 3.42 px against the 4 px amplitude.
+   - **Rule:** PATTERNS says anything timed must scale with `--time-scale`.
+   - **Proposed fix:** drive the phase from accumulated delta, or a game clock, instead of wall ticks.
+   - **Teardown error:** the `Parameter "m" TIME` error at teardown is most likely a symptom of the same run. I added no `diag:` part, because the cause is already clear.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 7); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (3): calls a helper changed in `tests/test_helpers_17.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/run_tests.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/test_ui_press.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; last failures (2): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 2 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-173655/unit.log
+    FAIL  t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice  run 1 ShopButton step hold: the touch rect kept its size (120, 96) (smallest seen 114.0 x 91.2) | run 1 ShopButton step hold: the touch rect stayed in place 
+    FAIL  t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice  run 1 step bob: both circles really bobbed to the amplitude within one period (Harvest 3.31, Spin 3.31) | run 2 step bob: both circles really bobbed to the amp
+    ERROR: Parameter "m" TIME  t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice  4821 ms wall
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/T7.1-fix2-patricia.md` (4171 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (254,741 tokens, 16 turns, 46 s):
+
+I made two fixes in `scripts/`. I haven't run any checks, as instructed.
+
+1. **`ui_press.gd` (touch rect shrank, ShopButton):** `UiPress` scaled the Button itself, which shrank its touch rect to 114 × 91.2. A plain `Button` now gets a child `PressVisual` that draws the box and text. The Button's own box and font colours go clear. The press squash now scales that child (or an existing visible Control child), so the Button never changes. I didn't check how ShopButton is built, so this assumes it has no visible Control child of its own. Only `Button` instances get the mirror. The mirror copies the theme boxes and colours once at hook time, so later theme changes won't reach it.
+
+2. **`floating_icon.gd` (bob amplitude reached only 3.31):** The bob used `Time.get_ticks_msec()`, which ignores `Engine.time_scale`. The test samples game time, so it saw only part of a period. It now accumulates scaled `delta` in a new `_bob_t`. The bob phase now counts from each icon's own pop-in end, not one shared clock. If two icons ever pop in at different times, the V13 gap could shift.
+
+The `Parameter "m"` error looks like it comes from the test after the failed run. Nothing to fix in `scripts/` for it.
+
+Placeholders: none. Quinn should check that ShopButton still looks right when pressed.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 10 (cap 15; CLI num_turns 16); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (357): calls a helper changed in `tests/test_helpers_17.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/run_tests.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; changed in `tests/test_ui_press.gd` (3): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`; impacted by `scripts/floating_icon.gd` (via `CentrifugeIcon`, `FloatingIcon`, `ForkIcon`, `SellIcon`, `_process`, `config`, `icon_bob_amplitude_px`, `icon_bob_seconds`, `icon_pop_in_seconds`, `juice_enabled`) (360): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_after_bottling_with_pile_spin_crank_tap_and_hold_do_nothing_until_lid_is_on_twice`, `t_autosell_full_bed_leaves_by_itself`, `t_autosell_not_owned_full_bed_waits`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_back_after_one_frame`, `t_back_button_has_arrow_shape_and_no_back_text`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_fixed_top_right`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_became_full_count_full_overflow`, `t_became_full_once_while_filling`, `t_bee_count`, `t_bottling_35_single_cells_is_2_jars`, `t_bottling_floor_and_leftover_carry`, `t_bottling_starts_by_itself`, `t_bottling_time_is_live`, `t_bottling_timing`, `t_bucket_capacity_and_states`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_button_press_is_not_a_crank`, `t_buttons_at_anchor_or_clamped`, `t_buttons_clamped_when_anchor_off_screen`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_harvest_zoom_offset_moves_fork`, `t_camera_lid_lean_matches_hive`, `t_camera_pan_follows_time_scale`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_camera_second_stop_in_frame`, `t_cell_width_at_zoom`, `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text`, `t_centrifuge_label_on_centrifuge`, `t_centrifuge_lid_paths`, `t_centrifuge_lid_rests_clear`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_config_011`, `t_config_012`, `t_config_values`, `t_cost_formula`, `t_cost_max_level`, `t_crank_enabled_flag`, `t_crank_ignored_outside_cranking`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_crate_fulls_fly_to_truck_on_return`, `t_crate_shows_empties`, `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`, `t_delivery_trip_time_by_level`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottling_seconds`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_max_tap_rate`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_show_ui_bounds`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_dev_user_file_ignored_when_off`, `t_drawn_count_capped`, `t_earn_and_jar_value`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_fill_in_order_slot_by_slot`, `t_fill_multiplier`, `t_fill_multiplier_is_bees_over_base`, `t_fill_time_level0`, `t_fill_time_with_levels`, `t_flight_fill_rate_level3`, `t_floating_icon_circles_are_smooth`, `t_flower_patch_b`, `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_head_colour_by_level`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_post_auto_yield_bonus`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_fork_returns_to_icon_twice`, `t_fork_rules`, `t_fork_shows_while_cranking_and_state_table`, `t_fork_uncaps_under_head_not_pointer_heated_one_widens`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_clears_pill_and_skip_hidden_in_both_zooms`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_gearing_bottling_time_unchanged`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_glyph_is_petals_around_a_centre_not_one_circle`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_habitat_start_cap_thriving_once`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_heap_shows_every_cell`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_waits_for_play_then_starts_twice`, `t_hive_five_upright_frames_four_walls`, `t_hive_footprint_and_frames`, `t_hive_frames_cells_aligned`, `t_hive_lid_close_path`, `t_hive_lid_leaning_pose`, `t_hive_lid_open_path`, `t_hive_rate_is_live`, `t_hive_size_vs_truck`, `t_hold_at_cap`, `t_hold_never_slower`, `t_hold_ramp_is_visual_only`, `t_hold_release_stops`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_icons_never_overlap`, `t_jar_fills_then_lid`, `t_jar_flights_to_spigot_and_truck`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_layout_hive_scale_follows_config`, `t_layout_no_jar_outside_crate`, `t_layout_objects_on_cells`, `t_layout_truck_wheels_on_ground`, `t_leftover_adds_no_turns`, `t_lid_close_and_signal`, `t_lid_close_never_clips_hive`, `t_lid_closes_clear_of_walls`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`, `t_lid_still_crank_and_gear1_turn_twice`, `t_lowered_frame_comes_back_empty_then_fills`, `t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice`, `t_next_frame_to_harvest`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_no_motor_in_phase_1`, `t_no_spin_after_pour_farm_view`, `t_no_spin_farm_view_without_motor`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_overflow_one_hive_then_pause`, `t_pan_after_all_frames_uncapped`, `t_pan_after_back_then_harvest_again`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_plant_steps_group_health_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_paused_crank_never_finishes_in_farm_view`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pile_shows_every_cell`, `t_pile_unit`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_pop_tween_unchanged`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`, `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_probe_fixed_fps`, `t_probe_replay_fill_and_back`, `t_probe_replay_without_back_stays_in_zoom`, `t_quickbuy_buy_greyed_below_price_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_real_mouse_taps_crank`, `t_real_touch_taps_crank`, `t_reduce_motion_row_reads_reduire_les_animations_in_french_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_retired_api_gone`, `t_risen_frame_never_fills`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`, `t_scrape_rules`, `t_scrape_then_back_in_pop_window_bucket`, `t_scrape_then_back_in_pop_window_pile`, `t_scrape_value`, `t_second_stop_back_tap`, `t_second_stop_fork_icon_tap`, `t_second_stop_spin_icon_tap`, `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_gear_opens_panel_languages_close_dim_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_buy_deducts_and_levels`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_costs_floor_base_growth`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_cell_flight`, `t_speed_hotkeys`, `t_speed_jar_cycle`, `t_speed_lid_lift`, `t_speed_reset`, `t_speed_tag`, `t_speed_tag_below_labels`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_spin_after_pour_farm_view_with_motor`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_from_farm_goes_to_second_stop`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_spin_placed_by_scene`, `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`, `t_summary_after_sell`, `t_tab_text_fits_its_button_english_and_french`, `t_tap_cap`, `t_tap_cap_is_live`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_icon_second_stop_place_and_farm_view_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_turns_per_jar`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`, `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_delay_show_close_once_per_farm`, `t_victory_waits_for_farm_view`, `t_victory_waits_for_journal_and_settings_panel_then_shows_twice`, `t_welcome_off_by_default_in_tests`, `t_welcome_play_text_translated_title_not`, `t_welcome_shows_title_and_play_only`, `t_welcome_world_idle_then_play_twice`, `t_wheel_rims`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_hintlabel_hidden_while_capped_shows_all_uncapped_twice`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`; impacted by `scripts/ui_press.gd` (via `Juice`, `button_press_scale`, `button_press_seconds`, `juice_reduced_seconds_scale`) (10): `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`, `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; last failures (2): `t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice`, `t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Tests first: the 3 own, written or last-failed tests alone; the other 354 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-173833/unit.log
+    FAIL  t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice  run 1 ForkIcon step hold: the drawn part squashed to button_press_scale 0.95 (ratio 1.000): expected 0.95 (+-0.02) got 1 | run 1 CentrifugeIcon step hold: th
+    ERROR: Parameter "m" TIME  t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice  4885 ms wall
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T7.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1 fix-round edits"`.
+
 ## Result
 
-T8.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 376 registered tests match 376 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-05T17:39:12-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -3087,4 +3207,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T8.1 | 1,132,448 | 83,293 | 44 | 222 s |
 | Quinn, T8.1 fix 1 | 171,650 | 30,808 | 10 | 25 s |
 | Patricia, T8.1 fix 2 | 154,920 | 27,833 | 11 | 25 s |
-| **Total** | **16,284,296** | | | |
+| Quinn, T7.1 | 2,526,678 | 124,259 | 31 | 352 s |
+| Quinn, T7.1 fix 1 | 109,295 | 28,922 | 7 | 19 s |
+| Patricia, T7.1 fix 2 | 254,741 | 33,279 | 16 | 46 s |
+| **Total** | **19,175,010** | | | |
