@@ -4067,5 +4067,77 @@
   "replace": "if not has_meta(\"b\"):\n\t\t\t\tjuice.tween(\"pulse\", _icon)\n\t\t\tset_meta(\"b\", true)",
   "expect": ["t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a plain button does not squash on press",
+  "file": "scripts/ui_press.gd",
+  "find": "var target: float = cfg.button_press_scale if down else 1.0",
+  "replace": "var target: float = 1.0",
+  "expect": ["t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a plain button squashes on the first press and stays squashed after - twice step",
+  "file": "scripts/ui_press.gd",
+  "find": "var target: float = cfg.button_press_scale if down else 1.0",
+  "replace": "var target: float = cfg.button_press_scale if down else cfg.button_press_scale",
+  "expect": ["t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a pressed icon squashes the Button itself, so its touch rect shrinks",
+  "file": "scripts/floating_icon.gd",
+  "find": "_press_to(config.button_press_scale)",
+  "replace": "_press_to(config.button_press_scale)\n\tpivot_offset = size * 0.5\n\tscale = Vector2(config.button_press_scale, config.button_press_scale)",
+  "expect": ["t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a pressed icon stays squashed after the release - twice step",
+  "file": "scripts/floating_icon.gd",
+  "find": "\t_press_to(1.0)",
+  "replace": "\tpass",
+  "expect": ["t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: the icon bob is three times the amplitude (the circles close up and meet)",
+  "file": "scripts/floating_icon.gd",
+  "find": "bob = config.icon_bob_amplitude_px * sin(",
+  "replace": "bob = (3.0 if name == &\"CentrifugeIcon\" else 1.0) * config.icon_bob_amplitude_px * sin(",
+  "expect": ["t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: the bob moves the Button itself, so the touch rect leaves its rest position",
+  "file": "scripts/floating_icon.gd",
+  "find": "_visual.position = Vector2(0.0, bob)",
+  "replace": "_visual.position = Vector2(0.0, bob)\n\t\tglobal_position.y += bob * 0.5",
+  "expect": ["t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: an icon that is shown a second time stops ticking, so it no longer bobs - twice step",
+  "file": "scripts/floating_icon.gd",
+  "find": "\t\t_press = 1.0\n",
+  "replace": "\t\t_press = 1.0\n\t\tif has_meta(&\"shown_once\"):\n\t\t\tset_process(false)\n\t\tset_meta(&\"shown_once\", true)\n",
+  "expect": ["t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a Buy tap while the Shop sheet is still sliding buys nothing",
+  "file": "scripts/shop_ui.gd",
+  "find": "buy.pressed.connect(func() -> void: Economy.buy(id))",
+  "replace": "buy.pressed.connect(func() -> void:\n\t\t\t\t\tif _slide_offset <= 0.0:\n\t\t\t\t\t\tEconomy.buy(id))",
+  "expect": ["t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 7 T7.1: a Buy tap mid-slide buys the first time the Shop opens, not the second - twice step",
+  "file": "scripts/shop_ui.gd",
+  "find": "buy.pressed.connect(func() -> void: Economy.buy(id))",
+  "replace": "buy.pressed.connect(func() -> void:\n\t\t\t\t\tif _slide_offset > 0.0 and has_meta(&\"bought_once\"):\n\t\t\t\t\t\treturn\n\t\t\t\t\tset_meta(&\"bought_once\", true)\n\t\t\t\t\tEconomy.buy(id))",
+  "expect": ["t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice"],
+  "suite": "unit"
  }
 ]

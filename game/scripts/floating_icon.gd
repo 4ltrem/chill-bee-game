@@ -41,6 +41,7 @@ var _text_label: Label
 var _press: float = 1.0   # press squash factor, tweened by button_down / button_up
 var _press_tween: Tween
 var _pop_t: float = 0.0
+var _bob_t: float = 0.0   # game seconds since the pop-in ended (scaled delta, so the bob follows Engine.time_scale)
 var _shown_last: bool = false
 var _icon_blocker_n: int = 0  # how many of _blockers()'s rects are other icons' drawn circles
 var view_offset_x: float = 0.0  # 0.3.1: Spin's sideways shift in the farm view (main.gd, spin_farm_offset_x)
@@ -139,7 +140,8 @@ func _tick_visual(delta: float) -> void:
 	var pop: float = x if _reduced() else 1.0 + 2.70158 * pow(x - 1.0, 3.0) + 1.70158 * pow(x - 1.0, 2.0)
 	var bob: float = 0.0
 	if x >= 1.0 and not _reduced() and config.juice_enabled:
-		bob = config.icon_bob_amplitude_px * sin(TAU * float(Time.get_ticks_msec()) * 0.001 / maxf(config.icon_bob_seconds, 0.01))
+		_bob_t += delta
+		bob = config.icon_bob_amplitude_px * sin(TAU * _bob_t / maxf(config.icon_bob_seconds, 0.01))
 	var s: float = pop * _press
 	if _visual.scale.x != s:
 		_visual.scale = Vector2(s, s)
