@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2998,9 +2998,18 @@ FAIL    unit      2 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  ga
 
 2 fix rounds failed on T8.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T8.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T8.1 fix-round edits"`.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T5.1 --note test_pour.gd pour + lid-pop tests green in the run; 5/5 mutations CAUGHT (Rex 12/5); held only because the tests were written in fix rounds before this step` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T5.1 (2026-12-05T17:14:59-05:00)
+
+- Change (orchestrator, Process 9): test_pour.gd pour + lid-pop tests green in the run; 5/5 mutations CAUGHT (Rex 12/5); held only because the tests were written in fix rounds before this step
+- Accepted: checkpoint `223b20b` on `main`
+
 ## Result
 
-Last invocation (2026-12-05T17:10:55-05:00): waiting-designer.
+T5.1 accepted with a manual fix (checkpoint `223b20b` on `main`). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
