@@ -3859,5 +3859,45 @@
   "replace": "\t\tif (_switch_labels[id] as Label).text == \"\" or id != \"motion\":\n\t\t\t(_switch_labels[id] as Label).text = tr(String(SWITCHES[id][\"key\"]))",
   "expect": ["t_reduce_motion_row_reads_reduire_les_animations_in_french_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 5 T5.1: a landing jar never squashes",
+  "file": "scripts/jar_flight.gd",
+  "find": "\tvar squash: float = config.jar_land_squash\n",
+  "replace": "\tvar squash: float = 0.0\n",
+  "expect": ["t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 5 T5.1: the pour stream ignores the Spigot's x scale",
+  "file": "scripts/jar_flight.gd",
+  "find": "\t\tradius = config.pour_stream_radius * spigot.scale.x\n",
+  "replace": "\t\tradius = config.pour_stream_radius\n",
+  "expect": ["t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 5 T5.1: the pour stream never snaps away after the fill (twice step: it stays for the next jar)",
+  "file": "scripts/jar_flight.gd",
+  "find": "\ttween.tween_callback(s.queue_free)\n",
+  "replace": "\ttween.tween_callback(func() -> void: pass)\n",
+  "expect": ["t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 5 T.1: the lid never pops",
+  "file": "scripts/jar_flight.gd",
+  "find": "\ttween.tween_property(lid, \"scale\", rest * config.lid_pop_scale, half)",
+  "replace": "\ttween.tween_property(lid, \"scale\", rest * 1.0, half)",
+  "expect": ["t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 5 T.1: the lid stays popped (twice step: the second jar's lid never returns to rest)",
+  "file": "scripts/jar_flight.gd",
+  "find": "\ttween.tween_property(lid, \"scale\", rest, half)",
+  "replace": "\ttween.tween_property(lid, \"scale\", rest * config.lid_pop_scale, half)",
+  "expect": ["t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice"],
+  "suite": "unit"
  }
 ]
