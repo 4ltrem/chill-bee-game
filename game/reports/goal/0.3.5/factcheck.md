@@ -1,13 +1,13 @@
 ---
 spec: 0.3.5-juice-pass.md
-spec_hash: cf835d1ce48f
+spec_hash: 574cbe628c33
 claims: 36
 untrue: 0
 unclear: 0
 ---
 # Fact-check: 0.3.5-juice-pass.md
 
-Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Every claim kept its earlier verdict. 36 unchanged claims kept their earlier verdicts; 0 checked now.
+Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Doris: 85,772 tokens, 8 turns. 34 unchanged claims kept their earlier verdicts; 2 checked now.
 
 | # | Verdict | Evidence | Why | Item | Claim |
 |---|---|---|---|---|---|
@@ -24,7 +24,7 @@ Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every r
 | 11 | NEW |  | Describes the new pour stream, lid pop and landing squash. | 5 | After this change: a pour stream (`CylinderMesh`, `particle_honey`, radius `pour_stream_radius` 0.05 × the `Spigot`'s x scale from 0.3.3 item 19, never under 0.05) stretches down from the spigot tip to the jar when the fill starts and snaps up when it ends; the lid pops on (scale `lid_pop_scale` 1.2 over `lid_pop_seconds` 0.15; info cue) on `jar_bottled`; and a landing jar squashes (`jar_land_squash` 0.15 over `jar_land_seconds` 0.12) at the end of its `send` flight. |
 | 12 | NEW |  | A promise that the timings stay unchanged. | 5 | The fill and flight times (`jar_fly_seconds`, `fill_seconds`) are unchanged. |
 | 13 | TRUE | truck.gd:139-141; farm_ui.gd:388 | `sell()` calls `earn` and then `sold.emit()`, and `MoneyLabel.text` is set straight to `"$%d" % Economy.money`. The truck only slides in `update_pose` (plus wheel roll). | 6 | Today a sale credits money at once (`truck.gd` `sold`) and `MoneyLabel` jumps to the new value; the truck drives off with no motion of its own. |
-| 14 | NEW |  | Describes the new count-up and coin merging. | 6 | Auto-Sell sales inside one flight merge into one (Event Queue). - `MoneyLabel` counts up from the old value to the new over `money_countup_seconds` (0.5 s; info cue), in the house price format ("%d $" in French). **`Economy.money` updates at once, as today**; only the label animates. |
+| 14 | TRUE | game/scripts/farm_ui.gd:444 | The code already merges a sale made in flight (`delay = 0.0`, no new coins). The count-up starts after `sale_coin_fly_seconds` (farm_ui.gd:452). `money_countup_seconds` is 0.5 (game_config.gd:214), the price format is "%d $" in French (farm_ui.gd:395), and `Economy.money` is credited at once (economy.gd:179). | 6 | Auto-Sell sales inside one flight merge into one (Event Queue). - `MoneyLabel` counts up from the old value to the new over `money_countup_seconds` (0.5 s; info cue), starting when the coins land, `sale_coin_fly_seconds` after the sale (designer 2026-12-05), in the house price format ("%d $" in French). **`Economy.money` updates at once, as today**; only the label animates. |
 | 15 | NEW |  | Describes the new truck bounce, bob, exhaust and dust. | 6 | Purchases stay enabled by the real value. - The truck bounces once on leaving (`truck_depart_bounce` 0.08 units), then bobs up and down (`truck_bob_amplitude` 0.04 units, period `truck_bob_seconds` 0.35) while it drives off and back, with exhaust puffs (`SphereMesh`, `particle_wax`, one every `truck_exhaust_puff_seconds` 0.4 s, each growing and fading out over 0.8 s) from the exhaust stack, and `truck_dust_count` (3) dust puffs (`particle_wax`) at the tyres on leaving. |
 | 16 | NEW |  | Describes the new bob rules and the modal draw order. | 6 | The trip's time and path are unchanged; the bob offsets only the truck's mesh, not its node's position the trip reads. - `SummaryModal` draws over the coins (0.3.3 item 23). |
 | 17 | TRUE | floating_icon.gd:226; modal_panel.gd:47 | Buttons have no press tween, and icons and panels are shown by setting `visible` with no tween. | 7 | Today buttons don't move on press, floating icons appear at once, and sheets appear at once. |
@@ -45,5 +45,5 @@ Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every r
 | 32 | NEW |  | A new test spec. | 2 | Reduce motion on → an uncap adds the cell pop but no flake or droplet burst, a sale adds no coins but the label still reaches the new value; the switch survives a reload of a test `settings.json`; the row reads "Réduire les animations" in French after a switch; |
 | 33 | NEW |  | It only describes the spec's tests and caps for new behaviour. | 3 | item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts and a scraped cell's x scale passes `cell_pop_scale` × `frame_scale` (± 0.02) and returns to `frame_scale`; a sweep never makes more than `uncap_burst_cap_per_sweep` live particles; |
 | 34 | NEW |  | A new test spec. | 5 | `jar_fly_seconds` timings unchanged; |
-| 35 | NEW |  | A new test spec. | 6 | item 6: right after a sale `Economy.money` already holds the new value while `MoneyLabel` reaches it after `money_countup_seconds` (± 0.1 s); |
+| 35 | TRUE | game/scripts/truck.gd:139 | `earn()` credits `Economy.money` before `sold` is emitted. `MoneyLabel` then waits `sale_coin_fly_seconds` (0.6) and counts up for `money_countup_seconds` (0.5), as in farm_ui.gd:442-453. | 6 | item 6: right after a sale `Economy.money` already holds the new value while `MoneyLabel` reaches it after `sale_coin_fly_seconds` + `money_countup_seconds` (± 0.1 s; the count-up starts when the coins land); |
 | 36 | NEW |  | A new test spec. | 7 | item 7: a pressed button's touch rect keeps its size during the squash (V11); two bobbing icons' drawn circles never meet over a full `icon_bob_seconds` (V13); a tap on a Shop row in the first frame after the Shop opens buys; |

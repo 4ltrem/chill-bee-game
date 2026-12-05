@@ -2642,9 +2642,137 @@ Fix round 1 on T6.1 raised a question the spec does not answer, about how the ga
 |---|---|---|
 | 1 | Quinn | Open question (designer): when does the count-up start? A: at the sale, so it overlaps the coin flight and ends at 0.5 s (the test as written). B: when the coins arrive, so it ends at about 1.1 s (the test would measure from the last coin's arrival). |
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --note designer 12/5: the MoneyLabel count-up starts when the coins land (spec item 6 + line 78)` (the run had stopped: `waiting-designer`).
+
+Designer's answer: designer 12/5: the MoneyLabel count-up starts when the coins land (spec item 6 + line 78)
+Branch `main`: stays on it.
+
+## Pass 27: scan (2026-12-05T16:05:53-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 7 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 The sale: coins, count-up, truck bob and exhaust | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✓ node MoneyLabel, ✗ node SphereMesh, ✓ node SummaryModal, ✗ test t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice (FAIL), ✓ test t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice, ✓ ledger e017f69 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 16/18 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T6.1 item 6: right after a sale `Economy.money` already holds the | test | Quinn | partial | ✗ test t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice (FAIL), ✓ test t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice |
+
+No score changed.
+
+Next: **T6.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T6.1 (2026-12-05T16:05:53-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T6.1-quinn.md` (5486 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (234,608 tokens, 13 turns, 26 s):
+
+I didn't write or change any files this time. The T6.1 tests were already in the repo from an earlier pass, and I checked them against the contract line. I couldn't run a `--check-only` parse, because `godot` isn't on the PATH here.
+
+**Files already in place**
+- `game/tests/test_sale.gd` holds two tests, each with `# goal T6.1` above it:
+  - `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`
+  - `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`
+- `game/tests/test_helpers_15.gd` holds the shared helpers (`_sl_pass`, `_sl_pos_at`).
+- `game/tests/run_tests.gd` registers both tests under the item 6 group comment.
+- `game/tests/mutations.json` has 6 mutations, 3 per test. They cover a wrong count-up time, one coin too few, no merge on a second sale, a doubled bob, the bob lifting the truck node, and the bob dying on the second sale.
+
+**Nodes and values used:** `Economy.money`, `MoneyLabel`, `Truck`. Config: `money_countup_seconds`, `sale_coin_count`, `sale_coin_fly_seconds`, `truck_bob_amplitude`, `truck_slide_*`, `truck_trip_seconds`.
+
+**Open questions**
+- Item 6: how many coins show per sale when Auto-Sell merges sales inside one flight?
+- Item 6: what happens to the coins and the count-up if the player leaves mid-flight, or the app pauses?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 8 (cap 30; CLI num_turns 13); end `success`
+
+- Tests this round: none (no unit test is the goal's own or reads what the step changed); `unit` skipped, the end-of-run full suite runs it
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 1 of 4 caught, 2 SKIPPED (budget)
+mutate baseline: 2 expected tests, 1 already failing
+mutate 1/6: 0.3.5 item 6 T6.1: the count-up takes twice money_countup_seconds ... BROKEN in 85s
+mutate 2/6: 0.3.5 item 6 T6.1: one coin too few flies ... BROKEN in 86s
+mutate 3/6: 0.3.5 item 6 T6.1: the flight count never goes down, so the second sale merges into it and flies no coins - twice step ... BROKEN in 89s
+mutate 4/6: 0.3.5 item 6 T6.1: the bob is twice the amplitude ... CAUGHT in 135s
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T6.1-fix1-quinn.md` (3088 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (167,781 tokens, 10 turns, 28 s):
+
+I fixed `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice` in `game/tests/test_sale.gd`. I haven't run it.
+
+The test expected `MoneyLabel` to reach the new value `money_countup_seconds` after the sale. Per the designer's 12/5 answer, the count-up starts when the coins land. The label should therefore reach it at `sale_coin_fly_seconds + money_countup_seconds`, which is what `farm_ui.gd` does. The test was failing on the unmutated code, so mutations 1–3 came back BROKEN with "already failing without the mutation".
+
+- The reach-time check now expects `fly + count_up`, within the same tolerance as before.
+- The half-way check samples the label at `fly + count_up * 0.5`.
+- I added a `diag:` part to the reach-time FAIL message. It prints the label sample count and the time of the last sample, in case the recording ends too early.
+
+Nothing else changed, and the mutations are unchanged. The truck-bob test and its mutation 4 are untouched. Mutations 1–3 should be caught once the baseline passes.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 10); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): changed in `tests/test_sale.gd` (2): `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 1 of 2 caught, 0 SKIPPED (budget)
+mutate baseline: 1 expected tests, 0 already failing
+mutate 1/2: 0.3.5 item 6 T6.1: the bob also lifts the truck node, which the trip reads ... MISSED in 138s
+mutate 2/2: 0.3.5 item 6 T6.1: the bob stops working from the second sale on - twice step ... CAUGHT in 137s
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T6.1-fix2-quinn.md` (2905 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (189,981 tokens, 12 turns, 30 s):
+
+I changed one test, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice` in `game/tests/test_sale.gd`. I haven't run anything, per the instructions.
+
+**Cause of the missed mutation:** the test only compared the truck node's position with the juice-off run through a 3D distance. That tolerance is the truck's speed times two frames, plus 0.01. It is far larger than the ±0.2 y-lift the mutation adds, so the lift went unnoticed.
+
+**Fix:** I added a separate check on the y gap between the juice-on and juice-off positions at the same time since leaving. The slide is flat, so any y gap means the node itself was lifted. The check is `y_worst <= 0.002`, run in both runs of the twice step. Its message prints the worst y gap and the bob amplitude. No other value, pose or position changed.
+
+I left `mutations.json` alone; the existing mutation should now be caught.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 8 (cap 15; CLI num_turns 12); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): changed in `tests/test_sale.gd` (2): `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      no total line  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261205-162819/unit.log
+    SCRIPT ERROR: Parse Error: Could not resolve super class inheritance from "res://tests/test_sale.gd".
+    ERROR: Failed to load script "res://tests/run_tests.gd" with error "Parse error".
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T6.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T6.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-05T06:51:48-05:00): waiting-designer.
+Last invocation (2026-12-05T16:28:46-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -2697,4 +2825,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T4.1, T.1 fix 1 | 50,793 | 17,935 | 3 | 8 s |
 | Quinn, T6.1 | 889,929 | 60,177 | 24 | 147 s |
 | Quinn, T6.1 fix 1 | 78,437 | 23,977 | 4 | 14 s |
-| **Total** | **14,232,908** | | | |
+| Quinn, T6.1 | 234,608 | 37,032 | 13 | 26 s |
+| Quinn, T6.1 fix 1 | 167,781 | 29,913 | 10 | 28 s |
+| Quinn, T6.1 fix 2 | 189,981 | 28,285 | 12 | 30 s |
+| **Total** | **14,825,278** | | | |

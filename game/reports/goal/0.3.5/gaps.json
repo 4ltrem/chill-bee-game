@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T06:46:29-05:00",
+ "at": "2026-12-05T16:05:53-05:00",
  "unit_log": "game/reports/_runs/20261204-163037/unit.log",
  "goals": {
   "C1": {
@@ -280,6 +280,18 @@
      "kind": "node",
      "name": "SummaryModal",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -583,6 +595,18 @@
      "result": "PASS"
     },
     {
+     "kind": "test",
+     "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "c2b64b0",
      "ok": true
@@ -822,8 +846,21 @@
    "depends": [
     "C6"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
+     "ok": false,
+     "result": "FAIL"
+    },
+    {
+     "kind": "test",
+     "name": "t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
