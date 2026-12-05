@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2770,9 +2770,28 @@ FAIL    unit      no total line  (godot exit 1, 0 noise lines dropped)  game/rep
 
 2 fix rounds failed on T6.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T6.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1 fix-round edits"`.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T6.1 --note Quinn's two fix rounds kept; main session fixed a 3-line indent parse error in test_sale.gd; 2 tests green _runs/20261205-162947; 6/6 mutations CAUGHT (Rex, two runs)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T6.1 (2026-12-05T16:57:21-05:00)
+
+- Change (orchestrator, Process 9): Quinn's two fix rounds kept; main session fixed a 3-line indent parse error in test_sale.gd; 2 tests green _runs/20261205-162947; 6/6 mutations CAUGHT (Rex, two runs)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 373 registered tests match 373 functions
+
 ## Result
 
-Last invocation (2026-12-05T16:28:46-05:00): waiting-designer.
+T6.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 373 registered tests match 373 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
