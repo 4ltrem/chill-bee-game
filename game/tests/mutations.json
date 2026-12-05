@@ -3931,5 +3931,29 @@
   "replace": "\t\t\tif _dragging:\n",
   "expect": ["t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 4 T4.1: the stream ignores the camera (it keeps playing when the centrifuge is out of view) - leave step",
+  "file": "scripts/centrifuge.gd",
+  "find": "juice != null and not juice.reduce_motion and _in_view()",
+  "replace": "juice != null and not juice.reduce_motion",
+  "expect": ["t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 4 T4.1: the stream never stops with the barrel (the spin threshold is below zero)",
+  "file": "scripts/centrifuge.gd",
+  "find": "var spinning: bool = spin_speed > 0.01 and juice != null",
+  "replace": "var spinning: bool = spin_speed > -1.0 and juice != null",
+  "expect": ["t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 4 T4.1: after the first stop the stream rate is four times too high (the second run differs) - twice step",
+  "file": "scripts/centrifuge.gd",
+  "find": "\t\t_stream_on = spinning\n\t\tjuice.stream(\"honey_stream\", spinning, _spinner if _spinner != null else self)\n\tif spinning:\n\t\tjuice.stream_rate(\"honey_stream\", config.spin_stream_rate_max * ratio, config.spin_stream_lifetime)\n",
+  "replace": "\t\t_stream_on = spinning\n\t\tjuice.stream(\"honey_stream\", spinning, _spinner if _spinner != null else self)\n\t\tif not spinning:\n\t\t\tEngine.set_meta(\"q45\", true)\n\tif spinning:\n\t\tjuice.stream_rate(\"honey_stream\", config.spin_stream_rate_max * ratio * (4.0 if Engine.has_meta(\"q45\") else 1.0), config.spin_stream_lifetime)\n",
+  "expect": ["t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice"],
+  "suite": "unit"
  }
 ]

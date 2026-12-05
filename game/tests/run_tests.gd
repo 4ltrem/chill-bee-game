@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_uncap.gd"
+extends "res://tests/test_stream.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -290,6 +290,8 @@ func _run() -> void:
 		"t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice", "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
 		# 0.3.5 item 3 (written from game/specs/0.3.5-juice-pass.md before the code; test_uncap.gd, helpers in test_helpers_14.gd): the uncapping pop and particles (T3.1)
 		"t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice", "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
+		# 0.3.5 item 4 (written from game/specs/0.3.5-juice-pass.md before the code; test_stream.gd): honey streams on the centrifuge glass (T4.1)
+		"t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
