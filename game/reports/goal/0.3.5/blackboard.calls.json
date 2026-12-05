@@ -446,5 +446,13 @@
   "turns": 16,
   "seconds": 46,
   "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, T9.1",
+  "tokens": 432527,
+  "final": 53308,
+  "turns": 20,
+  "seconds": 81,
+  "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
  }
 ]

@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-tests
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -3160,14 +3160,81 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 379 registered tests match 379 functions
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 32: scan (2026-12-05T18:04:04-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 5 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 UI press, icon pop-in, bob and sheet slide | change | Patricia | done | 8/8 present: ✓ node JournalPanel, ✓ node MoneyLabel, ✓ node SettingsPanel, ✓ node ShopPanel, ✓ test t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice, ✓ test t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_t ... |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 10/24 present: ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_ ... |
+| T7.1 item 7: a pressed button's touch rect keeps its size during  | test | Quinn | done | ✓ test t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice, ✓ test t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice, ✓ test t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice, ✓ ledger 0.3.5 |
+
+No score changed.
+
+Next: **T9.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T9.1 (2026-12-05T18:04:04-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T9.1-quinn.md` (4099 chars)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (432,527 tokens, 20 turns, 81 s):
+
+I wrote the T9.1 test and its three mutations. I didn't run a parse check because there is no `godot` on PATH, so nothing has been executed or parsed.
+
+**Files changed**
+- `game/tests/test_helpers_18.gd` (new): `_cf_ids`, `_cf_played` and `_cf_victory`, which runs one victory with juice on or off and reports show time, confetti played and live particles.
+- `game/tests/test_confetti.gd` (new): `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`, with `# goal T9.1` above it.
+- `game/tests/run_tests.gd`: the `extends` line now points at `test_confetti.gd`, and the test is registered under the `# 0.3.5 item 9 (written from game/specs/0.3.5-juice-pass.md before the code; ...)` comment.
+- `game/tests/mutations.json`: three mutations, all in `victory_overlay.gd`.
+  - No confetti plays.
+  - Confetti plays only on the first victory, which breaks the twice step.
+  - Juice on delays the show by 0.5 s.
+
+**Node names used:** `VictoryOverlay`, `Juice`, `ShopPanel`.
+
+**Open questions**
+- Item 9: what happens to the confetti if the overlay is closed before `victory_confetti_seconds` ends?
+- Item 9: what happens to the confetti on app pause?
+- The test finds the confetti preset by any `juice_presets` id containing "confetti". It checks the pieces only through the live-particle count. It does not check the three petal materials or that nothing glows.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 12 (cap 30; CLI num_turns 20); end `success`
+
+- Tests this round (1): calls a helper changed in `tests/test_helpers_18.gd` (1): `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`; changed in `tests/run_tests.gd` (1): `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`; changed in `tests/test_confetti.gd` (1): `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: 8 SKIPPED (budget); running only those again (try 2 of 3)
+- Check `mutations`: PASS
+- Green: checkpoint `67dcf9f` on `main`
+
+## Pass 33: scan (2026-12-05T18:20:12-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 7 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C9 Victory confetti | change | Patricia | done | ✓ node MoneyLabel, ✓ test t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice, ✓ ledger e1c863c |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 11/25 present: ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_ ... |
+| T9.1 item 9: the victory adds a confetti burst and the overlay sh | test | Quinn | done | ✓ test t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice, ✓ ledger 67dcf9f |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3, C4, C5, C6, C8, C10, C11, T.1, T1.1, T1.2, T2.1, T3.1, T4.1, T11.1.
+
 ## Result
 
-T7.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 379 registered tests match 379 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-05T18:20:12-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -3229,4 +3296,5 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T7.1 | 2,526,678 | 124,259 | 31 | 352 s |
 | Quinn, T7.1 fix 1 | 109,295 | 28,922 | 7 | 19 s |
 | Patricia, T7.1 fix 2 | 254,741 | 33,279 | 16 | 46 s |
-| **Total** | **19,175,010** | | | |
+| Quinn, T9.1 | 432,527 | 53,308 | 20 | 81 s |
+| **Total** | **19,607,537** | | | |

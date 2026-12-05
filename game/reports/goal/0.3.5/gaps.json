@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T17:29:33-05:00",
+ "at": "2026-12-05T18:20:12-05:00",
  "unit_log": "game/reports/_runs/20261205-162819/unit.log",
  "goals": {
   "C1": {
@@ -314,7 +314,7 @@
     7
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -337,13 +337,31 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "67b7d6c",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -408,12 +426,18 @@
     9
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "MoneyLabel",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -422,7 +446,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -639,6 +663,30 @@
     {
      "kind": "test",
      "name": "t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -924,9 +972,33 @@
    "depends": [
     "C7"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -986,9 +1058,21 @@
    "depends": [
     "C9"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "67dcf9f",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -1031,29 +1115,6 @@
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "T7.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": []
 }
