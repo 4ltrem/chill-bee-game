@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -3146,9 +3146,28 @@ FAIL    unit      2 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  ga
 
 2 fix rounds failed on T7.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T7.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T7.1 fix-round edits"`.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T7.1 --note Patricia: plain Buttons squash a PressVisual child (touch rect fixed), icon bob on game time; main session (designer 12/5): fresh farm per control, drift check ShopButton only; 3 tests green _runs/20261205-174613, 9/9 mutations CAUGHT (Rex). Look at play-test: every plain Button now draws through PressVisual` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T7.1 (2026-12-05T17:56:22-05:00)
+
+- Change (orchestrator, Process 9): Patricia: plain Buttons squash a PressVisual child (touch rect fixed), icon bob on game time; main session (designer 12/5): fresh farm per control, drift check ShopButton only; 3 tests green _runs/20261205-174613, 9/9 mutations CAUGHT (Rex). Look at play-test: every plain Button now draws through PressVisual
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 379 registered tests match 379 functions
+
 ## Result
 
-Last invocation (2026-12-05T17:39:12-05:00): waiting-designer.
+T7.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 379 registered tests match 379 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
