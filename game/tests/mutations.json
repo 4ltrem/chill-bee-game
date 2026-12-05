@@ -4139,5 +4139,29 @@
   "replace": "buy.pressed.connect(func() -> void:\n\t\t\t\t\tif _slide_offset > 0.0 and has_meta(&\"bought_once\"):\n\t\t\t\t\t\treturn\n\t\t\t\t\tset_meta(&\"bought_once\", true)\n\t\t\t\t\tEconomy.buy(id))",
   "expect": ["t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 9 T9.1: the victory plays no confetti burst",
+  "file": "scripts/victory_overlay.gd",
+  "find": "\t_confetti()\n\tshown.emit()",
+  "replace": "\tshown.emit()",
+  "expect": ["t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 9 T9.1: the confetti plays only for the first victory of the session - twice step",
+  "file": "scripts/victory_overlay.gd",
+  "find": "\t_confetti()\n\tshown.emit()",
+  "replace": "\tif not has_meta(&\"confetti_once\"):\n\t\tset_meta(&\"confetti_once\", true)\n\t\t_confetti()\n\tshown.emit()",
+  "expect": ["t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.5 item 9 T9.1: the confetti shows the overlay half a second late with juice on",
+  "file": "scripts/victory_overlay.gd",
+  "find": "\t_wait = Economy.config.victory_delay_seconds   # read when used",
+  "replace": "\t_wait = Economy.config.victory_delay_seconds + (0.5 if Economy.config.juice_enabled else 0.0)",
+  "expect": ["t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice"],
+  "suite": "unit"
  }
 ]

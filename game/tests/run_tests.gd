@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_ui_press.gd"
+extends "res://tests/test_confetti.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -301,6 +301,8 @@ func _run() -> void:
 		# 0.3.5 item 7 (written from game/specs/0.3.5-juice-pass.md before the code; test_ui_press.gd, helpers in test_helpers_17.gd): press squash, icon bob, sheet slide input (T7.1)
 		"t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice", "t_two_bobbing_icons_drawn_circles_never_meet_over_a_full_bob_period_twice",
 		"t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice",
+		# 0.3.5 item 9 (written from game/specs/0.3.5-juice-pass.md before the code; test_confetti.gd, helpers in test_helpers_18.gd): victory confetti (T9.1)
+		"t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
