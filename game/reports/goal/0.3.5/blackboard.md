@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2445,9 +2445,28 @@ FAIL    unit      2 passed, 1 failed  (godot exit 1, 103 noise lines dropped)  g
 
 2 fix rounds failed on T3.1, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1, T.1 fix-round edits"`.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md --accept T3.1 --note Patricia's uncap preset kept; main session fixed test_uncap/test_helpers_14 (pop peak read on cell_scraped, hidden departed cells skipped, rows of 3+, burst-count cap check) and a mutation's tabs; 2 tests green _runs/20261205-062949, 4/4 mutations CAUGHT (Rex)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T3.1 (2026-12-05T06:32:46-05:00)
+
+- Change (orchestrator, Process 9): Patricia's uncap preset kept; main session fixed test_uncap/test_helpers_14 (pop peak read on cell_scraped, hidden departed cells skipped, rows of 3+, burst-count cap check) and a mutation's tabs; 2 tests green _runs/20261205-062949, 4/4 mutations CAUGHT (Rex)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 370 registered tests match 370 functions
+
 ## Result
 
-Last invocation (2026-12-05T06:22:31-05:00): waiting-designer.
+T3.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 370 registered tests match 370 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
