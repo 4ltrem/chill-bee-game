@@ -1,8 +1,8 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T16:05:53-05:00",
- "unit_log": "game/reports/_runs/20261204-163037/unit.log",
+ "at": "2026-12-05T17:03:51-05:00",
+ "unit_log": "game/reports/_runs/20261205-162819/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -25,26 +25,26 @@
     {
      "kind": "test",
      "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -67,7 +67,7 @@
     2
    ],
    "depends": [],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
@@ -77,26 +77,26 @@
     {
      "kind": "test",
      "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -105,7 +105,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -139,14 +139,14 @@
     {
      "kind": "test",
      "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -184,8 +184,8 @@
     {
      "kind": "test",
      "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -234,8 +234,8 @@
     {
      "kind": "test",
      "name": "t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -284,8 +284,8 @@
     {
      "kind": "test",
      "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -456,8 +456,8 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -507,26 +507,26 @@
     {
      "kind": "test",
      "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
@@ -537,8 +537,8 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
@@ -549,56 +549,56 @@
     {
      "kind": "test",
      "name": "t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
@@ -629,25 +629,25 @@
    "depends": [
     "C1"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
      "name": "t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -656,7 +656,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -672,13 +672,13 @@
    "depends": [
     "C1"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
      "name": "t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -687,7 +687,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -703,31 +703,31 @@
    "depends": [
     "C2"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
      "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -736,7 +736,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -752,19 +752,19 @@
    "depends": [
     "C3"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
      "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "test",
      "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -773,7 +773,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -789,13 +789,13 @@
    "depends": [
     "C4"
    ],
-   "status": "done",
+   "status": "partial",
    "evidence": [
     {
      "kind": "test",
      "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -804,7 +804,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": false,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -831,7 +831,9 @@
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
+   "questions": [
+    "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-12-05T17:03:01-05:00) say why; answer by editing the spec item."
+   ],
    "ambiguous": false
   },
   "T6.1": {
@@ -846,22 +848,27 @@
    "depends": [
     "C6"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice",
-     "ok": false,
-     "result": "FAIL"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -882,8 +889,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-12-05T17:03:49-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T8.1": {
    "kind": "test",
@@ -946,8 +955,8 @@
     {
      "kind": "test",
      "name": "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
-     "ok": true,
-     "result": "PASS"
+     "ok": false,
+     "result": "not run"
     },
     {
      "kind": "ledger",
@@ -962,28 +971,6 @@
   }
  },
  "order": [
-  {
-   "id": "T6.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T7.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T8.1",
    "score": 3.84,
@@ -1007,5 +994,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "T7.1"
+ ]
 }

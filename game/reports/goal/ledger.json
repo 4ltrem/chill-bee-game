@@ -861,6 +861,18 @@
   "T6.1": {
    "run": "0.3.5",
    "at": "2026-12-05T16:57:21-05:00"
+  },
+  "T5.1": {
+   "run": "0.3.5",
+   "at": "2026-12-05T17:03:01-05:00",
+   "held": "The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-12-05T17:03:01-05:00) say why; answer by editing the spec item.",
+   "text": "c00ebfd6732c"
+  },
+  "T7.1": {
+   "run": "0.3.5",
+   "at": "2026-12-05T17:03:49-05:00",
+   "held": "The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-12-05T17:03:49-05:00) say why; answer by editing the spec item.",
+   "text": "864bff4ed889"
   }
  }
 }

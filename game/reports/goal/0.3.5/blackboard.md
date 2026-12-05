@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2784,14 +2784,223 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 373 registered tests match 373 functions
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 28: scan (2026-12-05T17:01:12-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 1 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (16 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | partial (built, waits on its tests) | 1/6 present: ✗ node Marker3D, ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_scree ... |
+| C2 A Reduce motion switch in Settings | change | Patricia | partial (built, waits on its tests) | 2/6 present: ✓ node SettingsPanel, ✗ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice (not run), ✗ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice (not run), ✗ test t_reduce_motion_switch_default_of ... |
+| C3 Uncapping pop | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node PrismMesh, ✗ node SphereMesh, ✗ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice (not run), ✗ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice (not run), ✓ ledger 706b8c4 |
+| C4 Honey streams on the centrifuge glass | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node SphereMesh, ✗ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice (not run), ✓ ledger 4141a96 |
+| C5 Pour stream, lid pop and jar landing | change | Patricia | partial (built, waits on its tests) | ✗ node CylinderMesh, ✗ node JarFill, ✓ node MoneyLabel, ✗ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice (not run), ✗ test t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice (not run), ✓ ledger be856c9 |
+| C6 The sale: coins, count-up, truck bob and exhaust | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✓ node MoneyLabel, ✗ node SphereMesh, ✓ node SummaryModal, ✓ test t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice, ✓ test t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice, ✓ ledger e017f69 |
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✗ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice (not run), ✓ ledger a9060f7 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 3/18 present: ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_ ... |
+| T1.1 item 1: with `juice_enabled` false, a full harvest-to-sale r | test | Quinn | partial (built, waits on its tests) | ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice (not run), ✓ ledger 0.3.5 |
+| T1.2 item 1, the zero-time rule: the same deterministic harvest-t | test | Quinn | partial (built, waits on its tests) | ✗ test t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice (not run), ✓ ledger 1a5628d |
+| T2.1 item 2: Reduce motion on → an uncap adds the cell pop but no | test | Quinn | partial (built, waits on its tests) | 1/5 present: ✗ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice (not run), ✗ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice (not run), ✗ test t_reduce_motion_switch_default_off_and_survives_reload_ ... |
+| T3.1 item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts  | test | Quinn | partial (built, waits on its tests) | ✗ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice (not run), ✗ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice (not run), ✓ ledger 0.3.5 |
+| T4.1 item 4: the stream plays while `spin_speed` > 0.01 and stops | test | Quinn | partial (built, waits on its tests) | ✗ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice (not run), ✓ ledger c2b64b0 |
+| T5.1 item 5: the pour stream shows during a fill and is gone afte | test | Quinn | partial | ✗ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice (not run) |
+| T6.1 item 6: right after a sale `Economy.money` already holds the | test | Quinn | done | ✓ test t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice, ✓ test t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice, ✓ ledger 0.3.5 |
+| T11.1 item 11 (if kept): the flower material's sway amplitude is 0 | test | Quinn | partial (built, waits on its tests) | ✗ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice (not run), ✗ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice (not run), ✓ ledger 0.3.5 |
+
+### Order: new or rescored (1 of 4)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T5.1 item 5: the pour stream shows during a fill and is | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T5.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T5.1 (2026-12-05T17:01:13-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T5.1-quinn.md` (4553 chars)
+- Quinn's step skipped: every line already has its marked test (T5.1: t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice, t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice)
+- Tests this round (2): own (2): `t_adv_locale_switched_with_each_panel_open_stays_open_translated_and_closes_hint_off_on_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- `mutate.py --since c2b64b0` found none (committed earlier): running the 5 mutations of this goal's items
+- Check `mutations`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T5.1 and the checks were already green, so it is not built. Their replies on the board (step T5.1, 2026-12-05T17:03:01-05:00) say why; answer by editing the spec item.
+
+## Pass 29: scan (2026-12-05T17:03:02-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 2 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 Pour stream, lid pop and jar landing | change | Patricia | partial (built, waits on its tests) | ✗ node CylinderMesh, ✗ node JarFill, ✓ node MoneyLabel, ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice, ✗ test t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice (not run), ✓ ledger be856c9 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 4/18 present: ✗ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice (not run), ✗ test t_juice_bursts_never_push_live_particles_past_the_cap_twice (not run), ✗ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_ ... |
+| T5.1 item 5: the pour stream shows during a fill and is gone afte | test | Quinn | done | ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice |
+
+No score changed.
+
+Next: **T7.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T7.1 (2026-12-05T17:03:02-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T7.1-quinn.md` (4800 chars)
+- Quinn's step skipped: every line already has its marked test (T7.1: t_settings_sound_music_switches_mute_own_bus_only_twice, t_settings_sound_music_rows_read_sons_musique_in_french_twice, t_settings_audio_choice_survives_reload_of_settings_json_twice)
+- Tests this round (3): own (3): `t_settings_audio_choice_survives_reload_of_settings_json_twice`, `t_settings_sound_music_rows_read_sons_musique_in_french_twice`, `t_settings_sound_music_switches_mute_own_bus_only_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-12-05T17:03:49-05:00) say why; answer by editing the spec item.
+
+## Pass 30: scan (2026-12-05T17:03:51-05:00)
+
+Unit results from `game/reports/_runs/20261205-162819/unit.log`. 2 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T7.1 item 7: a pressed button's touch rect keeps its size during  | test | Quinn | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- T7.1: item 7: a pressed button's touch rect keeps its size during the squash
+  - Question: The agents changed no file for T7.1 and the checks were already green, so it is not built. Their replies on the board (step T7.1, 2026-12-05T17:03:49-05:00) say why; answer by editing the spec item.
+
+Next: **T8.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T8.1 (2026-12-05T17:03:51-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T8.1-quinn.md` (4392 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,132,448 tokens, 44 turns, 222 s):
+
+Parse check with `--check-only` is clean. I ran no tests, mutations or shots.
+
+**Files changed**
+- New: `tests/test_helpers_16.gd` and `tests/test_patch.gd`, chained after `test_sale.gd`.
+- `tests/run_tests.gd` now extends `test_patch.gd`. It has the three tests under the `# 0.3.5 item 8 (written from game/specs/0.3.5-juice-pass.md before the code …` group comment.
+- `tests/mutations.json` has 8 new mutations: petal burst removed, hard-coded count, burst on first planting only, bar jumps, hard-coded tween length, bar tweens first time only, no icon bounce, icon bounces first time only.
+
+**Tests**, each marked `# goal T8.1`:
+1. `t_patch_dev_plant_…_twice` (Dev plant)
+2. `t_patch_shop_buy_and_skip_icon_…_twice`
+3. `t_patch_bar_blossom_icon_bounces_once_…_twice`
+
+**Nodes used:** `PatchSlots`, `HabitatPill`, `HabitatTrack`, `HabitatFill`, `HabitatIcon`, `SkipIcon`, `Row_plant_patch`, Dev button "+1 patch (free)", `Juice`.
+
+**Open questions**
+- Item 8: what happens to petals and the tween on Back, zoom out or app pause mid-way?
+- Item 8: does the bar tween under the Shop sheet's dim, or wait for the sheet to close?
+- Item 8: how are petals counted (they might be particles rather than `PlaneMesh` nodes), and what is a petal material's path? The tests assume `PlaneMesh` nodes whose material path contains "petal".
+- Item 8: what is the glow's group name? The "no second pulse during `hint_habitat`" rule has no test.
+- Item 8: when is `SkipIcon` shown?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 20 (cap 30; CLI num_turns 44); end `success`
+
+- Tests this round (3): calls a helper changed in `tests/test_helpers_16.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/run_tests.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/test_patch.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 2 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-170753/unit.log
+    FAIL  t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice  run 1 step petals: patch_petal_count PlaneMesh petals per planted patch appeared: expected 6 got 0 | run 1 step petals: no petal was seen | run 
+    FAIL  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  run 1 shop step petals: patch_petal_count PlaneMesh petals per planted patch appeared: expected 6 got 0 | run 1 shop step petals: no petal was seen | run 1 skip
+    ERROR: Parameter "m" TIME  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  2004 ms wall
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T8.1-fix1-quinn.md` (3372 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (171,650 tokens, 10 turns, 25 s):
+
+I changed one helper in `game/tests/test_helpers_16.gd`. I did not run any tests, so the fix is unconfirmed.
+
+**Cause:** the test was wrong, not the game. `_pj_planes` looked for `MeshInstance3D` nodes with a `PlaneMesh`. Per spec item 8, petals are a Juice burst: `patch_slots.gd:59` calls `burst_with` with `mesh: "plane"`. That makes a pooled `CPUParticles3D` emitter whose `mesh` is a `PlaneMesh` (`juice.gd:239, 271`). So the helper saw 0 petals.
+
+**Fix:** `_pj_planes` now scans the scene tree for `CPUParticles3D` nodes that are emitting with a `PlaneMesh`. It counts one petal per particle of `amount`, keyed by emitter id and index. The material path comes from the emitter's `material_override`, and that path contains "petal".
+
+**Not diagnosed:** the `ERROR: Parameter "m"` line from the shop test. The old node scan may have caused it, so the next run will show whether it's still there. I added no `diag:` output for it.
+
+Game code and spec are fine; no designer questions.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 10); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (3): calls a helper changed in `tests/test_helpers_16.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/run_tests.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/test_patch.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; last failures (2): `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-170908/unit.log
+    FAIL  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  run 1 skip step petals: patch_petal_count PlaneMesh petals per planted patch appeared: expected 36 got 24 | run 2 skip step petals: patch_petal_count PlaneMesh 
+    ERROR: Parameter "m" TIME  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  2072 ms wall
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/T8.1-fix2-patricia.md` (3584 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (154,920 tokens, 11 turns, 25 s):
+
+`diag needed`. I changed nothing.
+
+The skip step expects 36 petals (6 per patch for 6 patches) and gets 24, which is 4 bursts. Two causes in `scripts/juice.gd` would each give that number, and the code doesn't show which one applies:
+
+1. **Culling:** `burst_with` (line 81) returns false for any patch off screen when `juice_cull_offscreen` is on. Two of the six slots may be out of view.
+2. **Live-particle cap:** line 88 limits bursts to `juice_max_live_particles` (60) minus `live_particles()` (stream amounts included). If other emitters already hold 36, only 24 are left, which is 4 bursts.
+
+The pool size of 6 isn't the cause, because 6 bursts fit.
+
+Values for Quinn to print at the skip step:
+- `added`
+- `Juice.instance.live_particles()` before the skip
+- `juice_cull_offscreen`
+- The return value of each `burst_with` call from `patch_slots.gd` `_burst_petals`
+- Whether each slot passes `_on_screen`
+
+No placeholders changed. No touch targets or fonts needed raising.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 11); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (3): calls a helper changed in `tests/test_helpers_16.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/run_tests.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; changed in `tests/test_patch.gd` (3): `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`; last failures (1): `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-171021/unit.log
+    FAIL  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  run 1 skip step petals: patch_petal_count PlaneMesh petals per planted patch appeared: expected 36 got 24 | run 2 skip step petals: patch_petal_count PlaneMesh 
+    ERROR: Parameter "m" TIME  t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice  2188 ms wall
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T8.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T8.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T8.1 fix-round edits"`.
+
 ## Result
 
-T6.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 373 registered tests match 373 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-05T17:10:55-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -2847,4 +3056,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T6.1 | 234,608 | 37,032 | 13 | 26 s |
 | Quinn, T6.1 fix 1 | 167,781 | 29,913 | 10 | 28 s |
 | Quinn, T6.1 fix 2 | 189,981 | 28,285 | 12 | 30 s |
-| **Total** | **14,825,278** | | | |
+| Quinn, T8.1 | 1,132,448 | 83,293 | 44 | 222 s |
+| Quinn, T8.1 fix 1 | 171,650 | 30,808 | 10 | 25 s |
+| Patricia, T8.1 fix 2 | 154,920 | 27,833 | 11 | 25 s |
+| **Total** | **16,284,296** | | | |
