@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T06:15:02-05:00",
+ "at": "2026-12-05T06:46:29-05:00",
  "unit_log": "game/reports/_runs/20261204-163037/unit.log",
  "goals": {
   "C1": {
@@ -137,6 +137,18 @@
      "ok": false
     },
     {
+     "kind": "test",
+     "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "706b8c4",
      "ok": true
@@ -168,6 +180,12 @@
      "kind": "node",
      "name": "SphereMesh",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -545,10 +563,33 @@
      "name": "t_reduce_motion_row_reads_reduire_les_animations_in_french_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "c2b64b0",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -687,9 +728,27 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.5",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -706,9 +765,21 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "c2b64b0",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -855,28 +926,6 @@
  },
  "order": [
   {
-   "id": "T3.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T6.1",
    "score": 3.84,
    "factors": {
@@ -915,17 +964,6 @@
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 1.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
     "cost": 0.16,
     "ready": 1,
     "blocked_by": []

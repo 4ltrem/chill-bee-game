@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -2459,14 +2459,192 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 370 registered tests match 370 functions
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 25: scan (2026-12-05T06:41:12-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 6 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 Uncapping pop | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node PrismMesh, ✗ node SphereMesh, ✓ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice, ✓ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice, ✓ ledger 706b8c4 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial | 13/14 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T3.1 item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts  | test | Quinn | done | ✓ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice, ✓ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice, ✓ ledger 0.3.5 |
+
+No score changed.
+
+Next: **T4.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T4.1, T.1 (2026-12-05T06:41:12-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T4.1-quinn.md` (4693 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,310,702 tokens, 42 turns, 155 s):
+
+I wrote the item 4 stream test but did not parse-check or run it. I couldn't find a `godot` binary on the PATH, and the goal agent runs every check next.
+
+**Files changed**
+- New `game/tests/test_stream.gd` extends `test_uncap.gd`. It has `# goal T4.1` above `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`.
+- `game/tests/run_tests.gd`: `extends` now points at `test_stream.gd`, and the name is registered under the `# 0.3.5 item 4 (written from …)` comment.
+- `game/tests/mutations.json`: 3 mutations. One removes the `_in_view()` check, one makes the stream never stop with the barrel, and one makes the rate ×4 after the first stop (the twice step).
+- T.1 is covered by the existing `show_hint = false` / `juice_enabled = false` setup in `test_base.gd`. This test turns juice on itself.
+
+**Nodes and APIs used:** `Centrifuge`, `Juice.live_particles()`, `spin_speed`. The test bounds live droplets by `spin_stream_rate_max × spin_stream_lifetime + 2`.
+
+**Open questions**
+- Item 4: what counts as "in view" (farm view, first zoom, second stop)? I tested a camera moved far away.
+- Item 4: what happens to the stream on app pause mid-spin? No test written.
+- Item 4: does `Juice.played` list a stream? I read live particles only.
+
+I wrote no test for the `spin_bucket_wobble` bucket wobble, since it isn't in T4.1.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 24 (cap 30; CLI num_turns 42); end `success`
+
+- Tests this round (2): own (1): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`; calls a helper changed in `tests/test_stream.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`; changed in `tests/run_tests.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`; changed in `tests/test_stream.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+    sys.exit(main())
+  File "C:\Users\mtrem\Desktop\MAIGD\_tools\mutate.py", line 124, in main
+    mutations = json.load(open(args.file, encoding="utf-8"))
+  File "C:\Program Files\Python310\lib\json\__init__.py", line 293, in load
+    return loads(fp.read(),
+  File "C:\Program Files\Python310\lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "C:\Program Files\Python310\lib\json\decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "C:\Program Files\Python310\lib\json\decoder.py", line 353, in raw_decode
+    obj, end = self.scan_once(s, idx)
+json.decoder.JSONDecodeError: Expecting ',' delimiter: line 3958 column 3 (char 147452)
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T4.1-fix1-quinn.md` (2353 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (50,793 tokens, 3 turns, 8 s):
+
+I fixed the `mutations.json` parse error. I didn't run anything, so the JSON is untested.
+
+The last entry, the T4.1 "four times too high" mutation, had its `expect` and `suite` lines written twice. The second copy came right after the first, with no `},` between them, so `json.load` stopped at line 3958 with "Expecting ',' delimiter". I deleted the duplicate pair in `game/tests/mutations.json`, and the entry now closes properly. I changed nothing else.
+
+I didn't check that the mutation's `find` string matches `scripts/centrifuge.gd`. The goal agent's next `mutate.py` run will show whether it does.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 3); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): own (1): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`; calls a helper changed in `tests/test_stream.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`; changed in `tests/run_tests.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`; changed in `tests/test_stream.gd` (1): `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `c2b64b0` on `main`
+
+## Pass 26: scan (2026-12-05T06:46:29-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 7 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 Honey streams on the centrifuge glass | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node SphereMesh, ✓ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice, ✓ ledger 4141a96 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial (built, waits on its tests) | 15/16 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T4.1 item 4: the stream plays while `spin_speed` > 0.01 and stops | test | Quinn | done | ✓ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice, ✓ ledger c2b64b0 |
+
+No score changed.
+
+Next: **T6.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T6.1 (2026-12-05T06:46:29-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T6.1-quinn.md` (5327 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (889,929 tokens, 24 turns, 147 s):
+
+Parse check passes.
+
+**Files changed:**
+- New: `game/tests/test_helpers_15.gd` (`_sl_pass`, `_sl_ys`, `_sl_pos_at`) and `game/tests/test_sale.gd`.
+- Edited: `run_tests.gd` (now extends `test_sale`; two names registered under the `# 0.3.5 item 6 (written from game/specs/0.3.5-juice-pass.md before the code…` comment) and `mutations.json` (6 mutations).
+
+**Tests (both `# goal T6.1`, run twice):**
+- `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`
+- `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`
+
+I ran only `--check-only`. I did not run the tests or the mutations.
+
+**Node names:** `MoneyLabel`, `Truck`, `SellIcon`, `SummaryOkButton`, `*Coin*` nodes, `MeshInstance3D` descendants of `Truck`.
+
+**Likely finding:** `farm_ui.gd` waits `sale_coin_fly_seconds` before the count-up starts. My test expects the label to reach the new value `money_countup_seconds` after the sale, as the contract says.
+
+**Open questions:**
+- Item 6: does the count-up start at the sale or after the coin flight?
+- Item 6: "gone after `sale_coin_fly_seconds`": does that include the stagger of the last coin? I allowed `sale_coin_stagger_seconds × (count−1)` extra.
+- Item 6: does the bob run while the truck is parked off-screen mid-trip? I only checked the two driving slices.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 20 (cap 30; CLI num_turns 24); end `success`
+
+- Tests this round (2): calls a helper changed in `tests/test_helpers_15.gd` (2): `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`; changed in `tests/run_tests.gd` (2): `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`; changed in `tests/test_sale.gd` (2): `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      1 passed, 1 failed  (godot exit 1, 98 noise lines dropped)  game/reports/_runs/20261205-064914/unit.log
+    FAIL  t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice  run 1 step count-up: the label reaches the new value after money_countup_seconds: expected 0.5 (+-0.219886) got 1.091666 | run 1 step count-up: half way th
+    ERROR: Parameter "m" TIME  t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice  91606 ms wall
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T6.1-fix1-quinn.md` (3862 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (78,437 tokens, 4 turns, 14 s):
+
+I changed nothing this round.
+
+**Test 1: `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`**
+- The label reached the new value at 1.09 s, not 0.5 s. That is about `sale_coin_fly_seconds` (0.6) plus `money_countup_seconds` (0.5), so the count-up probably starts only when the coins land.
+- The test measures from the `sold` signal.
+- Spec item 6 says the label "counts up … over `money_countup_seconds` (0.5 s)". It doesn't say when the count starts, so I can't call the test's expectation wrong.
+- Code owner: whoever owns the MoneyLabel count-up. I did not find the file or line.
+- Open question (designer): when does the count-up start? A: at the sale, so it overlaps the coin flight and ends at 0.5 s (the test as written). B: when the coins arrive, so it ends at about 1.1 s (the test would measure from the last coin's arrival).
+
+**Test 2: `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`**
+- The log shows no assertion failure, only `ERROR: Parameter "m"` (the same wording as an Godot engine error) and a 91.6 s wall time.
+- I can't tell the cause from the message or the code. The failure message has no `diag:` part and I didn't add one.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 4); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Check `designer questions`: STOP (1)
+
+## Waiting for the designer
+
+Fix round 1 on T6.1 raised a question the spec does not answer, about how the game behaves (no visual number, so no Design Votes row). Answer it in the spec item, then rerun `goal_agent.py 0.3.5-juice-pass.md --note "<the answer>"`. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T6.1 fix-round edits"`.
+
+| # | Who | Question |
+|---|---|---|
+| 1 | Quinn | Open question (designer): when does the count-up start? A: at the sale, so it overlaps the coin flight and ends at 0.5 s (the test as written). B: when the coins arrive, so it ends at about 1.1 s (the test would measure from the last coin's arrival). |
+
 ## Result
 
-T3.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 142 lookups in 133 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 370 registered tests match 370 functions). Rerun `goal_agent.py 0.3.5-juice-pass.md` to build the rest.
+Last invocation (2026-12-05T06:51:48-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -2515,4 +2693,8 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T3.1, T.1 | 1,380,601 | 86,432 | 44 | 196 s |
 | Quinn, T3.1, T.1 fix 1 | 157,943 | 29,052 | 9 | 25 s |
 | Patricia, T3.1, T.1 fix 2 | 126,970 | 26,224 | 10 | 20 s |
-| **Total** | **11,903,047** | | | |
+| Quinn, T4.1, T.1 | 1,310,702 | 77,598 | 42 | 155 s |
+| Quinn, T4.1, T.1 fix 1 | 50,793 | 17,935 | 3 | 8 s |
+| Quinn, T6.1 | 889,929 | 60,177 | 24 | 147 s |
+| Quinn, T6.1 fix 1 | 78,437 | 23,977 | 4 | 14 s |
+| **Total** | **14,232,908** | | | |
