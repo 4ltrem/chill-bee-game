@@ -294,6 +294,8 @@ func _cb_english_in_french(m: Node, rows: Dictionary, shown_only: bool = false) 
 			continue
 		if n.name == &"LangEnglishButton" or n.name == &"LangFrenchButton":
 			continue
+		if n.get_parent() != null and n.get_parent().name == &"PressVisual":
+			continue   # ui_press.gd's mirror syncs on its Button's draw (0.3.5 T7.1); the Button's own text is checked
 		var text: String = String(n.get("text"))
 		if text.strip_edges() == "":
 			continue

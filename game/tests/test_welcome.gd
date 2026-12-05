@@ -32,6 +32,8 @@ func _wl_texts(ov: Node) -> Array:
 	for c in ov.find_children("*", "Control", true, false):
 		if not (c as Control).is_visible_in_tree():
 			continue
+		if c.get_parent() != null and c.get_parent().name == &"PressVisual":
+			continue   # ui_press.gd's mirror of its Button's own text (0.3.5 T7.1); the Button is counted
 		if c is Label:
 			out.append((c as Label).text)
 		elif c is Button:

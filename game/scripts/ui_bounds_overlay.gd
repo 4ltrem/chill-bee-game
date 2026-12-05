@@ -46,8 +46,8 @@ func collect_controls() -> Array[Control]:
 
 func _collect(node: Node) -> void:
 	for child in node.get_children():
-		if child == self or child is DevPanel:
-			continue
+		if child == self or child is DevPanel or child.name == &"PressVisual":
+			continue   # PressVisual (ui_press.gd, 0.3.5 T7.1) only redraws its Button, at the Button's rect
 		if child is Control and (child as Control).is_visible_in_tree():
 			_controls.append(child as Control)
 		_collect(child)
