@@ -2302,9 +2302,152 @@ mutate: no mutations to run
 
 2 fix rounds failed on T5.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T5.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T5.1, T.1 fix-round edits"`.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `waiting-designer`).
+Branch `main`: stays on it.
+
+## Pass 24: scan (2026-12-05T06:15:02-05:00)
+
+Unit results from `game/reports/_runs/20261204-163037/unit.log`. 5 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (5 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 Pour stream, lid pop and jar landing | change | Patricia | partial (built, waits on its tests) | ✗ node CylinderMesh, ✗ node JarFill, ✓ node MoneyLabel, ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice, ✓ test t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice, ✓ ledger be856c9 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | partial | 11/12 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T3.1 item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts  | test | Quinn | missing | none found |
+| T4.1 item 4: the stream plays while `spin_speed` > 0.01 and stops | test | Quinn | missing | none found |
+| T5.1 item 5: the pour stream shows during a fill and is gone afte | test | Quinn | done | ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice |
+
+### Order: new or rescored (2 of 7)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T3.1 item 3: a real drag uncapping 3 cells adds 3 `unca | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 2 | T4.1 item 4: the stream plays while `spin_speed` > 0.01 | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T3.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T.1.
+
+### Step: T3.1, T.1 (2026-12-05T06:15:02-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T3.1-quinn.md` (5081 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (1,380,601 tokens, 44 turns, 196 s):
+
+I wrote two sequence tests for T3.1 and mutations for them. Nothing has been run, and `--check-only` on `run_tests.gd` printed no errors.
+
+**Files changed**
+- New: `tests/test_helpers_14.gd` (shared steps: open the zoom, real drag, per-frame sampling) and `tests/test_uncap.gd`.
+- `tests/run_tests.gd`: now extends `test_uncap.gd`; both tests registered under the `# 0.3.5 item 3 (written from ...)` comment.
+- `tests/mutations.json`: 4 mutations, all on `honeycomb.gd`.
+
+**Tests**
+- `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`
+- `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`
+
+Both slow the game clock during the drag so a per-frame sample lands near the pop's peak.
+
+**Node names used:** `Honeycomb`, `Juice`, `BackButton`, `MeshInstance3D` cells.
+
+**Likely finding:** the contract line says `uncap` bursts, so I count `Juice.played` entries equal to `"uncap"`. `honeycomb.gd` plays `wax_chips` and `honey_drops` instead, so the first test should fail.
+
+**Open questions**
+- Item 3: what happens to the sweep's particle budget on Back or app pause mid-drag?
+- Item 3: is it one `uncap` burst per cell, or one per flake and droplet?
+- Item 3: which node's x scale is meant? I read the cell `MeshInstance3D` local scale.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 22 (cap 30; CLI num_turns 44); end `success`
+
+- Tests this round (3): own (1): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`; calls a helper changed in `tests/test_helpers_14.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/run_tests.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/test_uncap.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 103 noise lines dropped)  game/reports/_runs/20261205-061839/unit.log
+    FAIL  t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice  run 1 step drag: the real drag uncapped 3 cells (capped 10 -> 5): expected 3 got 5 | run 1 step drag: 3 `uncap` bursts played, one per scraped cell (pl
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/T3.1-fix1-quinn.md` (3320 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (157,943 tokens, 9 turns, 25 s):
+
+I fixed one test in `game/tests/test_uncap.gd`. I did not run anything.
+
+**Cause:** the test expected a drag over 3 cell centres to uncap exactly 3 cells. It uncapped 5, and the spec doesn't promise 3. The spec says "Item 15's footprint and the uncap timing are unchanged". The fork's box is wider than one cell, so cells under its ends can uncap too. The expectation was wrong, not the game.
+
+**Changes in `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`:**
+- The uncapped count must be at least `U3_CELLS`, with the spec line quoted beside it in a comment.
+- The `uncap` bursts played must equal the number of cells actually scraped, which is the spec's "one burst per scraped cell".
+- The number of cells that popped must equal the number scraped.
+
+No game code is at fault, and there is no open `(designer)` question.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 9); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (3): own (1): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`; calls a helper changed in `tests/test_helpers_14.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/run_tests.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/test_uncap.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; last failures (1): `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 103 noise lines dropped)  game/reports/_runs/20261205-062013/unit.log
+    FAIL  t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice  run 1 step drag: 5 `uncap` bursts played, one per scraped cell (played ["wax_chips", "honey_drops", "wax_chips", "honey_drops", "wax_chips", "honey_dro
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.5/briefs/T3.1-fix2-patricia.md` (3606 chars)
+- Budget guard for Patricia: override
+
+**Patricia** (126,970 tokens, 10 turns, 20 s):
+
+I fixed the failing check, but I haven't run any tests, as instructed.
+
+**Cause:** the test counts bursts with the preset id `uncap`. `honeycomb.gd` was playing `wax_chips` and `honey_drops`, so the test saw no `uncap` bursts.
+
+**Changes:**
+- `game/scripts/game_config.gd`: added an `uncap` burst preset. It uses a prism mesh and the `particle_wax` material. Its count, lifetime and speed are overridden from the `uncap_*` config values.
+- `game/scripts/honeycomb.gd` `_burst_particles`: the wax-flake burst now plays `uncap` instead of `wax_chips`. The honey droplets still play `honey_drops`.
+
+That gives one `uncap` burst per scraped cell. The pop numbers, the per-sweep cap and the particle values are unchanged.
+
+**Placeholders:** the `uncap` preset's `spread` 50.0, `speed` 0.6 and `gravity` -9.8 are copied from `wax_chips` (`speed` is overridden at run time). No size, offset or font values were changed.
+
+**Quinn:** the test file may need a check that droplets still count toward the per-sweep cap.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 10); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (96): own (1): `t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice`; calls a helper changed in `tests/test_helpers_14.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/run_tests.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; changed in `tests/test_uncap.gd` (2): `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`; impacted by `scripts/game_config.gd` (via `juice_presets`) (5): `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`; impacted by `scripts/honeycomb.gd` (via `Hive`, `Honeycomb`, `Juice`, `config`, `honeycomb`, `uncap_burst_cap_per_sweep`, `uncap_droplet_count`, `uncap_flake_count`, `uncap_particle_lifetime`) (95): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_autosell_full_bed_leaves_by_itself`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_buttons_clamped_when_anchor_off_screen`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_cell_width_at_zoom`, `t_centrifuge_lid_rests_clear`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_config_011`, `t_config_values`, `t_delivery_look_groups_by_level`, `t_dev_actions`, `t_dev_bottling_seconds`, `t_dev_max_tap_rate`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_ui_bounds_collects_controls`, `t_dev_user_file_ignored_when_off`, `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_returns_to_icon_twice`, `t_fork_rules`, `t_fork_shows_while_cranking_and_state_table`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_holds_anchor_spin_below`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hive_five_upright_frames_four_walls`, `t_hive_footprint_and_frames`, `t_hive_frames_cells_aligned`, `t_hive_lid_leaning_pose`, `t_hive_size_vs_truck`, `t_icons_above_props`, `t_icons_never_overlap`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_layout_hive_scale_follows_config`, `t_layout_objects_on_cells`, `t_lid_close_never_clips_hive`, `t_no_crank_during_zoom`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_node_contract_011`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pop_tween_unchanged`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twice`, `t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`; last failures (1): `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Tests first: the 3 own, written or last-failed tests alone; the other 93 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 1 failed  (godot exit 1, 103 noise lines dropped)  game/reports/_runs/20261205-062143/unit.log
+    FAIL  t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice  run 1 step pop: a scraped cell's x scale peaks at cell_pop_scale x frame_scale (3.510): expected 3.51 (+-0.02) got 2.87922620773315 | run 1 step pop: i
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.1, T.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.5-juice-pass.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1, T.1 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-05T06:08:15-05:00): waiting-designer.
+Last invocation (2026-12-05T06:22:31-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -2350,4 +2493,7 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Patricia, T2.1, T.1 fix 2 | 120,925 | 23,080 | 9 | 18 s |
 | Quinn, T5.1, T.1 fix 1 | 385,330 | 41,685 | 16 | 69 s |
 | Quinn, T5.1, T.1 fix 2 | 235,098 | 31,129 | 19 | 41 s |
-| **Total** | **10,237,533** | | | |
+| Quinn, T3.1, T.1 | 1,380,601 | 86,432 | 44 | 196 s |
+| Quinn, T3.1, T.1 fix 1 | 157,943 | 29,052 | 9 | 25 s |
+| Patricia, T3.1, T.1 fix 2 | 126,970 | 26,224 | 10 | 20 s |
+| **Total** | **11,903,047** | | | |

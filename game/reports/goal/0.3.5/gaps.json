@@ -1,7 +1,7 @@
 {
  "spec": "0.3.5-juice-pass.md",
  "version": "0.3.5",
- "at": "2026-12-05T06:03:29-05:00",
+ "at": "2026-12-05T06:15:02-05:00",
  "unit_log": "game/reports/_runs/20261204-163037/unit.log",
  "goals": {
   "C1": {
@@ -206,6 +206,18 @@
      "kind": "node",
      "name": "MoneyLabel",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -500,6 +512,18 @@
     },
     {
      "kind": "test",
+     "name": "t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice",
      "ok": true,
      "result": "PASS"
@@ -667,10 +691,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T3.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T3.1, T.1, 2026-12-04T17:57:11-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T4.1": {
    "kind": "test",
@@ -688,10 +710,8 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for T4.1, T.1 and the checks were already green, so it is not built. Their replies on the board (step T4.1, T.1, 2026-12-04T17:59:31-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "questions": [],
+   "ambiguous": false
   },
   "T5.1": {
    "kind": "test",
@@ -705,8 +725,15 @@
    "depends": [
     "C5"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -828,7 +855,18 @@
  },
  "order": [
   {
-   "id": "T5.1",
+   "id": "T3.1",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T4.1",
    "score": 3.84,
    "factors": {
     "unblocks": 0,
@@ -894,8 +932,5 @@
    }
   }
  ],
- "ambiguous": [
-  "T3.1",
-  "T4.1"
- ]
+ "ambiguous": []
 }
