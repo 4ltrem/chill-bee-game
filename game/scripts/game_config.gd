@@ -174,7 +174,7 @@ extends Resource
 @export var sfx_meadow_db: float = -20.0               # PLACEHOLDER: meadow bed volume
 @export var sfx_meadow_gap_min: float = 20.0           # PLACEHOLDER: shortest wait (s) between two plays of the meadow bed
 @export var sfx_meadow_gap_max: float = 60.0           # PLACEHOLDER: longest wait (s)
-@export var music_db: float = -10.0                    # PLACEHOLDER (item 6): backing track volume
+@export var music_db: float = -20.0                    # PLACEHOLDER (item 6): backing track volume (quiet; 12/6 designer: must not be loud)
 
 # --- 0.3.5 item 1: juice player ---
 @export var juice_enabled: bool = true                 # false (Dev and tests): nothing plays

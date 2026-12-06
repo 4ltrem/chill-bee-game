@@ -38,4 +38,5 @@
 - [Diagnose before a third round](diagnose-before-third-round.md) — after two failed fix rounds on a goal, read the code and fix or brief one cause; no third blind agent round
 - [Bee model](bee-model.md) — bee picked 12/4 (r12-c, 3/4/5 bands = props/bee*.tscn); wings must flap, dancing legs later; farm bees stay spheres for the final
 - [No hand-marked done](no-hand-marked-done.md) — never add test-only marks or hand accepts to make a check pass; expect the FAIL (old shipped boards may get --close)
+- [Music credit](music-credit.md) — music by Jemmy Lafontaine: credit stays in Settings next to the music controls + README Special Thanks
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters

@@ -6,15 +6,18 @@ extends Node
 const TRACK_PATH: String = "res://assets/audio/music/main_theme.ogg"
 const MUSIC_BUS: String = "Music"
 
+static var track_path_override: String = ""   # tests only: the no-file case now that main_theme.ogg exists (12/6)
+
 var _player: AudioStreamPlayer
 
 func _ready() -> void:
-	if not ResourceLoader.exists(TRACK_PATH):
-		push_warning("MusicPlayer: %s not found; no backing track." % TRACK_PATH)
+	var path: String = track_path_override if track_path_override != "" else TRACK_PATH
+	if not ResourceLoader.exists(path):
+		push_warning("MusicPlayer: %s not found; no backing track." % path)
 		return
-	var stream: AudioStream = load(TRACK_PATH) as AudioStream
+	var stream: AudioStream = load(path) as AudioStream
 	if stream == null:
-		push_warning("MusicPlayer: %s could not be loaded; no backing track." % TRACK_PATH)
+		push_warning("MusicPlayer: %s could not be loaded; no backing track." % path)
 		return
 	if stream is AudioStreamOggVorbis:
 		(stream as AudioStreamOggVorbis).loop = true
@@ -25,6 +28,10 @@ func _ready() -> void:
 	_player.volume_db = GameConfig.live().music_db
 	add_child(_player)
 	_player.play()
+
+func _process(_delta: float) -> void:
+	if _player != null:
+		_player.volume_db = GameConfig.live().music_db   # stays live in Dev
 
 func is_playing() -> bool:
 	return _player != null and _player.playing

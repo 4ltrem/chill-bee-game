@@ -82,6 +82,13 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 
 ---
 
+## Special Thanks and Contributors
+
+* **Jemmy Lafontaine**: music. The game's backing track (`game/assets/audio/music/`) is Jemmy's work, credited in the game's Settings screen next to the music controls.
+* **Sound effects**: CC0 sounds from [OpenGameArt.org](https://opengameart.org/) contributors, including Luckius (menu open sound). Each sound's source page and licence are listed in the shortlists in [audio/](audio/) (e.g. [audio/sfx-playtest-12-6.md](audio/sfx-playtest-12-6.md)).
+
+---
+
 ## Outstanding TBDs
 
 ### Economy & Numbers

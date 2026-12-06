@@ -278,6 +278,11 @@ func _run() -> void:
 		"t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice",
 		# 0.3.4 item 6 (written from game/specs/0.3.4-audio.md before the code; test_music.gd): the backing-track slot, no file (T6.1)
 		"t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice",
+		# 12/6 settings pass (test_music.gd): the real track, volume sliders, drawn pill switches, fit, composer credit
+		"t_music_player_loads_main_theme_ogg_and_plays_at_music_db_twice",
+		"t_settings_volume_sliders_set_bus_volume_zero_mutes_hundred_default_and_survive_reload_twice", "t_settings_volume_defaults_are_music_half_sfx_full_twice",
+		"t_settings_switches_are_drawn_pills_at_least_120_by_60_with_matching_touch_rect_twice",
+		"t_settings_sheet_fits_viewport_and_credit_under_music_slider_reads_en_fr_twice",
 		# 0.3.4 item 8 (written from game/specs/0.3.4-audio.md before the code; test_sounds.gd): every sound in Dev with a play button (T8.1)
 		"t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice",
 		# 0.3.5 item 1 (written from game/specs/0.3.5-juice-pass.md before the code; test_juice.gd, helpers in test_helpers_13.gd): the one juice player (T1.1, T1.2)

@@ -220,6 +220,9 @@ settings_music,"Music","Musique"
 settings_reduce_motion,"Reduce motion","Réduire les animations"
 settings_lang_en,"English","English"
 settings_lang_fr,"Français","Français"
+settings_sound_volume,"Sound effects volume","Volume des effets sonores"
+settings_music_volume,"Music volume","Volume de la musique"
+settings_music_credit,"Music by Jemmy Lafontaine","Musique de Jemmy Lafontaine"
 ```
 
 ## 3. Real-world facts

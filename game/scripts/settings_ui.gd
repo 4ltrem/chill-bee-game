@@ -26,12 +26,25 @@ const SWITCHES: Dictionary = {
 	# 0.3.5 item 2: Reduce motion (no bus; sets Juice.reduce_motion). Off by default.
 	"motion": {"bus": "", "key": "settings_reduce_motion", "switch": "MotionSwitch", "label": "MotionRowLabel"},
 }
-const SWITCH_MIN_SIZE: Vector2 = Vector2(120, 120)   # STYLE_GUIDE touch minimum
-const SWITCH_FONT_SIZE: int = 28                     # STYLE_GUIDE font minimum
+const Style = preload("res://scripts/settings_style.gd")   # untyped: a `: GDScript` type hides the script's own constants (Style.INK)
+const SWITCH_FONT_SIZE: int = 28                     # STYLE_GUIDE font minimum (V12: body >= 28)
+# Volume sliders (designer 12/6): fraction 0..1 -> bus dB = the bus's default level + linear_to_db(fraction); 0 mutes.
+const VOLUMES: Dictionary = {
+	"sound": {"slider": "SoundVolumeSlider", "label": "SoundVolumeLabel", "key": "settings_sound_volume"},
+	"music": {"slider": "MusicVolumeSlider", "label": "MusicVolumeLabel", "key": "settings_music_volume"},
+}
+const VOLUME_DEFAULTS: Dictionary = {"sound": 1.0, "music": 0.5}   # PLACEHOLDER defaults, tune at play-test
+const CREDIT_KEY: String = "settings_music_credit"   # "Music by Jemmy Lafontaine" under the Music slider
+const CREDIT_NODE: String = "MusicCreditLabel"
 static var _audio_on: Dictionary = {"sound": true, "music": true, "motion": false}
+static var _volume: Dictionary = VOLUME_DEFAULTS.duplicate()
+static var _bus_default_db: Dictionary = {}   # bus name -> the level it had before we touched it
 static var _audio_loaded: bool = false
 var _switch_buttons: Dictionary = {}   # id -> CheckButton
 var _switch_labels: Dictionary = {}    # id -> Label
+var _sliders: Dictionary = {}          # id -> HSlider
+var _slider_labels: Dictionary = {}    # id -> Label
+var _credit_label: Label
 
 
 func _ready() -> void:
@@ -115,19 +128,21 @@ func _setup_switches() -> void:
 		var info: Dictionary = SWITCHES[id]
 		var sw: CheckButton = _panel.find_child(String(info["switch"]), true, false) as CheckButton
 		var label: Label = _panel.find_child(String(info["label"]), true, false) as Label
+		var row: HBoxContainer = null
 		if sw == null and column != null:
-			label = Label.new()
-			label.name = String(info["label"])
-			label.add_theme_font_size_override("font_size", SWITCH_FONT_SIZE)
+			row = HBoxContainer.new()
+			row.name = String(info["switch"]).replace("Switch", "Row")
+			row.add_theme_constant_override("separation", 16)
+			label = _make_row_label(String(info["label"]))
 			sw = CheckButton.new()
 			sw.name = String(info["switch"])
-			column.add_child(label)
-			column.add_child(sw)
-			column.move_child(label, _close_button.get_index())
-			column.move_child(sw, _close_button.get_index())
+			row.add_child(label)
+			row.add_child(sw)
+			column.add_child(row)
+			column.move_child(row, _close_button.get_index())
 		if sw == null:
 			continue
-		sw.custom_minimum_size = Vector2(maxf(sw.custom_minimum_size.x, SWITCH_MIN_SIZE.x), maxf(sw.custom_minimum_size.y, SWITCH_MIN_SIZE.y))
+		Style.style_switch(sw)
 		sw.focus_mode = Control.FOCUS_NONE
 		sw.set_pressed_no_signal(is_audio_on(id))
 		if not _switch_buttons.has(id):
@@ -135,6 +150,73 @@ func _setup_switches() -> void:
 		_switch_buttons[id] = sw
 		if label != null:
 			_switch_labels[id] = label
+		if row != null and VOLUMES.has(id):
+			_setup_volume_row(id, column, row)
+
+
+func _make_row_label(node_name: String) -> Label:
+	var label: Label = Label.new()
+	label.name = node_name
+	label.add_theme_font_size_override("font_size", SWITCH_FONT_SIZE)
+	label.add_theme_color_override("font_color", Style.INK)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.custom_minimum_size = Vector2(160, 0)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return label
+
+
+## A slider row (label left, slider right) right under its switch row; the Music one gets the composer credit under it.
+func _setup_volume_row(id: String, column: Node, after: Node) -> void:
+	var info: Dictionary = VOLUMES[id]
+	var row: HBoxContainer = HBoxContainer.new()
+	row.name = String(info["slider"]).replace("Slider", "Row")
+	row.add_theme_constant_override("separation", 16)
+	var label: Label = _make_row_label(String(info["label"]))
+	var sl: HSlider = HSlider.new()
+	sl.name = String(info["slider"])
+	sl.min_value = 0.0
+	sl.max_value = 100.0
+	sl.step = 1.0
+	sl.value = roundf(get_volume(id) * 100.0)
+	sl.focus_mode = Control.FOCUS_NONE
+	sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	Style.style_slider(sl)
+	sl.value_changed.connect(_on_slider_changed.bind(id))
+	row.add_child(label)
+	row.add_child(sl)
+	column.add_child(row)
+	column.move_child(row, after.get_index() + 1)
+	_sliders[id] = sl
+	_slider_labels[id] = label
+	if id == "music":
+		_credit_label = _make_row_label(CREDIT_NODE)
+		_credit_label.size_flags_horizontal = Control.SIZE_FILL
+		_credit_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		column.add_child(_credit_label)
+		column.move_child(_credit_label, row.get_index() + 1)
+
+
+func _on_slider_changed(value: float, id: String) -> void:
+	set_volume(id, value / 100.0)
+
+
+## Volume fraction 0..1 of "sound" or "music".
+func get_volume(id: String) -> float:
+	return float(_volume.get(id, 1.0))
+
+
+## Set one channel's volume (0 mutes, 1 = the bus's default level, perceptual curve); saved at once.
+func set_volume(id: String, fraction: float) -> void:
+	if not VOLUMES.has(id):
+		return
+	_volume[id] = clampf(fraction, 0.0, 1.0)
+	_apply_mute(id)
+	_save_audio_settings()
+	if _sliders.has(id):
+		(_sliders[id] as HSlider).set_value_no_signal(roundf(get_volume(id) * 100.0))
 
 
 ## Reduce motion on/off (saved; off by default).
@@ -157,7 +239,12 @@ func _apply_mute(id: String) -> void:
 		return
 	var bus: int = AudioServer.get_bus_index(String(SWITCHES[id]["bus"]))
 	if bus >= 0:
-		AudioServer.set_bus_mute(bus, not is_audio_on(id))
+		var bus_name: String = String(SWITCHES[id]["bus"])
+		if not _bus_default_db.has(bus_name):
+			_bus_default_db[bus_name] = AudioServer.get_bus_volume_db(bus)
+		var fraction: float = get_volume(id)
+		AudioServer.set_bus_volume_db(bus, float(_bus_default_db[bus_name]) + linear_to_db(maxf(fraction, 0.0001)))
+		AudioServer.set_bus_mute(bus, not is_audio_on(id) or fraction <= 0.0)
 
 
 func _apply_all_mutes() -> void:
@@ -169,10 +256,13 @@ func _apply_all_mutes() -> void:
 func reload_audio_settings() -> void:
 	_audio_loaded = false
 	_audio_on = {"sound": true, "music": true, "motion": false}
+	_volume = VOLUME_DEFAULTS.duplicate()
 	_load_audio_settings()
 	_apply_all_mutes()
 	for id: String in _switch_buttons:
 		(_switch_buttons[id] as CheckButton).set_pressed_no_signal(is_audio_on(id))
+	for id: String in _sliders:
+		(_sliders[id] as HSlider).set_value_no_signal(roundf(get_volume(id) * 100.0))
 
 
 func _load_audio_settings() -> void:
@@ -186,13 +276,20 @@ func _load_audio_settings() -> void:
 		for id: String in SWITCHES:
 			if (parsed as Dictionary).has(id):
 				_audio_on[id] = bool((parsed as Dictionary)[id])
+		for id: String in VOLUMES:
+			var k: String = id + "_volume"
+			if (parsed as Dictionary).has(k):
+				_volume[id] = clampf(float((parsed as Dictionary)[k]), 0.0, 1.0)
 
 
 func _save_audio_settings() -> void:
 	var f: FileAccess = FileAccess.open(settings_path, FileAccess.WRITE)
 	if f == null:
 		return
-	f.store_string(JSON.stringify(_audio_on))
+	var data: Dictionary = _audio_on.duplicate()
+	for id: String in VOLUMES:
+		data[id + "_volume"] = get_volume(id)
+	f.store_string(JSON.stringify(data))
 	f.close()
 
 
@@ -214,6 +311,10 @@ func _refresh_text() -> void:
 		_close_button.text = tr("settings_close")
 	for id: String in _switch_labels:
 		(_switch_labels[id] as Label).text = tr(String(SWITCHES[id]["key"]))
+	for id: String in _slider_labels:
+		(_slider_labels[id] as Label).text = tr(String(VOLUMES[id]["key"]))
+	if _credit_label != null:
+		_credit_label.text = tr(CREDIT_KEY)
 	for id: String in _switch_buttons:
 		var sw: CheckButton = _switch_buttons[id]
 		sw.text = tr(String(SWITCHES[id]["key"])) if not _switch_labels.has(id) else ""

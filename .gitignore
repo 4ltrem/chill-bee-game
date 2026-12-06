@@ -23,6 +23,9 @@ Godot_v4.2.1-stable_win64.exe/
 # screen recordings dropped at the repo root (designer, 2026-11-23)
 /*.mp4
 
+# music master WAV (12/6, Jemmy Lafontaine): 6.4 MB source; the game ships main_theme.ogg made from it (export excludes it too)
+game/assets/audio/music/*.wav
+game/assets/audio/music/*.wav.import
 # audition audio (designer, 2026-12-02): only the picked sources are committed (the 0.3.4 audio spec's item 1 table,
 # needed to re-render cuts); rejected candidates and rendered cuts stay on the machine that made them.
 # Notes, decisions, recipes, analysis and waveform SVGs stay committed. Add a new pick here with a ! line.
