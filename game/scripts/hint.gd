@@ -72,9 +72,12 @@ func _ready() -> void:
 	if truck != null:
 		truck.sold.connect(func() -> void: _sold = true)   # at the sale, not the departure: the truck waits for jars in flight
 	_watch_covers.call_deferred()
-	Economy.upgrade_changed.connect(func(id: String, level: int) -> void:
-		if id == PLANT_ID and level >= 1 and state != State.DONE:
-			_set_state(State.DONE))
+	Economy.upgrade_changed.connect(_on_upgrade_changed)   # bound method: Godot disconnects it when this node frees
+
+
+func _on_upgrade_changed(id: String, level: int) -> void:
+	if id == PLANT_ID and level >= 1 and state != State.DONE:
+		_set_state(State.DONE)
 
 
 # Item 23: the Shop sheet moved to PopupLayer (layer 60), so the hint_plant bubble that draws over it moves there too, as its last child.

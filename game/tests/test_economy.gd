@@ -698,15 +698,24 @@ func _stale_conns(sig: String) -> int:
 	return n
 
 
-## FarmUI and Bees connect bound methods to Economy signals, so freeing the scene leaves no connection behind and an emit is harmless.
-# regression: farm_ui.gd / bees.gd used lambdas that kept listening after the scene freed
+func _lambda_conns(sig: String) -> int:
+	var n: int = 0
+	for c: Dictionary in _eco().get_signal_connection_list(sig):
+		if (c["callable"] as Callable).is_custom():
+			n += 1
+	return n
+
+
+## The farm scene (FarmUI, Bees, ShopUI, QuickBuyUI, the hint) connects bound methods to Economy signals, never lambdas, so freeing
+## the scene leaves no connection behind and an emit is harmless.
+# regression: farm_ui.gd / bees.gd / shop_ui.gd / quick_buy_ui.gd / hint.gd used lambdas that kept listening after the scene freed
 func t_freed_farm_scene_leaves_no_economy_connection_twice() -> void:
-	var sigs: Array[String] = ["swarm_level_changed", "money_changed"]
+	var sigs: Array[String] = ["swarm_level_changed", "money_changed", "upgrade_changed"]
 	var base: Dictionary = {}
+	var base_lambdas: Dictionary = {}
 	for s in sigs:
 		base[s] = _eco().get_signal_connection_list(s).size()
-	# swarm_level_changed is heard only by FarmUI and Bees, so it returns to its baseline; money_changed is also heard by shop and
-	# quick-buy lambdas (their own business), so it only has to lose FarmUI's connection.
+		base_lambdas[s] = _lambda_conns(s)
 	for run in [1, 2]:
 		var L: String = "run %d" % run
 		var m: Node = await _mk_main(true)
@@ -718,11 +727,13 @@ func t_freed_farm_scene_leaves_no_economy_connection_twice() -> void:
 		for s in sigs:
 			open_n[s] = _eco().get_signal_connection_list(s).size()
 			ck(int(open_n[s]) > int(base[s]), "%s step open: the scene listens to %s" % [L, s])
+			eq(_lambda_conns(s), int(base_lambdas[s]), "%s step open: the scene listens to %s with bound methods, no lambda" % [L, s])
 		m.get_parent().remove_child(m)
 		m.free()
-		eq(_eco().get_signal_connection_list("swarm_level_changed").size(), int(base["swarm_level_changed"]), "%s step free: no connection to swarm_level_changed is left" % L)
-		eq(_stale_conns("swarm_level_changed"), 0, "%s step free: no stale connection on swarm_level_changed" % L)
-		ck(_eco().get_signal_connection_list("money_changed").size() < int(open_n["money_changed"]), "%s step free: FarmUI's money_changed connection is gone" % L)
+		for s in sigs:
+			eq(_eco().get_signal_connection_list(s).size(), int(base[s]), "%s step free: no connection to %s is left" % [L, s])
+			eq(_stale_conns(s), 0, "%s step free: no stale connection on %s" % [L, s])
+		_eco().emit_signal("upgrade_changed", "swarm", int(_eco().call("level", "swarm")))
 		_eco().emit_signal("swarm_level_changed", int(_eco().call("level", "swarm")))
 		_eco().emit_signal("money_changed", int(_eco().get("money")))
 		await _frames(2)

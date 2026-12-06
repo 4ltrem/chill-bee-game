@@ -45,8 +45,8 @@ func _ready() -> void:
 		var journal := JournalUI.new()   # item 8: wires JournalButton / JournalPanel (added at runtime)
 		farm_ui.add_child.call_deferred(journal)
 		farm_ui.add_child.call_deferred(QuickBuyUI.new())   # 0.3.2 item 6: wires Bob's QuickBuy bar
-	Economy.money_changed.connect(func(_m: int) -> void: _refresh())
-	Economy.upgrade_changed.connect(func(_id: String, _l: int) -> void: _refresh())
+	Economy.money_changed.connect(_on_money_changed)   # bound methods: Godot disconnects them when this node frees
+	Economy.upgrade_changed.connect(_on_upgrade_changed)
 	_refresh()
 	_farm_ui = farm_ui as Control
 	_apply_layout()
@@ -606,6 +606,14 @@ static func level_text(id: String) -> String:
 	if Economy.is_one_time(id):
 		return TranslationServer.translate("shop_owned") if lv >= 1 else TranslationServer.translate("shop_not_owned")
 	return TranslationServer.translate("shop_level") % [lv, Economy.max_level(id)]
+
+
+func _on_money_changed(_m: int) -> void:
+	_refresh()
+
+
+func _on_upgrade_changed(_id: String, _l: int) -> void:
+	_refresh()
 
 
 func _refresh() -> void:

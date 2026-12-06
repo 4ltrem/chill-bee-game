@@ -4181,6 +4181,30 @@
   "suite": "unit"
  },
  {
+  "name": "shop listens to money with a lambda again",
+  "file": "scripts/shop_ui.gd",
+  "find": "Economy.money_changed.connect(_on_money_changed)",
+  "replace": "Economy.money_changed.connect(func(_m: int) -> void: _refresh())",
+  "expect": ["t_freed_farm_scene_leaves_no_economy_connection_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "quick-buy listens to upgrades with a lambda again",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "Economy.upgrade_changed.connect(_on_upgrade_changed)",
+  "replace": "Economy.upgrade_changed.connect(func(_id: String, _l: int) -> void: _refresh())",
+  "expect": ["t_freed_farm_scene_leaves_no_economy_connection_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "hint listens to upgrades with a lambda again",
+  "file": "scripts/hint.gd",
+  "find": "Economy.upgrade_changed.connect(_on_upgrade_changed)",
+  "replace": "Economy.upgrade_changed.connect(func(id: String, level: int) -> void: _on_upgrade_changed(id, level))",
+  "expect": ["t_freed_farm_scene_leaves_no_economy_connection_twice"],
+  "suite": "unit"
+ },
+ {
   "name": "Dev play_next obeys min_gap again",
   "file": "scripts/sfx_player.gd",
   "find": "return _play(id, index, true)",

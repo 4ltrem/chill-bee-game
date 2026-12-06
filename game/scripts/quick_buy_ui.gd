@@ -24,8 +24,16 @@ var _was_shown: bool = false
 
 
 func _ready() -> void:
-	Economy.money_changed.connect(func(_m: int) -> void: _refresh())
-	Economy.upgrade_changed.connect(func(_id: String, _l: int) -> void: _refresh())
+	Economy.money_changed.connect(_on_money_changed)   # bound methods: Godot disconnects them when this node frees
+	Economy.upgrade_changed.connect(_on_upgrade_changed)
+
+
+func _on_money_changed(_m: int) -> void:
+	_refresh()
+
+
+func _on_upgrade_changed(_id: String, _l: int) -> void:
+	_refresh()
 
 
 func _process(_delta: float) -> void:
