@@ -144,8 +144,11 @@ func _place_reach_box_alone() -> void:
 	var cu: float = (lo.x + hi.x) * 0.5
 	var cv: float = (lo.y + hi.y) * 0.5
 	var centre: Vector3 = mid + cb.x * (cu - mid.dot(cb.x)) + cb.y * (cv - mid.dot(cb.y))
-	ra = (hi.x - lo.x) * 0.5 * SQRT2 * grow
-	rb = (hi.y - lo.y) * 0.5 * SQRT2 * grow
+	# icon only (designer 12/6 "fix it anyways"): the true growth (x6 at Heated 5) zooms the shot out until the fork is a speck, so the icon
+	# grows the ellipse by sqrt(grow): each level still visibly bigger, the fork stays the subject. In game the ring is the real reach.
+	var icon_grow: float = sqrt(maxf(grow, 0.0))
+	ra = (hi.x - lo.x) * 0.5 * SQRT2 * icon_grow
+	rb = (hi.y - lo.y) * 0.5 * SQRT2 * icon_grow
 	var facing: Basis = cb * Basis(Vector3.RIGHT, PI * 0.5)   # the disc's up axis points back at the camera; its z axis is screen-vertical
 	_reach_ring.global_transform = Transform3D(facing * Basis.from_scale(Vector3(ra, 0.01, rb)), centre)   # Basis.scaled_local is 4.3+; this is the same local scale in 4.2
 
