@@ -62,10 +62,13 @@ var _countup_tween: Tween
 var _countup_running: bool = false
 var _coins: Array[SaleCoin] = []
 var _coins_in_flight: int = 0
+const CoinIconScript: GDScript = preload("res://scripts/coin_icon.gd")   # by path: a new class_name is unknown until the editor rescans the class cache
+var _coin_icon: Control   # 0.3.5 row 4
 
 
 func _ready() -> void:
 	_money_label = find_child("MoneyLabel", true, false) as Label
+	_add_coin_icon()
 	_fork = find_child("ForkIcon", true, false) as FloatingIcon
 	_harvest_fill = find_child("HarvestFill", true, false) as Control
 	_count_label = find_child("HiveCountLabel", true, false) as Label
@@ -238,8 +241,30 @@ func setup(hive: Hive, centrifuge: Centrifuge, truck: Truck) -> void:
 		_refresh_centrifuge()
 	# The truck's load is shown on the truck itself; the farm UI keeps no jar counter.
 	_truck = truck
-	if _truck != null and not _truck.sold.is_connected(_on_truck_sold):
-		_truck.sold.connect(_on_truck_sold)
+	if _truck != null and not _truck.paid.is_connected(_on_truck_paid):
+		_truck.paid.connect(_on_truck_paid)   # 0.3.5 row 3: the money is credited when the truck returns, so the coin juice runs then
+
+
+## 0.3.5 row 4: the coin glyph sits just left of MoneyLabel in its row.
+func _add_coin_icon() -> void:
+	if _money_label == null or _money_label.get_parent() == null or find_child("MoneyGlyph", true, false) != null:   # contract: optional (this function creates it)
+		return
+	_coin_icon = CoinIconScript.new() as Control
+	_coin_icon.name = "MoneyGlyph"   # not "*Coin*": the sale tests count the flying SaleCoin nodes by that pattern
+	_coin_icon.call("set_side", Economy.config.money_coin_icon_px)
+	var row: Node = _money_label.get_parent()
+	row.add_child(_coin_icon)
+	row.move_child(_coin_icon, _money_label.get_index())
+
+
+## The coin glyph bounces once, as the Habitat blossom does (none with reduce motion or juice off).
+func _bounce_coin_icon() -> void:
+	var juice: Juice = Juice.instance
+	if _coin_icon == null or juice == null or juice.reduce_motion or not Economy.config.juice_enabled or not _coin_icon.is_inside_tree():
+		return
+	_coin_icon.pivot_offset = _coin_icon.size * 0.5
+	_coin_icon.scale = Vector2.ONE
+	juice.tween("pulse", _coin_icon)
 
 
 ## 0.1.3c, second camera stop: the top info column shrinks to its content and the Hive bar stops `gap` px left of every obstacle rect (the hive,
@@ -430,13 +455,14 @@ func _set_shown_money(value: float) -> void:
 
 ## 0.3.5 item 6: the sale. Coins fly from the Sell icon to MoneyLabel; a sale inside a flight adds no coins (merged), its
 ## count-up restarts from the value shown. Reduce motion shortens both (info cue); juice off shows the value at once.
-func _on_truck_sold() -> void:
+func _on_truck_paid(_amount: int) -> void:
 	if _money_label == null:
 		return
 	var cfg: GameConfig = Economy.config
 	var juice: Juice = Juice.instance
 	if not cfg.juice_enabled or not _money_label.is_inside_tree():
 		_show_money_now()
+		SfxPlayer.fire("sale_coins")   # row 8: the coins land now
 		return
 	var time_scale: float = cfg.juice_reduced_seconds_scale if juice != null and juice.reduce_motion else 1.0
 	var fly: float = cfg.sale_coin_fly_seconds * time_scale
@@ -450,6 +476,9 @@ func _on_truck_sold() -> void:
 	_countup_tween = create_tween()
 	if delay > 0.0:
 		_countup_tween.tween_interval(delay)
+	_countup_tween.tween_callback(func() -> void:
+		SfxPlayer.fire("sale_coins")   # row 8: plays as the coins land on the counter
+		_bounce_coin_icon())
 	_countup_tween.tween_method(_set_shown_money, float(_shown_money), float(Economy.money), cfg.money_countup_seconds * time_scale)
 	_countup_tween.tween_callback(func() -> void:
 		_countup_running = false
@@ -465,8 +494,14 @@ func _on_money_changed(_m: int) -> void:
 
 
 func _fly_coins(fly: float, cfg: GameConfig) -> void:
-	var sell: Control = get_tree().root.find_child("SellIcon", true, false) as Control
-	var from: Vector2 = sell.get_global_rect().get_center() if sell != null else _money_label.get_global_rect().get_center()
+	var from: Vector2 = _money_label.get_global_rect().get_center()
+	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if _truck != null and camera != null and _truck.is_inside_tree() and not camera.is_position_behind(_truck.global_position):
+		from = camera.unproject_position(_truck.global_position + Vector3.UP * 0.5)   # row 3: from the truck
+	else:
+		var sell: Control = get_tree().root.find_child("SellIcon", true, false) as Control
+		if sell != null:
+			from = sell.get_global_rect().get_center()
 	var to: Vector2 = _money_label.get_global_rect().get_center()
 	while _coins.size() < cfg.sale_coin_count:
 		var coin := SaleCoin.new()

@@ -27,7 +27,7 @@ func t_truck_full_and_can_sell() -> void:
 	_fin()
 
 
-# L126, L66, L230: sell() credits the money at once, empties the truck, sets away, emits departed.
+# L126, L66, L230: sell() holds the money (0.3.5 row 3: credited on return), empties the truck, sets away, emits departed.
 func t_truck_sell_credits_at_once() -> void:
 	var e: Node = _eco()
 	var t: Object = await _mk_truck()
@@ -45,7 +45,8 @@ func t_truck_sell_credits_at_once() -> void:
 	var m0: int = int(e.get("money"))
 	var got: Variant = t.call("sell")
 	eq(got, cap * per, "sell() returns the load value")
-	eq(e.get("money"), m0 + cap * per, "money credited at once, with no advance() call")
+	eq(e.get("money"), m0, "0.3.5 row 3: money is NOT credited at the Sell tap")
+	eq(t.get("held_money"), cap * per, "the sale amount is held on the truck")
 	ck(t.get("away"), "away after sell()")
 	eq(t.get("loaded_jars"), 0, "truck emptied")
 	eq(_counter, 1, "departed emitted once")
@@ -451,7 +452,8 @@ func t_summary_after_sell() -> void:
 	ck(clicked, "the press went to where the Sell icon is drawn")
 	var shown: bool = await _until(func() -> bool: return _shown(modal), 3.0)
 	ck(shown, "the summary shows after Sell")
-	eq(int(e.get("money")), money0 + 28, "Sell credited 4 x 7 = 28")
+	eq(int(e.get("money")), money0, "Sell credits nothing yet: the 28 rides on the truck until it returns (0.3.5 row 3)")
+	eq(int(tk.get("held_money")), 28, "the truck holds 4 x 7 = 28")
 	ck(bool(tk.get("away")), "the truck is away")
 	if shown:
 		var jl: Node = m.find_child("SummaryJarsLabel", true, false)

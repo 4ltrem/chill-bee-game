@@ -217,7 +217,7 @@ func t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twi
 		await fi.tap_at(sell.get_global_rect().get_center())
 		await _wait(delay + 1.5)
 		ck(bool(tk.get("away")), "%s step Sell: the truck left" % L)
-		eq(_sx_n(w, "sale_coins"), 1, "%s step Sell: sale_coins played once" % L)
+		eq(_sx_n(w, "sale_coins"), 0, "%s step Sell: sale_coins does not play at the sale, only when the coins land (0.3.5 row 8)" % L)
 		eq(_sx_n(w, "truck_start"), 1, "%s step Sell: truck_start played once" % L)
 		eq(_sx_n(w, "truck_drive_off"), 1, "%s step Sell: truck_drive_off played once" % L)
 		var a: int = _sx_idx(w, "truck_start")
@@ -229,8 +229,182 @@ func t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twi
 			near(float(td[0]) - float(ts[0]), delay, 0.1 + float(w["step"]), "%s step delay: truck_drive_off comes sfx_drive_off_delay after truck_start" % L)
 		await _pt_tap(p["SummaryOkButton"] as Control)
 		ck(await _until(func() -> bool: return not bool(tk.get("away")), 120.0), "%s step home: the truck came back" % L)
+		await _wait(float(cv("sale_coin_fly_seconds")) + 0.5)
+		eq(_sx_n(w, "sale_coins"), 1, "%s step landing: sale_coins played once, after the return (row 8)" % L)
+		eq(_sx_n(w, "truck_arrive"), 1, "%s step return: truck_arrive played once (row 9)" % L)
+		var tra: Array = _sx_times(w, "truck_arrive")
+		var scs: Array = _sx_times(w, "sale_coins")
+		if tra.size() == 1 and scs.size() == 1:
+			ck(float(tra[0]) < float(scs[0]), "%s step order: truck_arrive (return leg) comes before sale_coins (landing)" % L)
 	_sx_unwatch(w)
 	e.call("reset")
+	_fin()
+
+
+## 0.3.5 play-test rows 3, 8, 9 helper: a main whose truck is driven by hand (no _process), loaded full and sold. Returns {"m","tk","sfx","e","amount"}
+## with the truck away (departure done), or {} when the farm is missing.
+func _pr_sold_truck(m: Node) -> Dictionary:
+	if m == null:
+		return {}
+	var p: Dictionary = _parts(m)
+	var sfx: Node = _nn(m, "SfxPlayer")
+	if p.is_empty() or sfx == null:
+		return {}
+	var tk: Node = p["Truck"]
+	tk.set_process(false)
+	var e: Node = _eco()
+	e.call("reset")
+	var n: int = 0
+	while not bool(tk.call("can_sell")) and n < 1000:
+		tk.call("receive_jar")
+		n += 1
+	await _frames(4)
+	sfx.call("clear_played")   # run 2 must not see run 1's plays
+	var amount: int = int(tk.call("sell"))
+	var k: int = 0
+	while not bool(tk.get("away")) and k < 200:
+		tk.call("advance", 0.1)
+		await _frames(1)
+		k += 1
+	return {"m": m, "tk": tk, "sfx": sfx, "e": e, "amount": amount}
+
+
+## Row 3: Economy.money is unchanged at the Sell tap, the truck holds the amount and shows a coin stack on its bed while away (grows with the amount,
+## capped by truck_coin_stack_max), and the money rises by the amount on the return, the stack hidden again. Twice.
+func t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice() -> void:
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			_fin()
+			return
+		var tk: Node = r["tk"]
+		var e: Node = r["e"]
+		var amount: int = int(r["amount"])
+		ck(amount > 0, "%s step sale: the sale has an amount" % L)
+		eq(int(e.get("money")), 0, "%s step away: money is unchanged while the truck is away" % L)
+		eq(int(tk.get("held_money")), amount, "%s step away: the truck holds the sale amount" % L)
+		var want: int = mini(maxi(ceili(float(amount) / float(maxi(int(cv("truck_coin_value")), 1))), 1), int(cv("truck_coin_stack_max")))
+		var stack: Node = tk.find_child("CoinStack", true, false)
+		ck(stack != null, "%s step away: the truck has a CoinStack" % L)
+		if stack != null:
+			var shown: int = 0
+			for c in stack.get_children():
+				if (c as Node3D).visible:
+					shown += 1
+			eq(shown, want, "%s step away: the coin stack shows %d coin meshes for %d (capped)" % [L, want, amount])
+		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
+		tk.call("advance", 0.1)
+		ck(not bool(tk.get("away")), "%s step return: the truck is home" % L)
+		eq(int(e.get("money")), amount, "%s step return: money rose by the held amount" % L)
+		eq(int(tk.get("held_money")), 0, "%s step return: nothing is held any more" % L)
+		if stack != null:
+			var left: int = 0
+			for c in stack.get_children():
+				if (c as Node3D).visible:
+					left += 1
+			eq(left, 0, "%s step return: the coin stack is hidden again" % L)
+		e.call("reset")
+	_fin()
+
+
+## Row 4: a coin glyph (CoinIcon) sits left of MoneyLabel in the same row, on its vertical span.
+func t_money_counter_has_coin_icon_left_of_the_label_twice() -> void:
+	var m: Node = await _mk_main()
+	if m == null:
+		_fin()
+		return
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		await _frames(4)
+		var icon: Control = _nn(m, "MoneyGlyph") as Control
+		var label: Control = _nn(m, "MoneyLabel") as Control
+		ck(icon != null and label != null, "%s step find: MoneyGlyph and MoneyLabel exist" % L)
+		if icon != null and label != null:
+			var a: Rect2 = icon.get_global_rect()
+			var b: Rect2 = label.get_global_rect()
+			ck(icon.is_visible_in_tree(), "%s step shown: the coin icon is visible" % L)
+			ck(a.end.x <= b.position.x + 0.5, "%s step order: the icon's right edge (%.1f) is left of the label's left edge (%.1f)" % [L, a.end.x, b.position.x])
+			ck(a.position.y < b.end.y and a.end.y > b.position.y, "%s step row: the icon shares the label's row" % L)
+	_fin()
+
+
+## Row 8: sale_coins does not play at the sale; it plays once when the coins land after the truck returns. Twice.
+func t_sale_coins_plays_on_landing_not_at_the_sale_twice() -> void:
+	_set_cfg("juice_enabled", true)   # tests run juice off (test_base.gd:415), where no coins fly and the sound plays at once; this one needs the flight
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			_fin()
+			return
+		var tk: Node = r["tk"]
+		var sfx: Node = r["sfx"]
+		var played: Array = sfx.get("played")
+		eq(played.count("sale_coins"), 0, "%s step sold: no sale_coins at the sale" % L)
+		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
+		tk.call("advance", 0.1)
+		await _frames(2)
+		eq((sfx.get("played") as Array).count("sale_coins"), 0, "%s step return: not yet when the truck arrives (the coins are still flying)" % L)
+		await _wait(float(cv("sale_coin_fly_seconds")) + 0.5)
+		eq((sfx.get("played") as Array).count("sale_coins"), 1, "%s step landing: sale_coins played once as the coins landed" % L)
+		_eco().call("reset")
+	_fin()
+
+
+## Row 9: truck_arrive plays once as the truck starts its return leg (not at the departure, not again on arrival). Twice.
+func t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice() -> void:
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			_fin()
+			return
+		var tk: Node = r["tk"]
+		var sfx: Node = r["sfx"]
+		eq((sfx.get("played") as Array).count("truck_arrive"), 0, "%s step away: no truck_arrive at the departure" % L)
+		tk.set("trip_elapsed", float(tk.call("return_leg_start")) - 0.2)
+		tk.call("advance", 0.05)
+		eq((sfx.get("played") as Array).count("truck_arrive"), 0, "%s step outbound: none before the return leg" % L)
+		tk.call("advance", 0.3)
+		eq((sfx.get("played") as Array).count("truck_arrive"), 1, "%s step return leg: truck_arrive played once" % L)
+		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
+		tk.call("advance", 0.1)
+		eq((sfx.get("played") as Array).count("truck_arrive"), 1, "%s step arrival: not played again" % L)
+		_eco().call("reset")
+	_fin()
+
+
+## Row 12: buy_upgrade pitches up with the bought level (1 + sfx_upgrade_pitch_step x level, capped at sfx_upgrade_pitch_max). Twice.
+func t_buy_upgrade_pitch_rises_with_level_and_caps_twice() -> void:
+	var m: Node = await _mk_main()
+	var sfx: Node = _nn(m, "SfxPlayer") if m != null else null
+	if sfx == null:
+		_fin()
+		return
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var step: float = float(cv("sfx_upgrade_pitch_step"))
+		var cap: float = float(cv("sfx_upgrade_pitch_max"))
+		near(float(sfx.call("upgrade_pitch", 1)), 1.0 + step, 0.0001, "%s step formula: level 1 = 1 + step" % L)
+		ck(float(sfx.call("upgrade_pitch", 3)) > float(sfx.call("upgrade_pitch", 1)), "%s step formula: level 3 pitches above level 1" % L)
+		near(float(sfx.call("upgrade_pitch", 1000)), cap, 0.0001, "%s step cap: a huge level is capped at sfx_upgrade_pitch_max" % L)
+		var e: Node = _eco()
+		var pitches: Array = []
+		for level in [1, int(ceil((cap - 1.0) / maxf(step, 0.0001))) + 2]:
+			e.set("buying", true)
+			e.emit_signal("upgrade_changed", "flight", level)
+			e.set("buying", false)
+			var best: float = 0.0
+			for c in sfx.get_children():
+				if c is AudioStreamPlayer and c.has_meta("sfx_id") and String(c.get_meta("sfx_id")) == "buy_upgrade":
+					best = maxf(best, (c as AudioStreamPlayer).pitch_scale)
+					(c as AudioStreamPlayer).set_meta("sfx_id", "read")   # read once: the next level's reading sees only its own player
+			pitches.append(best)
+		ck(float(pitches[0]) > 0.0 and float(pitches[1]) > float(pitches[0]) + 0.1, "%s step played: the high level sounds higher than level 1 (%s)" % [L, str(pitches)])
 	_fin()
 
 

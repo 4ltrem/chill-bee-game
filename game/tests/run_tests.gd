@@ -264,6 +264,10 @@ func _run() -> void:
 		# 0.3.4 item 3 (written from game/specs/0.3.4-audio.md before the code; test_sfx.gd): the moments the one SFX player plays (T3.1)
 		"t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice", "t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice",
 		"t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
+		# 0.3.5 play-test rows 3, 4, 8, 9, 12 (test_sfx.gd): money on return, coin stack, coin icon, sale_coins on landing, truck_arrive, upgrade pitch
+		"t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice", "t_money_counter_has_coin_icon_left_of_the_label_twice",
+		"t_sale_coins_plays_on_landing_not_at_the_sale_twice", "t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice",
+		"t_buy_upgrade_pitch_rises_with_level_and_caps_twice",
 		"t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",
 		"t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice", "t_sfx_hint_appear_plays_once_per_new_step_twice",
 		"t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice", "t_sfx_settings_tap_plays_ui_tap_twice", "t_sfx_victory_plays_once_per_farm_twice",

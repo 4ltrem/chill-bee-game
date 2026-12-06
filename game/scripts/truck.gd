@@ -12,9 +12,11 @@ class_name Truck
 extends Node3D
 
 signal load_changed(loaded_jars: int, crate_jars: int)
-signal sold   # the sale was made (money credited); `departed` follows once the bed jars have landed
+signal sold   # the sale was made (0.3.5 row 3: the money is held on the truck, not credited); `departed` follows once the bed jars have landed
 signal departed
+signal return_leg   # 0.3.5 row 9: the away truck starts its drive back (truck_arrive sounds)
 signal returned
+signal paid(amount: int)   # 0.3.5 row 3: the held sale money was credited to Economy on return (the coins-to-counter juice and sale_coins follow)
 
 const JarFlight := preload("res://scripts/jar_flight.gd")
 const JAR_STEP: float = 0.34        # spacing of the crate's jars (a jar is 0.34 wide), 3 per row
@@ -33,6 +35,7 @@ var loaded_jars: int = 0
 var crate_jars: int = 0
 var away: bool = false
 var trip_elapsed: float = 0.0
+var held_money: int = 0   # 0.3.5 row 3: the sale amount carried while the truck is away; credited on return
 
 var capacity: int:
 	get:
@@ -49,6 +52,8 @@ var _crate_empty_meshes: Array[Node3D] = []
 var _flying_to_bed: int = 0      # jars counted on the truck whose flight has not landed yet
 var _flying_to_crate: int = 0    # jars counted in the crate whose flight has not landed yet
 var _empties_marker: Node3D
+var _return_leg_sent: bool = false     # row 9: return_leg emitted this trip
+var _coin_meshes: Array[MeshInstance3D] = []   # row 3: the coin stack on the bed (shown while away with held money)
 var _departure_pending: bool = false   # item 13: sold, waiting for the bed jars in flight to land
 
 
@@ -129,14 +134,13 @@ func _fly(from: Vector3, to: Vector3, delay: float, target: Node3D, to_bed: bool
 		JarFlight.launch(self, from, to, config.jar_fly_seconds, config.cell_fly_arc, delay, true, jar_scale, landed)
 
 
-## Sells the load: credits the money at once, empties the truck and sends it off. Returns the amount (0 if it cannot sell).
+## Sells the load: the money is held on the truck (credited on its return, 0.3.5 row 3), the truck empties and is sent off.
+## Returns the amount (0 if it cannot sell).
 func sell() -> int:
 	if not can_sell():
 		return 0
 	var amount: int = load_value()
-	var economy: Node = get_node_or_null("/root/Economy")   # looked up by path so the script also compiles in --script test runs
-	if economy != null:
-		economy.earn(amount)
+	held_money += amount
 	_departure_pending = true   # 0.2 item 13: the truck leaves only once every jar flying to its bed has landed
 	sold.emit()
 	_try_depart()
@@ -151,12 +155,25 @@ func _try_depart() -> void:
 	loaded_jars = 0
 	away = true
 	trip_elapsed = 0.0
+	_return_leg_sent = false
 	departed.emit()
 	_changed()
 
 
-## Dev mode: empties the truck and brings it home (the crate is kept).
+## Credits the held sale money to the Economy (looked up by path so the script also compiles in --script test runs).
+func _pay_held() -> int:
+	var amount: int = held_money
+	held_money = 0
+	if amount > 0:
+		var economy: Node = get_node_or_null("/root/Economy")
+		if economy != null:
+			economy.earn(amount)
+	return amount
+
+
+## Dev mode: empties the truck and brings it home (the crate is kept; held sale money is credited so none is lost).
 func reset_home() -> void:
+	_pay_held()
 	loaded_jars = 0
 	_departure_pending = false
 	away = false
@@ -180,13 +197,26 @@ func advance(delta: float) -> void:
 			sell()   # 0.2 item 6: leaves by itself when the bed is full, full price, exactly as a Sell press
 		return
 	trip_elapsed += delta
+	if not _return_leg_sent and trip_elapsed >= return_leg_start():
+		_return_leg_sent = true
+		return_leg.emit()
 	if trip_elapsed >= trip_seconds():
 		away = false
 		trip_elapsed = 0.0
 		var moved: int = mini(crate_jars, maxi(capacity - loaded_jars, 0))
 		_load_crate_jars(moved)
+		var paid_amount: int = _pay_held()   # the money lands on return; the coins fly from the truck to the counter
 		returned.emit()
+		if paid_amount > 0:
+			paid.emit(paid_amount)
 		_changed()
+
+
+## Trip time at which the truck starts its drive back (the start of the last slice, as in away_fraction).
+func return_leg_start() -> float:
+	var wait: float = engine_wait()
+	var slice: float = clampf(config.truck_slide_fraction, 0.01, 0.5)
+	return wait + (trip_seconds() - wait) * (1.0 - slice)
 
 
 ## Seconds the departed truck sits still with its engine starting (part of the trip; at most half of it).
@@ -251,6 +281,7 @@ func _ready() -> void:
 		CellFlight.warn_once("TruckWheels", "truck.gd: no WheelFL/FR/RL/RR nodes (see game/specs/0.1-harvest.md, truck.tscn).")
 	_build_bed_jars()
 	_build_crate_jars()
+	_build_coin_stack()
 	_refresh_jars()
 	_last_global = global_position if is_inside_tree() else position
 	_apply_delivery_look(true)
@@ -331,6 +362,43 @@ func _build_bed_jars() -> void:
 		_bed_jars.append(jar)
 
 
+## Row 3: placeholder coin stack on the bed (flat gold cylinders, STYLE_GUIDE gold token), hidden until the truck is away with held money.
+func _build_coin_stack() -> void:
+	var marker: Node3D = find_child("BedJars", true, false) as Node3D
+	if marker == null:
+		return
+	var stack := Node3D.new()
+	stack.name = "CoinStack"
+	add_child(stack)
+	stack.position = to_local(marker.global_position) + Vector3(0.8, 0.0, 0.3)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(1.0, 0.76, 0.12)
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = config.truck_coin_radius
+	mesh.bottom_radius = config.truck_coin_radius
+	mesh.height = config.truck_coin_height
+	mesh.radial_segments = 16
+	mesh.rings = 1
+	mesh.material = mat
+	for i in maxi(config.truck_coin_stack_max, 0):
+		var coin := MeshInstance3D.new()
+		coin.name = "Coin%d" % i
+		coin.mesh = mesh
+		var column: int = i / 10
+		coin.position = Vector3(float(column) * (config.truck_coin_radius * 2.0 + 0.05), config.truck_coin_height * (0.5 + float(i % 10)), 0.0)
+		coin.visible = false
+		stack.add_child(coin)
+		_coin_meshes.append(coin)
+
+
+## Coin meshes shown now: one per truck_coin_value of the held money (at least one while any is held), capped by truck_coin_stack_max.
+func coins_shown() -> int:
+	if not away or held_money <= 0:
+		return 0
+	var per: int = maxi(config.truck_coin_value, 1)
+	return mini(maxi(ceili(float(held_money) / float(per)), 1), maxi(config.truck_coin_stack_max, 0))
+
+
 func _build_crate_jars() -> void:
 	var crate: Node3D = get_node_or_null(crate_path) as Node3D
 	if crate == null:
@@ -380,6 +448,9 @@ func _refresh_jars() -> void:
 		_bed_jars[i].visible = i < bed_shown
 	for i in _crate_jar_meshes.size():
 		_crate_jar_meshes[i].visible = i < crate_shown
+	var coins: int = coins_shown()
+	for i in _coin_meshes.size():
+		_coin_meshes[i].visible = i < coins
 	var empties: int = maxi(config.crate_empty_jars_shown, 0)
 	for i in _crate_empty_meshes.size():
 		_crate_empty_meshes[i].visible = i < empties

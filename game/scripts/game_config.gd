@@ -162,7 +162,9 @@ extends Resource
 
 # --- 0.3.4 audio (items 3-6): every value is a PLACEHOLDER, settled by ear at the play-test; live in Dev ---
 @export var sfx_pool_size: int = 8                     # PLACEHOLDER (0.3.4 item 3): one-shot AudioStreamPlayers; when all are busy the oldest stops
-@export var sfx_drive_off_delay: float = 1.6           # PLACEHOLDER: seconds from truck_start to truck_drive_off; keep equal to truck_engine_start_seconds (the truck starts moving then)
+@export var sfx_upgrade_pitch_step: float = 0.04       # PLACEHOLDER (0.3.5 play-test row 12): buy_upgrade pitch = 1 + step x the bought level
+@export var sfx_upgrade_pitch_max: float = 1.3         # PLACEHOLDER: cap of that pitch
+@export var sfx_drive_off_delay: float = 1.6          # PLACEHOLDER: seconds from truck_start to truck_drive_off; keep equal to truck_engine_start_seconds (the truck starts moving then)
 @export var sfx_thump_after_dig: float = 0.9           # PLACEHOLDER: seconds from patch_dig to patch_thump
 @export var sfx_crank_spin_db_range: float = 12.0      # PLACEHOLDER: dB the crank loop is quieter at a near-stop than at top spin
 @export var sfx_bee_hum_many_bees: int = 40            # PLACEHOLDER: drawn bees from which the hum uses variant B (3 bees)
@@ -212,7 +214,12 @@ extends Resource
 @export var patch_petal_count: int = 6                 # petals a planted patch bursts (small PlaneMesh, one of three materials at random)
 @export var habitat_bar_tween_seconds: float = 0.4     # the bar's fill tweens to its new value (info cue); the blossom icon bounces once
 # --- 0.3.5 item 6: the sale (spec values unless marked) ---
-@export var sale_coin_count: int = 5                   # 2D coins flying from the Sell icon to MoneyLabel
+@export var truck_coin_value: int = 3                  # PLACEHOLDER (0.3.5 play-test row 3): money one coin mesh on the truck bed stands for while it is away
+@export var truck_coin_stack_max: int = 20             # PLACEHOLDER: most coin meshes on the bed
+@export var truck_coin_radius: float = 0.22            # PLACEHOLDER: coin mesh radius (world units)
+@export var truck_coin_height: float = 0.05            # PLACEHOLDER: coin mesh thickness (world units)
+@export var money_coin_icon_px: float = 40.0           # PLACEHOLDER (row 4): the coin glyph left of MoneyLabel, square side in px
+@export var sale_coin_count: int = 5                  # 2D coins flying from the Sell icon to MoneyLabel
 @export var sale_coin_fly_seconds: float = 0.6         # one coin's flight
 @export var sale_coin_stagger_seconds: float = 0.08    # PLACEHOLDER (spec says "staggered", no value): gap between coin starts
 @export var sale_coin_size_px: float = 36.0            # PLACEHOLDER: coin diameter, never under the 28 px font minimum
@@ -254,15 +261,16 @@ var juice_presets: Dictionary = {
 const SFX_DIR: String = "res://assets/audio/sfx/"
 var sfx_presets: Dictionary = {
 	"uncap_pop": {"path": SFX_DIR + "uncap_pop.wav", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.04, "loop": false},
-	"bucket_land": {"path": SFX_DIR + "bucket_land.wav", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.06, "loop": false},
+	"bucket_land": {"path": SFX_DIR + "bucket_land.ogg", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.06, "loop": false},
 	"crank_loop": {"path": SFX_DIR + "crank_loop/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": true},
 	"honey_pour": {"path": SFX_DIR + "honey_pour.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"lid_pop": {"path": SFX_DIR + "lid_pop.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"jar_clink": {"path": SFX_DIR + "jar_clink.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.08, "loop": false},
 	"truck_start": {"path": SFX_DIR + "truck_start.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"truck_drive_off": {"path": SFX_DIR + "truck_drive_off.ogg", "volume_db": -8.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"truck_arrive": {"path": SFX_DIR + "truck_drive_off.ogg", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},   # PLACEHOLDER: reuses the drive-off file
 	"sale_coins": {"path": SFX_DIR + "sale_coins/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.5, "loop": false},
-	"buy_upgrade": {"path": SFX_DIR + "buy_upgrade.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"buy_upgrade": {"path": SFX_DIR + "buy_upgrade.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.02, "min_gap": 0.0, "loop": false},
 	"patch_dig": {"path": SFX_DIR + "patch_dig/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"patch_thump": {"path": SFX_DIR + "patch_thump/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"hint_appear": {"path": SFX_DIR + "hint_appear/", "volume_db": -14.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},

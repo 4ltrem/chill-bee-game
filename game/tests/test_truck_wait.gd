@@ -128,6 +128,7 @@ func t_truck_sell_with_jar_in_flight_twice_matches() -> void:
 		eq(int(rec["count"]), 1, "run %d: departed emitted once" % (run + 1))
 		eq(int(rec["shown"]), cap, "run %d: every jar had landed at departure" % (run + 1))
 		waits.append(float(int(rec["at"]) - t_sell) / 1000.0)
+		t.set("trip_elapsed", float(t.call("trip_seconds")) - 0.05); t.call("advance", 0.1)   # 0.3.5 row 3: the money is credited when the truck returns
 		gains.append(int(_eco().get("money")) - m0)
 		eq(gains[run], cap * per, "run %d: money rose by jars x jar_value" % (run + 1))
 		eq(int(t.get("loaded_jars")), 0, "run %d: the bed is empty after leaving" % (run + 1))

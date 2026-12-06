@@ -126,6 +126,8 @@ func t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice() -> void:
 				await _frames(3)
 			else:
 				await _adv_pair(sell, true)
+			ck(await _until(func() -> bool: return bool(tk.get("away")), 3.0), "%s step Sell: the truck left" % L)
+			tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05); tk.call("advance", 0.1)   # 0.3.5 row 3: money is credited on return
 			gains.append(int(e.get("money")) - money0)
 			ck(int(e.get("money")) > money0, "%s step Sell: the truck was paid" % L)
 			var modal: Node = p["SummaryModal"]

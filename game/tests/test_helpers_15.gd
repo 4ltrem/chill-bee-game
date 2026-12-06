@@ -24,7 +24,7 @@ func _sl_pass(m: Node) -> Dictionary:
 	var label: Label = _nn(m, "MoneyLabel") as Label
 	var tk: Node3D = p["Truck"] as Node3D
 	var t0: Array = [-1, -1]   # [sale, left]
-	tk.connect("sold", func() -> void:
+	tk.connect("paid", func(_amount: int) -> void:   # 0.3.5 row 3: the money and the coin juice start when the truck returns
 		if t0[0] < 0:
 			t0[0] = _gus()
 			rec["pre"] = _jc_digits(label.text)

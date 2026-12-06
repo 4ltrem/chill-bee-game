@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://md8qi1pn2y7i"
+path="res://.godot/imported/5 Menu Screen Slide SFX 05.wav-ae81e47016a463e27d2fe481a8ce55a2.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/candidates-12-6/panel_close/originals/5 Menu Screen Slide SFX 05.wav"
+dest_files=["res://.godot/imported/5 Menu Screen Slide SFX 05.wav-ae81e47016a463e27d2fe481a8ce55a2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=0

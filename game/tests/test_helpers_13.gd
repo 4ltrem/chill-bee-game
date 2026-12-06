@@ -115,6 +115,7 @@ func _jc_harvest_to_sale(m: Node, cheats: bool = true) -> Dictionary:
 	await _wait(float(cv("sfx_drive_off_delay")) + 1.5)
 	await _pt_tap(p["SummaryOkButton"] as Control)
 	out["ok"] = await _until(func() -> bool: return not bool(tk.get("away")), 120.0)
+	await _wait(float(cv("sale_coin_fly_seconds")) + float(cv("money_countup_seconds")) + 0.5)   # 0.3.5 row 3: the coins fly and the label counts up after the return
 	return out
 
 
@@ -208,7 +209,7 @@ func _jc_sale_pass(m: Node) -> Dictionary:
 		return rec
 	var label: Label = _nn(m, "MoneyLabel") as Label
 	var tk: Node = p["Truck"]
-	tk.connect("sold", func() -> void:
+	tk.connect("paid", func(_amount: int) -> void:   # 0.3.5 row 3: the money and the coin juice start when the truck returns
 		rec["pre"] = _jc_digits(label.text) if rec["t0"] < 0 else rec["pre"]
 		rec["t0"] = _gus() if rec["t0"] < 0 else rec["t0"])
 	var cb: Callable = func() -> void:

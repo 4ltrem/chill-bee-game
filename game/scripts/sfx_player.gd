@@ -30,6 +30,7 @@ var _next_variant: Dictionary = {}     # id -> next index for play_next
 var _variants: Dictionary = {}         # folder path -> sorted Array[String] of sound files
 var _streams: Dictionary = {}          # file path -> AudioStream
 var _rng := RandomNumberGenerator.new()
+var _pitch_override: float = -1.0   # > 0 replaces the preset's pitch for one play (buy_upgrade by level)
 var _clock: float = 0.0                # game seconds (scales with Engine.time_scale), advanced in _process
 var _warned: Dictionary = {}
 var _main: Node
@@ -266,7 +267,8 @@ func _apply(player: AudioStreamPlayer, id: String, preset: Dictionary, stream: A
 	var jitter: float = float(preset.get("pitch_jitter", 0.0))
 	player.stream = stream
 	player.volume_db = _base_db(id) + float(preset.get("volume_db", 0.0))
-	player.pitch_scale = maxf(float(preset.get("pitch", 1.0)) + (_rng.randf_range(-jitter, jitter) if jitter > 0.0 else 0.0), 0.01)
+	var base_pitch: float = _pitch_override if _pitch_override > 0.0 else float(preset.get("pitch", 1.0))
+	player.pitch_scale = maxf(base_pitch + (_rng.randf_range(-jitter, jitter) if jitter > 0.0 else 0.0), 0.01)
 	player.set_meta("sfx_id", id)
 
 
@@ -489,6 +491,8 @@ func wire() -> void:
 	var truck: Node = _main.find_child("Truck", true, false)
 	_link(truck, &"sold", _on_sold)
 	_link(truck, &"departed", _on_departed)
+	if truck != null and truck.has_signal(&"return_leg") and not truck.is_connected(&"return_leg", _on_return_leg):
+		truck.connect(&"return_leg", _on_return_leg)   # written out (not _link) so contract_check sees the listener
 	var patches: Node = _main.find_child("PatchSlots", true, false)
 	if patches != null and patches.has_method("planted_count") and not patches.is_connected(&"planted", _on_planted):
 		_patches_planted = int(patches.call("planted_count"))   # only a count that rises from here plays
@@ -511,12 +515,17 @@ func _on_jar_bottled(_count: int) -> void:
 
 
 func _on_sold() -> void:
-	play("sale_coins")
+	pass   # 0.3.5 row 8: sale_coins plays when the coins land on the counter (farm_ui.gd), not at the sale
 
 
 func _on_departed() -> void:
 	play("truck_start")
 	play_later("truck_drive_off", _cfg().sfx_drive_off_delay)
+
+
+## 0.3.5 row 9: truck_arrive starts with the return leg so it ends on arrival (the sound is as long as the trip's last slice).
+func _on_return_leg() -> void:
+	play("truck_arrive")
 
 
 func _on_planted(count: int) -> void:
@@ -532,10 +541,18 @@ func _on_victory() -> void:
 
 
 ## Only a Buy (economy.gd sets `buying` around it) makes a sound; the Dev panel and a load set levels without one.
-func _on_upgrade_changed(_id: String, _level: int) -> void:
+func _on_upgrade_changed(_id: String, level: int) -> void:
 	var economy: Node = get_node_or_null("/root/Economy")
 	if economy != null and bool(economy.get("buying")):
+		_pitch_override = upgrade_pitch(level)
 		play("buy_upgrade")
+		_pitch_override = -1.0
+
+
+## 0.3.5 row 12: buy_upgrade pitch = 1 + sfx_upgrade_pitch_step x level, capped at sfx_upgrade_pitch_max (jitter is the preset's).
+func upgrade_pitch(level: int) -> float:
+	var cfg: GameConfig = _cfg()
+	return minf(1.0 + cfg.sfx_upgrade_pitch_step * float(maxi(level, 0)), cfg.sfx_upgrade_pitch_max)
 
 
 # --- ui_tap: every BaseButton under the UI, connected as nodes enter the tree ---
