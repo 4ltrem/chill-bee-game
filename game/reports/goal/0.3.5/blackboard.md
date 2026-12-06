@@ -3232,9 +3232,40 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C1, C2, C3, C4, C5, C6, C8, C10, C11, T.1, T1.1, T1.2, T2.1, T3.1, T4.1, T11.1.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `waiting-tests`).
+Branch `main`: stays on it.
+
+## Pass 34: scan (2026-12-05T19:59:39-05:00)
+
+Unit results from `game/reports/_runs/20261205-191007/unit.log`. 15 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (13 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | partial (built, waits on its tests) | 5/6 present: ✗ node Marker3D, ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_pla ... |
+| C2 A Reduce motion switch in Settings | change | Patricia | done | 6/6 present: ✓ node SettingsPanel, ✓ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice, ✓ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice, ✓ test t_reduce_motion_switch_default_off_and_survives_reloa ... |
+| C3 Uncapping pop | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node PrismMesh, ✗ node SphereMesh, ✓ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice, ✓ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice, ✓ ledger 706b8c4 |
+| C4 Honey streams on the centrifuge glass | change | Patricia | partial (built, waits on its tests) | ✓ node MoneyLabel, ✗ node SphereMesh, ✓ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice, ✓ ledger 4141a96 |
+| C5 Pour stream, lid pop and jar landing | change | Patricia | partial (built, waits on its tests) | ✗ node CylinderMesh, ✗ node JarFill, ✓ node MoneyLabel, ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice, ✓ test t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice, ✓ ledger be856c9 |
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node Marker3D, ✓ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice, ✓ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice, ✓ ledger a9060f7 |
+| T.1 every test run sets `show_hint = false` and `juice_enabled = | test | Quinn | done | 25/25 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| T1.1 item 1: with `juice_enabled` false, a full harvest-to-sale r | test | Quinn | done | ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ ledger 0.3.5 |
+| T1.2 item 1, the zero-time rule: the same deterministic harvest-t | test | Quinn | done | ✓ test t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice, ✓ ledger 1a5628d |
+| T2.1 item 2: Reduce motion on → an uncap adds the cell pop but no | test | Quinn | done | 5/5 present: ✓ test t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice, ✓ test t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice, ✓ test t_reduce_motion_switch_default_off_and_survives_reload_of_settings_json_twi ... |
+| T3.1 item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts  | test | Quinn | done | ✓ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice, ✓ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice, ✓ ledger 0.3.5 |
+| T4.1 item 4: the stream plays while `spin_speed` > 0.01 and stops | test | Quinn | done | ✓ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice, ✓ ledger c2b64b0 |
+| T11.1 item 11 (if kept): the flower material's sway amplitude is 0 | test | Quinn | done | ✓ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice, ✓ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice, ✓ ledger 0.3.5 |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C1, C3, C4, C5, C6, C8, C10, C11.
+
 ## Result
 
-Last invocation (2026-12-05T18:20:12-05:00): waiting-tests.
+Last invocation (2026-12-05T19:59:39-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
