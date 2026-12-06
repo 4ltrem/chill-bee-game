@@ -263,6 +263,18 @@ def is_node(tok):
     return re.fullmatch(r"[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+", tok) is not None
 
 
+# Godot types a spec names in backticks (`SphereMesh`, `Marker3D`): not node names, so no node check (0.3.5 C1-C8
+# stayed partial on them; the project's own `class_name`s, like `JarFill`, are skipped through scan()["classes"])
+SPEC_TYPES = {
+    "AudioStreamPlayer", "AudioStreamPlayer2D", "AudioStreamPlayer3D", "BaseButton", "BoxMesh", "CanvasLayer",
+    "CapsuleMesh", "ColorRect", "CPUParticles2D", "CPUParticles3D", "CylinderMesh", "GPUParticles2D",
+    "GPUParticles3D", "Label3D", "Marker2D", "Marker3D", "MeshInstance3D", "MultiMesh", "MultiMeshInstance3D",
+    "Node2D", "Node3D", "PanelContainer", "ParticleProcessMaterial", "PhysicsDirectSpaceState3D", "PlaneMesh",
+    "PrismMesh", "QuadMesh", "ShaderMaterial", "SphereMesh", "StandardMaterial3D", "StyleBoxEmpty", "StyleBoxFlat",
+    "SubViewport", "TextureRect", "TorusMesh", "TranslationServer",
+}
+
+
 def item_numbers(text):
     """Item numbers named in a line: "Item 2", "items 1 and 3", "Items 3–5", "Item 3: ... Item 4: ..."."""
     nums = []
@@ -520,6 +532,9 @@ def scan(game, ledger_path=None):
         nodes |= set(re.findall(r'^\[node name="([^"]+)"', scene.read_text(encoding="utf-8"), re.M))
     for script in (game / "scripts").glob("**/*.gd"):   # nodes built in code (0.2 C15: shop_ui.gd names ShopButton)
         nodes |= set(re.findall(r'\.name\s*=\s*"(\w+)"', script.read_text(encoding="utf-8", errors="replace")))
+    classes = set()   # the project's own `class_name`s: a spec's `JarFill` is a script class, not a node
+    for script in (game / "scripts").glob("**/*.gd"):
+        classes |= set(re.findall(r"^class_name\s+(\w+)", script.read_text(encoding="utf-8", errors="replace"), re.M))
     groups, x1 = [], set()
     runner = game / "tests" / "run_tests.gd"
     if runner.is_file():
@@ -550,7 +565,7 @@ def scan(game, ledger_path=None):
         ledger = json.loads(ledger_path.read_text(encoding="utf-8"))
     panel = game / "scripts" / "dev_panel.gd"   # every string literal there: a button's label is one
     buttons = set(re.findall(r'"([^"\n]+)"', panel.read_text(encoding="utf-8", errors="replace"))) if panel.is_file() else set()
-    return {"keys": keys, "nodes": nodes, "groups": groups, "x1": x1, "results": results, "dev_buttons": buttons,
+    return {"keys": keys, "nodes": nodes, "classes": classes, "groups": groups, "x1": x1, "results": results, "dev_buttons": buttons,
             "handoff_text": handoff_text, "marks": marks,
             "unit_log": log.relative_to(game.parent).as_posix() if log and game.parent in log.parents else
             (str(log) if log else None), "handoffs": handoffs, "ledger": ledger}
@@ -582,6 +597,8 @@ def gaps(spec, found):
         for k in goal["keys"]:
             ev.append({"kind": "config", "name": k, "ok": k in found["keys"]})
         for nm in goal["nodes"]:
+            if nm in SPEC_TYPES or nm in found.get("classes", set()):
+                continue
             ev.append({"kind": "node", "name": nm, "ok": nm in found["nodes"]})
         for nm in goal.get("removed", []):
             ev.append({"kind": "node removed", "name": nm, "ok": nm not in found["nodes"]})
@@ -638,6 +655,16 @@ def gaps(spec, found):
                        "questions": [q[1] for q in asks] + ([held] if held else []),
                        "ambiguous": (bool(AMBIGUOUS.search(goal["text"])) or bool(asks) or bool(held))
                                     and status != "done"}
+    # L63: a built change goal with no tests of its own (0.3.5 C10: item 10's test line names no item) and every
+    # other check green is proven by the spec's test goals: done once all of them are done, so the run can close
+    tests_done = [r["status"] == "done" for g, r in report.items() if spec["goals"][g]["kind"] == "test"]
+    if tests_done and all(tests_done):
+        for gid, r in report.items():
+            if (spec["goals"][gid]["kind"] == "change" and r["built"] and r["status"] == "partial"
+                    and not r["questions"] and all(e["ok"] for e in r["evidence"])
+                    and not any(e["kind"] == "test" for e in r["evidence"])):
+                r["evidence"].append({"kind": "tests", "name": "every test goal of the spec is done", "ok": True})
+                r.update(status="done", waits_on_tests=False, ambiguous=False)
     return report
 
 

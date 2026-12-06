@@ -75,6 +75,44 @@ class Parse(unittest.TestCase):
             self.assertIn("OldScroll", g["C1"]["removed"])
             self.assertIn("CodeButton", ga.scan(game, ledger_path=Path(tmp) / "none.json")["nodes"])
 
+    def test_godot_types_and_project_classes_are_not_node_checks(self):
+        """0.3.5: C1-C8 stayed partial on `SphereMesh`, `Marker3D` and the `JarFill` script class."""
+        with tempfile.TemporaryDirectory() as tmp:
+            game = Path(tmp) / "game"
+            shutil.copytree(FIX / "game", game)
+            spec_path = game / "specs" / "9.9-fixture.md"
+            text = spec_path.read_text(encoding="utf-8").replace(
+                "The `FillNode` shows the hive's fill.",
+                "The `FillNode` shows the hive's fill, a `SphereMesh` drawn by `JarThing`.")
+            spec_path.write_text(text, encoding="utf-8")
+            (game / "scripts" / "jar_thing.gd").write_text("class_name JarThing\nextends RefCounted\n", encoding="utf-8")
+            spec = ga.parse_spec(spec_path)
+            found = ga.scan(game, ledger_path=Path(tmp) / "none.json")
+            names = [e["name"] for e in ga.gaps(spec, found)["C1"]["evidence"] if e["kind"] == "node"]
+            self.assertEqual(names, ["FillNode"])                          # still checks the real node
+            self.assertEqual(ga.gaps(spec, found)["C1"]["status"], "done")
+
+    def test_a_built_change_with_no_tests_is_done_when_every_test_goal_is(self):
+        """L63 / 0.3.5 C10: item 10's test line names no item, so C10 had no tests and waited forever."""
+        def goal(kind, items, text):
+            return {"kind": kind, "title": text, "items": items, "text": text, "keys": [], "nodes": [],
+                    "removed": [], "lines": {}, "owners": [], "depends": []}
+        spec = {"file": "s.md", "version": "9.8", "steps": {},
+                "goals": {"C1": goal("change", [1], "Tests run with juice off."),
+                          "T1.1": goal("test", [2], "item 2: the juice test.")}}
+        found = {"ledger": {"s.md": {"C1": {"run": "t"}, "T1.1": {"run": "t"}}}, "keys": set(), "nodes": set(),
+                 "classes": set(), "groups": [("9.8 item 2", ["t_a"])], "x1": set(), "results": {"t_a": "PASS"},
+                 "handoffs": [], "handoff_text": {}, "marks": {"T1.1": ["t_a"]}, "dev_buttons": set()}
+        report = ga.gaps(spec, found)
+        self.assertEqual(report["T1.1"]["status"], "done")
+        self.assertEqual(report["C1"]["status"], "done")
+        self.assertFalse(report["C1"]["waits_on_tests"])
+        found["results"]["t_a"] = "FAIL"                                   # a red test goal keeps it waiting
+        self.assertEqual(ga.gaps(spec, found)["C1"]["status"], "partial")
+        found["results"]["t_a"] = "PASS"
+        found["ledger"]["s.md"].pop("C1")                                  # not built: not done
+        self.assertNotEqual(ga.gaps(spec, found)["C1"]["status"], "done")
+
     def test_item_numbers_outside_the_spec_are_ignored(self):
         changes = [(1, "Speed", "game speed row"), (2, "Camera", "camera stops")]
         self.assertEqual(ga.match_items("the speed row (report open item 6)", changes), [1])
