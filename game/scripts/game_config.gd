@@ -164,6 +164,7 @@ extends Resource
 @export var sfx_pool_size: int = 8                     # PLACEHOLDER (0.3.4 item 3): one-shot AudioStreamPlayers; when all are busy the oldest stops
 @export var sfx_upgrade_pitch_step: float = 0.04       # PLACEHOLDER (0.3.5 play-test row 12): buy_upgrade pitch = 1 + step x the bought level
 @export var sfx_upgrade_pitch_max: float = 1.3         # PLACEHOLDER: cap of that pitch
+@export var sfx_arrive_start_db: float = -30.0         # PLACEHOLDER (row 16): truck_arrive starts this many dB below its preset volume and rises to it over the return leg
 @export var sfx_drive_off_delay: float = 1.6          # PLACEHOLDER: seconds from truck_start to truck_drive_off; keep equal to truck_engine_start_seconds (the truck starts moving then)
 @export var sfx_thump_after_dig: float = 0.9           # PLACEHOLDER: seconds from patch_dig to patch_thump
 @export var sfx_crank_spin_db_range: float = 12.0      # PLACEHOLDER: dB the crank loop is quieter at a near-stop than at top spin
@@ -261,7 +262,7 @@ var juice_presets: Dictionary = {
 const SFX_DIR: String = "res://assets/audio/sfx/"
 var sfx_presets: Dictionary = {
 	"uncap_pop": {"path": SFX_DIR + "uncap_pop.wav", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.04, "loop": false},
-	"bucket_land": {"path": SFX_DIR + "bucket_land.ogg", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.06, "loop": false},
+	"bucket_land": {"path": SFX_DIR + "bucket_land.ogg", "volume_db": -10.0, "pitch": 1.0, "pitch_jitter": 0.12, "min_gap": 0.06, "loop": false},
 	"crank_loop": {"path": SFX_DIR + "crank_loop/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": true},
 	"honey_pour": {"path": SFX_DIR + "honey_pour.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"lid_pop": {"path": SFX_DIR + "lid_pop.ogg", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
@@ -275,8 +276,8 @@ var sfx_presets: Dictionary = {
 	"patch_thump": {"path": SFX_DIR + "patch_thump/", "volume_db": -6.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"hint_appear": {"path": SFX_DIR + "hint_appear/", "volume_db": -14.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"ui_tap": {"path": SFX_DIR + "ui_tap.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
-	"panel_open": {"path": SFX_DIR + "panel_open.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
-	"panel_close": {"path": SFX_DIR + "panel_close.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
+	"panel_open": {"path": SFX_DIR + "panel_open.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.06, "min_gap": 0.0, "loop": false},
+	"panel_close": {"path": SFX_DIR + "panel_close.wav", "volume_db": -12.0, "pitch": 1.0, "pitch_jitter": 0.06, "min_gap": 0.0, "loop": false},
 	"victory": {"path": SFX_DIR + "victory.ogg", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},
 	"meadow_bed": {"path": SFX_DIR + "meadow_bed.ogg", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": false},   # volume_db is a trim on sfx_meadow_db
 	"bee_hum": {"path": SFX_DIR + "bee_hum/", "volume_db": 0.0, "pitch": 1.0, "pitch_jitter": 0.0, "min_gap": 0.0, "loop": true},

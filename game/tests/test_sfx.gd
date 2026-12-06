@@ -289,11 +289,12 @@ func t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice() -> void:
 		var stack: Node = tk.find_child("CoinStack", true, false)
 		ck(stack != null, "%s step away: the truck has a CoinStack" % L)
 		if stack != null:
-			var shown: int = 0
-			for c in stack.get_children():
-				if (c as Node3D).visible:
-					shown += 1
-			eq(shown, want, "%s step away: the coin stack shows %d coin meshes for %d (capped)" % [L, want, amount])
+			eq(_coins_up(stack), 0, "%s step leaving: no coins while the truck leaves" % L)
+			tk.set("trip_elapsed", float(tk.call("return_leg_start")) - 0.2)
+			tk.call("advance", 0.05)
+			eq(_coins_up(stack), 0, "%s step away: no coins before the return leg" % L)
+			tk.call("advance", 0.3)
+			eq(_coins_up(stack), want, "%s step return leg: the coin stack shows %d coin meshes for %d (capped)" % [L, want, amount])
 		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
 		tk.call("advance", 0.1)
 		ck(not bool(tk.get("away")), "%s step return: the truck is home" % L)
@@ -306,6 +307,39 @@ func t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice() -> void:
 					left += 1
 			eq(left, 0, "%s step return: the coin stack is hidden again" % L)
 		e.call("reset")
+	_fin()
+
+
+func _coins_up(stack: Node) -> int:
+	var n: int = 0
+	for c in stack.get_children():
+		if (c as Node3D).visible:
+			n += 1
+	return n
+
+
+## Row 16: truck_arrive starts faint and is louder near arrival (volume follows the return leg's progress). Twice.
+func t_truck_arrive_volume_rises_over_the_return_leg_twice() -> void:
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			_fin()
+			return
+		var tk: Node = r["tk"]
+		var sfx: Node = r["sfx"]
+		tk.set("trip_elapsed", float(tk.call("return_leg_start")) - 0.05)
+		tk.call("advance", 0.1)
+		await _frames(2)
+		var player: AudioStreamPlayer = sfx.get("_arrive_player") as AudioStreamPlayer
+		ck(player != null, "%s step start: truck_arrive has a player" % L)
+		if player != null:
+			var early: float = player.volume_db
+			tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.1)
+			await _frames(2)
+			ck(player.volume_db > early + 10.0, "%s step near arrival: louder (%.1f dB) than at the start (%.1f dB)" % [L, player.volume_db, early])
+		_eco().call("reset")
 	_fin()
 
 

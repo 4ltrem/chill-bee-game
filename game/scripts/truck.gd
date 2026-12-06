@@ -200,6 +200,7 @@ func advance(delta: float) -> void:
 	if not _return_leg_sent and trip_elapsed >= return_leg_start():
 		_return_leg_sent = true
 		return_leg.emit()
+		_refresh_jars()   # row 16: the coin stack appears now
 	if trip_elapsed >= trip_seconds():
 		away = false
 		trip_elapsed = 0.0
@@ -371,21 +372,22 @@ func _build_coin_stack() -> void:
 	stack.name = "CoinStack"
 	add_child(stack)
 	stack.position = to_local(marker.global_position) + Vector3(0.8, 0.0, 0.3)
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color(1.0, 0.76, 0.12)
+	# Row 16: the accepted Auto-Sell preview's coin (auto_sell.tscn Pose/Coins): coin_gold.tres cylinders, 0.07 thick, stacked 0.08 apart with a small x/z wobble
 	var mesh := CylinderMesh.new()
 	mesh.top_radius = config.truck_coin_radius
 	mesh.bottom_radius = config.truck_coin_radius
 	mesh.height = config.truck_coin_height
-	mesh.radial_segments = 16
-	mesh.rings = 1
-	mesh.material = mat
+	mesh.material = load("res://materials/coin_gold.tres") as Material
+	var wobble: Array[Vector2] = [Vector2(0.0, 0.0), Vector2(0.012, -0.01), Vector2(-0.015, 0.012), Vector2(0.01, 0.008), Vector2(-0.008, -0.012)]   # the preview's Coin1..5 x/z
+	var rs: float = config.truck_coin_radius / 0.12
+	var hs: float = config.truck_coin_height / 0.07
 	for i in maxi(config.truck_coin_stack_max, 0):
 		var coin := MeshInstance3D.new()
 		coin.name = "Coin%d" % i
 		coin.mesh = mesh
-		var column: int = i / 10
-		coin.position = Vector3(float(column) * (config.truck_coin_radius * 2.0 + 0.05), config.truck_coin_height * (0.5 + float(i % 10)), 0.0)
+		var column: int = i / 5
+		var w: Vector2 = wobble[i % 5] * rs
+		coin.position = Vector3(float(column) * (config.truck_coin_radius * 2.0 + 0.04) + w.x, 0.08 * hs * float(i % 5) + config.truck_coin_height * 0.5, w.y + 0.06 * rs * float(column % 2))
 		coin.visible = false
 		stack.add_child(coin)
 		_coin_meshes.append(coin)
@@ -393,7 +395,7 @@ func _build_coin_stack() -> void:
 
 ## Coin meshes shown now: one per truck_coin_value of the held money (at least one while any is held), capped by truck_coin_stack_max.
 func coins_shown() -> int:
-	if not away or held_money <= 0:
+	if not away or held_money <= 0 or not _return_leg_sent:   # row 16: only on the return leg
 		return 0
 	var per: int = maxi(config.truck_coin_value, 1)
 	return mini(maxi(ceili(float(held_money) / float(per)), 1), maxi(config.truck_coin_stack_max, 0))

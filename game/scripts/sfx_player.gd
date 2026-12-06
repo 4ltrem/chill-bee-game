@@ -30,7 +30,9 @@ var _next_variant: Dictionary = {}     # id -> next index for play_next
 var _variants: Dictionary = {}         # folder path -> sorted Array[String] of sound files
 var _streams: Dictionary = {}          # file path -> AudioStream
 var _rng := RandomNumberGenerator.new()
-var _pitch_override: float = -1.0   # > 0 replaces the preset's pitch for one play (buy_upgrade by level)
+var _arrive_player: AudioStreamPlayer = null   # row 16: the truck_arrive player, louder as the truck nears home
+var _arrive_truck: Node = null
+var _pitch_override: float = -1.0  # > 0 replaces the preset's pitch for one play (buy_upgrade by level)
 var _clock: float = 0.0                # game seconds (scales with Engine.time_scale), advanced in _process
 var _warned: Dictionary = {}
 var _main: Node
@@ -472,6 +474,7 @@ func _on_meadow_finished() -> void:
 func _process(delta: float) -> void:
 	_clock += delta
 	_update_hum()
+	_update_arrive_volume()
 	if _meadow_state == MeadowState.GAP:
 		_meadow_left -= delta
 		if _meadow_left <= 0.0:
@@ -525,7 +528,23 @@ func _on_departed() -> void:
 
 ## 0.3.5 row 9: truck_arrive starts with the return leg so it ends on arrival (the sound is as long as the trip's last slice).
 func _on_return_leg() -> void:
-	play("truck_arrive")
+	_arrive_player = play("truck_arrive")
+	_arrive_truck = _main.find_child("Truck", true, false) if _main != null else null
+	_update_arrive_volume()
+
+
+## Row 16: truck_arrive volume = preset volume + sfx_arrive_start_db x (1 - return-leg progress): faint at the start, full on arrival.
+func arrive_db(progress: float) -> float:
+	return _base_db("truck_arrive") + float(_preset("truck_arrive").get("volume_db", 0.0)) + _cfg().sfx_arrive_start_db * (1.0 - clampf(progress, 0.0, 1.0))
+
+
+func _update_arrive_volume() -> void:
+	if _arrive_player == null or not is_instance_valid(_arrive_player) or not _arrive_player.playing or _arrive_truck == null \
+			or not is_instance_valid(_arrive_truck) or _arrive_player.get_meta("sfx_id", "") != "truck_arrive":
+		return
+	var start: float = float(_arrive_truck.call("return_leg_start"))
+	var span: float = maxf(float(_arrive_truck.call("trip_seconds")) - start, 0.001)
+	_arrive_player.volume_db = arrive_db((float(_arrive_truck.get("trip_elapsed")) - start) / span)
 
 
 func _on_planted(count: int) -> void:
