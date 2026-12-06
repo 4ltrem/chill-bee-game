@@ -67,6 +67,7 @@ static func _mirror(button: Button) -> void:
 		visual.draw_style_box(box, Rect2(Vector2.ZERO, visual.size)))
 	button.draw.connect(sync)
 	button.add_child(visual)
+	button.move_child(visual, 0)   # first child: glyph children (Node2D, Polygon2D, Line2D) draw above the box, not under it
 	sync.call()
 
 

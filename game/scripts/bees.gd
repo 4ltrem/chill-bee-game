@@ -140,7 +140,7 @@ func _process(delta: float) -> void:
 		pos.y += 0.5 + bob_height * sin(_wobble_time * 2.0 + _phases[i] * 3.0) * 0.5
 		pos.x += 0.25 * cos(_wobble_time * 3.0 + _phases[i])
 		if avoiding:
-			pos = _steer_clear(pos, rect, px_world)
+			pos = _steer_clear(pos, rect, px_world, target)
 		var d: Vector3 = pos - _prev[i]
 		if d.x * d.x + d.z * d.z > 1e-8:
 			_yaws[i] = atan2(-d.z, d.x)   # the model faces +x: bees face their flight direction
@@ -263,8 +263,10 @@ func _avoid_rect() -> Rect2:
 	return Rect2(lo, hi - lo).grow(BEE_MARGIN_PX)
 
 
-## A bee whose screen point is inside the rectangle moves along the camera's plane to the nearest edge.
-func _steer_clear(pos: Vector3, rect: Rect2, px_world: float) -> Vector3:
+## A bee whose screen point is inside the rectangle moves along the camera's plane to the nearest edge. When that edge is a side
+## edge, it is the side its forage target is on (stable for the whole trip): the nearest side flipped as a bee crossed the rack's
+## centre line, so bees coming in from the right jumped to the left of the rack (0.3.5 play-test, bees "cannot enter from the right").
+func _steer_clear(pos: Vector3, rect: Rect2, px_world: float, target: Vector3 = Vector3.INF) -> Vector3:
 	var world: Vector3 = to_global(pos)
 	var p: Vector2 = _avoid_camera.unproject_position(world)
 	if not rect.has_point(p):
@@ -275,10 +277,13 @@ func _steer_clear(pos: Vector3, rect: Rect2, px_world: float) -> Vector3:
 	var to_bottom: float = rect.end.y - p.y
 	var shift := Vector2.ZERO
 	var nearest: float = minf(minf(to_left, to_right), minf(to_top, to_bottom))
-	if nearest == to_left:
-		shift.x = -to_left
-	elif nearest == to_right:
-		shift.x = to_right
+	if nearest == to_left or nearest == to_right:
+		var side_right: bool = to_right < to_left
+		if target != Vector3.INF:
+			var tx: float = _avoid_camera.unproject_position(to_global(target)).x - rect.get_center().x
+			if absf(tx) > 1.0:
+				side_right = tx > 0.0
+		shift.x = to_right if side_right else -to_left
 	elif nearest == to_top:
 		shift.y = -to_top
 	else:

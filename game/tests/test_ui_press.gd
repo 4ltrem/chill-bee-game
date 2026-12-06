@@ -58,6 +58,38 @@ func t_pressed_button_squashes_to_press_scale_and_touch_rect_never_shrinks_twice
 	_fin()
 
 
+# 0.3.5 play-test 12/6: the gear, Back, Tools and X glyphs (Node2D, Polygon2D, Line2D children of a plain Button) were hidden because PressVisual was the
+# last child and drew its box over them. Every hooked Button with such a glyph child must have PressVisual before it (drawn first, glyph on top).
+func t_press_visual_draws_below_every_button_glyph_child_twice() -> void:
+	for run in [1, 2]:
+		var m: Node = await _qb_farm()
+		if m == null:
+			_fin()
+			return
+		await _frames(2)
+		var checked: int = 0
+		var bad: Array[String] = []
+		var names: Array[String] = []
+		for n in m.find_children("*", "Button", true, false):
+			var btn: Button = n as Button
+			var pv: Node = btn.get_node_or_null("PressVisual")
+			if pv == null:
+				continue
+			for k in btn.get_children():
+				if k is CanvasItem and not k is Control:
+					checked += 1
+					names.append(btn.name)
+					if pv.get_index() > k.get_index():
+						bad.append("%s/%s" % [btn.name, k.name])
+		ck(names.has("SettingsButton"), "run %d step walk: the gear's SettingsButton was checked (checked: %s)" % [run, str(names)])
+		ck(names.has("BackButton"), "run %d step walk: BackButton was checked" % run)
+		ck(names.has("ShopCloseButton"), "run %d step walk: ShopCloseButton was checked" % run)
+		eq(bad, [], "run %d step walk: PressVisual sits before every glyph child (%d glyph children seen)" % [run, checked])
+		m.queue_free()
+		await _frames(2)
+	_fin()
+
+
 # goal T7.1
 ## Two bobbing icons (Harvest and Spin on the farm view): over a full icon_bob_seconds their drawn circles never meet, the bob moves the drawn part by at most
 ## icon_bob_amplitude_px (and really reaches it), and the touch rect stays at rest. Run 2 comes after both icons left and came back (Harvest's zoom and Back).

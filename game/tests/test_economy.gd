@@ -124,6 +124,37 @@ func t_earn_and_jar_value() -> void:
 	_fin()
 
 
+# 0.3.5 play-test 12/6 (bees "cannot enter the hive from the right"): in the first zoom a bee crossing the rack's centre line used to be
+# pushed to whichever edge was nearest, so it jumped across the rack. Now a side escape goes to the side its forage target is on.
+func t_zoom_avoid_pushes_bee_to_its_targets_side_not_nearest_edge() -> void:
+	var b: Node3D = _make("bees.gd") as Node3D
+	if b == null:
+		_fin()
+		return
+	root.add_child(b)
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 10.0
+	root.add_child(cam)
+	cam.position = Vector3(0.0, 0.0, 10.0)
+	cam.make_current()
+	await process_frame
+	await process_frame
+	b.call("set_avoid", cam, AABB())
+	var c: Vector2 = cam.unproject_position(Vector3.ZERO)
+	var rect := Rect2(c - Vector2(200.0, 200.0), Vector2(400.0, 400.0))
+	var px: float = cam.size / maxf(float(root.get_visible_rect().size.y), 1.0)
+	for run in [1, 2]:
+		for side in [1.0, -1.0]:
+			var L: String = "run %d side %+d" % [run, int(side)]
+			for x in [-0.2, 0.2]:   # just left and just right of the centre line: the nearest edge differs, the target's side must win
+				var out: Vector3 = b.call("_steer_clear", Vector3(x, 0.0, 0.0), rect, px, Vector3(5.0 * side, 0.0, 0.0))
+				var sx: float = cam.unproject_position(b.to_global(out)).x
+				ck(sx * side >= (c.x + 200.0 * side) * side - 0.5, "%s step bee x %.1f: it left the rack on its target's side (screen x %.1f, rack %.1f..%.1f)" % [L, x, sx, rect.position.x, rect.end.x])
+	cam.queue_free()
+	_fin()
+
+
 # L38, L105: the drawn flock is capped at visual_bee_cap while the counter keeps rising.
 func t_drawn_count_capped() -> void:
 	var e: Node = _eco()

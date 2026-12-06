@@ -306,6 +306,8 @@ func _run() -> void:
 		# regressions for the uncommitted fixes of 12/5 (test_economy.gd, test_sounds.gd, test_centrifuge.gd)
 		"t_freed_farm_scene_leaves_no_economy_connection_twice", "t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice",
 		"t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice",
+		# play-test 12/6 (0.3.5): glyphs under PressVisual (test_ui_press.gd), bees jumping across the rack in the zoom (test_economy.gd)
+		"t_press_visual_draws_below_every_button_glyph_child_twice", "t_zoom_avoid_pushes_bee_to_its_targets_side_not_nearest_edge",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
