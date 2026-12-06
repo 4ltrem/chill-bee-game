@@ -150,9 +150,9 @@ func aim_offset(first: Vector2) -> Vector2:
 	var cam: Camera3D = root.get_viewport().get_camera_3d()
 	var hc: Node3D = root.find_child("Honeycomb", true, false) as Node3D
 	var fork: Node3D = root.find_child("UncapFork", true, false) as Node3D
-	if cam == null or hc == null or fork == null or not hc.has_method("uncap_circle"):
+	if cam == null or hc == null or fork == null or not hc.has_method("uncap_ellipse"):
 		return Vector2.ZERO
-	var circle: Vector3 = hc.call("uncap_circle")   # (centre x, centre z, radius), designer 2026-12-06
+	var circle: Vector4 = hc.call("uncap_ellipse")   # (centre x, centre z, semi-axis x, semi-axis z), designer 2026-12-06
 	if circle.z <= 0.0:
 		return Vector2.ZERO
 	var plane_y: float = float(hc.call("cell_plane_y"))

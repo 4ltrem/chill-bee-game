@@ -26,7 +26,9 @@ var _ui_bounds_on: bool = false
 var _reach_ring: MeshInstance3D
 var _comb: Honeycomb
 var _head_material: StandardMaterial3D
+const SQRT2: float = 1.4142135623731
 var _head_meshes: Array[MeshInstance3D] = []
+var _tine_meshes: Array[MeshInstance3D] = []
 var _steel: Color
 var _pulse_t: float = 0.0
 var _dragging: bool = false
@@ -42,6 +44,8 @@ func _ready() -> void:
 		for child in head.find_children("*", "MeshInstance3D", true, false):
 			var mesh: MeshInstance3D = child as MeshInstance3D
 			_head_meshes.append(mesh)
+			if String(mesh.name).begins_with("Tine"):
+				_tine_meshes.append(mesh)   # the footprint is the tines only: the crossbar and ferrule pulled its centre off the tines
 			var m: Material = mesh.material_override if mesh.material_override != null else mesh.get_active_material(0)
 			if m is StandardMaterial3D:
 				_head_material = m as StandardMaterial3D
@@ -71,7 +75,7 @@ func update_reach_ring() -> void:
 			return
 		_reach_ring = MeshInstance3D.new()
 		_reach_ring.name = "ReachRing"
-		var disc := CylinderMesh.new()   # designer, 2026-12-06: the real uncap circle (Honeycomb.uncap_circle) around the tines; unit radius, scaled
+		var disc := CylinderMesh.new()   # designer, 2026-12-06: the real uncap circle (Honeycomb.uncap_ellipse) around the tines; unit radius, scaled (a, thin, b)
 		disc.top_radius = 1.0
 		disc.bottom_radius = 1.0
 		disc.height = 1.0
@@ -99,10 +103,10 @@ func _place_reach_box() -> void:
 	if _comb == null or not _comb.is_inside_tree():
 		_place_reach_box_alone()
 		return
-	var circle: Vector3 = _comb.uncap_circle()
-	if circle.z <= 0.0:
+	var ell: Vector4 = _comb.uncap_ellipse()
+	if ell.z <= 0.0:
 		return
-	var local := Transform3D(Basis.from_scale(Vector3(circle.z, 0.01, circle.z)), Vector3(circle.x, _comb.cell_plane_y() + 0.02, circle.y))
+	var local := Transform3D(Basis.from_scale(Vector3(ell.z, 0.01, ell.w)), Vector3(ell.x, _comb.cell_plane_y() + 0.02, ell.y))
 	_reach_ring.global_transform = _comb.global_transform * local
 
 
@@ -113,15 +117,37 @@ func _place_reach_box_alone() -> void:
 	if rect.size == Vector2.ZERO:
 		return
 	var grow: float = Honeycomb.reach_for_level(config, heated_level()) / maxf(config.uncap_radius, 0.001)
-	var r: float = rect.size.x * 0.5 * grow
+	var ra: float = rect.size.x * 0.5 * SQRT2 * grow
+	var rb: float = rect.size.y * 0.5 * SQRT2 * grow
 	var c: Vector2 = rect.get_center()
 	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
 	if cam == null:
-		_reach_ring.transform = Transform3D(Basis.from_scale(Vector3(r, 0.01, r)), Vector3(c.x, 0.02, c.y))
+		_reach_ring.transform = Transform3D(Basis.from_scale(Vector3(ra, 0.01, rb)), Vector3(c.x, 0.02, c.y))
 		return
-	var centre: Vector3 = global_transform * Vector3(c.x, 0.0, c.y)
-	var facing: Basis = cam.global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI * 0.5)   # the disc's up axis points back at the camera
-	_reach_ring.global_transform = Transform3D(facing * Basis.from_scale(Vector3(r, 0.01, r)), centre)   # Basis.scaled_local is 4.3+; this is the same local scale in 4.2
+	# facing the camera: the ellipse is the tines' footprint as the camera sees it (screen-right and screen-up extents), centred on it
+	var cb: Basis = cam.global_basis.orthonormalized()
+	var lo := Vector2(INF, INF)
+	var hi := Vector2(-INF, -INF)
+	var mid := Vector3.ZERO
+	var n: int = 0
+	for mesh in (_tine_meshes if not _tine_meshes.is_empty() else _head_meshes):
+		var box: AABB = mesh.get_aabb()
+		for k in 8:
+			var p: Vector3 = mesh.global_transform * box.get_endpoint(k)
+			var u: float = p.dot(cb.x)
+			var v: float = p.dot(cb.y)
+			lo = Vector2(minf(lo.x, u), minf(lo.y, v))
+			hi = Vector2(maxf(hi.x, u), maxf(hi.y, v))
+			mid += p
+			n += 1
+	mid /= float(maxi(n, 1))
+	var cu: float = (lo.x + hi.x) * 0.5
+	var cv: float = (lo.y + hi.y) * 0.5
+	var centre: Vector3 = mid + cb.x * (cu - mid.dot(cb.x)) + cb.y * (cv - mid.dot(cb.y))
+	ra = (hi.x - lo.x) * 0.5 * SQRT2 * grow
+	rb = (hi.y - lo.y) * 0.5 * SQRT2 * grow
+	var facing: Basis = cb * Basis(Vector3.RIGHT, PI * 0.5)   # the disc's up axis points back at the camera; its z axis is screen-vertical
+	_reach_ring.global_transform = Transform3D(facing * Basis.from_scale(Vector3(ra, 0.01, rb)), centre)   # Basis.scaled_local is 4.3+; this is the same local scale in 4.2
 
 
 ## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.
@@ -131,7 +157,7 @@ func head_footprint(to_comb_local: Transform3D) -> Rect2:
 		return Rect2()
 	var lo := Vector2(INF, INF)
 	var hi := Vector2(-INF, -INF)
-	for mesh in _head_meshes:
+	for mesh in (_tine_meshes if not _tine_meshes.is_empty() else _head_meshes):
 		var box: AABB = mesh.get_aabb()
 		var xf: Transform3D = to_comb_local * mesh.global_transform
 		for c in 8:

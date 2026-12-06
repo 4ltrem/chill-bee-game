@@ -204,10 +204,10 @@ func t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice() -> vo
 			if ring != null and not foot.size.is_equal_approx(Vector2.ZERO):
 				var grow: float = float(hc.call("reach_radius")) / maxf(float(cv("uncap_radius")), 0.001)
 				var m: float = float(cv("uncap_cell_margin")) * float(hc.get("cell_radius"))
-				var want: Vector2 = Vector2.ONE * (foot.size.x * 0.5 * grow + m)   # a circle (designer 2026-12-06): radius = tines half-width x reach + margin
+				var want: Vector2 = foot.size * 0.5 * 1.4142135623731 * grow + Vector2.ONE * m   # an ellipse (designer 2026-12-06 row 15c): half-extents x sqrt2 x reach + margin
 				var got: Vector2 = _rc_ring_half(hc, ring)
-				near(got.x, want.x, "%s step size: ring radius (x) equals the uncap circle's (%.3f)" % [lab, want.x], want.x * 0.02)
-				near(got.y, want.y, "%s step size: ring radius (z) equals the uncap circle's (%.3f)" % [lab, want.y], want.y * 0.02)
+				near(got.x, want.x, "%s step size: ring semi-axis (x) equals the uncap ellipse's (%.3f)" % [lab, want.x], want.x * 0.02)
+				near(got.y, want.y, "%s step size: ring semi-axis (z) equals the uncap ellipse's (%.3f)" % [lab, want.y], want.y * 0.02)
 				halves.append(snappedf(got.x, 0.0001))
 			else:
 				ck(false, "%s step size: the ring exists and the uncap recorded a footprint (ring %s, foot %s)" % [lab, str(ring), str(foot)])
@@ -227,10 +227,10 @@ func t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice() -> vo
 	_fin()
 
 
-## Designer 2026-12-06 (play-test row 15b): the fork's reach is a CIRCLE on the tines' footprint centre. With every cell capped and the fork
-## held over the comb, a cell uncaps exactly when its centre is within uncap_circle()'s radius (just inside uncaps, just outside stays capped,
-## including a cell that the old box's corner would have taken), and the drawn ReachRing's radius equals that radius. At Heated 0 and max.
-func t_uncap_reach_is_a_circle_and_ring_radius_equals_it_twice() -> void:
+## Designer 2026-12-06 (play-test row 15c): the fork's reach is an ELLIPSE on the tines' footprint centre. The footprint box's four corners lie
+## inside it at Heated 0 (and max); with every cell capped and the fork held over the comb, a cell uncaps exactly when
+## (dx/a)^2 + (dz/b)^2 <= 1 (uncap_ellipse()), and the drawn ReachRing's semi-axes equal a and b. At Heated 0 and max.
+func t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice() -> void:
 	var max_l: int = int(cv("heated_fork_max_level"))
 	for run in [1, 2]:
 		for level in [0, max_l]:
@@ -252,27 +252,31 @@ func t_uncap_reach_is_a_circle_and_ring_radius_equals_it_twice() -> void:
 			# every cell capped again, then one uncap with the head where it sits (no await between reading the circle and uncapping)
 			for i in (s["cells"] as Dictionary):
 				hc.cells[int(i)] = Honeycomb.CAPPED
-			var circle: Vector3 = hc.uncap_circle()
+			var ell: Vector4 = hc.uncap_ellipse()
+			var foot: Rect2 = hc.last_footprint
 			hc.uncap_footprint()
-			ck(circle.z > 0.0, "%s: the circle has a radius (%.3f)" % [lab, circle.z])
+			ck(ell.z > 0.0 and ell.w > 0.0, "%s: the ellipse has semi-axes (%.3f, %.3f)" % [lab, ell.z, ell.w])
+			for corner in [foot.position, foot.position + Vector2(foot.size.x, 0.0), foot.position + Vector2(0.0, foot.size.y), foot.end]:
+				var q: Vector2 = Vector2((corner.x - ell.x) / ell.z, (corner.y - ell.y) / ell.w)
+				ck(q.length_squared() <= 1.0005, "%s: the tines' footprint corner %s lies inside the ellipse (%.3f)" % [lab, str(corner), q.length_squared()])
 			var inside: int = 0
 			var outside: int = 0
 			for i in (s["cells"] as Dictionary):
 				var lp: Vector3 = s["cells"][i]["local"]
-				var d: float = Vector2(lp.x - circle.x, lp.z - circle.y).length()
+				var e: float = pow((lp.x - ell.x) / ell.z, 2.0) + pow((lp.z - ell.y) / ell.w, 2.0)
 				var uncapped: bool = hc.cells[int(i)] != Honeycomb.CAPPED
-				if absf(d - circle.z) > 0.0005:
-					ck(uncapped == (d <= circle.z), "%s: cell %d at %.3f from the centre (radius %.3f) is %s" % [lab, int(i), d, circle.z, "uncapped" if uncapped else "capped"])
-				if d <= circle.z:
+				if absf(e - 1.0) > 0.002:
+					ck(uncapped == (e <= 1.0), "%s: cell %d at ellipse value %.3f is %s" % [lab, int(i), e, "uncapped" if uncapped else "capped"])
+				if e <= 1.0:
 					inside += 1
 				else:
 					outside += 1
-			# at max Heated the circle can cover the whole sampled frame, so "some outside" is only asked at level 0 (the per-cell check holds at both)
-			ck(inside > 0 and (outside > 0 or level > 0), "%s: some cells lie inside (%d) and some outside (%d) the circle" % [lab, inside, outside])
+			# at max Heated the ellipse can cover the whole sampled frame, so "some outside" is only asked at level 0 (the per-cell check holds at both)
+			ck(inside > 0 and (outside > 0 or level == max_l), "%s: some cells lie inside (%d) and some outside (%d) the ellipse" % [lab, inside, outside])
 			if ring != null:
 				var got: Vector2 = _rc_ring_half(hc, ring)
-				near(got.x, circle.z, "%s: the ring radius (x) equals the rule's (%.3f)" % [lab, circle.z], circle.z * 0.02)
-				near(got.y, circle.z, "%s: the ring radius (z) equals the rule's (%.3f)" % [lab, circle.z], circle.z * 0.02)
+				near(got.x, ell.z, "%s: the ring semi-axis (x) equals the rule's (%.3f)" % [lab, ell.z], ell.z * 0.02)
+				near(got.y, ell.w, "%s: the ring semi-axis (z) equals the rule's (%.3f)" % [lab, ell.w], ell.w * 0.02)
 			else:
 				ck(false, "%s: the ReachRing exists" % lab)
 			fi.mouse_button(pt, false)

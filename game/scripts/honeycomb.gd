@@ -519,37 +519,40 @@ func _follow_over_emptied(from: Vector3, to: Vector3) -> void:
 func uncap_footprint() -> bool:
 	if _scrape_blocked():
 		return true
-	var circle: Vector3 = uncap_circle()
-	if circle.z <= 0.0:
+	var ell: Vector4 = uncap_ellipse()
+	if ell.z <= 0.0:
 		return false
 	if not _fork.has_arrived():
 		return true   # 0.3.3 item 13: the fork is still flying out of the circle; nothing uncaps until it arrives
-	var r2: float = circle.z * circle.z
 	for i in cells.size():
 		if cells[i] != CAPPED:
 			continue
 		var p: Vector3 = cell_position(i, config.grid_cols, config.grid_rows, cell_pitch)
-		if Vector2(p.x - circle.x, p.z - circle.y).length_squared() <= r2:
+		var ex: float = (p.x - ell.x) / ell.z
+		var ez: float = (p.z - ell.y) / ell.w
+		if ex * ex + ez * ez <= 1.0:
 			uncap_at(i)
 	return true
 
 
-## The circle (honeycomb-local) a cell's centre must lie in to uncap: Vector3(centre x, centre z, radius). Centre = the fork head's
-## footprint centre (the tines as drawn); radius = the tines' half-width grown by Heated Fork's reach factor, plus uncap_cell_margin
-## cell radii. Radius 0 with no fork head. UncapFork's ReachRing draws this same circle (designer, 2026-12-06: a circle, not the 12/1 box).
-func uncap_circle() -> Vector3:
+## The ellipse (honeycomb-local) a cell's centre must lie in to uncap: Vector4(centre x, centre z, semi-axis a along x, semi-axis b along z).
+## Centre = the tines' footprint centre; a, b = the footprint's half-extents x sqrt(2) (the smallest ellipse through its box corners) grown by
+## Heated Fork's reach factor, plus uncap_cell_margin cell radii. A cell is inside when (dx/a)^2 + (dz/b)^2 <= 1. a = 0 with no fork head.
+## UncapFork's ReachRing draws this same ellipse (designer, 2026-12-06 row 15c: an ellipse, the circle did not cover the tines).
+func uncap_ellipse() -> Vector4:
 	if _fork == null or not is_instance_valid(_fork):
 		_fork = get_tree().root.find_child("UncapFork", true, false) as UncapFork
 	if _fork == null:
-		return Vector3.ZERO
+		return Vector4.ZERO
 	var rect: Rect2 = _fork.head_footprint(global_transform.affine_inverse())
 	if rect.size == Vector2.ZERO:
-		return Vector3.ZERO
+		return Vector4.ZERO
 	last_footprint = rect
 	var grow: float = reach_radius() / maxf(config.uncap_radius, 0.001)
 	var m: float = config.uncap_cell_margin * cell_radius   # 0 = a cell's centre under the tines; 1 = its edge touching
 	var c: Vector2 = rect.get_center()
-	return Vector3(c.x, c.y, rect.size.x * 0.5 * grow + m)
+	var k: float = 1.4142135623731 * grow
+	return Vector4(c.x, c.y, maxf(rect.size.x * 0.5 * k + m, 0.0001), maxf(rect.size.y * 0.5 * k + m, 0.0001))
 
 
 ## The y of the cells' plane in honeycomb-local space (where the ReachRing lies).
