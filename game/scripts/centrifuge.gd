@@ -489,7 +489,10 @@ func _set_state(new_state: int) -> void:
 func melt_fraction() -> float:
 	match state:
 		State.CRANKING:
-			return clampf(float(turns_counted) / float(maxi(turns_needed(), 1)), 0.0, 1.0)
+			# 0.3.5 row 7: a held crank adds the part-turn it has accrued (_hold_turns, 0 to 1), so the fill rises smoothly with the spin's
+			# time at every Gearing level (few turns = big steps otherwise) and is exactly 1 on the turn that ends it
+			var partial: float = _hold_turns if holding else 0.0
+			return clampf((float(turns_counted) + partial) / float(maxi(turns_needed(), 1)), 0.0, 1.0)
 		State.DONE, State.BOTTLING:
 			return 1.0
 	return 0.0

@@ -39,6 +39,8 @@ var _sweep_particles: int = 0   # particles spawned since the last press (one dr
 @export var active: bool = true:
 	set(value):
 		if not value:
+			if _held:
+				_carried = true   # 0.3.5 row 6: the press outlives this frame; the fork keeps following it, scraping nothing until the next frame is up
 			if _dragging:   # _held stays: a press held across a frame change keeps uncapping the next frame (release is read below even while inactive)
 				_dragging = false
 				pass   # no drag_ended: the fork stays for the zoom end to fly it into the icon; main hides it when more frames remain
@@ -63,6 +65,7 @@ var _fork: UncapFork   # found lazily by name; its head footprint decides what u
 var last_footprint: Rect2 = Rect2()   # the head footprint (honeycomb-local x/z) the last uncap_footprint() used; tests read it
 var _dragging: bool = false  # the fork is shown (drag_point fired since the last drag_ended)
 var _held: bool = false       # the press is still down: it keeps uncapping across frame changes
+var _carried: bool = false    # 0.3.5 row 6: the press began on an earlier frame; it scrapes nothing until this frame's rise is done
 var _last_pos: Vector2 = Vector2.ZERO
 var _departures: Array = []        # {cell, t}: cells popping, about to fly
 var _flights: Dictionary = {}      # cell -> {to, to_scale, land}
@@ -391,8 +394,13 @@ func _notification(what: int) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _app_paused:   # 0.3.2 item 5: input stops counting while the app is paused
 		return
-	if not active and _held and ((event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed)):
-		_held = false   # the release of a press that outlived its frame
+	if not active and _held:
+		if (event is InputEventMouseButton and not event.pressed) or (event is InputEventScreenTouch and not event.pressed):
+			_held = false   # the release of a press that outlived its frame: the fork returns now (0.3.3 item 13)
+			_carried = false
+			drag_ended.emit()
+		elif event is InputEventScreenDrag or (event is InputEventMouseMotion and (event.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0):
+			_follow_plane(event.position)   # 0.3.5 row 6: the fork keeps following the finger while a frame sinks, scraping nothing
 		return
 	if not active or not is_visible_in_tree():
 		return
@@ -402,6 +410,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			_dragging = false
 			drag_ended.emit()
 		return
+	if (event is InputEventScreenTouch or (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT)) and event.pressed:
+		_carried = false   # a fresh press is a normal one
 	if event is InputEventScreenTouch:
 		_dragging = event.pressed
 		_held = event.pressed
@@ -447,6 +457,9 @@ func _sweep(to: Vector2) -> void:
 
 ## Raycasts from the screen point through the camera onto the cell collision shapes.
 func _probe(screen_pos: Vector2) -> void:
+	if _scrape_blocked():
+		_follow_plane(screen_pos)
+		return
 	var camera: Camera3D = get_viewport().get_camera_3d()
 	if camera == null:
 		return
@@ -463,6 +476,25 @@ func _probe(screen_pos: Vector2) -> void:
 		drag_point.emit(hit["position"])   # the fork prop moves here first, so its head is where it will be drawn
 		if not uncap_footprint():
 			uncap_reach(int(collider.get_meta("cell_index")))   # no fork head in the scene (tests, no props): the old reach
+
+
+## 0.3.5 row 6: a press carried over from the last frame scrapes nothing until this frame's rise is done (_rise_t = 1).
+func _scrape_blocked() -> bool:
+	if _carried and _rise_t >= 1.0:
+		_carried = false
+	return _carried
+
+
+## The fork follows the finger over the frame's plane (no proximity test, no scraping): used while a frame sinks or rises.
+func _follow_plane(screen_pos: Vector2) -> void:
+	var camera: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	if camera == null:
+		return
+	var from: Vector3 = camera.project_ray_origin(screen_pos)
+	var to: Vector3 = from + camera.project_ray_normal(screen_pos) * RAY_LENGTH
+	var point: Variant = Plane(global_basis.y.normalized(), global_position).intersects_segment(from, to)
+	if point != null:
+		drag_point.emit(point as Vector3)
 
 
 ## Scraped cells have no collider, so the ray misses them: the fork prop still follows while the ray crosses the frame plane
@@ -485,6 +517,8 @@ func _follow_over_emptied(from: Vector3, to: Vector3) -> void:
 ## by Heated Fork's reach factor, reach_radius() / uncap_radius, about the head's centre). Returns false when there is no fork head
 ## to measure (caller falls back to uncap_reach); otherwise true.
 func uncap_footprint() -> bool:
+	if _scrape_blocked():
+		return true
 	var box: Rect2 = uncap_box()
 	if box.size == Vector2.ZERO:
 		return false

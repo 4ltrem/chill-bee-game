@@ -308,6 +308,8 @@ func _run() -> void:
 		"t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice",
 		# play-test 12/6 (0.3.5): glyphs under PressVisual (test_ui_press.gd), bees jumping across the rack in the zoom (test_economy.gd)
 		"t_press_visual_draws_below_every_button_glyph_child_twice", "t_zoom_avoid_pushes_bee_to_its_targets_side_not_nearest_edge",
+		# play-test 12/6 rows 6 and 7 (test_centrifuge.gd): the fork follows a press while the comb is inactive; the melt fill tracks held spin time
+		"t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice", "t_fork_follows_finger_while_comb_inactive_and_release_returns_it_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

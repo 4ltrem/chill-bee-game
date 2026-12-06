@@ -285,4 +285,71 @@ func t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice() -> void:
 	_fin()
 
 
+# play-test 12/6 row 7: the honey/melt fill follows the spin's time, not only whole turns. A held crank accrues max_tap_rate turns a
+# second, so half a turn's time in must show half a turn of fill at every Gearing level, and the fill is 1 exactly when DONE starts.
+func t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice() -> void:
+	for level in [0, int(cv("gearing_max_level"))]:
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		c.set("gearing_level_override", level)
+		_to_cranking(c, _cpf())
+		c.set("crank_enabled", true)
+		c.call("set_holding", true)
+		var need: int = int(c.call("turns_needed"))
+		ck(need >= 1, "gearing %d: the spin needs at least one turn (%d)" % [level, need])
+		c.call("advance", 0.5 / float(cv("max_tap_rate")))
+		near(float(c.call("melt_fraction")), 0.5 / float(need), 0.0001, "gearing %d: half a turn of hold shows half a turn of fill (need %d turns)" % [level, need])
+		var cranking: int = _st(c, "CRANKING")
+		var guard: int = 0
+		while int(c.get("state")) == cranking and guard < 2000:
+			var before: float = float(c.call("melt_fraction"))
+			c.call("advance", 0.5 / float(cv("max_tap_rate")))
+			ck(float(c.call("melt_fraction")) >= before - 0.000001, "gearing %d: the fill never falls during the spin" % level)
+			guard += 1
+		eq(float(c.call("melt_fraction")), 1.0, "gearing %d: the fill is full when the spin is done" % level)
+	_fin()
+
+
+# play-test 12/6 row 6: a press that outlives its frame (the frame sinks, the next rises) keeps moving the fork and a release returns it.
+func t_fork_follows_finger_while_comb_inactive_and_release_returns_it_twice() -> void:
+	for run in [1, 2]:
+		var hc := Honeycomb.new()
+		root.add_child(hc)
+		var cam := Camera3D.new()
+		root.add_child(cam)
+		cam.global_position = Vector3(0.0, 10.0, 0.0)
+		cam.look_at(Vector3.ZERO, Vector3.FORWARD)
+		cam.current = true
+		var pts: Array = []
+		var ended: Array = [0]
+		hc.drag_point.connect(func(p: Vector3) -> void: pts.append(p))
+		hc.drag_ended.connect(func() -> void: ended[0] += 1)
+		var centre: Vector2 = root.get_viewport().get_visible_rect().get_center()
+		var press := InputEventMouseButton.new()
+		press.button_index = MOUSE_BUTTON_LEFT
+		press.pressed = true
+		press.position = centre
+		hc._unhandled_input(press)
+		hc.active = false   # the frame sinks while the press is held
+		pts.clear()
+		var move := InputEventMouseMotion.new()
+		move.button_mask = MOUSE_BUTTON_MASK_LEFT
+		move.position = centre + Vector2(40.0, 30.0)
+		hc._unhandled_input(move)
+		ck(pts.size() >= 1, "run %d: the fork still follows the finger while the comb is inactive (%d drag points)" % [run, pts.size()])
+		var up := InputEventMouseButton.new()
+		up.button_index = MOUSE_BUTTON_LEFT
+		up.pressed = false
+		up.position = move.position
+		hc._unhandled_input(up)
+		eq(ended[0], 1, "run %d: the release of a press that outlived its frame ends the drag (the fork returns)" % run)
+		cam.current = false
+		hc.queue_free()
+		cam.queue_free()
+		await process_frame
+	_fin()
+
+
 # ---------------------------------------------------------------- bottling
