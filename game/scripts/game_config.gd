@@ -31,7 +31,8 @@ extends Resource
 @export var centrifuge_capacity_frames: int = 2        # PLACEHOLDER (GDD TBD): frames' worth of cells the bucket holds (designer; a hand-crank extractor takes 2 deep frames)
 @export var truck_capacity_jars: int = 10              # PLACEHOLDER (GDD TBD): jars the truck carries
 @export var truck_trip_seconds: float = 30.0           # PLACEHOLDER (GDD TBD): seconds the truck is away after Sell
-@export var bottling_seconds_per_jar: float = 3.0      # PLACEHOLDER (GDD TBD): seconds to bottle one jar
+@export var truck_engine_start_seconds: float = 1.6    # PLACEHOLDER (0.3.5 play-test): seconds the departed truck sits still, engine starting (= truck_start.ogg length; part of truck_trip_seconds; live in Dev)
+@export var bottling_seconds_per_jar: float = 3.0     # PLACEHOLDER (GDD TBD): seconds to bottle one jar
 @export var jar_lid_seconds: float = 0.25             # PLACEHOLDER (GDD TBD; 0.1.1, Patricia): how long the spigot jar shows full with its lid on before the next jar (visual only)
 @export var max_tap_rate: float = 5.0                  # PLACEHOLDER (GDD TBD): most crank turns counted per second (tap or hold)
 @export var hold_ramp_seconds: float = 1.5             # PLACEHOLDER (GDD TBD): seconds for the barrel to reach full spin when held (visual only)
@@ -161,7 +162,7 @@ extends Resource
 
 # --- 0.3.4 audio (items 3-6): every value is a PLACEHOLDER, settled by ear at the play-test; live in Dev ---
 @export var sfx_pool_size: int = 8                     # PLACEHOLDER (0.3.4 item 3): one-shot AudioStreamPlayers; when all are busy the oldest stops
-@export var sfx_drive_off_delay: float = 1.0           # PLACEHOLDER: seconds from truck_start to truck_drive_off
+@export var sfx_drive_off_delay: float = 1.6           # PLACEHOLDER: seconds from truck_start to truck_drive_off; keep equal to truck_engine_start_seconds (the truck starts moving then)
 @export var sfx_thump_after_dig: float = 0.9           # PLACEHOLDER: seconds from patch_dig to patch_thump
 @export var sfx_crank_spin_db_range: float = 12.0      # PLACEHOLDER: dB the crank loop is quieter at a near-stop than at top spin
 @export var sfx_bee_hum_many_bees: int = 40            # PLACEHOLDER: drawn bees from which the hum uses variant B (3 bees)

@@ -189,13 +189,26 @@ func advance(delta: float) -> void:
 		_changed()
 
 
+## Seconds the departed truck sits still with its engine starting (part of the trip; at most half of it).
+func engine_wait() -> float:
+	return clampf(config.truck_engine_start_seconds, 0.0, trip_seconds() * 0.5)
+
+
+## Away and past the engine start: the wheels roll, the dust and bounce play.
+func is_driving() -> bool:
+	return away and trip_elapsed >= engine_wait()
+
+
 ## 0 at home, 1 fully off-screen: drives off over the first slice of the trip and back over the last.
 func away_fraction() -> float:
 	if not away:
 		return 0.0
 	var trip: float = maxf(trip_seconds(), 0.001)
 	var slice: float = clampf(config.truck_slide_fraction, 0.01, 0.5)
-	var p: float = clampf(trip_elapsed / trip, 0.0, 1.0)
+	var wait: float = engine_wait()
+	if trip_elapsed < wait:
+		return 0.0   # engine starting: the truck sits still
+	var p: float = clampf((trip_elapsed - wait) / maxf(trip - wait, 0.001), 0.0, 1.0)   # the trip's total time is unchanged
 	if p < slice:
 		return p / slice
 	if p > 1.0 - slice:
@@ -427,15 +440,16 @@ var _bob_applied: bool = false
 func _juice_tick(delta: float) -> void:
 	var juice: Juice = Juice.instance
 	var allowed: bool = config.juice_enabled and (juice == null or not juice.reduce_motion)
-	if away and not _was_away:
+	var driving: bool = is_driving()   # no dust, bounce or bob during the engine start
+	if driving and not _was_away:
 		_bounce_t = 0.0
 		_bob_t = 0.0
 		_puff_t = 0.0
 		if allowed:
 			_dust(juice)
-	_was_away = away
+	_was_away = driving
 	var offset: float = 0.0
-	if allowed and away:
+	if allowed and driving:
 		_bob_t += delta
 		offset = config.truck_bob_amplitude * sin(TAU * _bob_t / maxf(config.truck_bob_seconds, 0.01))
 		_puff_t += delta

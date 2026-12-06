@@ -150,10 +150,10 @@ func aim_offset(first: Vector2) -> Vector2:
 	var cam: Camera3D = root.get_viewport().get_camera_3d()
 	var hc: Node3D = root.find_child("Honeycomb", true, false) as Node3D
 	var fork: Node3D = root.find_child("UncapFork", true, false) as Node3D
-	if cam == null or hc == null or fork == null or not hc.has_method("uncap_box"):
+	if cam == null or hc == null or fork == null or not hc.has_method("uncap_circle"):
 		return Vector2.ZERO
-	var box: Rect2 = hc.call("uncap_box")
-	if box.size == Vector2.ZERO:
+	var circle: Vector3 = hc.call("uncap_circle")   # (centre x, centre z, radius), designer 2026-12-06
+	if circle.z <= 0.0:
 		return Vector2.ZERO
 	var plane_y: float = float(hc.call("cell_plane_y"))
 	var plane := Plane(hc.global_basis.y.normalized(), hc.to_global(Vector3(0.0, plane_y, 0.0)))
@@ -162,7 +162,7 @@ func aim_offset(first: Vector2) -> Vector2:
 		return Vector2.ZERO
 	var target: Vector3 = hc.to_local(hit as Vector3)
 	var fork_local: Vector3 = hc.to_local(fork.global_position)
-	var d := Vector2(box.get_center().x - fork_local.x, box.get_center().y - fork_local.z)
+	var d := Vector2(circle.x - fork_local.x, circle.y - fork_local.z)
 	var origin: Vector3 = hc.to_global(Vector3(target.x - d.x, plane_y, target.z - d.y))
 	return cam.unproject_position(origin) - first
 

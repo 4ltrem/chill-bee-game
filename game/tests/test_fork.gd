@@ -103,11 +103,11 @@ func _fork_expected(s: Dictionary, _hit: int, _level: int) -> Array:
 	# when its centre lies inside the grown footprint (designer, 2026-12-01: centre, not edge).
 	var grow: float = float(hc.call("reach_radius")) / maxf(float(cv("uncap_radius")), 0.001)
 	var m: float = float(cv("uncap_cell_margin")) * float(hc.get("cell_radius"))
-	var half: Vector2 = foot.size * 0.5 * grow + Vector2(m, m)
+	var radius: float = foot.size.x * 0.5 * grow + m   # designer 2026-12-06: a circle on the footprint centre, not the box
 	var out: Array = []
 	for i in (s["cells"] as Dictionary):
 		var lp: Vector3 = s["cells"][i]["local"]
-		var inside: bool = absf(lp.x - foot.get_center().x) <= half.x and absf(lp.z - foot.get_center().y) <= half.y
+		var inside: bool = Vector2(lp.x - foot.get_center().x, lp.z - foot.get_center().y).length() <= radius
 		out.append([int(i), 0.0 if inside else 1.0, 0.5])
 	return out
 

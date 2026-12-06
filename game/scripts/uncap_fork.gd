@@ -71,9 +71,13 @@ func update_reach_ring() -> void:
 			return
 		_reach_ring = MeshInstance3D.new()
 		_reach_ring.name = "ReachRing"
-		var quad := BoxMesh.new()   # designer, 2026-12-01: the real uncap box around the tines (Honeycomb.uncap_box), not a circle at the tip
-		quad.size = Vector3.ONE
-		_reach_ring.mesh = quad
+		var disc := CylinderMesh.new()   # designer, 2026-12-06: the real uncap circle (Honeycomb.uncap_circle) around the tines; unit radius, scaled
+		disc.top_radius = 1.0
+		disc.bottom_radius = 1.0
+		disc.height = 1.0
+		disc.radial_segments = 48
+		disc.rings = 1
+		_reach_ring.mesh = disc
 		var mat := StandardMaterial3D.new()
 		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
@@ -95,24 +99,29 @@ func _place_reach_box() -> void:
 	if _comb == null or not _comb.is_inside_tree():
 		_place_reach_box_alone()
 		return
-	var box: Rect2 = _comb.uncap_box()
-	if box.size == Vector2.ZERO:
+	var circle: Vector3 = _comb.uncap_circle()
+	if circle.z <= 0.0:
 		return
-	var c: Vector2 = box.get_center()
-	var local := Transform3D(Basis.from_scale(Vector3(box.size.x, 0.01, box.size.y)), Vector3(c.x, _comb.cell_plane_y() + 0.02, c.y))
+	var local := Transform3D(Basis.from_scale(Vector3(circle.z, 0.01, circle.z)), Vector3(circle.x, _comb.cell_plane_y() + 0.02, circle.y))
 	_reach_ring.global_transform = _comb.global_transform * local
 
 
-## 0.3.3 item 19: no Honeycomb in the tree (the icon shot): the same box from config, in the fork's own x/z plane.
-## Footprint grown by reach_for_level / uncap_radius; the uncap_cell_margin term is dropped (it needs a comb's cell radius).
+## 0.3.3 item 19 / designer 2026-12-06: no Honeycomb in the tree (the icon shot): the same circle from config, centred on the tines and
+## facing the camera (flat in the fork's plane if there is no camera). The uncap_cell_margin term is dropped (it needs a comb's cell radius).
 func _place_reach_box_alone() -> void:
 	var rect: Rect2 = head_footprint(global_transform.affine_inverse())
 	if rect.size == Vector2.ZERO:
 		return
 	var grow: float = Honeycomb.reach_for_level(config, heated_level()) / maxf(config.uncap_radius, 0.001)
-	var size: Vector2 = rect.size * grow
+	var r: float = rect.size.x * 0.5 * grow
 	var c: Vector2 = rect.get_center()
-	_reach_ring.transform = Transform3D(Basis.from_scale(Vector3(size.x, 0.01, size.y)), Vector3(c.x, 0.02, c.y))
+	var cam: Camera3D = get_viewport().get_camera_3d() if get_viewport() != null else null
+	if cam == null:
+		_reach_ring.transform = Transform3D(Basis.from_scale(Vector3(r, 0.01, r)), Vector3(c.x, 0.02, c.y))
+		return
+	var centre: Vector3 = global_transform * Vector3(c.x, 0.0, c.y)
+	var facing: Basis = cam.global_basis.orthonormalized() * Basis(Vector3.RIGHT, PI * 0.5)   # the disc's up axis points back at the camera
+	_reach_ring.global_transform = Transform3D(facing * Basis.from_scale(Vector3(r, 0.01, r)), centre)   # Basis.scaled_local is 4.3+; this is the same local scale in 4.2
 
 
 ## 0.3.3 item 15: the head's footprint (the tines, as drawn) in `space`'s local x/z: Rect2(min, size). Empty Rect2 when no Head.

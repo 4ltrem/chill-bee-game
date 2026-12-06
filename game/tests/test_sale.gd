@@ -112,7 +112,7 @@ func t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_o
 		var up: float = 0.0
 		var down: float = 0.0
 		var worst: float = 0.0
-		var bounce: float = float(cv("truck_depart_bounce_seconds")) + one
+		var bounce: float = float(cv("truck_engine_start_seconds")) + float(cv("truck_depart_bounce_seconds")) + one   # the bounce starts when the engine wait ends
 		var driving: int = 0
 		for s in tr:
 			var sa: Array = s

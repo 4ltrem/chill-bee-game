@@ -54,6 +54,32 @@ func t_truck_sell_credits_at_once() -> void:
 	_fin()
 
 
+# 0.3.5 play-test: after `departed` the truck sits still, engine starting, for truck_engine_start_seconds, then drives off.
+func t_truck_sits_still_for_engine_start_then_moves() -> void:
+	var t: Object = await _mk_truck()
+	if t == null:
+		_fin()
+		return
+	var wait: float = float(cv("truck_engine_start_seconds"))
+	_set_cfg("truck_trip_seconds", maxf(float(cv("truck_trip_seconds")), wait * 4.0))
+	for i in int(cv("truck_capacity_jars")):
+		t.call("receive_jar")
+	var home: Vector3 = (t as Node3D).position
+	t.call("sell")
+	t.set("trip_elapsed", 0.0)
+	t.call("update_pose")
+	ck(not t.call("is_driving"), "not driving at departure")
+	t.set("trip_elapsed", wait * 0.5)
+	t.call("update_pose")
+	ck((t as Node3D).position.is_equal_approx(home), "position unchanged during the engine start")
+	ck(not t.call("is_driving"), "not driving mid engine start")
+	t.set("trip_elapsed", wait + 1.0)
+	t.call("update_pose")
+	ck(t.call("is_driving"), "driving after the engine start")
+	ck(not (t as Node3D).position.is_equal_approx(home), "position moves after the engine start")
+	_fin()
+
+
 # L65: jars bottled while the truck is away go to the crate.
 func t_truck_crate_while_away() -> void:
 	var t: Object = await _mk_truck()
@@ -439,7 +465,7 @@ func t_summary_after_sell() -> void:
 		ck(vt.contains("7") and not vt.contains("28"), "the price line shows 7 per jar ('%s')" % vt)
 		ck(tt.contains("28"), "the total line shows 28 ('%s')" % tt)
 		ck(m.find_child("SummaryBonusLabel", true, false) == null, "no bonus line")
-		await _wait(0.6)
+		await _wait(float(tk.call("engine_wait")) + 0.6)   # the engine starts first, the truck sits still
 		var moved: float = Vector2((tk as Node3D).global_position.x - x0, (tk as Node3D).global_position.z - z0).length()
 		ck(moved > 0.2 and _shown(modal), "the truck drives off behind the open modal (moved %.2f)" % moved)
 		await fi.click_ctl(p["SummaryOkButton"] as Control)

@@ -132,7 +132,7 @@ func _run() -> void:
 													"t_spigot_cost_floor_levels", "t_spigot_bottling_time_by_level", "t_spigot_jar_flight_unchanged",
 														# 0.2 item 13 (written from game/specs/0.2-first-automation.md before the code)
 														"t_truck_sell_waits_for_jar_in_flight", "t_truck_autosell_waits_for_jar_in_flight", "t_truck_jar_after_departure_goes_to_crate",
-	"t_truck_sell_with_jar_in_flight_twice_matches",
+	"t_truck_sell_with_jar_in_flight_twice_matches", "t_truck_sits_still_for_engine_start_then_moves",
 															# 0.2 item 14 (written from game/specs/0.2-first-automation.md before the code)
 															"t_shop_seven_rows_on_screen_no_scroll",
 											# 0.2 item 10 (written from game/specs/0.2-first-automation.md before the code)
@@ -245,7 +245,7 @@ func _run() -> void:
 		# 0.3.3 item 19 (written from game/specs/0.3.3-playtest-fixes.md before the code): a wider Spigot, per-level upgrade icons, the Heated Fork's ReachRing
 		"t_spigot_widens_per_level_and_jar_lands_under_tip_twice", "t_upgrade_rows_show_next_level_icon_plant_patch_single_twice",
 		"t_quickbuy_preview_shows_icon_of_level_buy_gives_twice", "t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice",
-		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice",
+		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice", "t_uncap_reach_is_a_circle_and_ring_radius_equals_it_twice",
 		# 0.3.3 item 18 (written from game/specs/0.3.3-playtest-fixes.md before the code): the quick-buy label says what the upgrade does
 		"t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
 		# 0.3.3 item 12 (written from game/specs/0.3.3-playtest-fixes.md before the code): what each upgrade does, on its row (test_rowdesc.gd, helpers in test_helpers_12.gd)

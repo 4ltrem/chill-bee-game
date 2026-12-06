@@ -27,6 +27,7 @@ visual_bee_cap = 60
 centrifuge_capacity_frames = 2
 truck_capacity_jars = 10
 truck_trip_seconds = 30.0
+truck_engine_start_seconds = 1.6
 bottling_seconds_per_jar = 3.0
 jar_lid_seconds = 0.25
 jar_fly_seconds = 0.5
