@@ -549,6 +549,12 @@ func _run() -> void:
 				mid = func() -> void:
 					# the shop works whenever the farm UI shows, mid-harvest, while bottling
 					var cost: int = int(eco.call("swarm_cost"))
+					# round 1's sale money is still on the away truck: bring it home, it is paid on return
+					var m_home: int = int(eco.get("money"))
+					var held_r1: int = int(truck.get("held_money"))
+					ck(held_r1 > 0, "%s: the truck still holds round 1's sale money" % TB)
+					truck.set("trip_elapsed", float(truck.call("trip_seconds")) - 0.2)   # force the return
+					ck(await _until(func() -> bool: return int(eco.get("money")) >= m_home + held_r1, 5.0), "%s: round 1's sale money credited on the truck's return" % TB)
 					ck(int(eco.get("money")) >= cost, "%s: money %s covers the swarm cost %d" % [TB, str(eco.get("money")), cost])
 					await Flow.shop_open(main, fi, true)
 					ck(not upgrade.disabled, "%s: UpgradeButton enabled while bottling" % TB)
@@ -598,7 +604,8 @@ func _run() -> void:
 			var m0: int = int(eco.get("money"))
 			await fi.click_icon(P["SellIcon"] as Control)
 			await _frames(2)
-			eq(eco.get("money"), m0 + TRUCK_CAP * PER, "round 1: money credited at the tap")
+			eq(eco.get("money"), m0, "round 1: money is not credited at the tap (the truck holds it)")
+			eq(truck.get("held_money"), TRUCK_CAP * PER, "round 1: the truck holds the sale money")
 			# 0.2 item 13: the truck leaves once every jar in flight to its bed has landed
 			ck(await _until(func() -> bool: return bool(truck.get("away")), 5.0), "round 1: the truck is away (after the jars in flight landed)")
 			await _summary_after_sell("round 1", TRUCK_CAP, PER)
@@ -613,8 +620,12 @@ func _run() -> void:
 				var sold: int = int(truck.get("loaded_jars"))
 				await fi.click_icon(P["SellIcon"] as Control)
 				await _frames(2)
-				ck(int(eco.get("money")) > m2, "round 2: Sell credited money at the tap")
+				eq(int(eco.get("money")), m2, "round 2: money is not credited at the tap (the truck holds it)")
 				await _summary_after_sell("round 2", sold, PER)
+				ck(await _until(func() -> bool: return bool(truck.get("away")), 5.0), "round 2: the truck left with the sale")
+				eq(truck.get("held_money"), sold * PER, "round 2: the truck holds the sale money")
+				truck.set("trip_elapsed", float(truck.call("trip_seconds")) - 0.2)   # force the return
+				ck(await _until(func() -> bool: return int(eco.get("money")) >= m2 + sold * PER, 5.0), "round 2: the sale money is credited when the truck returns")
 
 	# ---- 0.1.3c (written from game/specs/0.1.3-next-revision.md before the code): both camera stops in the loop, through real input.
 	# A full hive, the fork: first stop (zoom_size); the first frames scraped until the bucket is full: the camera pans over camera_pan_seconds
