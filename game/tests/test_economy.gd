@@ -155,6 +155,49 @@ func t_zoom_avoid_pushes_bee_to_its_targets_side_not_nearest_edge() -> void:
 	_fin()
 
 
+# play-test 12/6 round 2 row 5b: the avoid rectangle must not trap bees going home. With the home outside the rack's rectangle a bee at
+# the home end keeps its place; with the home covered by it, a bee inside the rectangle is hidden (gone in), never drawn over the cells.
+func t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice() -> void:
+	var b: Node3D = _make("bees.gd") as Node3D
+	if b == null:
+		_fin()
+		return
+	root.add_child(b)
+	var cam := Camera3D.new()
+	cam.projection = Camera3D.PROJECTION_ORTHOGONAL
+	cam.size = 10.0
+	root.add_child(cam)
+	cam.position = Vector3(0.0, 0.0, 10.0)
+	cam.make_current()
+	await process_frame
+	await process_frame
+	var home: Vector3 = b.get("_home")
+	var hp: Vector2 = cam.unproject_position(b.to_global(home))
+	var px: float = cam.size / maxf(float(root.get_visible_rect().size.y), 1.0)
+	for run in [1, 2]:
+		var away := Rect2(hp + Vector2(150.0, -100.0), Vector2(300.0, 200.0))   # rack to the home's right, home outside it
+		b.call("set_avoid", cam, AABB())
+		ck(not bool(b.call("home_is_covered", away)), "run %d: the home lies outside the rack's rectangle" % run)
+		var out: Vector3 = b.call("_steer_clear", home, away, px, Vector3(5.0, 0.0, 0.0))
+		ck(out.distance_to(home) < 0.0001, "run %d: a bee at the home end stays at home (moved %.3f)" % [run, out.distance_to(home)])
+		var over := Rect2(hp - Vector2(150.0, 150.0), Vector2(300.0, 300.0))
+		ck(bool(b.call("home_is_covered", over)), "run %d: a rectangle over the home is reported as covering it" % run)
+	# the flock: a box over the home hides every bee whose screen point is inside the rect, and none is drawn over it
+	b.call("set_avoid", cam, AABB(b.to_global(home) - Vector3(3.0, 3.0, 3.0), Vector3(6.0, 6.0, 6.0)))
+	await process_frame
+	b.call("_process", 0.016)   # drive one frame by hand: the headless script loop may not tick the node's own _process
+	# headless, the dummy renderer's MultiMesh returns identity transforms, so read the bees' own positions and hidden flags
+	var mm: MultiMesh = (b as MultiMeshInstance3D).multimesh
+	var rect: Rect2 = b.call("_avoid_rect")
+	var prev: PackedVector3Array = b.get("_prev")
+	ck(mm.instance_count > 0, "the flock has bees to check (%d)" % mm.instance_count)
+	for i in mm.instance_count:
+		var inside: bool = rect.has_point(cam.unproject_position(b.to_global(prev[i])))
+		ck(inside == bool(b.call("is_bee_hidden", i)), "bee %d: inside the covered rectangle means hidden, outside means drawn" % i)
+	cam.queue_free()
+	_fin()
+
+
 # L38, L105: the drawn flock is capped at visual_bee_cap while the counter keeps rising.
 func t_drawn_count_capped() -> void:
 	var e: Node = _eco()

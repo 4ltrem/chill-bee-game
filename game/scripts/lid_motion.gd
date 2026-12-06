@@ -39,6 +39,11 @@ func _init(lid: Node3D, spot: Node3D, cfg: GameConfig, rotate_fall: bool, follow
 	_closed_quat = lid.quaternion
 
 
+## The lid's parent was lifted by `dy` (parent units): the closed pose moves with it (the spot marker moves on its own).
+func shift_closed(dy: float) -> void:
+	_closed_pos.y += dy
+
+
 func _parent_scale_y() -> float:
 	var parent: Node3D = _lid.get_parent() as Node3D
 	if parent != null and parent.is_inside_tree():

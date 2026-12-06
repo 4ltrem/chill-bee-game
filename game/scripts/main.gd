@@ -535,13 +535,21 @@ func advance(delta: float) -> void:
 func _rack_box() -> AABB:
 	var box := AABB()
 	var first: bool = true
-	for node in _hive.find_children("*", "MeshInstance3D", true, false):
-		var mi: MeshInstance3D = node as MeshInstance3D
-		if mi.mesh == null:
-			continue
-		var b: AABB = mi.global_transform * mi.mesh.get_aabb()
-		box = b if first else box.merge(b)
-		first = false
+	# 0.3.5 play-test row 5b: only the frames (FrameBars) and the comb cells (Honeycomb) count, never the body, stand or lid, which always
+	# cover the hive's origin (the bees' home) and made every homeward bee pile up at the box's edge.
+	var roots: Array[Node] = []
+	for root_name in ["FrameBars", "Honeycomb"]:
+		var r: Node = _hive.find_child(root_name, true, false)
+		if r != null:
+			roots.append(r)
+	for r in roots:
+		for node in r.find_children("*", "MeshInstance3D", true, false):
+			var mi: MeshInstance3D = node as MeshInstance3D
+			if mi.mesh == null:
+				continue
+			var b: AABB = mi.global_transform * mi.mesh.get_aabb()
+			box = b if first else box.merge(b)
+			first = false
 	if first:
 		box = AABB(_hive.global_position - Vector3(1.0, 0.0, 1.0), Vector3(2.0, 1.0, 2.0))
 	var rise: float = Economy.config.frame_rise * _hive.global_transform.basis.get_scale().y

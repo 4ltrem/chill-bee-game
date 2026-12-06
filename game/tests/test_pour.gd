@@ -65,6 +65,42 @@ func t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_
 	_fin()
 
 
+# play-test 12/6 round 2: one stream only. The jar's stream stands over the visible jar (same x/z) with its top at the spigot's height,
+# and with external_jars the centrifuge's own stream stays hidden while bottling. Two runs.
+func t_one_pour_stream_over_visible_jar_from_spigot_height_twice() -> void:
+	for run in [1, 2]:
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		var host: Node = c as Node
+		var sp: Node3D = host.find_child("Spigot", true, false) as Node3D
+		ck(sp != null, "run %d: the centrifuge has a Spigot" % run)
+		if sp == null:
+			_free_scene_of(host)
+			_fin()
+			return
+		c.set("external_jars", true)
+		var tip: Vector3 = sp.global_position + Vector3(0.3, -0.4, 0.2)
+		var jar: Node3D = PourJarFlight.fetch(host, tip + Vector3(0.0, 0.0, 0.5), tip, 0.1, 0.0, 0.0, 1.0, 1.5)
+		ck(jar != null, "run %d: a jar came back" % run)
+		if jar == null:
+			_free_scene_of(host)
+			_fin()
+			return
+		var seen: bool = await _until(func() -> bool: return _pr_stream(jar) != null, 2.0)
+		ck(seen, "run %d: the pour stream exists" % run)
+		var st: MeshInstance3D = _pr_stream(jar)
+		if st != null:
+			near(st.global_position.x, jar.global_position.x, "run %d: stream x is the visible jar's" % run, 0.001)
+			near(st.global_position.z, jar.global_position.z, "run %d: stream z is the visible jar's" % run, 0.001)
+			near(st.global_position.y + st.scale.y * 0.5, sp.global_position.y, "run %d: stream top is at the spigot's height" % run, 0.001)
+			var own: MeshInstance3D = host.find_child("PourStream", true, false) as MeshInstance3D
+			ck(own == null or not own.visible, "run %d: the centrifuge's own stream is hidden (one bar)" % run)
+		_free_scene_of(host)
+	_fin()
+
+
 # goal T.1
 ## On jar_bottled the lid pops: its scale peaks at lid_pop_scale x rest within lid_pop_seconds and is back at rest after. Two jars.
 func t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice() -> void:

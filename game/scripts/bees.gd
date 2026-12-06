@@ -30,6 +30,7 @@ var _wing_nodes: Array[MultiMeshInstance3D] = []
 var _pivot_xf: Array[Transform3D] = []   # left, right wing pivot in bee space (centred)
 var _prev: PackedVector3Array = PackedVector3Array()
 var _yaws: PackedFloat32Array = PackedFloat32Array()
+var _hidden: PackedByteArray = PackedByteArray()   # 1 = bee drawn at scale 0 last frame (gone into the covered hive)
 var _flap_time: float = 0.0
 var _wobble_time: float = 0.0   # bob and sway clock at the Flight 0 pace, so upgrades never make the bees jittery
 
@@ -106,6 +107,7 @@ func _resize_flock() -> void:
 	_phases.resize(n)
 	_prev.resize(n)
 	_yaws.resize(n)
+	_hidden.resize(n)
 	# Golden-ratio spacing: existing bees keep their phase when the flock grows, so nothing jumps.
 	for i in range(old, n):
 		_phases[i] = fposmod(float(i) * 0.61803398875, 1.0) * TAU
@@ -130,8 +132,10 @@ func _process(delta: float) -> void:
 	var avoiding: bool = _avoid_camera != null and _avoid_camera.is_inside_tree()
 	var rect := Rect2()
 	var px_world: float = 0.0
+	var home_in_rect: bool = false
 	if avoiding:
 		rect = _avoid_rect()
+		home_in_rect = home_is_covered(rect)
 		px_world = _avoid_camera.size / maxf(get_viewport().get_visible_rect().size.y, 1.0)   # orthographic: world units per screen pixel
 	for i in _drawn:
 		var target: Vector3 = _targets[i % _targets.size()]
@@ -139,13 +143,19 @@ func _process(delta: float) -> void:
 		var pos: Vector3 = _home.lerp(target, t)
 		pos.y += 0.5 + bob_height * sin(_wobble_time * 2.0 + _phases[i] * 3.0) * 0.5
 		pos.x += 0.25 * cos(_wobble_time * 3.0 + _phases[i])
+		var hidden: bool = false
 		if avoiding:
-			pos = _steer_clear(pos, rect, px_world, target)
+			if home_in_rect:
+				hidden = is_hidden_at(pos, rect)   # the home is behind the rack: the bee has gone in (or is coming out)
+			else:
+				pos = _steer_clear(pos, rect, px_world, target)
 		var d: Vector3 = pos - _prev[i]
 		if d.x * d.x + d.z * d.z > 1e-8:
 			_yaws[i] = atan2(-d.z, d.x)   # the model faces +x: bees face their flight direction
 		_prev[i] = pos
-		var xf := Transform3D(Basis(Vector3.UP, _yaws[i]).scaled(Vector3(bee_scale, bee_scale, bee_scale)), pos)
+		_hidden[i] = 1 if hidden else 0
+		var s: float = 0.0 if hidden else bee_scale
+		var xf := Transform3D(Basis(Vector3.UP, _yaws[i]).scaled(Vector3(s, s, s)), pos)
 		mm.set_instance_transform(i, xf)
 		wl.set_instance_transform(i, xf * flap_l)
 		wr.set_instance_transform(i, xf * flap_r)
@@ -261,6 +271,21 @@ func _avoid_rect() -> Rect2:
 		lo = Vector2(minf(lo.x, p.x), minf(lo.y, p.y))
 		hi = Vector2(maxf(hi.x, p.x), maxf(hi.y, p.y))
 	return Rect2(lo, hi - lo).grow(BEE_MARGIN_PX)
+
+
+## True when the home's screen point lies inside the avoided rectangle: bees then disappear inside it instead of being pushed to its edge.
+func home_is_covered(rect: Rect2) -> bool:
+	return rect.has_point(_avoid_camera.unproject_position(to_global(_home)))
+
+
+## True when a bee at `pos` (local) is inside the avoided rectangle on screen; with the home covered, such a bee is drawn at scale 0.
+func is_hidden_at(pos: Vector3, rect: Rect2) -> bool:
+	return rect.has_point(_avoid_camera.unproject_position(to_global(pos)))
+
+
+## Whether bee i was hidden on the last frame (the drawn scale; a headless MultiMesh does not return its transforms).
+func is_bee_hidden(i: int) -> bool:
+	return i < _hidden.size() and _hidden[i] == 1
 
 
 ## A bee whose screen point is inside the rectangle moves along the camera's plane to the nearest edge. When that edge is a side

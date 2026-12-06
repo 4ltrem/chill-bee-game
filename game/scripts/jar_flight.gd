@@ -121,7 +121,7 @@ static func _pour_start(host: Node, jar: Node3D, to: Vector3) -> void:
 	stream.name = "PourStream"
 	stream.mesh = mesh
 	jar.get_parent().add_child(stream)
-	stream.global_position = Vector3(top.x, top.y - length * 0.5, top.z)
+	stream.global_position = Vector3(to.x, top.y - length * 0.5, to.z)   # over the visible jar, from the spigot mouth's height
 	stream.scale = Vector3(1.0, length, 1.0)
 	jar.set_meta("pour_stream", stream)
 	jar.tree_exiting.connect(func() -> void: _pour_end(jar, false))

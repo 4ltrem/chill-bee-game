@@ -283,7 +283,7 @@ func _run() -> void:
 			# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code; test_flower_sway.gd): flower sway off with Reduce motion / juice off (T11.1)
 			"t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice", "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
 		# 0.3.5 item 5 (written from game/specs/0.3.5-juice-pass.md before the code; test_pour.gd): pour stream and landing squash (T5.1)
-		"t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice",
+		"t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice", "t_one_pour_stream_over_visible_jar_from_spigot_height_twice",
 		"t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice",
 		# 0.3.5 item 2 (written from game/specs/0.3.5-juice-pass.md before the code; test_reduce_motion.gd, helpers in test_helpers_13.gd): the Reduce motion switch (T2.1)
 		"t_reduce_motion_uncap_keeps_cell_pop_but_no_flake_or_droplet_burst_twice", "t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice",
@@ -310,6 +310,9 @@ func _run() -> void:
 		"t_press_visual_draws_below_every_button_glyph_child_twice", "t_zoom_avoid_pushes_bee_to_its_targets_side_not_nearest_edge",
 		# play-test 12/6 rows 6 and 7 (test_centrifuge.gd): the fork follows a press while the comb is inactive; the melt fill tracks held spin time
 		"t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice", "t_fork_follows_finger_while_comb_inactive_and_release_returns_it_twice",
+		# play-test 12/6 round 2 rows 5b, 7b, 13 (test_economy.gd, test_centrifuge.gd)
+		"t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice", "t_heap_volume_falls_in_step_with_melt_fraction_twice",
+		"t_pour_stream_only_while_filling_and_bucket_drops_with_jar_twice", "t_centrifuge_raise_lifts_spigot_and_keeps_jar_on_ground_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

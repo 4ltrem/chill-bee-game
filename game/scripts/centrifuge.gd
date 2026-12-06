@@ -86,6 +86,13 @@ var _honey_level: MeshInstance3D
 var _honey_bottom: Node3D
 var _honey_top: Node3D
 var _spigot_jar: Node3D
+var _spigot_jar_base: Vector3 = Vector3.ZERO   # the scene's jar spot; config.spigot_jar_drop lowers it
+var _pour_stream: MeshInstance3D
+## 0.3.5 row 13c: every direct Node3D child but SpigotJar and the stand lifts by config.centrifuge_raise (live in Dev), so the jar keeps
+## its ground spot and the pour has a gap. Bob's placeholder stand goes in the scene as a Node3D named CentrifugeStand (stays on the ground).
+const RAISE_EXEMPT: Array[String] = ["SpigotJar", "CentrifugeStand"]
+var _lifted: Array[Node3D] = []
+var _raise_local: float = 0.0   # the lift applied so far, in this node's own units
 var _crank: Node3D   # Lid/.../Crank (0.2 item 11): turns with Gear1 at the same rate and direction
 var _gears: Array[Node3D] = []   # Lid/Gears/Gear1..Gear6 (0.2 item 4), found by name
 var _fetch_remaining: float = 0.0  # seconds before the next empty jar is at the spigot (its delay plus jar_fly_seconds); the fill waits for it
@@ -503,7 +510,7 @@ func honey_jars() -> float:
 	if state == State.BOTTLING:
 		var frac: float = 0.0
 		if jars_bottled < _bottle_count:
-			frac = _fill_fraction()
+			frac = clampf(_fill_fraction(), 0.0, 0.999)   # the same value the jar draws (spigot_jar_fraction)
 		return maxf(jars_total - float(jars_bottled) - frac, 0.0)
 	return leftover_jars + maxf(jars - leftover_jars, 0.0) * melt_fraction()
 
@@ -568,10 +575,16 @@ func _ready() -> void:
 	_honey_bottom = find_child("HoneyBottom", true, false) as Node3D
 	_honey_top = find_child("HoneyTop", true, false) as Node3D
 	_spigot_jar = find_child("SpigotJar", true, false) as Node3D
+	if _spigot_jar != null:
+		_spigot_jar_base = _spigot_jar.position
 	_spigot = find_child("Spigot", true, false) as MeshInstance3D
 	if _spigot != null:
 		_spigot_basis = _spigot.transform.basis
 	update_spigot_width()
+	for child in get_children():
+		if child is Node3D and not RAISE_EXEMPT.has(String(child.name)):
+			_lifted.append(child as Node3D)
+	_apply_raise()   # before LidMotion reads the lid's closed pose
 	for g in GEAR_TEETH.size():
 		var gear_name: String = "Gear" + str(g + 1)   # built first: contract_check reads a literal find_child name, and Bob's Lid/Gears holds Gear1..Gear6
 		var gear: Node3D = find_child(gear_name, true, false) as Node3D
@@ -631,7 +644,22 @@ func _move_lid_visual(open: bool, delay: float) -> void:
 		_lid_motion.play(open, delay)   # lifts clear of the bucket first, then falls (closing: the same path backwards)
 
 
+## Lifts (or lowers) the parts by the change in config.centrifuge_raise (world units; this node's scale is divided out).
+func _apply_raise() -> void:
+	var sy: float = global_transform.basis.get_scale().y if is_inside_tree() else scale.y
+	var want: float = config.centrifuge_raise / maxf(sy, 0.0001)
+	if is_equal_approx(want, _raise_local):
+		return
+	var d: float = want - _raise_local
+	_raise_local = want
+	for n in _lifted:
+		n.position.y += d
+	if _lid_motion != null:
+		_lid_motion.shift_closed(d)
+
+
 func _process(delta: float) -> void:
+	_apply_raise()
 	# A release over a button never reaches _unhandled_input: stop holding when the mouse is up.
 	if holding and _hold_source == "mouse" and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		set_holding(false)
@@ -734,7 +762,7 @@ func _update_heap() -> void:
 	var melting: bool = melt > 0.0 and _melt_material != null
 	if melting:
 		_melt_material.albedo_color.a = 1.0 - melt
-	var cell_scale: float = maxf(1.0 - melt, 0.001)
+	var cell_scale: float = maxf(pow(1.0 - melt, 1.0 / 3.0), 0.001)   # volume (scale^3) falls 1 - melt, in step with the honey's rise
 	for i in _heap.size():
 		var cell: Node3D = _heap[i]
 		cell.visible = i < shown and melt < 1.0
@@ -778,7 +806,52 @@ func _update_spigot_jar(delta: float) -> void:
 	_lid_hold = maxf(_lid_hold - delta, 0.0)
 	if _spigot_jar == null:
 		return
+	_spigot_jar.position = _spigot_jar_base + Vector3.DOWN * config.spigot_jar_drop   # row 13c: live in Dev
 	var fraction: float = spigot_jar_fraction()
 	_spigot_jar.visible = fraction >= 0.0 and not external_jars
 	if fraction >= 0.0:
 		JarFill.set_fraction(_spigot_jar, fraction)
+	_update_pour_stream(fraction)
+
+
+## True while a jar is filling at the spigot (not while it flies in, shows its lid, or sits hidden): the honey stream is drawn then.
+func pour_stream_visible() -> bool:
+	# not _spigot_jar.visible: main.gd draws the jars itself and keeps that node hidden
+	return state == State.BOTTLING and _spigot_jar != null and _lid_hold <= 0.0 \
+			and spigot_jar_fraction() >= 0.0 and spigot_jar_fraction() < 1.0
+
+
+## Row 13a: a thin honey-coloured cylinder (placeholder) from the spigot's underside to the jar's honey surface.
+func _update_pour_stream(fraction: float) -> void:
+	if _pour_stream == null:
+		_pour_stream = MeshInstance3D.new()
+		_pour_stream.name = "PourStream"
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.04
+		cyl.bottom_radius = 0.04
+		cyl.height = 1.0
+		cyl.radial_segments = 8
+		cyl.rings = 1
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color(1.0, 0.75, 0.10)   # STYLE_GUIDE honey token
+		mat.emission_enabled = true
+		mat.emission = Color(1.0, 0.75, 0.10)
+		mat.emission_energy_multiplier = 0.6
+		cyl.material = mat
+		_pour_stream.mesh = cyl
+		_pour_stream.visible = false
+		add_child(_pour_stream)
+	# with external_jars, jar_flight.gd draws the one stream (from the visible jar); this one belongs to the hidden SpigotJar
+	var on: bool = pour_stream_visible() and not external_jars
+	_pour_stream.visible = on
+	if not on:
+		return
+	var top_y: float = (_spigot.position.y if _spigot != null else 0.3) - 0.12
+	var bottom: Node3D = _spigot_jar.find_child("JarHoneyBottom", true, false) as Node3D   # contract: optional (inside a prop scene instanced at run time)
+	var top: Node3D = _spigot_jar.find_child("JarHoneyTop", true, false) as Node3D   # contract: optional (inside a prop scene instanced at run time)
+	var surface: float = _spigot_jar.position.y
+	if bottom != null and top != null:
+		surface += (bottom.position.y + clampf(fraction, 0.0, 1.0) * (top.position.y - bottom.position.y)) * _spigot_jar.scale.y
+	var length: float = maxf(top_y - surface, 0.01)
+	_pour_stream.scale = Vector3(1.0, length, 1.0)
+	_pour_stream.position = Vector3(_spigot_jar.position.x, surface + length * 0.5, _spigot_jar.position.z)

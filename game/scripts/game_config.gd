@@ -36,7 +36,9 @@ extends Resource
 @export var max_tap_rate: float = 5.0                  # PLACEHOLDER (GDD TBD): most crank turns counted per second (tap or hold)
 @export var hold_ramp_seconds: float = 1.5             # PLACEHOLDER (GDD TBD): seconds for the barrel to reach full spin when held (visual only)
 
-@export var jar_fly_seconds: float = 0.5               # PLACEHOLDER (GDD TBD; 0.1.2): a jar's flight, crate to spigot and spigot to truck or crate
+@export var centrifuge_raise: float = 0.3              # PLACEHOLDER (0.3.5 play-test row 13c): how high the whole centrifuge (not SpigotJar) is lifted, so the pour has a gap (world units; live in Dev; Bob adds the stand)
+@export var spigot_jar_drop: float = 0.03            # PLACEHOLDER (0.3.5 play-test row 13c): how far the jar's spot under the spigot sits below the scene's, so the pour shows (world units; live in Dev)
+@export var jar_fly_seconds: float = 0.5              # PLACEHOLDER (GDD TBD; 0.1.2): a jar's flight, crate to spigot and spigot to truck or crate
 @export var crate_empty_jars_shown: int = 10           # PLACEHOLDER (GDD TBD; 0.1.2): empty jars drawn in the crate (the supply is unlimited)
 
 # --- Visual and flow tuning (not balance; also in Dev mode) ---

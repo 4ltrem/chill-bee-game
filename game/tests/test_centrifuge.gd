@@ -312,6 +312,99 @@ func t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice() -> void:
 	_fin()
 
 
+# play-test 12/6 round 2 row 7b: the heap's drawn volume (cell scale cubed) falls as 1 - melt, in step with the honey's linear rise.
+func t_heap_volume_falls_in_step_with_melt_fraction_twice() -> void:
+	for run in [1, 2]:
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		_to_cranking(c, _cpf())
+		c.set("_landed", int(c.get("cells")))   # the heap draws landed cells only; _to_cranking loads them without flights
+		c.set("crank_enabled", true)
+		c.call("set_holding", true)
+		for step in [0.25, 0.5]:
+			var need: float = float(c.call("turns_needed"))   # step is a target melt: advance by the hold time that takes the fill there
+			c.call("advance", maxf(step - float(c.call("melt_fraction")), 0.0) * need / float(cv("max_tap_rate")))
+			c.call("_update_heap")
+			var melt: float = float(c.call("melt_fraction"))
+			var heap: Array = c.get("_heap")
+			ck(heap.size() > 0 and melt > 0.0 and melt < 1.0, "run %d step %.2f: cells drawn while melting (melt %.3f)" % [run, step, melt])
+			if heap.size() > 0:
+				var s: float = (heap[0] as Node3D).scale.x
+				near(s * s * s, 1.0 - melt, 0.01, "run %d step %.2f: heap volume %.3f matches 1 - melt %.3f" % [run, step, s * s * s, 1.0 - melt])
+	_fin()
+
+
+# play-test 12/6 round 2 row 13: the pour stream shows only while a jar fills, the jar sits spigot_jar_drop lower, and the bucket's honey
+# drops by exactly the fraction the jar shows.
+func t_pour_stream_only_while_filling_and_bucket_drops_with_jar_twice() -> void:
+	for run in [1, 2]:
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		_to_cranking(c, _cpf() * 2)
+		_crank_done(c)
+		_begin_bottling(c)
+		var jar: Node3D = c.get("_spigot_jar") as Node3D
+		var base: Vector3 = c.get("_spigot_jar_base")
+		var drop: float = float(cv("spigot_jar_drop"))
+		ck(drop > 0.0, "run %d: spigot_jar_drop is a positive tunable (%.2f)" % [run, drop])
+		c.call("_update_spigot_jar", 0.0)
+		ck(not bool(c.call("pour_stream_visible")), "run %d: no stream while the jar is still flying in" % run)
+		var saw_stream: bool = false
+		var guard: int = 0
+		while int(c.get("state")) == _st(c, "BOTTLING") and guard < 4000:
+			c.call("advance", 0.02)
+			c.call("_update_spigot_jar", 0.0)
+			guard += 1
+			var f: float = float(c.call("spigot_jar_fraction"))
+			var stream: Node3D = c.find_child("PourStream", true, false) as Node3D
+			if f > 0.1 and f < 0.9:
+				saw_stream = true
+				# main sets external_jars (main.gd:139): jar_flight.gd draws the one stream (t_one_pour_stream_over_visible_jar_from_spigot_height_twice)
+				ck(stream == null or not stream.visible, "run %d: the centrifuge's own stream stays hidden with external jars (fraction %.2f)" % [run, f])
+				var gone: float = float(c.get("jars_total")) - float(c.get("jars_bottled")) - float(c.call("honey_jars"))
+				near(gone, f, 0.002, "run %d: the bucket has given up exactly the jar's fraction %.3f (took %.3f)" % [run, f, gone])
+				near(jar.position.y, base.y - drop, 0.0001, "run %d: the jar sits spigot_jar_drop below the scene's spot" % run)
+			elif f < 0.0 and stream != null:
+				ck(not stream.visible, "run %d: no stream with no jar at the spigot" % run)
+		ck(saw_stream, "run %d: a jar filled at the spigot" % run)
+	_eco().call("reset")
+	_fin()
+
+
+# play-test 12/6 round 2 row 13c: centrifuge_raise lifts the spigot (and the rest of the machine) but not the jar, whose base stays on the ground.
+func t_centrifuge_raise_lifts_spigot_and_keeps_jar_on_ground_twice() -> void:
+	for run in [1, 2]:
+		var c: Object = await _mk_cen()
+		if c == null:
+			_fin()
+			return
+		var sp: Node3D = (c as Node).find_child("Spigot", true, false) as Node3D
+		var jar: Node3D = c.get("_spigot_jar") as Node3D
+		var base: Vector3 = c.get("_spigot_jar_base")
+		ck(sp != null and jar != null, "run %d: the centrifuge has a Spigot and a SpigotJar" % run)
+		if sp == null or jar == null:
+			_fin()
+			return
+		var want: float = 0.3
+		_set_cfg("centrifuge_raise", 0.0)
+		c.call("_apply_raise")
+		c.call("_update_spigot_jar", 0.0)
+		var sp0: float = sp.global_position.y
+		var jar0: float = jar.global_position.y
+		_set_cfg("centrifuge_raise", want)
+		c.call("_apply_raise")
+		c.call("_update_spigot_jar", 0.0)
+		near(sp.global_position.y - sp0, want, 0.0001, "run %d: the spigot sits centrifuge_raise higher (%.3f)" % [run, sp.global_position.y - sp0])
+		near(jar.global_position.y, jar0, 0.0001, "run %d: the jar's base stays on the ground (moved %.4f)" % [run, jar.global_position.y - jar0])
+		var sy: float = (c as Node3D).global_transform.basis.get_scale().y
+		near(jar.position.y, base.y - float(cv("spigot_jar_drop")), 0.0001, "run %d: the jar keeps its own spot (scale %.2f)" % [run, sy])
+	_fin()
+
+
 # play-test 12/6 row 6: a press that outlives its frame (the frame sinks, the next rises) keeps moving the fork and a release returns it.
 func t_fork_follows_finger_while_comb_inactive_and_release_returns_it_twice() -> void:
 	for run in [1, 2]:

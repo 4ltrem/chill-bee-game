@@ -16,4 +16,8 @@ Build: `game/builds/windows/ChillBeeGame.exe` from 0b14228.
 | 10 | Dislikes the sound of combs going into the centrifuge; wants a squelchy, thumpy sound | audio pick | likely `bucket_land` (game_config.gd sounds table, one .wav, no jitter); new candidates → Design Votes |
 | 11 | Dislikes the menu open and close sounds | audio pick | `panel_open.wav` / `panel_close.wav`; new candidates → Design Votes |
 | 12 | The upgrade sound is the same every time | audio | `buy_upgrade.ogg`, one file, pitch_jitter 0.0; options: pitch rising with the level, jitter, or a folder of variants |
+| 7b | (build 29ced59) Honey still off: "the fullness curve is off"; designer picked "match the combs" | bug | cells shrink by scale (1 - melt) so the heap's volume drops as (1 - melt)^3 while the honey rises linearly (centrifuge.gd `_update_heap`) |
+| 13 | Pouring into the jar looks off: no pour stream, bucket level not in step with the jar, jar too close to the spigot to see honey pour | bug/change | `_fill_fraction` centrifuge.gd:772, `_update_spigot_jar` :777 |
+| 13c | Designer: "raise the centrifuge" for a visible pour gap (jar stays on the ground; spigot_jar_drop set 0.03 so the jar rests on the ground) | change | next: centrifuge raise tunable + placeholder stand, after Rex's run of the round-2 fixes |
+| 5b | (build 29ced59) Bees still blocked on the hive's right | bug | diagnosed by main session: avoid rect = every hive mesh incl. the open lid (main.gd:535); bee home = Hive origin (hive.tscn:37, group bee_home) inside it, so homebound bees pile on the rect edge |
 | 5 | Bees move oddly in the first zoom, as if they cannot enter the hive from the right side | bug | `bees.gd` flight paths in the hive zoom |
