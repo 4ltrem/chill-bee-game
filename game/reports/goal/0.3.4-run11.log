@@ -1,0 +1,23 @@
+goal_agent: REVIEW 0.3.4-audio.md: item 3 covers the screen, item 5 shows something timed: is it still seen while the cover is up?
+goal_agent:          3 Auto-Sell repeats inside `min_gap` 0.5 merge) | | `buy_upgrade` | a Buy succeeds in the Shop, Tools or the quick-buy bar | `economy.gd` `upgrade_changed`, only 
+goal_agent:          5 `volume_db` − `sfx_crank_spin_db_range` × (1 − `spin_speed` / top spin speed) (placeholder 12 dB quieter at a near-stop), and it fades out over `barrel_stop_sec
+goal_agent: spec_lint 0.3.4-audio.md: no FAIL or WARN; read the REVIEW pairs
+0.3.4-audio.md: 10/15 goals done (C4, C5, C6, C7, T.1, T3.1, T4.1, T5.1, T6.1, T7.1)
+  C1     partial  (built, waits on tests) The sound files, in the game
+  C2     partial  (built, waits on tests) Two audio buses
+  C3     partial  (built, waits on tests) One SFX player, fed by the existing signals
+  C8     partial  (built, waits on tests) Every sound in Dev, with a play button
+  T8.1   missing  item 8: each ▶ button adds its moment id to `played`.
+Order:
+   1. T8.1     3.83  designer feature; cost 0.17 (Quinn)
+gaps.json: game/reports/goal/0.3.4/gaps.json
+0.3.4-audio.md: 10/15 goals done (C4, C5, C6, C7, T.1, T3.1, T4.1, T5.1, T6.1, T7.1)
+  C1     partial  (built, waits on tests) The sound files, in the game
+  C2     partial  (built, waits on tests) Two audio buses
+  C3     partial  (built, waits on tests) One SFX player, fed by the existing signals
+  C8     partial  (built, waits on tests) Every sound in Dev, with a play button
+  T8.1   missing  item 8: each ▶ button adds its moment id to `played`.
+Ambiguous: T8.1
+gaps.json: game/reports/goal/0.3.4/gaps.json
+goal_agent: state committed
+goal_agent: waiting-designer. Blackboard: game/reports/goal/0.3.4/blackboard.md

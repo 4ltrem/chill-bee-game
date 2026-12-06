@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120" role="img">
+<title>slices B_tick-2.ogg</title>
+<rect x="0.0" y="0" width="42.9" height="120" fill="#8a8a8a" fill-opacity="0.22"/>
+<rect x="428.6" y="0" width="171.39999999999998" height="120" fill="#8a8a8a" fill-opacity="0.22"/>
+<line x1="0" x2="600" y1="26.4" y2="26.4" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="48.8" y2="48.8" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="71.2" y2="71.2" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="93.6" y2="93.6" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="85.7" x2="85.7" y1="0" y2="120" stroke="#e0a020" stroke-width="1.2"/>
+<polyline points="21.4,116.0 64.3,113.8 107.1,90.5 150.0,83.9 192.9,85.7 235.7,89.3 278.6,99.5 321.4,105.0 364.3,108.4 407.1,112.8 450.0,116.0 492.9,116.0 535.7,116.0 578.6,116.0" fill="none" stroke="#3f8fd8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="596" y="12" text-anchor="end" font-family="sans-serif" font-size="10" fill="#8a8a8a">0.14 s</text>
+</svg>

@@ -3,7 +3,7 @@
 - [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (after the 12/6 final), UI agent, test helpers (L39)
 - [Guide playtest](guide-playtest.md) — later: playtest the six guides in content/guides.md (approved); briefs drafted, not sent
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
-- [Session handoff](session-handoff.md) — read first: 0.3.4 closed, C17 checkpoint green 12/3; next fork-circle height vote (2a) or 0.3.5 juice; final 12/6
+- [Session handoff](session-handoff.md) — read first: 12/5 checkpoint green except 4 stale Spigot max-10 tests (icons 6-10 missing); then commit, final itch build; final 12/6
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
 - [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one local Design Votes page (`compare_page.py add`, served by `votes_server.py`); votes read from the mirror files; never a new artifact
@@ -37,4 +37,5 @@
 - [Link evidence lines](link-evidence-lines.md) — any "I checked/did X" cites the exact file:line and commits in the row or blackboard
 - [Diagnose before a third round](diagnose-before-third-round.md) — after two failed fix rounds on a goal, read the code and fix or brief one cause; no third blind agent round
 - [Bee model](bee-model.md) — bee picked 12/4 (r12-c, 3/4/5 bands = props/bee*.tscn); wings must flap, dancing legs later; farm bees stay spheres for the final
+- [No hand-marked done](no-hand-marked-done.md) — never add test-only marks or hand accepts to make a check pass; expect the FAIL (old shipped boards may get --close)
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters

@@ -1,0 +1,9 @@
+{
+ "question": "preview-flight_endurance-r2",
+ "read": "2026-12-05",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/preview-flight_endurance-r2-*.json",
+ "pick": "a",
+ "votes": {"preview-flight_endurance-r2-a": "yes"},
+ "notes": {},
+ "next": "Bob promotes preview-flight_endurance-r2-a to game/scenes/props/previews/flight_endurance.tscn (name per preview_tile.gd:17); model_snap.py --recipe upgrades shoots the icon; Rex reruns test_previews.gd"
+}

@@ -86,8 +86,8 @@ func _ready() -> void:
 		_summary.visible = false
 	if _centrifuge_label != null:
 		_centrifuge_label.visible = false
-	Economy.swarm_level_changed.connect(func(_l: int) -> void: _refresh_bees())
-	Economy.money_changed.connect(func(_m: int) -> void: _refresh_money())
+	Economy.swarm_level_changed.connect(_on_swarm_level_changed)   # bound methods: Godot disconnects them when this node frees
+	Economy.money_changed.connect(_on_money_changed)
 	_phase_toast = find_child("PhaseToast", true, false) as Control
 	_phase_toast_label = find_child("ToastLabel", true, false) as Label
 	if _phase_toast != null:
@@ -454,6 +454,14 @@ func _on_truck_sold() -> void:
 	_countup_tween.tween_callback(func() -> void:
 		_countup_running = false
 		_show_money_now())
+
+
+func _on_swarm_level_changed(_l: int) -> void:
+	_refresh_bees()
+
+
+func _on_money_changed(_m: int) -> void:
+	_refresh_money()
 
 
 func _fly_coins(fly: float, cfg: GameConfig) -> void:

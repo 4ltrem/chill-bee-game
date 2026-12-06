@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1089 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1529 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -80,50 +80,50 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (423 runs)
+**Subagent runs** (636 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 39 | 54,987 | 1,204,065 | 755 s |
-| Bob (builder) | post-ICM | 32 | 56,223 | 828,505 | 280 s |
-| Quinn (qa-build-engineer) | post-ICM | 59 | 72,323 | 1,913,004 | 715 s |
+| Patricia (programmer) | post-ICM | 51 | 53,484 | 1,092,732 | 634 s |
+| Bob (builder) | post-ICM | 35 | 53,614 | 770,953 | 259 s |
+| Quinn (qa-build-engineer) | post-ICM | 75 | 66,182 | 1,618,001 | 581 s |
 | claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
 | Martin (hiring-manager) | post-ICM | 11 | 38,769 | 240,795 | 62 s |
 | Ruth (research-assistant) | post-ICM | 2 | 35,684 | 189,386 | 100 s |
-| general-purpose | post-ICM | 38 | 88,083 | 1,407,860 | 154 s |
-| Terry (progression-tree-expert) | post-ICM | 3 | 67,677 | 874,687 | 278 s |
-| Milo (modeler) | post-ICM | 12 | 86,387 | 836,745 | 238 s |
-| Rex (script-runner) | post-ICM | 214 | 18,119 | 92,036 | 274 s |
+| general-purpose | post-ICM | 65 | 92,555 | 1,272,317 | 165 s |
+| Terry (progression-tree-expert) | post-ICM | 5 | 74,328 | 1,049,160 | 308 s |
+| Milo (modeler) | post-ICM | 26 | 85,462 | 661,278 | 216 s |
+| Rex (script-runner) | post-ICM | 349 | 18,714 | 98,336 | 330 s |
 | Gerard (gameplay-architect) | post-ICM | 5 | 85,059 | 619,829 | 258 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
-| Andrew (audiophile) | post-ICM | 2 | 119,404 | 2,802,755 | 489 s |
-| **All** | | **423** | **43,163** | **677,553** | 362 s |
+| Andrew (audiophile) | post-ICM | 6 | 120,508 | 3,074,123 | 421 s |
+| **All** | | **636** | **42,100** | **582,969** | 352 s |
 
-**Orchestrator** (104 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 104 | — | 14,947,437 | 10,052 s |
-
-**Style loop** (45 runs)
+**Orchestrator** (143 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Vera | post-ICM | 35 | 26,428 | 55,954 | 22 s |
+| Orchestrator (main session) | post-ICM | 143 | — | 13,640,368 | 11,623 s |
+
+**Style loop** (47 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
+| Vera | post-ICM | 37 | 26,516 | 56,116 | 22 s |
 | Bob | post-ICM | 7 | 29,979 | 164,614 | 26 s |
 | Patricia | post-ICM | 3 | 23,913 | 114,853 | 23 s |
-| **All** | | **45** | **26,813** | **76,783** | 23 s |
+| **All** | | **47** | **26,866** | **76,025** | 23 s |
 
-**Goal agent** (400 runs)
+**Goal agent** (586 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 138 | 29,701 | 199,896 | 103 s |
-| Bob (builder) | post-ICM | 76 | 28,893 | 196,455 | 33 s |
-| Quinn (qa-build-engineer) | post-ICM | 165 | 38,392 | 381,384 | 59 s |
-| Doris (doc-auditor) | post-ICM | 21 | — | 262,159 | 41 s |
-| **All** | | **400** | **33,323** | **277,375** | 68 s |
+| Patricia (programmer) | post-ICM | 196 | 30,929 | 225,526 | 84 s |
+| Bob (builder) | post-ICM | 85 | 29,024 | 191,986 | 33 s |
+| Quinn (qa-build-engineer) | post-ICM | 271 | 36,701 | 349,657 | 53 s |
+| Doris (doc-auditor) | post-ICM | 34 | — | 233,469 | 35 s |
+| **All** | | **586** | **33,469** | **278,527** | 59 s |
 
 **Pick match** (1 run)
 

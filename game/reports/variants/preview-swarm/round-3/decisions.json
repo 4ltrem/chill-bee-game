@@ -1,0 +1,10 @@
+{
+ "question": "preview-swarm-r3",
+ "read": "2026-12-05",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/preview-swarm-r3-*.json",
+ "pick": null,
+ "votes": {"preview-swarm-r3-a": "no", "preview-swarm-r3-b": "no", "preview-swarm-r3-c": "no"},
+ "notes": {"all": "designer in chat: the bees are smaller but the details aren't scaled properly"},
+ "cause": "r3 shrank only Mesh_Head (0.34 -> 0.28) and kept Mesh_Eye 0.14 (eyes = half the head); bands 0.05 -> 0.1 high, mouth 0.04 -> 0.05, stalks 0.03 -> 0.05, Stripe4 0.36 -> 0.295: parts no longer match game/scenes/props/bee.tscn",
+ "next": "round 4 from r3-b layout: each bee = props/bee.tscn parts verbatim, only the Bee root scale shrinks the bee; head shrink as one HeadGroup (head, Stripe4, face, antennae) scaled uniformly about the head centre: a 1.0, b 0.9, c 0.82"
+}

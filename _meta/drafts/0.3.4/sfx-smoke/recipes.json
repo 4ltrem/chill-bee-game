@@ -1,0 +1,13 @@
+{
+ "crank": {"source": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav", "loop": true, "cuts": [
+  {"letter": "A", "desc": "plain", "start": 0.1, "length": 1.0},
+  {"letter": "B", "desc": "tempo1.5", "start": 0.1, "length": 1.0, "tempo": 1.5},
+  {"letter": "C", "desc": "rate0.7", "start": 0.1, "length": 1.0, "rate": 0.7, "gain_db": -6},
+  {"letter": "D", "desc": "loop3", "start": 0.1, "length": 1.0, "loop_times": 3},
+  {"letter": "E", "desc": "onset1", "start": "onset:1", "length": 0.3, "tempo": 3},
+  {"letter": "F", "desc": "seam", "seam_preview": 0.5}
+ ]},
+ "slices": {"source": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav", "cuts": [
+  {"desc": "tick", "slices": "onsets", "max_slices": 4}
+ ]}
+}

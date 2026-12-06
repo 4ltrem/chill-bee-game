@@ -110,7 +110,7 @@ func _run() -> void:
 						"t_shop_costs_floor_base_growth", "t_shop_buy_deducts_and_levels", "t_shop_buttons_disabled_unaffordable_maxed_locked",
 						"t_shop_rows_order_and_level_text", "t_shop_auto_sell_locked_until_delivery_1", "t_shop_buy_button_real_click_twice",						"t_shop_no_row_overlaps_other_controls",
 						# 0.2 item 2 (written from game/specs/0.2-first-automation.md before the code)
-						"t_flight_fill_rate_level3",
+						"t_flight_fill_rate_level3", "t_flight_bee_visual_speed_capped",
 						# 0.2 item 3 (written from game/specs/0.2-first-automation.md before the code)
 						"t_fork_reach_by_level", "t_fork_post_auto_yield_bonus", "t_fork_prop_follows_drag_twice", "t_fork_head_colour_by_level",
 							# 0.2 item 4 (written from game/specs/0.2-first-automation.md before the code)
@@ -303,6 +303,9 @@ func _run() -> void:
 		"t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice",
 		# 0.3.5 item 9 (written from game/specs/0.3.5-juice-pass.md before the code; test_confetti.gd, helpers in test_helpers_18.gd): victory confetti (T9.1)
 		"t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice",
+		# regressions for the uncommitted fixes of 12/5 (test_economy.gd, test_sounds.gd, test_centrifuge.gd)
+		"t_freed_farm_scene_leaves_no_economy_connection_twice", "t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice",
+		"t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

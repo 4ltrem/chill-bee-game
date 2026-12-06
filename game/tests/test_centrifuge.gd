@@ -256,4 +256,33 @@ func t_button_press_is_not_a_crank() -> void:
 	_fin()
 
 
+## Bucket one cell short of full, one stroke scrapes 3 cells: the first fills the bucket (lid goes on), the other two go to the pile.
+# regression: main.gd _on_cell_scraped checks accepts_cells() per cell
+func t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice() -> void:
+	var stroke: int = 3   # more cells than the one place left
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var m: Node = await _mk_main(true)
+		if m == null:
+			_fin()
+			return
+		var c: Node = _nn(m, "Centrifuge")
+		var pile: Node = _nn(m, "Pile")
+		var hc: Node = _nn(m, "Honeycomb")
+		if c == null or pile == null or hc == null:
+			_fin()
+			return
+		var cap: int = _bucket_cells()
+		ck((hc.get("cells") as PackedByteArray).size() >= stroke, "%s step open: the comb has at least %d cells" % [L, stroke])
+		c.call("add_cells", cap - 1, _jars_of(cap - 1))
+		var pile_before: int = int(pile.get("cells"))
+		eq(c.get("cells"), cap - 1, "%s step fill: the bucket is one cell short of full" % L)
+		ck(bool(c.call("accepts_cells")), "%s step fill: it still accepts a cell" % L)
+		for i in stroke:
+			hc.emit_signal("cell_scraped", i, _jars_of(1), Vector3.ZERO)
+		eq(c.get("cells"), cap, "%s step stroke: the bucket holds exactly its capacity" % L)
+		eq(int(pile.get("cells")) - pile_before, stroke - 1, "%s step stroke: the pile gained the cells that did not fit" % L)
+	_fin()
+
+
 # ---------------------------------------------------------------- bottling

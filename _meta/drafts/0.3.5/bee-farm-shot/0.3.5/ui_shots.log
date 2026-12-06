@@ -1,0 +1,46 @@
+C:\Users\mtrem\Desktop\Godot_v4.2.1-stable_win64_console.exe --path C:\Users\mtrem\Desktop\MAIGD\game --resolution 720x1280 --position 0,0 -s res://tests/ui_compare_shots.gd -- 0.3.5 show_welcome=false
+
+Godot Engine v4.2.1.stable.official.b09f793f5 - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 621.01 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 3070
+ 
+overrides: ["show_welcome=false"]
+shot 1-farm-start (720, 1280) err=0 []
+shot 1b-shop-closed (720, 1280) err=0 []
+shot 1c-shop-open (720, 1280) err=0 []
+shot 1c2-shop-hive (720, 1280) err=0 []
+shot 2-farm-hive-full (720, 1280) err=0 []
+shot 3-zoom-hive (720, 1280) err=0 []
+shot 4-zoom-scraping (720, 1280) err=0 []
+shot 5-bucket-full (720, 1280) err=0 []
+shot 6-centrifuge-stop (720, 1280) err=0 []
+shot 6b-farm-spin (720, 1280) err=0 []
+shot 7-bottling (720, 1280) err=0 []
+shot 8-sell (720, 1280) err=0 []
+shot 9-dev-speed-x5 (720, 1280) err=0 []
+COMPLETED
+ERROR: Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA
+   at: mesh_create_surface_data_from_arrays (servers/rendering_server.cpp:1199)
+ERROR: Condition "err != OK" is true.
+   at: add_surface_from_arrays (scene/resources/mesh.cpp:1802)
+ERROR: Index p_idx = -1 is out of bounds (surfaces.size() = 0).
+   at: surface_set_material (scene/resources/mesh.cpp:1923)
+ERROR: Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA
+   at: mesh_create_surface_data_from_arrays (servers/rendering_server.cpp:1199)
+ERROR: Condition "err != OK" is true.
+   at: add_surface_from_arrays (scene/resources/mesh.cpp:1802)
+ERROR: Index p_idx = -1 is out of bounds (surfaces.size() = 0).
+   at: surface_set_material (scene/resources/mesh.cpp:1923)
+ERROR: Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA
+   at: mesh_create_surface_data_from_arrays (servers/rendering_server.cpp:1199)
+ERROR: Condition "err != OK" is true.
+   at: add_surface_from_arrays (scene/resources/mesh.cpp:1802)
+ERROR: Index p_idx = -1 is out of bounds (surfaces.size() = 0).
+   at: surface_set_material (scene/resources/mesh.cpp:1923)
+ERROR: Condition "array_len == 0" is true. Returning: ERR_INVALID_DATA
+   at: mesh_create_surface_data_from_arrays (servers/rendering_server.cpp:1199)
+ERROR: Condition "err != OK" is true.
+   at: add_surface_from_arrays (scene/resources/mesh.cpp:1802)
+ERROR: Index p_idx = -1 is out of bounds (surfaces.size() = 0).
+   at: surface_set_material (scene/resources/mesh.cpp:1923)
+WARNING: MusicPlayer: res://assets/audio/music/main_theme.ogg not found; no backing track.
+     at: push_warning (core/variant/variant_utility.cpp:1111)

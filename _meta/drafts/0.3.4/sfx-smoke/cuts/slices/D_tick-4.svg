@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120" role="img">
+<title>slices D_tick-4.ogg</title>
+<rect x="247.1" y="0" width="352.9" height="120" fill="#8a8a8a" fill-opacity="0.22"/>
+<line x1="0" x2="600" y1="26.4" y2="26.4" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="48.8" y2="48.8" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="71.2" y2="71.2" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="93.6" y2="93.6" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0.0" x2="0.0" y1="0" y2="120" stroke="#e0a020" stroke-width="1.2"/>
+<polyline points="17.6,90.2 52.9,89.8 88.2,99.9 123.5,102.9 158.8,110.8 194.1,107.8 229.4,114.5 264.7,116.0 300.0,116.0 335.3,116.0 370.6,116.0 405.9,116.0 441.2,116.0 476.5,116.0 511.8,116.0 547.1,116.0 582.4,116.0" fill="none" stroke="#3f8fd8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="596" y="12" text-anchor="end" font-family="sans-serif" font-size="10" fill="#8a8a8a">0.17 s</text>
+</svg>

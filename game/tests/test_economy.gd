@@ -615,4 +615,44 @@ func t_config_012() -> void:
 	_fin()
 
 
+## Connections on an Economy signal that point at a freed object (a lambda that outlived its node): they error at the next emit.
+func _stale_conns(sig: String) -> int:
+	var n: int = 0
+	for c: Dictionary in _eco().get_signal_connection_list(sig):
+		if not (c["callable"] as Callable).is_valid():
+			n += 1
+	return n
+
+
+## FarmUI and Bees connect bound methods to Economy signals, so freeing the scene leaves no connection behind and an emit is harmless.
+# regression: farm_ui.gd / bees.gd used lambdas that kept listening after the scene freed
+func t_freed_farm_scene_leaves_no_economy_connection_twice() -> void:
+	var sigs: Array[String] = ["swarm_level_changed", "money_changed"]
+	var base: Dictionary = {}
+	for s in sigs:
+		base[s] = _eco().get_signal_connection_list(s).size()
+	# swarm_level_changed is heard only by FarmUI and Bees, so it returns to its baseline; money_changed is also heard by shop and
+	# quick-buy lambdas (their own business), so it only has to lose FarmUI's connection.
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var m: Node = await _mk_main(true)
+		if m == null:
+			_fin()
+			return
+		ck(m.find_child("FarmUI", true, false) != null and m.find_child("Bees", true, false) != null, "%s step open: the scene has FarmUI and Bees" % L)
+		var open_n: Dictionary = {}
+		for s in sigs:
+			open_n[s] = _eco().get_signal_connection_list(s).size()
+			ck(int(open_n[s]) > int(base[s]), "%s step open: the scene listens to %s" % [L, s])
+		m.get_parent().remove_child(m)
+		m.free()
+		eq(_eco().get_signal_connection_list("swarm_level_changed").size(), int(base["swarm_level_changed"]), "%s step free: no connection to swarm_level_changed is left" % L)
+		eq(_stale_conns("swarm_level_changed"), 0, "%s step free: no stale connection on swarm_level_changed" % L)
+		ck(_eco().get_signal_connection_list("money_changed").size() < int(open_n["money_changed"]), "%s step free: FarmUI's money_changed connection is gone" % L)
+		_eco().emit_signal("swarm_level_changed", int(_eco().call("level", "swarm")))
+		_eco().emit_signal("money_changed", int(_eco().get("money")))
+		await _frames(2)
+	_fin()
+
+
 # ---------------------------------------------------------------- the crate and the jar flights (spec change 5)

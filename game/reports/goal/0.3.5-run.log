@@ -1,0 +1,32 @@
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 3 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          3 After this change each scraped cell does a scale-pop (`cell_pop_scale` 1.15 over `cell_pop_seconds` 0.12; info cue) and bursts `uncap_flake_count` (placeholder 
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 5 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          5 After this change: a pour stream (`CylinderMesh`, `particle_honey`, radius `pour_stream_radius` 0.05 × the `Spigot`'s x scale from 0.3.3 item 19, never under 0.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 6 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          6 After this change: - `sale_coin_count` (5) 2D coin icons (UI tokens **gold** fill, **gold dark** rim, drawn circles) fly from the Sell icon to `MoneyLabel` over
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 8 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          8 Today a patch grows in over `patch_grow_seconds` (`patch_slots.gd`) and the Habitat bar jumps to its new value.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 9 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          9 After this change, when the victory triggers, `victory_confetti_count` (20, (profile)) petal confetti pieces (the three petal materials, nothing glows) drift do
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 3 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          3 After this change each scraped cell does a scale-pop (`cell_pop_scale` 1.15 over `cell_pop_seconds` 0.12; info cue) and bursts `uncap_flake_count` (placeholder 
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 5 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          5 After this change: a pour stream (`CylinderMesh`, `particle_honey`, radius `pour_stream_radius` 0.05 × the `Spigot`'s x scale from 0.3.3 item 19, never under 0.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 6 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          6 After this change: - `sale_coin_count` (5) 2D coin icons (UI tokens **gold** fill, **gold dark** rim, drawn circles) fly from the Sell icon to `MoneyLabel` over
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 7 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          7 After this change: - a pressed button's drawn part squashes to `button_press_scale` (0.95) and back over `button_press_seconds` (0.08); **its touch rect never s
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 8 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          8 Today a patch grows in over `patch_grow_seconds` (`patch_slots.gd`) and the Habitat bar jumps to its new value.
+goal_agent: spec_lint 0.3.5-juice-pass.md: no FAIL or WARN; read the REVIEW pairs
+goal_agent: no fact-check of the spec's claims yet (game/reports/goal/0.3.5/factcheck.md); run `python -I _tools/spec_factcheck.py C:/Users/mtrem/Desktop/MAIGD/game/specs/0.3.5-juice-pass.md` first (L52)

@@ -1,0 +1,6 @@
+{
+ "A_tick-1.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.000 s, length 0.110 s; fade in 5 ms, out 30 ms; plays 0.11 s",
+ "B_tick-2.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.220 s, length 0.140 s; fade in 5 ms, out 30 ms; plays 0.14 s",
+ "C_tick-3.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.450 s, length 0.110 s; fade in 5 ms, out 30 ms; plays 0.11 s",
+ "D_tick-4.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.510 s, length 0.170 s; fade in 5 ms, out 30 ms; plays 0.17 s"
+}

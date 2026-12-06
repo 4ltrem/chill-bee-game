@@ -1,0 +1,1 @@
+spec_factcheck: 35 claims; game/reports/goal/0.3.5/factcheck.md has #5 UNTRUE: fix an UNTRUE claim in the spec and re-run the fact-check; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked (the designer's call)

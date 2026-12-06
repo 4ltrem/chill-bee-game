@@ -1,0 +1,8 @@
+{
+ "A_plain.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.100 s, length 1.000 s; fade in 5 ms, out 30 ms; plays 1.00 s",
+ "B_tempo1-5.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.100 s, length 1.000 s; tempo x1.5 (pitch kept); fade in 5 ms, out 30 ms; plays 0.67 s",
+ "C_rate0-7.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.100 s, length 1.000 s; rate x0.7 (pitch and speed down); -6 dB; fade in 5 ms, out 30 ms; plays 1.43 s",
+ "D_loop3.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.100 s, length 1.000 s; fade in 5 ms, out 30 ms; looped 3x; plays 3.00 s",
+ "E_onset1.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: start 0.220 s, length 0.300 s; tempo x3 (pitch kept); fade in 5 ms, out 30 ms; plays 0.10 s",
+ "F_seam.ogg": "audio/sfx-harvest-loop/crank-loop_clock-wind_tickloop-amp.wav: seam preview: the last 0.5 s before the loop end at 1.223 s, then the first 0.5 s; fade in 5 ms, out 30 ms; plays 1.00 s"
+}

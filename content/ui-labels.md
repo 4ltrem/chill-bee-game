@@ -53,11 +53,30 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_row_delivery | Hive tab row | Faster Delivery |
 | shop_row_autosell | Hive tab row | Auto-Sell |
 | shop_row_patch | Habitat tab row | Plant wildflower patch |
+| shop_desc_swarm | row description (placeholder) | More bees fill your hives faster |
+| shop_desc_flight | row description (placeholder) | Your bees fly faster |
+| shop_desc_heated_fork | row description (placeholder) | The fork uncaps a wider area |
+| shop_desc_gearing | row description (placeholder) | The centrifuge needs fewer turns |
+| shop_desc_spigot | row description (placeholder) | Honey bottles faster |
+| shop_desc_faster_delivery | row description (placeholder) | The truck makes trips quicker |
+| shop_desc_auto_sell | row description (placeholder) | Sells full crates for you |
+| shop_desc_plant_patch | row description (placeholder) | Flowers help your habitat grow |
+| shop_note_swarm | row note (placeholder) | +%d%% hive filling speed |
+| shop_note_flight | row note (placeholder) | +%d%% bee speed |
+| shop_note_heated_fork | row note (placeholder) | +%d%% fork reach |
+| shop_note_gearing | row note (placeholder) | −%d%% crank turns |
+| shop_note_spigot | row note (placeholder) | −%d%% bottling time |
+| shop_note_faster_delivery | row note (placeholder) | −%d%% truck trip time |
+| shop_note_auto_sell | row note (placeholder) | Sells full crates by itself |
+| shop_note_plant_patch | row note (placeholder) | +%d Habitat Health |
 | journal_bumble_bees | Journal panel entry title | Bumble Bees |
 | welcome_play | welcome overlay button | Play |
 | settings_title | Settings sheet title | Settings |
 | settings_language | Settings row name | Language |
 | settings_close | Settings sheet close button | Close |
+| settings_sound | Settings row name (placeholder) | Sound |
+| settings_music | Settings row name (placeholder) | Music |
+| settings_reduce_motion | Settings row name (placeholder) | Reduce motion |
 | settings_lang_en | language toggle, never translated | English |
 | settings_lang_fr | language toggle, never translated | Français |
 
@@ -108,11 +127,30 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_row_delivery | ligne, onglet Ruche | Livraison rapide |
 | shop_row_autosell | ligne, onglet Ruche | Vente auto |
 | shop_row_patch | ligne, onglet Habitat | Planter des fleurs sauvages |
+| shop_desc_swarm | description de ligne (placeholder) | Plus d'abeilles remplissent vos ruches plus vite |
+| shop_desc_flight | description de ligne (placeholder) | Vos abeilles volent plus vite |
+| shop_desc_heated_fork | description de ligne (placeholder) | La fourche désoperculise une zone plus large |
+| shop_desc_gearing | description de ligne (placeholder) | La centrifugeuse demande moins de tours |
+| shop_desc_spigot | description de ligne (placeholder) | Le miel se met en pot plus vite |
+| shop_desc_faster_delivery | description de ligne (placeholder) | Le camion fait ses trajets plus vite |
+| shop_desc_auto_sell | description de ligne (placeholder) | Vend les caisses pleines pour vous |
+| shop_desc_plant_patch | description de ligne (placeholder) | Les fleurs aident votre habitat à prospérer |
+| shop_note_swarm | note de ligne (placeholder) | +%d %% de vitesse de remplissage |
+| shop_note_flight | note de ligne (placeholder) | +%d %% de vitesse des abeilles |
+| shop_note_heated_fork | note de ligne (placeholder) | +%d %% de portée de la fourche |
+| shop_note_gearing | note de ligne (placeholder) | −%d %% de tours de manivelle |
+| shop_note_spigot | note de ligne (placeholder) | −%d %% de temps de mise en pot |
+| shop_note_faster_delivery | note de ligne (placeholder) | −%d %% de durée du trajet du camion |
+| shop_note_auto_sell | note de ligne (placeholder) | Vend les caisses pleines tout seul |
+| shop_note_plant_patch | note de ligne (placeholder) | +%d de santé de l'habitat |
 | journal_bumble_bees | titre de la fiche du Carnet | Bourdons |
 | welcome_play | bouton de l'écran d'accueil | Jouer |
 | settings_title | titre de la feuille des paramètres | Paramètres |
 | settings_language | nom de la ligne | Langue |
 | settings_close | bouton de fermeture des paramètres | Fermer |
+| settings_sound | nom de la ligne (placeholder) | Sons |
+| settings_music | nom de la ligne (placeholder) | Musique |
+| settings_reduce_motion | nom de la ligne (placeholder) | Réduire les animations |
 | settings_lang_en | bascule de langue, jamais traduit | English |
 | settings_lang_fr | bascule de langue, jamais traduit | Français |
 
@@ -156,11 +194,30 @@ shop_row_spigot,"Spigot Flow","Débit du robinet"
 shop_row_delivery,"Faster Delivery","Livraison rapide"
 shop_row_autosell,"Auto-Sell","Vente auto"
 shop_row_patch,"Plant wildflower patch","Planter des fleurs sauvages"
+shop_desc_swarm,"More bees fill your hives faster","Plus d'abeilles remplissent vos ruches plus vite"
+shop_desc_flight,"Your bees fly faster","Vos abeilles volent plus vite"
+shop_desc_heated_fork,"The fork uncaps a wider area","La fourche désoperculise une zone plus large"
+shop_desc_gearing,"The centrifuge needs fewer turns","La centrifugeuse demande moins de tours"
+shop_desc_spigot,"Honey bottles faster","Le miel se met en pot plus vite"
+shop_desc_faster_delivery,"The truck makes trips quicker","Le camion fait ses trajets plus vite"
+shop_desc_auto_sell,"Sells full crates for you","Vend les caisses pleines pour vous"
+shop_desc_plant_patch,"Flowers help your habitat grow","Les fleurs aident votre habitat à prospérer"
+shop_note_swarm,"+%d%% hive filling speed","+%d %% de vitesse de remplissage"
+shop_note_flight,"+%d%% bee speed","+%d %% de vitesse des abeilles"
+shop_note_heated_fork,"+%d%% fork reach","+%d %% de portée de la fourche"
+shop_note_gearing,"−%d%% crank turns","−%d %% de tours de manivelle"
+shop_note_spigot,"−%d%% bottling time","−%d %% de temps de mise en pot"
+shop_note_faster_delivery,"−%d%% truck trip time","−%d %% de durée du trajet du camion"
+shop_note_auto_sell,"Sells full crates by itself","Vend les caisses pleines tout seul"
+shop_note_plant_patch,"+%d Habitat Health","+%d de santé de l'habitat"
 journal_bumble_bees,"Bumble Bees","Bourdons"
 welcome_play,"Play","Jouer"
 settings_title,"Settings","Paramètres"
 settings_language,"Language","Langue"
 settings_close,"Close","Fermer"
+settings_sound,"Sound","Sons"
+settings_music,"Music","Musique"
+settings_reduce_motion,"Reduce motion","Réduire les animations"
 settings_lang_en,"English","English"
 settings_lang_fr,"Français","Français"
 ```

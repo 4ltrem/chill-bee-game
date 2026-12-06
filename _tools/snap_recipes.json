@@ -9,7 +9,9 @@
       {"id": "spigot_flow", "scene": "res://scenes/props/centrifuge.tscn"},
       {"id": "faster_delivery", "scene": "res://scenes/props/truck.tscn"},
       {"id": "plant_patch", "scene": "res://scenes/props/flower_patch.tscn"},
-      {"id": "auto_sell", "scene": "res://scenes/props/previews/auto_sell.tscn"}
+      {"id": "auto_sell", "scene": "res://scenes/props/previews/auto_sell.tscn"},
+      {"id": "flight", "scene": "res://scenes/props/previews/flight_endurance.tscn"},
+      {"id": "swarm", "scene": "res://scenes/props/previews/swarm.tscn"}
     ]
   },
   "upgrade_levels": {

@@ -1,0 +1,9 @@
+{
+ "question": "preview-swarm-r4",
+ "read": "2026-12-05",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/preview-swarm-r4-*.json",
+ "pick": "preview-swarm-r4-c",
+ "votes": {"preview-swarm-r4-a": "maybe", "preview-swarm-r4-b": "maybe", "preview-swarm-r4-c": "yes"},
+ "notes": {},
+ "next": "Bob promotes r4-c to game/scenes/props/previews/swarm.tscn; snap row swarm in _tools/snap_recipes.json; model_snap shoots game/assets/icons/upgrades/swarm.png; Rex reruns test_previews"
+}

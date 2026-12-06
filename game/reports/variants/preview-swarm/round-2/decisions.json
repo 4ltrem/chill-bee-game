@@ -1,0 +1,9 @@
+{
+ "question": "preview-swarm-r2",
+ "read": "2026-12-05",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/preview-swarm-r2-*.json",
+ "pick": null,
+ "votes": {"preview-swarm-r2-a": "no", "preview-swarm-r2-b": "no", "preview-swarm-r2-c": "maybe"},
+ "notes": {"preview-swarm-r2-c": "reuse the proper hive model and make the bees smaller, also bee head should be smaller"},
+ "next": "round 3 from r2-c: instance game/scenes/props/hive.tscn as is (not simplified), 5 bees scaled down, smaller bee head (variants on bee scale / head size)"
+}

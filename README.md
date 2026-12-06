@@ -85,11 +85,12 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 ## Outstanding TBDs
 
 ### Economy & Numbers
-- [ ] Income side of the economy: base jar price, bee fill rate, harvest cycle time
+- [x] Income side of the economy: base jar price, bee fill rate, harvest cycle time: provisional, spigot-income-balance
 - [ ] Habitat Health values (multipliers, costs, levels) and how much hive count lowers it
 - [ ] Honey sale value for each biome
 - [x] Automation upgrade costs (motor, auto-scraper, Faster Delivery): provisional, first-automation-values
-- [ ] Spigot Flow (bottling speed): levels and costs (provisional placeholders in 0.2.1; Terry checks after the 12/6 final)
+- [x] Spigot Flow (bottling speed): levels and costs: provisional, spigot-income-balance + upgrade-max-levels (5 levels of -14%; spigot width per level still a vote)
+- [ ] Spigot look per level (designer idea 2026-12-05, after the final): levels 1-3 the spigot grows, level 4 a dual spigot, level 5 three to five spigots branching off the original; Milo variants on Design Votes, then per-level icons reshot
 - [ ] Bee Journal sources list in-game, so the entries' ⁵/⁶ markers (kept verbatim, designer 2026-11-09) point to their sources
 - [x] Heated Fork "clean cut" batch bonus: dropped (designer 2026-12-03); reach is the fork's only effect
 - [x] Upgrade mode UI: the Tools icon in an automated unit's zoom (designer 2026-11-23, 0.3.1 item 8)

@@ -98,7 +98,7 @@ func play_next(id: String) -> AudioStreamPlayer:
 	var index: int = int(_next_variant.get(id, 0))
 	var count: int = maxi(variant_count(id), 1)
 	_next_variant[id] = (index + 1) % count
-	return _play(id, index)
+	return _play(id, index, true)   # Dev's play button always sounds: it skips the min_gap check
 
 
 ## Plays `id` after `seconds` of game time.
@@ -238,12 +238,12 @@ func _pick(id: String, count: int, index: int) -> int:
 	return pick
 
 
-func _play(id: String, index: int) -> AudioStreamPlayer:
+func _play(id: String, index: int, ignore_gap: bool = false) -> AudioStreamPlayer:
 	var preset: Dictionary = _preset(id)
 	if preset.is_empty():
 		return null
 	var gap: float = float(preset.get("min_gap", 0.0))
-	if gap > 0.0 and _clock - float(_last_play.get(id, -INF)) < gap:
+	if not ignore_gap and gap > 0.0 and _clock - float(_last_play.get(id, -INF)) < gap:
 		return null   # a second play inside min_gap is dropped
 	var files: Array[String] = _files(String(preset.get("path", "")))
 	if files.is_empty():

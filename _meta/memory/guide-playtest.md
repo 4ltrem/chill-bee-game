@@ -1,11 +1,11 @@
 ---
 name: guide-playtest
-description: "Later: playtest four onboarding guide characters (Melli, Pip, Lady Aura, Miel) instead of choosing one; parked 2026-11-03 for the first prototype"
+description: "Later: playtest the six guide characters in content/guides.md (approved) instead of choosing one; briefs for Gerard and Patricia drafted, not sent"
 metadata:
   node_type: memory
   type: project
   originSessionId: fa5df4be-6365-415d-bd06-9f0be0bb573b
-  modified: 2026-11-08T02:45:04.578Z
+  modified: 2026-12-03T05:21:10.724Z
 ---
 
 The designer wants to keep several guide characters and let playtests pick (2026-11-03). Parked until after the
@@ -26,7 +26,5 @@ easier to compare". The four guides and their signature lines go side by side in
 `content/guides.md`); `onboarding-script.md` and `biome-intros.md` keep the `[GUIDE]` placeholder and both wait on it
 for approval.
 
-**How to apply:** when the designer returns to onboarding, offer: a William run writing the guides file with the
-signature lines (~250-400k tokens), a GDD line "four candidate guides, chosen by playtest" (designer's call), a
-guide switch in the build (Patricia), and optionally Gerard for the playtest design. Approve the onboarding script
+**How to apply:** the four-guide shortlist above is superseded by the six guides in `content/guides.md` (written and approved). When the designer returns to onboarding, offer the two drafted briefs: Gerard for the playtest design, then a guide switch in the build (Patricia). Approve the onboarding script
 only after that revision. Related: [[pending-approvals]].

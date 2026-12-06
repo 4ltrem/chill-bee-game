@@ -15,6 +15,8 @@ extends Resource
 @export var swarm_max_level: int = 10                  # GDD Tree A
 @export var flight_speed_bonus_per_level: float = 0.10 # PLACEHOLDER (0.2 item 2; Dev panel): Flight Endurance, +10% bee speed and hive fill per level
 @export var flight_max_level: int = 10                 # PLACEHOLDER (0.2 item 2; Dev panel): Flight Endurance max level
+@export var bee_trip_speed: float = 0.25               # 12/5 designer pick: farm bee round trips per second at Flight 0 (4 s a trip); visual only
+@export var bee_visual_speed_cap: float = 2.0          # 12/5 designer pick: farm bees look at most this much faster at max Flight (2 s a trip), easing out; hive fill keeps the full bonus
 
 # --- Placeholders (TBD in the GDD) ---
 @export var base_seconds_per_jar: float = 6.0          # PLACEHOLDER (GDD TBD): 1 jar per 6 s, one frame in 60 s
@@ -96,8 +98,8 @@ extends Resource
 @export var heated_fork_post_auto_yield_bonus_per_level: float = 0.04   # spec 0.2: yield bonus per level, only with the auto-scraper owned (no effect in 0.2)
 @export var fork_pulse_seconds: float = 1.0            # PLACEHOLDER (spec 0.2): one steel -> crank orange -> steel head pulse
 @export var fork_return_seconds: float = 0.35          # PLACEHOLDER (spec 0.2 item 10): the fork shrinks into the Harvest icon over this long when the zoom ends
-@export var spigot_flow_max_level: int = 5              # PLACEHOLDER (spec 0.2 item 12): Spigot Flow's highest level
-@export var spigot_flow_cut_per_level: float = 0.08    # PLACEHOLDER (spec 0.2 item 12): bottling time x (1 - this x level): 3.0 -> 1.8 s at level 5
+@export var spigot_flow_max_level: int = 5              # provisional (proposals/balance/upgrade-max-levels.md, accepted 2026-12-05: tool rows max 5): Spigot Flow's highest level
+@export var spigot_flow_cut_per_level: float = 0.14    # provisional (upgrade-max-levels.md, 2026-12-05): bottling time x (1 - this x level): 3.0 -> 0.9 s at level 5
 @export var spigot_widen_per_level: float = 0.1        # PLACEHOLDER (spec 0.3.3 item 19; designer confirms at play-test): the Spigot's radius x (1 + this x level): 1.5x at level 5
 @export var faster_delivery_max_level: int = 4        # PLACEHOLDER (spec 0.2 item 5): Faster Delivery's highest level
 @export var faster_delivery_trip_cut_per_level: float = 0.15   # PLACEHOLDER (spec 0.2 item 5): trip time x (1 - this x level): 30 -> 25.5 -> 21 -> 16.5 -> 12 s
@@ -111,7 +113,7 @@ extends Resource
 @export var gearing_base_cost: float = 35.0            # PLACEHOLDER (spec 0.2 item 4)
 @export var gearing_cost_growth: float = 1.20          # PLACEHOLDER (spec 0.2 item 4)
 @export var spigot_flow_base_cost: float = 30.0       # PLACEHOLDER (spec 0.2 item 12, erring slow; Terry checks before 0.3.0)
-@export var spigot_flow_cost_growth: float = 1.20     # PLACEHOLDER (spec 0.2 item 12)
+@export var spigot_flow_cost_growth: float = 1.30     # provisional (upgrade-max-levels.md, 2026-12-05)
 @export var faster_delivery_base_cost: float = 60.0   # PLACEHOLDER (spec 0.2 item 5)
 @export var faster_delivery_cost_growth: float = 1.30  # PLACEHOLDER (spec 0.2 item 5)
 @export var auto_sell_unlock_delivery_level: int = 1    # PLACEHOLDER (spec 0.2 item 6): Faster Delivery level that unlocks Auto-Sell

@@ -4163,5 +4163,37 @@
   "replace": "\t_wait = Economy.config.victory_delay_seconds + (0.5 if Economy.config.juice_enabled else 0.0)",
   "expect": ["t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "farm_ui listens to money with a lambda again",
+  "file": "scripts/farm_ui.gd",
+  "find": "Economy.money_changed.connect(_on_money_changed)",
+  "replace": "Economy.money_changed.connect(func(_m: int) -> void: _refresh_money())",
+  "expect": ["t_freed_farm_scene_leaves_no_economy_connection_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "bees listen to swarm level with a lambda again",
+  "file": "scripts/bees.gd",
+  "find": "Economy.swarm_level_changed.connect(_on_swarm_level_changed)",
+  "replace": "Economy.swarm_level_changed.connect(func(_l: int) -> void: _resize_flock())",
+  "expect": ["t_freed_farm_scene_leaves_no_economy_connection_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "Dev play_next obeys min_gap again",
+  "file": "scripts/sfx_player.gd",
+  "find": "return _play(id, index, true)",
+  "replace": "return _play(id, index)",
+  "expect": ["t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "scraped cells all go to the bucket",
+  "file": "scripts/main.gd",
+  "find": "if _centrifuge.accepts_cells():",
+  "replace": "if _centrifuge != null:",
+  "expect": ["t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice"],
+  "suite": "unit"
  }
 ]

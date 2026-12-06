@@ -7,7 +7,6 @@ class_name Bees
 extends MultiMeshInstance3D
 
 @export var bee_radius: float = 0.09
-@export var speed: float = 0.6        # trips per second, visual only; constant whatever the bee count
 @export var bob_height: float = 0.6   # visual only
 @export var bee_scale: float = 0.2    # 0.3.5 picked bee model (props/bee.tscn, ~1.1 long) scaled to about the old sphere's size; placeholder
 @export var flap_hz: float = 4.0      # wing flaps per second, visual only; placeholder that errs slow
@@ -32,6 +31,7 @@ var _pivot_xf: Array[Transform3D] = []   # left, right wing pivot in bee space (
 var _prev: PackedVector3Array = PackedVector3Array()
 var _yaws: PackedFloat32Array = PackedFloat32Array()
 var _flap_time: float = 0.0
+var _wobble_time: float = 0.0   # bob and sway clock at the Flight 0 pace, so upgrades never make the bees jittery
 
 
 func _ready() -> void:
@@ -117,7 +117,9 @@ func _process(delta: float) -> void:
 	# Dev mode can change visual_bee_cap or the bee counts live: resize when the target differs (rare, not per bee).
 	if mini(Economy.bee_count(), Economy.config.visual_bee_cap) != _drawn:
 		_resize_flock()
-	_time += delta * speed * Economy.flight_multiplier() * TAU
+	var trip: float = Economy.config.bee_trip_speed
+	_time += delta * trip * visual_speed_factor() * TAU
+	_wobble_time += delta * trip * TAU
 	_flap_time += delta * flap_hz * TAU
 	var flap: float = deg_to_rad(flap_angle_deg) * sin(_flap_time)
 	var flap_l: Transform3D = _pivot_xf[0] * Transform3D(Basis(Vector3.RIGHT, flap), Vector3.ZERO)
@@ -135,8 +137,8 @@ func _process(delta: float) -> void:
 		var target: Vector3 = _targets[i % _targets.size()]
 		var t: float = 0.5 + 0.5 * sin(_time + _phases[i])
 		var pos: Vector3 = _home.lerp(target, t)
-		pos.y += 0.5 + bob_height * sin(_time * 2.0 + _phases[i] * 3.0) * 0.5
-		pos.x += 0.25 * cos(_time * 3.0 + _phases[i])
+		pos.y += 0.5 + bob_height * sin(_wobble_time * 2.0 + _phases[i] * 3.0) * 0.5
+		pos.x += 0.25 * cos(_wobble_time * 3.0 + _phases[i])
 		if avoiding:
 			pos = _steer_clear(pos, rect, px_world)
 		var d: Vector3 = pos - _prev[i]
@@ -147,6 +149,14 @@ func _process(delta: float) -> void:
 		mm.set_instance_transform(i, xf)
 		wl.set_instance_transform(i, xf * flap_l)
 		wr.set_instance_transform(i, xf * flap_r)
+
+
+## How much faster the bees look than at Flight 0: eases out from 1 to bee_visual_speed_cap at flight_max_level (12/5 pick).
+## Visual only: the hive fill still uses Economy.flight_multiplier().
+static func visual_speed_factor() -> float:
+	var cfg: GameConfig = Economy.config
+	var frac: float = clampf(float(Economy.flight_level) / float(maxi(cfg.flight_max_level, 1)), 0.0, 1.0)
+	return 1.0 + (cfg.bee_visual_speed_cap - 1.0) * (1.0 - (1.0 - frac) * (1.0 - frac))
 
 
 func _make_mm(mesh: Mesh) -> MultiMesh:

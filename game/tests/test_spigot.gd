@@ -36,30 +36,30 @@ func _spigot_times(n: int) -> Array:
 	return times
 
 
-## Spigot Flow cost at levels 0..max is floor(30 x 1.20^level); the config holds the spec's 30, 1.20 and max 5.
+## Spigot Flow cost at levels 0..max is floor(30 x 1.30^level); the config holds 30, 1.30 (upgrade-max-levels.md) and max 5.
 # goal T12.1
 func t_spigot_cost_floor_levels() -> void:
 	var base: float = float(cv("spigot_flow_base_cost"))
 	var growth: float = float(cv("spigot_flow_cost_growth"))
 	var max_l: int = int(cv("spigot_flow_max_level"))
 	eq(base, 30.0, "config: Spigot Flow base cost is the spec's $30")
-	ck(absf(growth - 1.20) < 0.00001, "config: Spigot Flow growth is the spec's 1.20 (%s)" % str(growth))
+	ck(absf(growth - 1.30) < 0.00001, "config: Spigot Flow growth is 1.30, upgrade-max-levels.md (%s)" % str(growth))
 	eq(max_l, 5, "config: Spigot Flow max level is the spec's 5")
 	for n in range(0, max_l + 1):
 		_spigot_level(n)
-		eq(int(_eco().call("cost", "spigot_flow")), int(floor(base * pow(growth, float(n)) + 0.000001)), "Spigot Flow level %d: cost is floor(30 x 1.20^level)" % n)
+		eq(int(_eco().call("cost", "spigot_flow")), int(floor(base * pow(growth, float(n)) + 0.000001)), "Spigot Flow level %d: cost is floor(30 x 1.30^level)" % n)
 	_eco().call("reset")
 	_fin()
 
 
-## Bottling one jar takes bottling_seconds_per_jar x (1 - cut x level): 3.0 s at level 0, 1.8 s (+-0.05) at level 5; jars come at k x that.
+## Bottling one jar takes bottling_seconds_per_jar x (1 - cut x level): 3.0 s at level 0, 0.9 s (+-0.05) at level 5; jars come at k x that.
 # goal T12.1
 func t_spigot_bottling_time_by_level() -> void:
 	var spj: float = float(cv("bottling_seconds_per_jar"))
 	var cut: float = float(cv("spigot_flow_cut_per_level"))
 	var max_l: int = int(cv("spigot_flow_max_level"))
 	near(spj, 3.0, "config: base bottling time is the spec's 3.0 s", 0.0001)
-	near(spj * (1.0 - cut * float(max_l)), 1.8, "config: level 5 leaves 1.8 s", 0.05)
+	near(spj * (1.0 - cut * float(max_l)), 0.9, "config: level 5 leaves 0.9 s (upgrade-max-levels.md)", 0.05)
 	var dt: float = 0.02
 	for n in range(0, max_l + 1):
 		var per: float = spj * (1.0 - cut * float(n))
@@ -70,7 +70,7 @@ func t_spigot_bottling_time_by_level() -> void:
 		if n == 0 and times.size() > 0:
 			near(float(times[0]), 3.0, "level 0: one jar takes 3.0 s", 0.05)
 		if n == max_l and times.size() > 0:
-			near(float(times[0]), 1.8, "level 5: one jar takes 1.8 s", 0.05)
+			near(float(times[0]), 0.9, "level 5: one jar takes 0.9 s", 0.05)
 	_eco().call("reset")
 	_fin()
 

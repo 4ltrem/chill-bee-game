@@ -1,0 +1,4 @@
+{
+ "ok": {"source": "audio/sfx-harvest-loop/ui-tap_kenney_click_001.wav", "cuts": [{"letter": "A", "desc": "x", "start": 0, "length": 0.1}]},
+ "bad": {"source": "audio/sfx-harvest-loop/ui-tap_kenney_click_001.wav", "cuts": [{"letter": "A", "desc": "x", "start": "onset:9", "length": 0.1}]}
+}

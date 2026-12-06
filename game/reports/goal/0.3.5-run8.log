@@ -1,0 +1,113 @@
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 3 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          3 After this change that pop keeps its look but reads its numbers from config (`cell_pop_scale` 1.3 over `cell_pop_seconds` 0.18; info cue; designer 2026-12-04: k
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 5 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          5 After this change: a pour stream (`CylinderMesh`, `particle_honey`, radius `pour_stream_radius` 0.05 × the `Spigot`'s x scale from 0.3.3 item 19, never under 0.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 6 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          6 After this change: - `sale_coin_count` (5) 2D coin icons (UI tokens **gold** fill, **gold dark** rim, drawn circles) fly from the Sell icon to `MoneyLabel` over
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 8 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          8 Today a patch grows in over `patch_grow_seconds` (`patch_slots.gd`) and the Habitat bar jumps to its new value.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 7 covers the screen, item 9 shows something timed: is it still seen while the cover is up?
+goal_agent:          7 7. **UI press, icon pop-in, bob and sheet slide** (rank 5; rows 11-12;
+goal_agent:          9 After this change, when the victory triggers, `victory_confetti_count` (20, (profile)) petal confetti pieces (the three petal materials, nothing glows) drift do
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 3 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          3 After this change that pop keeps its look but reads its numbers from config (`cell_pop_scale` 1.3 over `cell_pop_seconds` 0.18; info cue; designer 2026-12-04: k
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 5 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          5 After this change: a pour stream (`CylinderMesh`, `particle_honey`, radius `pour_stream_radius` 0.05 × the `Spigot`'s x scale from 0.3.3 item 19, never under 0.
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 6 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          6 After this change: - `sale_coin_count` (5) 2D coin icons (UI tokens **gold** fill, **gold dark** rim, drawn circles) fly from the Sell icon to `MoneyLabel` over
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 7 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          7 After this change: - a pressed button's drawn part squashes to `button_press_scale` (0.95) and back over `button_press_seconds` (0.08); **its touch rect never s
+goal_agent: REVIEW 0.3.5-juice-pass.md: item 9 covers the screen, item 8 shows something timed: is it still seen while the cover is up?
+goal_agent:          9 Today the victory overlay appears with no motion.
+goal_agent:          8 Today a patch grows in over `patch_grow_seconds` (`patch_slots.gd`) and the Habitat bar jumps to its new value.
+goal_agent: spec_lint 0.3.5-juice-pass.md: no FAIL or WARN; read the REVIEW pairs
+0.3.5-juice-pass.md: 0/23 goals done
+  C1     partial  (built, waits on tests) One juice player, presets in config
+  C2     partial  (built, waits on tests) A Reduce motion switch in Settings
+  C3     partial  (built, waits on tests) Uncapping pop
+  C4     partial  (built, waits on tests) Honey streams on the centrifuge glass
+  C5     partial  (built, waits on tests) Pour stream, lid pop and jar landing
+  C6     partial  The sale: coins, count-up, truck bob and exhaust
+  C7     partial  (built, waits on tests) UI press, icon pop-in, bob and sheet slide
+  C8     partial  (built, waits on tests) Patch petals and the Habitat bar tween
+  C9     partial  (built, waits on tests) Victory confetti
+  C10    missing  Tests and shots run with juice off
+  C11    missing  Flower sway, only if the frame budget allows
+  T.1    missing  every test run sets `show_hint = false` and `juice_enabled =
+  T1.1   missing  item 1: with `juice_enabled` false, a full harvest-to-sale r
+  T1.2   missing  item 1, the zero-time rule: the same recorded replay (`input
+  T2.1   missing  item 2: Reduce motion on → an uncap adds the cell pop but no
+  T3.1   missing  item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts 
+  T4.1   missing  item 4: the stream plays while `spin_speed` > 0.01 and stops
+  T5.1   missing  item 5: the pour stream shows during a fill and is gone afte
+  T6.1   missing  item 6: right after a sale `Economy.money` already holds the
+  T7.1   missing  item 7: a pressed button's touch rect keeps its size during 
+  T8.1   missing  item 8: planting adds a petal burst; the Habitat bar reaches
+  T9.1   missing  item 9: the victory adds a confetti burst and the overlay sh
+  T11.1  missing  item 11 (if kept): the flower material's sway amplitude is 0
+Order:
+   1. C11      9.55  2 goal(s) wait on it; designer feature; cost 0.45 (Patricia, Bob)
+   2. C6       9.55  2 goal(s) wait on it; designer feature; cost 0.45 (Patricia, Bob)
+   3. C10       7.0  1 goal(s) wait on it; designer feature; cost 0.0 ()
+   4. T1.1     3.83  designer feature; cost 0.17 (Quinn)
+   5. T1.2     3.83  designer feature; cost 0.17 (Quinn)
+   6. T2.1     3.83  designer feature; cost 0.17 (Quinn)
+   7. T3.1     3.83  designer feature; cost 0.17 (Quinn)
+   8. T4.1     3.83  designer feature; cost 0.17 (Quinn)
+   9. T5.1     3.83  designer feature; cost 0.17 (Quinn)
+  10. T6.1     3.83  designer feature; cost 0.17 (Quinn)
+  11. T7.1     3.83  designer feature; cost 0.17 (Quinn)
+  12. T8.1     3.83  designer feature; cost 0.17 (Quinn)
+  13. T9.1     3.83  designer feature; cost 0.17 (Quinn)
+  14. T.1       0.0  waits on C10, C11
+  15. T11.1     0.0  waits on C11
+gaps.json: game/reports/goal/0.3.5/gaps.json
+0.3.5-juice-pass.md: 0/23 goals done
+  C1     partial  (built, waits on tests) One juice player, presets in config
+  C2     partial  (built, waits on tests) A Reduce motion switch in Settings
+  C3     partial  (built, waits on tests) Uncapping pop
+  C4     partial  (built, waits on tests) Honey streams on the centrifuge glass
+  C5     partial  (built, waits on tests) Pour stream, lid pop and jar landing
+  C6     partial  The sale: coins, count-up, truck bob and exhaust
+  C7     partial  (built, waits on tests) UI press, icon pop-in, bob and sheet slide
+  C8     partial  (built, waits on tests) Patch petals and the Habitat bar tween
+  C9     partial  (built, waits on tests) Victory confetti
+  C10    missing  Tests and shots run with juice off
+  C11    missing  Flower sway, only if the frame budget allows
+  T.1    missing  every test run sets `show_hint = false` and `juice_enabled =
+  T1.1   missing  item 1: with `juice_enabled` false, a full harvest-to-sale r
+  T1.2   missing  item 1, the zero-time rule: the same recorded replay (`input
+  T2.1   missing  item 2: Reduce motion on → an uncap adds the cell pop but no
+  T3.1   missing  item 3: a real drag uncapping 3 cells adds 3 `uncap` bursts 
+  T4.1   missing  item 4: the stream plays while `spin_speed` > 0.01 and stops
+  T5.1   missing  item 5: the pour stream shows during a fill and is gone afte
+  T6.1   missing  item 6: right after a sale `Economy.money` already holds the
+  T7.1   missing  item 7: a pressed button's touch rect keeps its size during 
+  T8.1   missing  item 8: planting adds a petal burst; the Habitat bar reaches
+  T9.1   missing  item 9: the victory adds a confetti burst and the overlay sh
+  T11.1  missing  item 11 (if kept): the flower material's sway amplitude is 0
+Order:
+   1. C6       9.55  2 goal(s) wait on it; designer feature; cost 0.45 (Patricia, Bob)
+   2. C10       7.0  1 goal(s) wait on it; designer feature; cost 0.0 ()
+   3. T1.1     3.83  designer feature; cost 0.17 (Quinn)
+   4. T1.2     3.83  designer feature; cost 0.17 (Quinn)
+   5. T2.1     3.83  designer feature; cost 0.17 (Quinn)
+   6. T3.1     3.83  designer feature; cost 0.17 (Quinn)
+   7. T4.1     3.83  designer feature; cost 0.17 (Quinn)
+   8. T5.1     3.83  designer feature; cost 0.17 (Quinn)
+   9. T6.1     3.83  designer feature; cost 0.17 (Quinn)
+  10. T7.1     3.83  designer feature; cost 0.17 (Quinn)
+  11. T8.1     3.83  designer feature; cost 0.17 (Quinn)
+  12. T9.1     3.83  designer feature; cost 0.17 (Quinn)
+  13. T.1       0.0  waits on C10, C11
+  14. T11.1     0.0  waits on C11
+Ambiguous: C11
+gaps.json: game/reports/goal/0.3.5/gaps.json

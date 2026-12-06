@@ -1,0 +1,848 @@
+[gd_scene load_steps=29 format=3]
+
+[ext_resource type="Material" path="res://materials/bee_yellow.tres" id="m_bee"]
+[ext_resource type="Material" path="res://materials/bee_stripe.tres" id="m_stripe"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="m_wing"]
+[ext_resource type="Material" path="res://materials/hive_body.tres" id="m_body"]
+[ext_resource type="Material" path="res://materials/hive_lid.tres" id="m_lid"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="m_wood"]
+
+[sub_resource type="SphereMesh" id="Mesh_Abdomen"]
+material = ExtResource("m_bee")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="SphereMesh" id="Mesh_Head"]
+material = ExtResource("m_bee")
+radius = 0.28
+height = 0.56
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x120"]
+material = ExtResource("m_stripe")
+top_radius = 0.26486
+bottom_radius = 0.26486
+height = 0.125
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x240"]
+material = ExtResource("m_stripe")
+top_radius = 0.30595
+bottom_radius = 0.30595
+height = 0.125
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x360"]
+material = ExtResource("m_stripe")
+top_radius = 0.30595
+bottom_radius = 0.30595
+height = 0.125
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x480"]
+material = ExtResource("m_stripe")
+top_radius = 0.26486
+bottom_radius = 0.26486
+height = 0.125
+
+[sub_resource type="CylinderMesh" id="Mesh_Stripe3"]
+material = ExtResource("m_stripe")
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.125
+
+[sub_resource type="CylinderMesh" id="Mesh_Stripe4"]
+material = ExtResource("m_stripe")
+top_radius = 0.295
+bottom_radius = 0.295
+height = 0.125
+
+[sub_resource type="SphereMesh" id="Mesh_Eye"]
+material = ExtResource("m_stripe")
+radius = 0.14
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="Mesh_Mouth"]
+material = ExtResource("m_stripe")
+top_radius = 0.0625
+bottom_radius = 0.0625
+height = 0.125
+
+[sub_resource type="SphereMesh" id="Mesh_WingRound"]
+material = ExtResource("m_wing")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="Mesh_Segment"]
+material = ExtResource("m_stripe")
+top_radius = 0.0625
+bottom_radius = 0.0625
+height = 0.12
+
+[sub_resource type="SphereMesh" id="Mesh_Tip"]
+material = ExtResource("m_stripe")
+radius = 0.0625
+height = 0.125
+
+[sub_resource type="BoxMesh" id="Mesh_HiveFloor"]
+material = ExtResource("m_body")
+size = Vector3(1.3, 0.05, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_HiveWallX"]
+material = ExtResource("m_body")
+size = Vector3(0.05, 0.68, 1.3)
+
+[sub_resource type="BoxMesh" id="Mesh_HiveWallZ"]
+material = ExtResource("m_body")
+size = Vector3(1.22, 0.68, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_HiveLid"]
+material = ExtResource("m_lid")
+size = Vector3(1.4, 0.12, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_BarBack"]
+material = ExtResource("m_wood")
+size = Vector3(9, 0.12, 4.82)
+
+[sub_resource type="BoxMesh" id="Mesh_BarTB"]
+material = ExtResource("m_wood")
+size = Vector3(9, 0.7, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_BarLR"]
+material = ExtResource("m_wood")
+size = Vector3(0.12, 0.7, 4.82)
+
+[sub_resource type="BoxMesh" id="Mesh_PlusH"]
+material = ExtResource("m_stripe")
+size = Vector3(0.5, 0.14, 0.1)
+
+[sub_resource type="BoxMesh" id="Mesh_PlusV"]
+material = ExtResource("m_stripe")
+size = Vector3(0.14, 0.5, 0.1)
+
+[node name="Swarm" type="Node3D"]
+
+[node name="Hive" type="Node3D" parent="."]
+position = Vector3(0, 0.01, 0)
+
+[node name="HiveBody" type="Node3D" parent="Hive"]
+
+[node name="Floor" type="MeshInstance3D" parent="Hive/HiveBody"]
+position = Vector3(0, 0.015, 0)
+mesh = SubResource("Mesh_HiveFloor")
+
+[node name="WallXPos" type="MeshInstance3D" parent="Hive/HiveBody"]
+position = Vector3(0.63, 0.34, 0)
+mesh = SubResource("Mesh_HiveWallX")
+
+[node name="WallXNeg" type="MeshInstance3D" parent="Hive/HiveBody"]
+position = Vector3(-0.63, 0.34, 0)
+mesh = SubResource("Mesh_HiveWallX")
+
+[node name="WallZPos" type="MeshInstance3D" parent="Hive/HiveBody"]
+position = Vector3(0, 0.34, 0.63)
+mesh = SubResource("Mesh_HiveWallZ")
+
+[node name="WallZNeg" type="MeshInstance3D" parent="Hive/HiveBody"]
+position = Vector3(0, 0.34, -0.63)
+mesh = SubResource("Mesh_HiveWallZ")
+
+[node name="HiveLid" type="Node3D" parent="Hive"]
+position = Vector3(0, 0.74, 0)
+
+[node name="LidMesh" type="MeshInstance3D" parent="Hive/HiveLid"]
+mesh = SubResource("Mesh_HiveLid")
+
+[node name="FrameBars" type="Node3D" parent="Hive"]
+
+[node name="FrameBar1" type="Node3D" parent="Hive/FrameBars"]
+transform = Transform3D(0, 0.13, 0, 0, 0, -0.13, -0.13, 0, 0, -0.28, 0.348, 0)
+
+[node name="Back" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar1"]
+position = Vector3(0, -0.36, 0)
+mesh = SubResource("Mesh_BarBack")
+
+[node name="Top" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar1"]
+position = Vector3(0, -0.07, -2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Bottom" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar1"]
+position = Vector3(0, -0.07, 2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Left" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar1"]
+position = Vector3(-4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Right" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar1"]
+position = Vector3(4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="FrameBar2" type="Node3D" parent="Hive/FrameBars"]
+transform = Transform3D(0, 0.13, 0, 0, 0, -0.13, -0.13, 0, 0, -0.14, 0.348, 0)
+
+[node name="Back" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar2"]
+position = Vector3(0, -0.36, 0)
+mesh = SubResource("Mesh_BarBack")
+
+[node name="Top" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar2"]
+position = Vector3(0, -0.07, -2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Bottom" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar2"]
+position = Vector3(0, -0.07, 2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Left" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar2"]
+position = Vector3(-4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Right" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar2"]
+position = Vector3(4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="FrameBar3" type="Node3D" parent="Hive/FrameBars"]
+transform = Transform3D(0, 0.13, 0, 0, 0, -0.13, -0.13, 0, 0, 0, 0.348, 0)
+
+[node name="Back" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar3"]
+position = Vector3(0, -0.36, 0)
+mesh = SubResource("Mesh_BarBack")
+
+[node name="Top" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar3"]
+position = Vector3(0, -0.07, -2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Bottom" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar3"]
+position = Vector3(0, -0.07, 2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Left" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar3"]
+position = Vector3(-4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Right" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar3"]
+position = Vector3(4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="FrameBar4" type="Node3D" parent="Hive/FrameBars"]
+transform = Transform3D(0, 0.13, 0, 0, 0, -0.13, -0.13, 0, 0, 0.14, 0.348, 0)
+
+[node name="Back" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar4"]
+position = Vector3(0, -0.36, 0)
+mesh = SubResource("Mesh_BarBack")
+
+[node name="Top" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar4"]
+position = Vector3(0, -0.07, -2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Bottom" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar4"]
+position = Vector3(0, -0.07, 2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Left" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar4"]
+position = Vector3(-4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Right" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar4"]
+position = Vector3(4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="FrameBar5" type="Node3D" parent="Hive/FrameBars"]
+transform = Transform3D(0, 0.13, 0, 0, 0, -0.13, -0.13, 0, 0, 0.28, 0.348, 0)
+
+[node name="Back" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar5"]
+position = Vector3(0, -0.36, 0)
+mesh = SubResource("Mesh_BarBack")
+
+[node name="Top" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar5"]
+position = Vector3(0, -0.07, -2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Bottom" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar5"]
+position = Vector3(0, -0.07, 2.34)
+mesh = SubResource("Mesh_BarTB")
+
+[node name="Left" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar5"]
+position = Vector3(-4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Right" type="MeshInstance3D" parent="Hive/FrameBars/FrameBar5"]
+position = Vector3(4.44, -0.07, 0)
+mesh = SubResource("Mesh_BarLR")
+
+[node name="Bees" type="Node3D" parent="."]
+
+[node name="Bee1" type="Node3D" parent="Bees"]
+position = Vector3(-0.6, 1.25, 0.5)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee1"]
+rotation = Vector3(0, 0.69, 0)
+
+[node name="Body" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee1/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee1/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.427, 0.566, 0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.427, 0.566, -0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.474, 0.434, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee1/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee1/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, 0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, 0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, 0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, -0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, -0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, -0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Bee2" type="Node3D" parent="Bees"]
+position = Vector3(0.5, 1.35, -0.6)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee2"]
+rotation = Vector3(0, -2.26, 0)
+
+[node name="Body" type="Node3D" parent="Bees/Bee2/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee2/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee2/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee2/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee2/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee2/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee2/Pose/Face"]
+position = Vector3(0.427, 0.566, 0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee2/Pose/Face"]
+position = Vector3(0.427, 0.566, -0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee2/Pose/Face"]
+position = Vector3(0.474, 0.434, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee2/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee2/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee2/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee2/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee2/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee2/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, 0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, 0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, 0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, -0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, -0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee2/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, -0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Bee3" type="Node3D" parent="Bees"]
+position = Vector3(1.15, 1, 0.7)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee3"]
+rotation = Vector3(0, 2.66, 0)
+
+[node name="Body" type="Node3D" parent="Bees/Bee3/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee3/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee3/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee3/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee3/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee3/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee3/Pose/Face"]
+position = Vector3(0.427, 0.566, 0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee3/Pose/Face"]
+position = Vector3(0.427, 0.566, -0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee3/Pose/Face"]
+position = Vector3(0.474, 0.434, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee3/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee3/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee3/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee3/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee3/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee3/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, 0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, 0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, 0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, -0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, -0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee3/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, -0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Bee4" type="Node3D" parent="Bees"]
+position = Vector3(-0.1, 1.5, -1.25)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee4"]
+rotation = Vector3(0, -1.49, 0)
+
+[node name="Body" type="Node3D" parent="Bees/Bee4/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee4/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee4/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee4/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee4/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee4/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee4/Pose/Face"]
+position = Vector3(0.427, 0.566, 0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee4/Pose/Face"]
+position = Vector3(0.427, 0.566, -0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee4/Pose/Face"]
+position = Vector3(0.474, 0.434, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee4/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee4/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee4/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee4/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee4/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee4/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, 0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, 0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, 0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, -0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, -0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee4/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, -0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Bee5" type="Node3D" parent="Bees"]
+position = Vector3(-1, 1, -0.5)
+scale = Vector3(0.4, 0.4, 0.4)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee5"]
+rotation = Vector3(0, -0.47, 0)
+
+[node name="Body" type="Node3D" parent="Bees/Bee5/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee5/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee5/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee5/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee5/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee5/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee5/Pose/Face"]
+position = Vector3(0.427, 0.566, 0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee5/Pose/Face"]
+position = Vector3(0.427, 0.566, -0.115)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee5/Pose/Face"]
+position = Vector3(0.474, 0.434, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee5/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee5/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee5/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee5/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee5/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee5/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, 0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, 0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, 0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.3556, 0.7742, -0.115)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.4112, 0.8536, -0.115)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee5/Pose/Antennae"]
+position = Vector3(0.4749, 0.9174, -0.115)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Cue" type="Node3D" parent="."]
+position = Vector3(1.15, 1.8, 0.7)
+
+[node name="PlusH" type="MeshInstance3D" parent="Cue"]
+mesh = SubResource("Mesh_PlusH")
+
+[node name="PlusV" type="MeshInstance3D" parent="Cue"]
+mesh = SubResource("Mesh_PlusV")

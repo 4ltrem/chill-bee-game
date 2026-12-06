@@ -1,0 +1,279 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Material" path="res://materials/bee_yellow.tres" id="m_bee"]
+[ext_resource type="Material" path="res://materials/bee_stripe.tres" id="m_stripe"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="m_wing"]
+[ext_resource type="Material" path="res://materials/leaf.tres" id="m_leaf"]
+[ext_resource type="Material" path="res://materials/particle_petal_pink.tres" id="m_pink"]
+[ext_resource type="Material" path="res://materials/particle_petal_buttercup.tres" id="m_butter"]
+
+[sub_resource type="SphereMesh" id="Mesh_Abdomen"]
+material = ExtResource("m_bee")
+radius = 0.3
+height = 0.6
+
+[sub_resource type="SphereMesh" id="Mesh_Head"]
+material = ExtResource("m_bee")
+radius = 0.34
+height = 0.68
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x120"]
+material = ExtResource("m_stripe")
+top_radius = 0.26486
+bottom_radius = 0.26486
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x240"]
+material = ExtResource("m_stripe")
+top_radius = 0.30595
+bottom_radius = 0.30595
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x360"]
+material = ExtResource("m_stripe")
+top_radius = 0.30595
+bottom_radius = 0.30595
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_Band_x480"]
+material = ExtResource("m_stripe")
+top_radius = 0.26486
+bottom_radius = 0.26486
+height = 0.05
+
+[sub_resource type="CylinderMesh" id="Mesh_Stripe3"]
+material = ExtResource("m_stripe")
+top_radius = 0.23
+bottom_radius = 0.23
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="Mesh_Stripe4"]
+material = ExtResource("m_stripe")
+top_radius = 0.36
+bottom_radius = 0.36
+height = 0.06
+
+[sub_resource type="SphereMesh" id="Mesh_Eye"]
+material = ExtResource("m_stripe")
+radius = 0.14
+height = 0.28
+
+[sub_resource type="CylinderMesh" id="Mesh_Mouth"]
+material = ExtResource("m_stripe")
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.05
+
+[sub_resource type="SphereMesh" id="Mesh_WingRound"]
+material = ExtResource("m_wing")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="CylinderMesh" id="Mesh_Segment"]
+material = ExtResource("m_stripe")
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.12
+
+[sub_resource type="SphereMesh" id="Mesh_Tip"]
+material = ExtResource("m_stripe")
+radius = 0.05
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="Mesh_Streak"]
+material = ExtResource("m_stripe")
+top_radius = 0.03
+bottom_radius = 0.07
+height = 0.9
+
+[sub_resource type="CylinderMesh" id="Mesh_Stem"]
+material = ExtResource("m_leaf")
+top_radius = 0.06
+bottom_radius = 0.06
+height = 1.1
+
+[sub_resource type="BoxMesh" id="Mesh_Leaf"]
+material = ExtResource("m_leaf")
+size = Vector3(0.36, 0.1, 0.16)
+
+[sub_resource type="SphereMesh" id="Mesh_Petal"]
+material = ExtResource("m_pink")
+radius = 0.14
+height = 0.14
+
+[sub_resource type="SphereMesh" id="Mesh_Centre"]
+material = ExtResource("m_butter")
+radius = 0.1
+height = 0.2
+
+[node name="FlightEndurance" type="Node3D"]
+
+[node name="Bees" type="Node3D" parent="."]
+
+[node name="Bee1" type="Node3D" parent="Bees"]
+position = Vector3(-0.5, 0.9, 0)
+
+[node name="Pose" type="Node3D" parent="Bees/Bee1"]
+rotation = Vector3(0, 0, -0.2)
+
+[node name="Body" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="Abdomen" type="MeshInstance3D" parent="Bees/Bee1/Pose/Body"]
+position = Vector3(-0.3, 0.42, 0)
+mesh = SubResource("Mesh_Abdomen")
+
+[node name="Head" type="MeshInstance3D" parent="Bees/Bee1/Pose/Body"]
+position = Vector3(0.22, 0.5, 0)
+mesh = SubResource("Mesh_Head")
+
+[node name="Stripes" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="Stripe1" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.48, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x480")
+
+[node name="Stripe5" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.12, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x120")
+
+[node name="Stripe2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.36, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x360")
+
+[node name="Stripe6" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(-0.24, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Band_x240")
+
+[node name="Stripe3" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(0, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe3")
+
+[node name="Stripe4" type="MeshInstance3D" parent="Bees/Bee1/Pose/Stripes"]
+position = Vector3(0.22, 0.5, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Stripe4")
+
+[node name="Face" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="EyeL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.473, 0.58, 0.14)
+mesh = SubResource("Mesh_Eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.473, 0.58, -0.14)
+mesh = SubResource("Mesh_Eye")
+
+[node name="Mouth" type="MeshInstance3D" parent="Bees/Bee1/Pose/Face"]
+position = Vector3(0.53, 0.42, 0)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Mouth")
+
+[node name="Wings" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="WingPivotL" type="Node3D" parent="Bees/Bee1/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, 0.1154)
+
+[node name="WingL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Wings/WingPivotL"]
+position = Vector3(0, 0.1244, 0.1566)
+rotation = Vector3(0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="WingPivotR" type="Node3D" parent="Bees/Bee1/Pose/Wings"]
+position = Vector3(-0.12, 0.6196, -0.1154)
+
+[node name="WingR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Wings/WingPivotR"]
+position = Vector3(0, 0.1244, -0.1566)
+rotation = Vector3(-0.9, 0, 0)
+scale = Vector3(1, 1, 0.45)
+mesh = SubResource("Mesh_WingRound")
+
+[node name="Antennae" type="Node3D" parent="Bees/Bee1/Pose"]
+
+[node name="StalkL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.385357, 0.834378, 0.14)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkL2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.453141, 0.931183, 0.14)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipL" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.530923, 1.008965, 0.14)
+mesh = SubResource("Mesh_Tip")
+
+[node name="StalkR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.385357, 0.834378, -0.14)
+rotation = Vector3(0, 0, -0.436332)
+mesh = SubResource("Mesh_Segment")
+
+[node name="StalkR2" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.453141, 0.931183, -0.14)
+rotation = Vector3(0, 0, -0.785398)
+mesh = SubResource("Mesh_Segment")
+
+[node name="TipR" type="MeshInstance3D" parent="Bees/Bee1/Pose/Antennae"]
+position = Vector3(0.530923, 1.008965, -0.14)
+mesh = SubResource("Mesh_Tip")
+
+[node name="Streaks" type="Node3D" parent="."]
+
+[node name="Streak1" type="MeshInstance3D" parent="Streaks"]
+position = Vector3(-1.5, 1.15, -0.2)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Streak")
+
+[node name="Streak2" type="MeshInstance3D" parent="Streaks"]
+position = Vector3(-1.6, 1.45, 0.1)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Streak")
+
+[node name="Streak3" type="MeshInstance3D" parent="Streaks"]
+position = Vector3(-1.45, 1.3, 0.35)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_Streak")
+
+[node name="Flower" type="Node3D" parent="."]
+position = Vector3(1.2, 0, 0)
+
+[node name="Stem" type="MeshInstance3D" parent="Flower"]
+position = Vector3(0, 0.55, 0)
+mesh = SubResource("Mesh_Stem")
+
+[node name="Leaf" type="MeshInstance3D" parent="Flower"]
+position = Vector3(-0.14, 0.45, 0)
+rotation = Vector3(0, 0, -0.4)
+mesh = SubResource("Mesh_Leaf")
+
+[node name="Petals" type="Node3D" parent="Flower"]
+
+[node name="Petal1" type="MeshInstance3D" parent="Flower/Petals"]
+position = Vector3(0.2, 1.1, 0)
+mesh = SubResource("Mesh_Petal")
+
+[node name="Petal2" type="MeshInstance3D" parent="Flower/Petals"]
+position = Vector3(0.062, 1.1, 0.19)
+mesh = SubResource("Mesh_Petal")
+
+[node name="Petal3" type="MeshInstance3D" parent="Flower/Petals"]
+position = Vector3(-0.162, 1.1, 0.118)
+mesh = SubResource("Mesh_Petal")
+
+[node name="Petal4" type="MeshInstance3D" parent="Flower/Petals"]
+position = Vector3(-0.162, 1.1, -0.118)
+mesh = SubResource("Mesh_Petal")
+
+[node name="Petal5" type="MeshInstance3D" parent="Flower/Petals"]
+position = Vector3(0.062, 1.1, -0.19)
+mesh = SubResource("Mesh_Petal")
+
+[node name="Centre" type="MeshInstance3D" parent="Flower"]
+position = Vector3(0, 1.12, 0)
+mesh = SubResource("Mesh_Centre")

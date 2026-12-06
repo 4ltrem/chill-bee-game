@@ -22,6 +22,28 @@ func _flight_secs_to_full(flight: int) -> float:
 	return t
 
 
+## 12/5 designer pick: farm bees look 1x at Flight 0, at most bee_visual_speed_cap x at max, rising each level; the hive fill keeps the full bonus.
+func t_flight_bee_visual_speed_capped() -> void:
+	var e: Node = _eco()
+	var bees: Script = load("res://scripts/bees.gd")
+	var top: int = int(cv("flight_max_level"))
+	var cap: float = float(cv("bee_visual_speed_cap"))
+	ck(float(cv("bee_trip_speed")) <= 0.25, "Flight 0 trip pace is at most 0.25 trips/s (4 s a trip): %s" % str(cv("bee_trip_speed")))
+	var prev: float = 0.0
+	for lvl in top + 1:
+		e.call("set_level", "flight", lvl)
+		var f: float = float(bees.call("visual_speed_factor"))
+		ck(f > prev and f <= cap + 0.001, "level %d look factor %s rises and stays <= cap %s" % [lvl, str(f), str(cap)])
+		prev = f
+	e.call("set_level", "flight", 0)
+	near(float(bees.call("visual_speed_factor")), 1.0, "Flight 0 looks 1x", 0.001)
+	e.call("set_level", "flight", top)
+	near(float(bees.call("visual_speed_factor")), cap, "max Flight looks cap x", 0.001)
+	near(float(e.call("flight_multiplier")), 1.0 + float(cv("flight_speed_bonus_per_level")) * float(top), "hive fill bonus unchanged at max", 0.001)
+	e.call("set_level", "flight", 0)
+	_fin()
+
+
 ## At Flight level 3 and Swarm level 0 the hive fills (1 + bonus x 3) times as fast (+-2%) as at level 0.
 # goal T2.1
 func t_flight_fill_rate_level3() -> void:

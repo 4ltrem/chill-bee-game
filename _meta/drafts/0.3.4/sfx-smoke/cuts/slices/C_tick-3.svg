@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120" role="img">
+<title>slices C_tick-3.ogg</title>
+<rect x="0.0" y="0" width="54.5" height="120" fill="#8a8a8a" fill-opacity="0.22"/>
+<rect x="545.5" y="0" width="54.5" height="120" fill="#8a8a8a" fill-opacity="0.22"/>
+<line x1="0" x2="600" y1="26.4" y2="26.4" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="48.8" y2="48.8" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="71.2" y2="71.2" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="0" x2="600" y1="93.6" y2="93.6" stroke="#8a8a8a" stroke-opacity="0.25" stroke-width="0.5"/>
+<line x1="109.1" x2="109.1" y1="0" y2="120" stroke="#e0a020" stroke-width="1.2"/>
+<polyline points="27.3,116.0 81.8,115.0 136.4,110.9 190.9,109.2 245.5,90.9 300.0,85.7 354.5,84.8 409.1,90.1 463.6,101.1 518.2,113.2 572.7,116.0" fill="none" stroke="#3f8fd8" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="596" y="12" text-anchor="end" font-family="sans-serif" font-size="10" fill="#8a8a8a">0.11 s</text>
+</svg>

@@ -1,0 +1,67 @@
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 13 restricts, item 23 asserts, on farm view (forkicon)
+goal_agent:          13 [Changes] Supersedes `0.2-first-automation.md` item 10's "it hides when the press ends" and `main.gd`'s rule that `ForkIcon` shows on the farm view only.
+goal_agent:          23 [Changes] After this change every popup, sheet and menu (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay`, `VictoryOverlay`, the Dev panel) 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 12 covers the screen, item 13 shows something timed: is it still seen while the cover is up?
+goal_agent:          12 Note text 22 px, description 24 px, both ink on the sheet.
+goal_agent:          13 On a press over the combs, the fork grows out of the circle's centre and travels to the drag point over `fork_return_seconds`, then follows the drag and uncaps 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 12 covers the screen, item 16 shows something timed: is it still seen while the cover is up?
+goal_agent:          12 Note text 22 px, description 24 px, both ink on the sheet.
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 12 covers the screen, item 20 shows something timed: is it still seen while the cover is up?
+goal_agent:          12 Note text 22 px, description 24 px, both ink on the sheet.
+goal_agent:          20 `t_probe_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen` (a real tap on `SettingsButton` does not open `SettingsPanel` while the patch toa
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 12 covers the screen, item 28 shows something timed: is it still seen while the cover is up?
+goal_agent:          12 Note text 22 px, description 24 px, both ink on the sheet.
+goal_agent:          28 Today the camera pans from the hive (first stop) to the centrifuge (second stop) over `camera_pan_seconds` = 1.2 ("slow on purpose"), the hive zoom in and out t
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 16 covers the screen, item 13 shows something timed: is it still seen while the cover is up?
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent:          13 On a press over the combs, the fork grows out of the circle's centre and travels to the drag point over `fork_return_seconds`, then follows the drag and uncaps 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 16 covers the screen, item 20 shows something timed: is it still seen while the cover is up?
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent:          20 `t_probe_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen` (a real tap on `SettingsButton` does not open `SettingsPanel` while the patch toa
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 16 covers the screen, item 28 shows something timed: is it still seen while the cover is up?
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent:          28 Today the camera pans from the hive (first stop) to the centrifuge (second stop) over `camera_pan_seconds` = 1.2 ("slow on purpose"), the hive zoom in and out t
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 20 covers the screen, item 13 shows something timed: is it still seen while the cover is up?
+goal_agent:          20 Also restored: the mutation "the victory shows over an open Settings sheet" (`main.gd`'s `return not any_panel_open()` lets the victory through while `SettingsP
+goal_agent:          13 On a press over the combs, the fork grows out of the circle's centre and travels to the drag point over `fork_return_seconds`, then follows the drag and uncaps 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 20 covers the screen, item 16 shows something timed: is it still seen while the cover is up?
+goal_agent:          20 Also restored: the mutation "the victory shows over an open Settings sheet" (`main.gd`'s `return not any_panel_open()` lets the victory through while `SettingsP
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 20 covers the screen, item 28 shows something timed: is it still seen while the cover is up?
+goal_agent:          20 Also restored: the mutation "the victory shows over an open Settings sheet" (`main.gd`'s `return not any_panel_open()` lets the victory through while `SettingsP
+goal_agent:          28 Today the camera pans from the hive (first stop) to the centrifuge (second stop) over `camera_pan_seconds` = 1.2 ("slow on purpose"), the hive zoom in and out t
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 23 covers the screen, item 13 shows something timed: is it still seen while the cover is up?
+goal_agent:          23 After this change every popup, sheet and menu (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay`, `VictoryOverlay`, the Dev panel) 
+goal_agent:          13 On a press over the combs, the fork grows out of the circle's centre and travels to the drag point over `fork_return_seconds`, then follows the drag and uncaps 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 23 covers the screen, item 16 shows something timed: is it still seen while the cover is up?
+goal_agent:          23 After this change every popup, sheet and menu (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay`, `VictoryOverlay`, the Dev panel) 
+goal_agent:          16 Fill the Habitat bar to bring the wild bees back!" / FR placeholder), first in `STEP_KEYS`, before `hint_wait`: it shows as soon as the welcome overlay closes, 
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 23 covers the screen, item 20 shows something timed: is it still seen while the cover is up?
+goal_agent:          23 After this change every popup, sheet and menu (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay`, `VictoryOverlay`, the Dev panel) 
+goal_agent:          20 `t_probe_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen` (a real tap on `SettingsButton` does not open `SettingsPanel` while the patch toa
+goal_agent: REVIEW 0.3.3-playtest-fixes.md: item 23 covers the screen, item 28 shows something timed: is it still seen while the cover is up?
+goal_agent:          23 After this change every popup, sheet and menu (`SummaryModal`, `ShopPanel`, `JournalPanel`, `SettingsPanel`, `WelcomeOverlay`, `VictoryOverlay`, the Dev panel) 
+goal_agent:          28 Today the camera pans from the hive (first stop) to the centrifuge (second stop) over `camera_pan_seconds` = 1.2 ("slow on purpose"), the hive zoom in and out t
+goal_agent: spec_lint 0.3.3-playtest-fixes.md: no FAIL or WARN; read the REVIEW pairs
+0.3.3-playtest-fixes.md: 11/24 goals done (C12, C15, C16, C19, C22, T.1, T12.1, T15.1, T16.1, T18.1, T19.1)
+  C13    partial  (built, waits on tests) The fork comes out of the Harvest circle and goes back into 
+  C17    missing  Frame rate on the web build
+  C18    partial  (built, waits on tests) The quick-buy label says what the upgrade does
+  C20    partial  (built, waits on tests) The Settings and French-switch tests set aside from 0.3.2
+  C21    partial  (built, waits on tests) The zoom-hint tests set aside from 0.3.2
+  C23    partial  (built, waits on tests) Popups and menus always draw over the HUD
+  C24    partial  (built, waits on tests) The hint bubble gets Next and Skip all
+  C25    partial  (built, waits on tests) No text drawn behind the quick-buy bar or cut off at the scr
+  C26    partial  (built, waits on tests) The Shop button reads "Boutique" in French
+  C27    partial  (built, waits on tests) More left padding on the quick-buy label
+  C28    partial  (built, waits on tests) A faster centrifuge zoom, and both zoom timings in Dev
+  T13.1  missing  item 13: in the first zoom `ForkIcon` is visible and clears 
+  T17.1  missing  item 17: Quinn's profile report lists FPS per view on the we
+Order:
+   1. C17      8.77  1 goal(s) wait on it; play-test fix; cost 0.23 (Patricia)
+   2. T13.1    5.82  play-test fix; cost 0.18 (Quinn)
+   3. T17.1     0.0  waits on C17
+gaps.json: game/reports/goal/0.3.3/gaps.json
+goal_agent: state committed
+goal_agent: waiting-designer. Blackboard: game/reports/goal/0.3.3/blackboard.md
