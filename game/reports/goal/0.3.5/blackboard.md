@@ -3,7 +3,7 @@ spec: 0.3.5-juice-pass.md
 version: 0.3.5
 run: 0.3.5
 started: 2026-12-04
-result: waiting-tests
+result: done
 ---
 # Goal agent: 0.3.5-juice-pass.md (run 0.3.5)
 
@@ -3263,9 +3263,77 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C1, C3, C4, C5, C6, C8, C10, C11.
 
+## Resumed 2026-12-05
+
+Command: `goal_agent.py 0.3.5-juice-pass.md` (the run had stopped: `waiting-tests`).
+Branch `main`: stays on it.
+
+## Pass 35: scan (2026-12-05T20:08:31-05:00)
+
+Unit results from `game/reports/_runs/20261205-191007/unit.log`. 23 of 23 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (8 of 23)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 One juice player, presets in config | change | Patricia, Bob | done | 5/5 present: ✓ test t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice, ✓ test t_juice_bursts_never_push_live_particles_past_the_cap_twice, ✓ test t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice, ✓ test  ... |
+| C3 Uncapping pop | change | Patricia | done | ✓ node MoneyLabel, ✓ test t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice, ✓ test t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice, ✓ ledger 706b8c4 |
+| C4 Honey streams on the centrifuge glass | change | Patricia | done | ✓ node MoneyLabel, ✓ test t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice, ✓ ledger 4141a96 |
+| C5 Pour stream, lid pop and jar landing | change | Patricia | done | ✓ node MoneyLabel, ✓ test t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice, ✓ test t_lid_pop_peaks_at_lid_pop_scale_and_returns_to_rest_twice, ✓ ledger be856c9 |
+| C6 The sale: coins, count-up, truck bob and exhaust | change | Patricia, Bob | done | ✓ node MoneyLabel, ✓ node SummaryModal, ✓ test t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice, ✓ test t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice, ✓ ledger e017f69 |
+| C8 Patch petals and the Habitat bar tween | change | Patricia | done | ✓ node MoneyLabel, ✓ test t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice, ✓ test t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice, ✓ test t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice, ✓ ledger eb59057 |
+| C10 Tests and shots run with juice off | change | - | done | ✓ ledger 870dd18, ✓ tests every test goal of the spec is done |
+| C11 Flower sway, only if the frame budget allows | change | Patricia, Bob | done | ✓ test t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice, ✓ test t_flower_sway_amplitude_is_zero_with_juice_disabled_twice, ✓ ledger a9060f7 |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (done); not done: none.
+
+### Full suite (2026-12-05T20:08:31-05:00)
+
+- Check `full suite`: FAIL (exit 1)
+
+```
+FAIL    unit      379 passed, 1 failed  (godot exit 1, 18004 noise lines dropped)  game/reports/_runs/20261205-200831/unit.log
+    FAIL  t_gear_hidden_under_every_sheet_and_panel_twice  run 2 step Shop: the gear is hidden under the Shop sheet (its Close sat on the gear); diag: gear visible=true in_tree=true layer=FarmUI:<Control#7600733174769> modulate_a=1.00 rect=[P: 
+    ERROR: Parameter "m" TIME  t_lowered_frame_comes_back_empty_then_fills  757 ms wall
+    ERROR: PTIME  t_dev_bottling_seconds  906 ms wall
+    ERROR: Parameter TIME  t_dev_physical_key_toggles  652 ms wall
+    ERROR: Parameter "m" is nuTIME  t_dev_button_clear_of_hud  19478 ms wall
+    ERROR: PaTIME  t_shop_no_row_overlaps_other_controls  766 ms wall
+```
+- Brief for Quinn: `game/reports/goal/0.3.5/briefs/suite-fix1-quinn.md` (1901 chars)
+- Budget guard for Quinn: allow (reading 13 min old)
+
+**Quinn** (158,569 tokens, 12 turns, 28 s):
+
+I made no changes and didn't run anything. The one red test, `t_gear_hidden_under_every_sheet_and_panel_twice`, looks like a game finding. I couldn't confirm it by reading alone.
+
+- **Test:** `game/tests/test_playtest_a.gd:193`, failing at run 2, step Shop (line 206).
+- **Spec line:** none. The 0.3.5 spec never mentions the gear. The rule comes from 0.3.1 item 7 and the 11/23 play-test comment at `main.gd:251`: the gear hides while a panel or sheet is open.
+- **Stale test:** no. The only 0.3.5 change that touches this step is item 7, the sheet slide. `_pt_open_shop` already waits `sheet_slide_seconds` before the assert.
+- **Likely cause:** after the Shop opens, the gear is still visible, with `visible=true` and `modulate_a=1.0`. Run 1 passes, so a panel open/close loop earlier in the test probably leaves state behind. The most likely places are:
+  - `main.gd:254`, where `_process` sets the gear's visibility.
+  - `main.gd:305`, where `_refresh_icons` sets it again.
+  - `shop_ui.gd:146-177`, `is_sheet_open` and the sheet slide.
+  - `modal_panel.gd:57-85`, the panel open and close.
+- **Owner:** Patricia.
+
+The `ERROR: Parameter "m"` lines in the other tests look like log noise, not failures.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 12); end `success`
+
+- Check `full suite`: PASS
+- Green: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 142 lookups in 133 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 380 registered tests match 380 functions
+
 ## Result
 
-Last invocation (2026-12-05T19:59:39-05:00): waiting-tests.
+Last invocation (2026-12-05T20:30:14-05:00): done.
 
 Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/2026-12-05-goal-0.3.5/`
 
@@ -3328,4 +3396,5 @@ Transcripts: `_meta/sessions/runs/2026-12-04-goal-0.3.5/`, `_meta/sessions/runs/
 | Quinn, T7.1 fix 1 | 109,295 | 28,922 | 7 | 19 s |
 | Patricia, T7.1 fix 2 | 254,741 | 33,279 | 16 | 46 s |
 | Quinn, T9.1 | 432,527 | 53,308 | 20 | 81 s |
-| **Total** | **19,607,537** | | | |
+| Quinn, full suite fix 1 | 158,569 | 30,171 | 12 | 28 s |
+| **Total** | **19,766,106** | | | |

@@ -454,5 +454,13 @@
   "turns": 20,
   "seconds": 81,
   "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
+ },
+ {
+  "call": "Quinn, full suite fix 1",
+  "tokens": 158569,
+  "final": 30171,
+  "turns": 12,
+  "seconds": 28,
+  "transcripts": "_meta/sessions/runs/2026-12-05-goal-0.3.5"
  }
 ]
