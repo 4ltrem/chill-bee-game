@@ -90,7 +90,8 @@ var _spigot_jar_base: Vector3 = Vector3.ZERO   # the scene's jar spot; config.sp
 var _pour_stream: MeshInstance3D
 ## 0.3.5 row 13c: every direct Node3D child but SpigotJar and the stand lifts by config.centrifuge_raise (live in Dev), so the jar keeps
 ## its ground spot and the pour has a gap. Bob's placeholder stand goes in the scene as a Node3D named CentrifugeStand (stays on the ground).
-const RAISE_EXEMPT: Array[String] = ["SpigotJar", "CentrifugeStand"]
+const LEAN_OUT_PER_RAISE: float = 0.45   # LidLeanSpot moves this far out (local -x) per unit of raise (lid tilt ~70 deg)
+const RAISE_EXEMPT: Array[String] =["SpigotJar", "CentrifugeStand", "LidLeanSpot", "CentrifugeLidSpot"]   # the lid's lean spots stay on the ground
 var _lifted: Array[Node3D] = []
 var _raise_local: float = 0.0   # the lift applied so far, in this node's own units
 var _crank: Node3D   # Lid/.../Crank (0.2 item 11): turns with Gear1 at the same rate and direction
@@ -654,6 +655,8 @@ func _apply_raise() -> void:
 	_raise_local = want
 	for n in _lifted:
 		n.position.y += d
+	if _lid_spot != null:   # the leaned lid stays on the ground; it leans from further out so the raised bucket does not cut into it
+		_lid_spot.position.x -= d * LEAN_OUT_PER_RAISE
 	if _lid_motion != null:
 		_lid_motion.shift_closed(d)
 
