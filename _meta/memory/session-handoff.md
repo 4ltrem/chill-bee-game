@@ -5,11 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-07T01:50:15.264Z
+  modified: 2026-12-07T03:45:46.283Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
+**12/6 22:50 f2f8e57: final UI polish (resize re-layout, padding; tabs 28 px padded = designer pick; Shop sheet top 168 -> 120 placeholder to confirm); builds rebuilt from it (exe 75.4 MB, web 12.1 MB). Tag 0.3.5 still on dcfd301: move to f2f8e57 when the designer OKs; then push + itch on the designer's word. Row 17 (aspect ratio) done tonight.**
 **12/6 20:55 7d855f0: Settings labels cream (contrast test), sold jars ride out on the bed, coins land on the coin icon; builds rebuilt from it. Tag 0.3.5 still on dcfd301: move to 7d855f0 when the designer OKs. A5/A7 grader feedback logged in MILESTONES (a146408). 54 transcripts 12/1-12/6 not exported to _meta/sessions (designer to decide at end of day).**
 **12/6 20:30 a435e53: quick-buy one-line short effect + name line, Journal bee / Shop stall gold icons; builds rebuilt from it (exe 75.4 MB, web 12.1 MB). Tag 0.3.5 still on dcfd301: move it to a435e53 once the designer plays it or says so. Known x6 flake: t_crate_fulls_fly_to_truck_on_return (x1 green). A5/A7 grader feedback: none on file (searched sessions to 12/1).**
 **12/6 18:30 FINAL = dcfd301, tag 0.3.5 MOVED there (local, not pushed; designer pick).** Music round: Jemmy Lafontaine's track `main_theme.ogg` (master WAV gitignored + export-excluded), Settings volume sliders + bigger pill switches + credit under the Music slider ([[music-credit]]), README Special Thanks. Tests: 403/406 `_runs/20261206-180114` → 3 fixed, 8 green `-181218`, crate x1 `-181233`. Builds rebuilt from dcfd301: exe 75.3 MB, web zip 12.1 MB. NEXT: designer play-checks music/settings; push main + tag and itch upload only when the designer says; demo link resubmitted. After the final: row 17 aspect ratio, coin size vs preview, Heated Fork icon ellipse a bit left of the tines, mutations.json "choice is never saved" line check.
