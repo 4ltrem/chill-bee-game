@@ -503,6 +503,8 @@ func _fly_coins(fly: float, cfg: GameConfig) -> void:
 		if sell != null:
 			from = sell.get_global_rect().get_center()
 	var to: Vector2 = _money_label.get_global_rect().get_center()
+	if _coin_icon != null and is_instance_valid(_coin_icon) and _coin_icon.is_visible_in_tree():
+		to = _coin_icon.get_global_rect().get_center()   # 12/6 play-test: the coins land in the coin icon left of the money
 	while _coins.size() < cfg.sale_coin_count:
 		var coin := SaleCoin.new()
 		coin.name = "SaleCoin%d" % _coins.size()

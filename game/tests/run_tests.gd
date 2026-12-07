@@ -269,6 +269,7 @@ func _run() -> void:
 		"t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice",
 		# 0.3.5 play-test rows 3, 4, 8, 9, 12 (test_sfx.gd): money on return, coin stack, coin icon, sale_coins on landing, truck_arrive, upgrade pitch
 		"t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice", "t_money_counter_has_coin_icon_left_of_the_label_twice",
+		"t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice", "t_sale_coins_fly_to_the_coin_icon_twice",
 		"t_sale_coins_plays_on_landing_not_at_the_sale_twice", "t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice", "t_truck_arrive_volume_rises_over_the_return_leg_twice",
 		"t_buy_upgrade_pitch_rises_with_level_and_caps_twice",
 		"t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice", "t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice",

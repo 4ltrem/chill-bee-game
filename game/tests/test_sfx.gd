@@ -310,6 +310,75 @@ func t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice() -> void:
 	_fin()
 
 
+## 12/6 play-test: the sold jars stay on the bed for the drive out (they vanished as the summary closed) and give way to the coin stack on the return leg.
+func t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice() -> void:
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			_fin()
+			return
+		var tk: Node = r["tk"]
+		var bed: Node = tk.find_child("BedJars", true, false)
+		ck(bed != null, "%s: the truck has BedJars" % L)
+		if bed == null:
+			_fin()
+			return
+		ck(bool(tk.get("away")), "%s step leaving: the truck has left" % L)   # _pr_sold_truck advances until away
+		var sold: int = int(tk.get("trip_jars"))
+		ck(sold > 0, "%s step leaving: the trip carries the sold jars (%d)" % [L, sold])
+		eq(_coins_up(bed), mini(sold, bed.get_child_count()), "%s step leaving: the sold jars are still on the bed" % L)
+		tk.set("trip_elapsed", float(tk.call("return_leg_start")) - 0.2)
+		tk.call("advance", 0.05)
+		eq(_coins_up(bed), mini(sold, bed.get_child_count()), "%s step away: still on the bed before the return leg" % L)
+		tk.call("advance", 0.3)
+		eq(_coins_up(bed), 0, "%s step return leg: the bed is empty (the coin stack replaces the jars)" % L)
+		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
+		tk.call("advance", 0.1)
+		r["e"].call("reset")
+	_fin()
+
+
+## 12/6 play-test: the sale coins land on the coin icon (MoneyGlyph) left of the money, not on the number.
+func t_sale_coins_fly_to_the_coin_icon_twice() -> void:
+	_set_cfg("juice_enabled", true)
+	var m: Node = await _mk_main()
+	for run in [1, 2]:
+		var L: String = "run %d" % run
+		var r: Dictionary = await _pr_sold_truck(m)
+		if r.is_empty():
+			break
+		var tk: Node = r["tk"]
+		var icon: Control = _nn(m, "MoneyGlyph") as Control
+		ck(icon != null, "%s: MoneyGlyph exists" % L)
+		tk.set("trip_elapsed", float(tk.call("trip_seconds")) - 0.05)
+		tk.call("advance", 0.1)
+		var coin: Control = null
+		var waited: float = 0.0
+		while waited < 3.0:
+			for c in m.find_children("SaleCoin*", "", true, false):
+				if (c as Control).visible:
+					coin = c as Control
+			if coin != null:
+				break
+			await _frames(1)
+			waited += 0.016
+		ck(coin != null, "%s step return: a sale coin flies" % L)
+		if coin != null and icon != null:
+			var target: Vector2 = icon.get_global_rect().get_center()
+			var last: Vector2 = coin.get_global_rect().get_center()
+			var t: float = 0.0
+			while coin.visible and t < 4.0:
+				last = coin.get_global_rect().get_center()
+				await _frames(1)
+				t += 0.016
+			ck(last.distance_to(target) <= 24.0, "%s step land: the coin's last spot %s is on the coin icon %s" % [L, last, target])
+		r["e"].call("reset")
+	_set_cfg("juice_enabled", false)
+	_fin()
+
+
 func _coins_up(stack: Node) -> int:
 	var n: int = 0
 	for c in stack.get_children():

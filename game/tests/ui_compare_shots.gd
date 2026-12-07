@@ -20,6 +20,7 @@ const MOMENTS: Array = [
 	{"name": "1b-shop-closed", "caption": "0.2.1 shop, closed / at rest: the farm as first seen (compact: panel showing; sheet: Shop button)", "step": "_step_shop_closed"},
 	{"name": "1c-shop-open", "caption": "0.2.1 shop open, all seven rows (sheet: opened with the Shop button; compact: same view as 1b)", "step": "_step_shop_open"},
 	{"name": "1c2-shop-hive", "caption": "0.3.3 item 12: the Shop's Hive tab, five rows with RowDesc and RowNote at 720 x 1280", "step": "_step_shop_hive"},
+	{"name": "1d-settings", "caption": "12/6: the Settings sheet (switches, volume sliders, composer credit)", "step": "_step_settings"},
 	{"name": "2-farm-hive-full", "caption": "hive full, Harvest (fork) button showing", "step": "_step_hive_full"},
 	{"name": "3-zoom-hive", "caption": "first zoom on the hive, rack risen and settled, Back visible", "step": "_step_zoom_hive"},
 	{"name": "4-zoom-scraping", "caption": "rack risen, a row scraped, cells flying to the bucket (slowed 0.1x for the shot)", "step": "_step_zoom_scraping"},
@@ -262,7 +263,23 @@ func _step_shop_hive() -> Dictionary:
 	return {"expect": ["Row_heated_fork"]}
 
 
+## 12/6: the Settings sheet over the farm (the Shop sheet from 1c closed first).
+func _step_settings() -> Dictionary:
+	var shop: Node = main.find_child("ShopPanel", true, false)
+	if shop != null and shop.has_method("set_sheet_open"):
+		shop.call("set_sheet_open", false)
+	var ui: Node = main.get_tree().get_first_node_in_group("settings_ui")
+	if ui == null or not ui.has_method("open"):
+		return {"missing": "this version has no settings sheet"}
+	ui.call("open")
+	await _gwait(0.8)
+	return {"expect": ["SettingsPanel"]}
+
+
 func _step_hive_full() -> Dictionary:
+	var ui: Node = main.get_tree().get_first_node_in_group("settings_ui")
+	if ui != null and ui.has_method("close"):
+		ui.call("close")   # close the sheet shot 1d opened
 	var shop: Node = main.find_child("ShopPanel", true, false)
 	if shop != null and shop.has_method("set_sheet_open"):
 		shop.call("set_sheet_open", false)   # close the sheet shot 1c opened

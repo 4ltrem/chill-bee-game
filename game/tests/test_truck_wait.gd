@@ -95,7 +95,8 @@ func t_truck_jar_after_departure_goes_to_crate() -> void:
 	eq(int(t.get("loaded_jars")), 0, "a jar bottled after departure is not counted on the truck")
 	await _wait(fly + 0.6)
 	t.call("advance", 0.05)
-	eq(_bed_count(t as Node), 0, "no jar's flight ended at a bed slot after departed")
+	# 12/6: the sold load now rides out on the bed (trip_jars) until the return leg; the late jar must not add to it
+	eq(_bed_count(t as Node), int(t.get("trip_jars")), "no jar's flight ended at a bed slot after departed (the bed shows only the sold load)")
 	eq(int(t.get("crate_jars")), 1, "the jar stayed in the crate after landing")
 	ck(t.get("away"), "the truck is still away")
 	_eco().call("reset")

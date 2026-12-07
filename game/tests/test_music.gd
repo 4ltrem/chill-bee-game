@@ -59,6 +59,14 @@ func _mu_settings_ui() -> Node:
 	return ui
 
 
+## WCAG relative luminance: sRGB channels linearised first (Color.get_luminance skips that step).
+func _mu_rel_lum(c: Color) -> float:
+	var ch: Array = []
+	for v in [c.r, c.g, c.b]:
+		ch.append(v / 12.92 if v <= 0.04045 else pow((v + 0.055) / 1.055, 2.4))
+	return 0.2126 * ch[0] + 0.7152 * ch[1] + 0.0722 * ch[2]
+
+
 ## Put the volumes (static, shared by every test) back to the defaults so no later test starts quiet.
 func _mu_restore_volumes(ui: Node) -> void:
 	if ui != null:
@@ -212,6 +220,17 @@ func t_settings_sheet_fits_viewport_and_credit_under_music_slider_reads_en_fr_tw
 			ck(gap >= -1.0 and gap <= 60.0, "%s: the credit sits right under the Music slider (gap %.0f px)" % [loc, gap])
 			ck(credit.get_theme_font_size("font_size") >= 28, "%s: the credit text is at least 28 px" % loc)
 			ck(credit.is_visible_in_tree(), "%s: the credit is visible" % loc)
+			# 12/6 play-test: ink labels on the dark-brown sheet were unreadable; every Label on the sheet must contrast with it (WCAG 4.5:1)
+			var bg_box: StyleBoxFlat = panel.get_theme_stylebox("panel") as StyleBoxFlat
+			if bg_box != null:
+				for lab in panel.find_children("*", "Label", true, false):
+					if not (lab as Label).is_visible_in_tree() or (lab as Label).text == "" or lab.name == "TextMirror":   # TextMirror = a button's caption, on the button face
+						continue
+					var fc: Color = (lab as Label).get_theme_color("font_color")
+					var l1: float = _mu_rel_lum(fc)
+					var l2: float = _mu_rel_lum(bg_box.bg_color)
+					var ratio: float = (maxf(l1, l2) + 0.05) / (minf(l1, l2) + 0.05)
+					ck(ratio >= 4.5, "%s: '%s' (%s) contrasts with the sheet (%.1f:1, needs 4.5)" % [loc, (lab as Label).text, lab.name, ratio])
 		await _au_close(m)
 	TranslationServer.set_locale(saved_locale)
 	_pt_drop(m)

@@ -35,6 +35,7 @@ var loaded_jars: int = 0
 var crate_jars: int = 0
 var away: bool = false
 var trip_elapsed: float = 0.0
+var trip_jars: int = 0    # 12/6: jars sold this trip, shown on the bed until the return leg
 var held_money: int = 0   # 0.3.5 row 3: the sale amount carried while the truck is away; credited on return
 
 var capacity: int:
@@ -152,6 +153,7 @@ func _try_depart() -> void:
 	if not _departure_pending or _flying_to_bed > 0:
 		return
 	_departure_pending = false
+	trip_jars = loaded_jars   # 12/6 play-test: the sold jars stay on the bed for the outbound leg (they vanished at the engine start)
 	loaded_jars = 0
 	away = true
 	trip_elapsed = 0.0
@@ -445,6 +447,9 @@ func _build_crate_jars() -> void:
 
 func _refresh_jars() -> void:
 	var bed_shown: int = maxi(loaded_jars - _flying_to_bed, 0)
+	if away and not _return_leg_sent:
+		bed_shown = trip_jars   # outbound: the sold load rides away; the coin stack replaces it on the return leg
+	bed_shown = mini(bed_shown, _bed_jars.size())
 	var crate_shown: int = maxi(crate_jars - _flying_to_crate, 0)
 	for i in _bed_jars.size():
 		_bed_jars[i].visible = i < bed_shown

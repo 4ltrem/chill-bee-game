@@ -158,7 +158,7 @@ func _make_row_label(node_name: String) -> Label:
 	var label: Label = Label.new()
 	label.name = node_name
 	label.add_theme_font_size_override("font_size", SWITCH_FONT_SIZE)
-	label.add_theme_color_override("font_color", Style.INK)
+	label.add_theme_color_override("font_color", Style.CREAM)   # 12/6 play-test: the sheet is dark brown (StyleBox_modal), ink text vanished on it
 	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
