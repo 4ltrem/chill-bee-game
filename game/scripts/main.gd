@@ -78,6 +78,9 @@ func _ready() -> void:
 	_bees = find_child("Bees", true, false) as Bees
 	_zoom_framing = find_child("ZoomFraming", true, false) as Node3D
 	_harvest_ui = find_child("HarvestUI", true, false) as HarvestUI
+	if not get_viewport().size_changed.is_connected(_on_view_resized):
+		get_viewport().size_changed.connect(_on_view_resized)   # 12/6 polish: the Tools circle and the second stop follow a resized window
+	_place_tools_button.call_deferred()
 	_fork_icon = find_child("ForkIcon", true, false) as FloatingIcon
 	if _fork_icon != null and _farm_ui != null and _fork_icon.get_parent() == _farm_ui:
 		var fork_anchor: Node = _fork_icon.get_node_or_null(_fork_icon.anchor_path)
@@ -499,6 +502,29 @@ func back() -> void:
 			_going_back = true   # the frame is already sinking; the zoom ends when it is down
 
 
+const TOOLS_RIGHT: float = 24.0    # the Tools circle's inset from the right edge (scene: 720 - 696)
+const TOOLS_BOTTOM: float = 232.0  # and from the bottom (scene: 1280 - 1048), kept at any window size
+
+
+## 12/6 polish: the window changed shape. The Tools circle keeps its corner inset; at the second stop the camera re-frames at once.
+func _on_view_resized() -> void:
+	_place_tools_button()
+	if _at_second_stop and zoom == Zoom.NONE and _spin_pan_timer <= 0.0 and _farm_camera != null:
+		if _cam_tween != null and _cam_tween.is_valid():
+			_cam_tween.kill()
+		var pose: Dictionary = second_stop_pose()
+		_farm_camera.global_position = pose["position"]
+		_farm_camera.size = pose["size"]
+
+
+func _place_tools_button() -> void:
+	var tb: Control = find_child("ToolsButton", true, false) as Control   # contract: optional (Bob's node; absent in older scenes)
+	if tb == null:
+		return
+	var view: Vector2 = _view_px()
+	tb.position = Vector2(view.x - TOOLS_RIGHT - tb.size.x, view.y - TOOLS_BOTTOM - tb.size.y)
+
+
 ## Timers of the zoom sequence, separate from _process so a headless test can step them.
 func advance(delta: float) -> void:
 	if _spin_pan_timer > 0.0:
@@ -831,7 +857,9 @@ func second_stop_pose() -> Dictionary:
 	var fits: bool = rect.size.x <= width and rect.size.y <= size * (1.0 - shop_share)
 	if not fits:
 		CellFlight.warn_once("pan_zoom_size", "main.gd: pan_zoom_size %.3f is too small for the centrifuge, crate and truck plus pan_margin (needs %.3f)." % [size, maxf(rect.size.x / aspect, rect.size.y / (1.0 - shop_share))])
-	var plane_x: float = rect.position.x + width * 0.5                       # view centre on the camera plane
+	# 12/6 polish: the composition is laid out for a 9:16 view; a wider window adds its extra width evenly on both sides
+	var base_width: float = size * minf(aspect, 720.0 / 1280.0)
+	var plane_x: float = rect.position.x + base_width * 0.5                  # view centre on the camera plane
 	var plane_y: float = rect.position.y - shop_share * size + size * 0.5
 	var home_x: float = _cam_home_pos.dot(right)
 	var home_y: float = _cam_home_pos.dot(up)

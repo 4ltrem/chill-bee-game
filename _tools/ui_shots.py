@@ -50,7 +50,7 @@ def out_rel(label):
     return label if "/" in label else f"builds/{label}/ui"
 
 
-def shoot(label, tree, script, timeout, sets=(), time_scale=6.0):
+def shoot(label, tree, script, timeout, sets=(), time_scale=6.0, resolution="720x1280"):
     game = os.path.join(tree, "game")
     if not os.path.isfile(os.path.join(game, "project.godot")):
         return f"{label}: no game/project.godot under {tree}"
@@ -59,7 +59,7 @@ def shoot(label, tree, script, timeout, sets=(), time_scale=6.0):
         shutil.copyfile(script, dest)
     out = os.path.join(game, "reports", *out_rel(label).split("/"))
     os.makedirs(out, exist_ok=True)
-    cmd = [GODOT, "--path", game, "--resolution", "720x1280", "--position", "0,0",
+    cmd = [GODOT, "--path", game, "--resolution", resolution, "--position", "0,0",
            "-s", "res://tests/ui_compare_shots.gd", "--", label, *sets]
     print(f"ui_shots: {label} ...", file=sys.stderr, flush=True)
     try:
@@ -97,6 +97,8 @@ def main(argv=None):
                     help="a Design Votes option: config key=value, or Node.prop=value / Node.prop*=value (a scene mock); repeatable")
     ap.add_argument("--time-scale", type=float, default=6.0,
                     help="CB_TIME_SCALE for the shot script (default 6; 1 = real speed)")
+    ap.add_argument("--resolution", default="720x1280",
+                    help="window size WxH for the shot run (default 720x1280; 12/6: a wide or tall window checks the resize layout)")
     a = ap.parse_args(argv)
     if not os.path.isfile(a.script):
         sys.exit(f"ui_shots: no shot script at {a.script}")
@@ -105,7 +107,7 @@ def main(argv=None):
         label, _, tree = t.partition("=")
         if not tree:
             sys.exit(f"ui_shots: expected LABEL=WORKTREE, got {t}")
-        lines.append(shoot(label, os.path.abspath(tree), os.path.abspath(a.script), a.timeout, with_defaults(a.set), a.time_scale))
+        lines.append(shoot(label, os.path.abspath(tree), os.path.abspath(a.script), a.timeout, with_defaults(a.set), a.time_scale, a.resolution))
         if a.collect:
             src = os.path.join(tree, "game", "reports", *out_rel(label).split("/"))
             if os.path.isdir(src):
