@@ -5,11 +5,13 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-07T03:45:46.283Z
+  modified: 2026-12-07T04:24:14.344Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
+**12/6 23:30 SHIPPED: tag 0.3.5 = f66bcaf (selected-tab hover fix; unit 413/413 `_runs/20261206-231116`), main + tag pushed; builds from f66bcaf (exe 75.4 MB, web zip 12.1 MB). Itch: designer uploads `game/builds/chill-bee-game-0.3.5-web.zip` on itch's web page (no butler here), then resubmits the demo link. Left: end of day (54 transcripts unexported); after-final list below.**
+**12/6 23:25 236026d: resize centring (Tools circle re-placed on size_changed, second stop centred; full unit 413/413 `_runs/20261206-230019`, ui 13, touch 4). Then the selected-tab hover (row 18; designer picked it for the last hour): shop_ui.gd hover_pressed = pressed, UNCOMMITTED until Rex's tests + windows/web rebuild pass. NEXT: commit it, ask the designer to move tag 0.3.5 (now dcfd301) to the latest commit, push + itch + demo link on their word. 54 transcripts still unexported (end of day).**
 **12/6 22:50 f2f8e57: final UI polish (resize re-layout, padding; tabs 28 px padded = designer pick; Shop sheet top 168 -> 120 placeholder to confirm); builds rebuilt from it (exe 75.4 MB, web 12.1 MB). Tag 0.3.5 still on dcfd301: move to f2f8e57 when the designer OKs; then push + itch on the designer's word. Row 17 (aspect ratio) done tonight.**
 **12/6 20:55 7d855f0: Settings labels cream (contrast test), sold jars ride out on the bed, coins land on the coin icon; builds rebuilt from it. Tag 0.3.5 still on dcfd301: move to 7d855f0 when the designer OKs. A5/A7 grader feedback logged in MILESTONES (a146408). 54 transcripts 12/1-12/6 not exported to _meta/sessions (designer to decide at end of day).**
 **12/6 20:30 a435e53: quick-buy one-line short effect + name line, Journal bee / Shop stall gold icons; builds rebuilt from it (exe 75.4 MB, web 12.1 MB). Tag 0.3.5 still on dcfd301: move it to a435e53 once the designer plays it or says so. Known x6 flake: t_crate_fulls_fly_to_truck_on_return (x1 green). A5/A7 grader feedback: none on file (searched sessions to 12/1).**
