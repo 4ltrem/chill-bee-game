@@ -11,6 +11,8 @@ const FONT_PX: int = 28              # V12
 const TILE_PX: float = 112.0       # 0.3.5 play-test: was 136; the title line now sits above it
 const BUTTON_W_PX: float = 136.0   # was 160; still over V11's 120
 const NAME_KEYS: Dictionary = ShopUI.NAME_KEYS   # the Shop row's own tr() keys
+const UiPad = preload("res://scripts/ui_pad.gd")
+const BAR_PAD: float = 12.0   # least px between the bar's content and its edge
 
 var _bar: Control
 var _name: Label
@@ -52,6 +54,7 @@ func _bind() -> void:
 	_bar = root.find_child(BAR, true, false) as Control
 	if _bar == null:
 		return
+	UiPad.pad_box(_bar, "panel", 0.0, BAR_PAD, BAR_PAD, BAR_PAD)   # final UI polish 12/6: Buy touched the bar's right edge; 12 px right, top and bottom
 	_name = _bar.find_child("QuickBuyName", true, false) as Label
 	_price = _bar.find_child("QuickBuyPrice", true, false) as Label
 	_button = _bar.find_child("QuickBuyButton", true, false) as Button
@@ -68,6 +71,7 @@ func _bind() -> void:
 	if _button != null:
 		_button.custom_minimum_size.y = maxf(_button.custom_minimum_size.y, MIN_BUTTON_PX)
 		_button.add_theme_font_size_override("font_size", FONT_PX)
+		UiPad.pad_button(_button, BAR_PAD)
 		_button.pressed.connect(_buy)
 	for label: Label in [_name, _price, _level]:
 		if label != null:

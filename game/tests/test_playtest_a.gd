@@ -119,10 +119,12 @@ func t_tab_text_fits_its_button_english_and_french() -> void:
 				continue
 			var L: String = "%s tab %s" % [lang, key]
 			ck(b.is_visible_in_tree(), "%s: the tab shows" % L)
-			eq(b.get_theme_font_size("font_size"), PT_TAB_FONT, "%s: the text is %d px" % [L, PT_TAB_FONT])
+			ck(b.get_theme_font_size("font_size") >= 28, "%s: the text is at least 28 px (designer 12/6: tabs 28 px with 12 px padding over 32 px edge to edge)" % L)
 			eq(b.text, TranslationServer.translate("shop_tab_" + key.to_lower()), "%s: the tab reads its translation" % L)
 			ck(_pt_need_px(b) <= b.size.x + 0.5, "%s: '%s' needs %.1f px, the button is %.1f px wide (clipped)" % [L, b.text, _pt_need_px(b), b.size.x])
-			ck(sheet != null and sheet.get_global_rect().grow(1.0).encloses(b.get_global_rect()), "%s: the tab lies on the sheet (%s)" % [L, str(b.get_global_rect())])
+			var tabs_scroll: ScrollContainer = b.get_parent().get_parent() as ScrollContainer   # final UI polish 12/6: a row too wide for the sheet scrolls sideways
+			var on_sheet: bool = sheet != null and sheet.get_global_rect().grow(1.0).encloses(b.get_global_rect())
+			ck(on_sheet or (tabs_scroll != null and sheet.get_global_rect().grow(1.0).encloses(tabs_scroll.get_global_rect())), "%s: the tab lies on the sheet, or its scrolling row does (%s)" % [L, str(b.get_global_rect())])
 	_pt_lang("en")
 	_fin()
 

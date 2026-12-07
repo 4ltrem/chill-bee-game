@@ -189,3 +189,213 @@ func t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice() -> void:
 		await _wait(float(cv("sheet_slide_seconds")) + 0.1)
 	_restore_scale()
 	_fin()
+
+
+# --- final UI polish 12/6 (designer: "make the ui responsive to window resize", then padding): tests are written from the brief ---
+# The window is resized with `root.size = Vector2i(w, h)` (the root Window; project.godot stretches canvas_items with aspect "expand" from 720 x 1280),
+# then 2 frames. The viewport grows in one direction, so each test first checks the visible rect really took the new shape.
+
+const RS_SIZES: Array[Vector2i] = [Vector2i(720, 1280), Vector2i(1080, 1280), Vector2i(720, 1600), Vector2i(1280, 720)]
+const RS_MARGIN: float = 16.0
+const RS_PAD: float = 12.0
+const RS_EPS: float = 0.5
+const RS_HUD: Array[String] = ["TopInfo", "TopRow", "MoneyLabel", "HabitatPill", "SettingsButton", "ShopButton", "JournalButton", "QuickBuy", "DevButton"]
+const RS_APART: Array[String] = ["MoneyLabel", "HabitatPill", "SettingsButton", "ShopButton", "JournalButton", "QuickBuy", "DevButton"]   # TopInfo and TopRow hold the first two on purpose
+
+
+## The visible rect the stretch (canvas_items, expand, base size from project.godot) gives a window of this size.
+func _rs_expected(win: Vector2i) -> Vector2:
+	var base := Vector2(float(ProjectSettings.get_setting("display/window/size/viewport_width")), float(ProjectSettings.get_setting("display/window/size/viewport_height")))
+	var k: float = minf(float(win.x) / base.x, float(win.y) / base.y)
+	return Vector2(float(win.x) / k, float(win.y) / k)
+
+
+## Resizes the root window and waits 2 frames; true when the visible rect took the shape the stretch gives.
+func _rs_resize(win: Vector2i) -> bool:
+	root.size = win
+	await _frames(2)
+	var want: Vector2 = _rs_expected(win)
+	var got: Vector2 = root.get_visible_rect().size
+	return absf(got.x - want.x) <= 2.0 and absf(got.y - want.y) <= 2.0
+
+
+## Problems with the farm HUD at the current size: a control outside the viewport minus the 16 px margin, two HUD controls overlapping,
+## ShopButton away from the bottom-right corner.
+func _rs_hud_problems(m: Node) -> Array:
+	var out: Array = []
+	var view: Rect2 = root.get_visible_rect()
+	var inner: Rect2 = view.grow(-RS_MARGIN + RS_EPS)
+	var rects: Dictionary = {}
+	for nm in RS_HUD:
+		var c: Control = (m.find_child(nm, true, false) if nm != "DevButton" else root.find_child(nm, true, false)) as Control   # contract: optional
+		if c == null or not c.is_visible_in_tree():
+			continue
+		var r: Rect2 = c.get_global_rect()
+		rects[nm] = r
+		if not inner.encloses(r):
+			out.append("%s %s is not inside the viewport %s with a %d px margin" % [nm, str(r), str(view), int(RS_MARGIN)])
+	for i in RS_APART.size():
+		for j in range(i + 1, RS_APART.size()):
+			if rects.has(RS_APART[i]) and rects.has(RS_APART[j]) and (rects[RS_APART[i]] as Rect2).intersects(rects[RS_APART[j]] as Rect2):
+				out.append("%s %s overlaps %s %s" % [RS_APART[i], str(rects[RS_APART[i]]), RS_APART[j], str(rects[RS_APART[j]])])
+	if not rects.has("ShopButton"):
+		out.append("ShopButton does not show on the farm view")
+	else:
+		var gap: Vector2 = view.end - (rects["ShopButton"] as Rect2).end
+		if gap.x > RS_MARGIN + RS_EPS or gap.y > RS_MARGIN + RS_EPS or gap.x < -RS_EPS or gap.y < -RS_EPS:
+			out.append("ShopButton is %s from the bottom-right corner, not %d px" % [str(gap), int(RS_MARGIN)])
+	if not rects.has("TopInfo") or not rects.has("SettingsButton") or not rects.has("HabitatPill"):
+		out.append("TopInfo, HabitatPill or SettingsButton does not show")
+	return out
+
+
+## Problems with the open Shop sheet (and its dim) against the current viewport.
+func _rs_shop_problems(m: Node) -> Array:
+	var out: Array = []
+	var view: Rect2 = root.get_visible_rect()
+	var sheet: Control = m.find_child("ShopPanel", true, false) as Control
+	if sheet == null or not sheet.is_visible_in_tree():
+		return ["the Shop sheet is not showing"]
+	if not view.grow(RS_EPS).encloses(sheet.get_global_rect()):
+		out.append("the Shop sheet %s is not inside the viewport %s" % [str(sheet.get_global_rect()), str(view)])
+	if sheet.get_global_rect().size.x < view.size.x - RS_EPS:
+		out.append("the Shop sheet %s does not span the viewport width %s" % [str(sheet.get_global_rect()), str(view.size.x)])
+	var dim: Control = m.find_child("ShopDim", true, false) as Control   # contract: optional
+	if dim == null or dim.size.x < view.size.x - RS_EPS or dim.size.y < view.size.y - RS_EPS:
+		out.append("the Shop dim %s does not cover the viewport %s" % [str(dim.size) if dim != null else "(none)", str(view.size)])
+	for nm in ["ShopCloseButton", "ShopTabsScroll", "ShopRowsScroll"]:
+		var c: Control = m.find_child(nm, true, false) as Control   # contract: optional
+		if c != null and c.is_visible_in_tree() and not view.grow(RS_EPS).encloses(c.get_global_rect()):
+			out.append("%s %s is not inside the viewport %s" % [nm, str(c.get_global_rect()), str(view)])
+	return out
+
+
+## Problems with the open Settings sheet: inside the viewport and centred on it.
+func _rs_settings_problems(m: Node) -> Array:
+	var out: Array = []
+	var view: Rect2 = root.get_visible_rect()
+	var panel: Control = m.find_child("SettingsPanel", true, false) as Control
+	if panel == null or not panel.is_visible_in_tree():
+		return ["the Settings sheet is not showing"]
+	var r: Rect2 = panel.get_global_rect()
+	if not view.grow(RS_EPS).encloses(r):
+		out.append("the Settings sheet %s is not inside the viewport %s" % [str(r), str(view)])
+	if r.get_center().distance_to(view.get_center()) > 2.0:
+		out.append("the Settings sheet %s is not centred on the viewport %s" % [str(r), str(view)])
+	return out
+
+
+# goal final UI polish 12/6
+## At 720x1280, 1080x1280 (wide), 720x1600 (tall) and 1280x720 (landscape) the farm HUD stays inside the viewport with a 16 px margin, no two
+## controls overlap, ShopButton sits in the bottom-right corner, and the Shop and Settings sheets fit; then the Shop is resized while open.
+func t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes() -> void:
+	var m: Node = await _pt_farm()
+	if m == null:
+		_fin()
+		return
+	await _frames(6)   # QuickBuy binds on its first process frames
+	var shop: Node = m.find_child("ShopPanel", true, false)   # untyped: a ShopUI type compiled shop_ui.gd before the autoloads (Economy) existed
+	var settings: ModalPanel = m.find_child("SettingsPanel", true, false) as ModalPanel
+	ck(shop != null and settings != null, "step find: ShopPanel and SettingsPanel exist")
+	if shop == null or settings == null:
+		_portrait()
+		_fin()
+		return
+	for win in RS_SIZES:
+		var L: String = "%dx%d" % [win.x, win.y]
+		ck(await _rs_resize(win), "%s step resize: the visible rect took the window's shape (wanted %s, got %s)" % [L, str(_rs_expected(win)), str(root.get_visible_rect().size)])
+		eq(_rs_hud_problems(m), [], "%s step farm: the HUD is inside the 16 px margin, apart, ShopButton in the corner" % L)
+		shop.call("set_sheet_open", true)
+		await _sheet_settle()
+		await _frames(2)
+		eq(_rs_shop_problems(m), [], "%s step shop: the Shop sheet fits the viewport" % L)
+		shop.call("set_sheet_open", false)
+		await _frames(3)
+		settings.open()
+		await _sheet_settle()
+		await _frames(2)
+		eq(_rs_settings_problems(m), [], "%s step settings: the Settings sheet fits and is centred" % L)
+		settings.close()
+		await _frames(3)
+	# the window changes shape while the Shop is open: the sheet and its dim follow; after it closes the HUD is still inside the margin
+	ck(await _rs_resize(RS_SIZES[0]), "step live: back to 720x1280")
+	shop.call("set_sheet_open", true)
+	await _sheet_settle()
+	for win in [RS_SIZES[1], RS_SIZES[2], RS_SIZES[3]]:
+		var L2: String = "%dx%d while open" % [win.x, win.y]
+		ck(await _rs_resize(win), "%s step resize: the visible rect took the window's shape" % L2)
+		eq(_rs_shop_problems(m), [], "%s step shop: the open sheet and its dim follow the viewport" % L2)
+	shop.call("set_sheet_open", false)
+	await _frames(3)
+	eq(_rs_hud_problems(m), [], "step live: after closing, the HUD is inside the margin at 1280x720")
+	_portrait()   # restore the portrait window the other tests start from (the original size comes back in _cleanup)
+	await _frames(2)
+	_fin()
+
+
+## The inset of a button's caption inside the button: half the box minus the text, wide and tall.
+func _rs_text_inset(b: Button) -> Vector2:
+	var font: Font = b.get_theme_font("font")
+	var fs: int = b.get_theme_font_size("font_size")
+	var text_size: Vector2 = Vector2(font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, fs).x, font.get_height(fs))
+	return (b.size - text_size) * 0.5
+
+
+# goal final UI polish 12/6
+## At 720x1280 each Shop tab caption, each visible row control and the quick-buy Buy button keep 12 px between the text (or control) and its box edge.
+func t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280() -> void:
+	var m: Node = await _pt_farm()
+	if m == null:
+		_fin()
+		return
+	await _frames(6)
+	var bar: Control = m.find_child("QuickBuy", true, false) as Control
+	var btn: Button = m.find_child("QuickBuyButton", true, false) as Button
+	ck(bar != null and btn != null and bar.is_visible_in_tree(), "step quick-buy: the bar shows on the farm view")
+	if bar != null and btn != null and bar.is_visible_in_tree():
+		var inset: Vector2 = _rs_text_inset(btn)
+		ck(inset.x >= RS_PAD - 0.01 and inset.y >= RS_PAD - 0.01, "step quick-buy: Buy's text keeps %d px inside the button (is %s)" % [int(RS_PAD), str(inset)])
+		var br: Rect2 = bar.get_global_rect()
+		var r: Rect2 = btn.get_global_rect()
+		ck(br.end.x - r.end.x >= RS_PAD - RS_EPS, "step quick-buy: Buy %s is %d px from the bar's right edge %s" % [str(r), int(RS_PAD), str(br)])
+		ck(r.position.y - br.position.y >= RS_PAD - RS_EPS and br.end.y - r.end.y >= RS_PAD - RS_EPS, "step quick-buy: Buy %s has %d px above and below inside the bar %s" % [str(r), int(RS_PAD), str(br)])
+	var shop: Node = m.find_child("ShopPanel", true, false)   # untyped: a ShopUI type compiled shop_ui.gd before the autoloads (Economy) existed
+	if shop == null:
+		ck(false, "step find: ShopPanel exists")
+		_fin()
+		return
+	shop.call("set_sheet_open", true)
+	await _sheet_settle()
+	await _frames(3)
+	for key in PT_TAB_KEYS:
+		var tab: Button = m.find_child("Tab" + key, true, false) as Button
+		if tab == null:
+			ck(false, "step tabs: Tab%s exists" % key)
+			continue
+		var ti: Vector2 = _rs_text_inset(tab)
+		ck(ti.x >= RS_PAD - 0.01 and ti.y >= RS_PAD - 0.01, "step tabs: '%s' keeps %d px inside its tab (is %s)" % [tab.text, int(RS_PAD), str(ti)])
+		ck(tab.get_theme_font_size("font_size") >= 28, "step tabs: Tab%s text is at least 28 px (the tab size kept since the 11/23 play-test; five tabs at 32 + 12 px pad do not fit 672 px)" % key)
+	var holder: Node = m.find_child("ShopRows", true, false)
+	for key in ["Bees", "Hive", "Habitat"]:
+		(m.find_child("Tab" + key, true, false) as Button).pressed.emit()
+		await _frames(3)
+		var rows_seen: int = 0
+		for row in holder.get_children():
+			if not (row is Control) or not String(row.name).begins_with("Row_") or not (row as Control).is_visible_in_tree():
+				continue
+			rows_seen += 1
+			var rr: Rect2 = (row as Control).get_global_rect()
+			# 12 px at the sides; 4 px top and bottom (12/6: the Hive tab's five rows fill the sheet, so vertical padding was traded for no scrolling)
+			var inner: Rect2 = rr.grow_individual(-RS_PAD + RS_EPS, -4.0 + RS_EPS, -RS_PAD + RS_EPS, -4.0 + RS_EPS)
+			for c in row.find_children("*", "Control", true, false):
+				var cc: Control = c as Control
+				if cc.is_visible_in_tree() and cc.get_global_rect().size != Vector2.ZERO:
+					ck(inner.encloses(cc.get_global_rect()), "step rows %s: %s in %s keeps %d px from the row's edge (%s in %s)" % [key, cc.name, row.name, int(RS_PAD), str(cc.get_global_rect()), str(rr)])
+			var buy: Button = row.find_child("UpgradeButton", true, false) as Button
+			if buy != null:
+				var bi: Vector2 = _rs_text_inset(buy)
+				ck(bi.x >= RS_PAD - 0.01, "step rows %s: '%s' keeps %d px inside %s's Buy button (is %s)" % [key, buy.text, int(RS_PAD), row.name, str(bi.x)])
+		ck(rows_seen > 0, "step rows %s: the tab shows rows" % key)
+	shop.call("set_sheet_open", false)
+	await _frames(3)
+	_fin()

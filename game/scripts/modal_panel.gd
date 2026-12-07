@@ -30,6 +30,9 @@ var _slide_offset: float = 0.0:   # px below the rest position; tweened to 0 by 
 func _ready() -> void:
 	add_to_group(GROUP)
 	visible = false
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_on_view_resized):
+		vp.size_changed.connect(_on_view_resized)   # final UI polish 12/6: the panel's anchors follow the viewport; its dim is sized by hand
 	var close_button: Button = find_child(_prefix() + "CloseButton", true, false) as Button
 	if close_button != null:
 		close_button.pressed.connect(close)
@@ -106,6 +109,11 @@ func _show_dim(on: bool) -> void:
 		_dim.position = Vector2.ZERO
 		_dim.size = get_viewport_rect().size
 		_dim.visible = on
+
+
+func _on_view_resized() -> void:
+	if _dim != null and is_instance_valid(_dim) and _dim.visible:
+		_dim.size = get_viewport_rect().size
 
 
 func _exit_tree() -> void:

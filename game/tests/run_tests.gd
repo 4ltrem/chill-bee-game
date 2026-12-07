@@ -326,6 +326,8 @@ func _run() -> void:
 		# play-test 12/6 round 2 rows 5b, 7b, 13 (test_economy.gd, test_centrifuge.gd)
 		"t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice", "t_heap_volume_falls_in_step_with_melt_fraction_twice",
 		"t_pour_stream_only_while_filling_and_bucket_drops_with_jar_twice", "t_centrifuge_raise_lifts_spigot_and_keeps_jar_on_ground_twice",
+		# final UI polish 12/6 (test_ui_press.gd): the HUD follows the window shape at four sizes; 12 px padding on tabs, rows and the quick-buy Buy button
+		"t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes", "t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

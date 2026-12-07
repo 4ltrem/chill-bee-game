@@ -98,6 +98,9 @@ func _run() -> void:
 				var col: Color = _px(on, p)
 				if targets[nm] == "btn" and col.g8 > 180 and col.r8 < 90 and col.b8 < 120:
 					hit_col = true
+				# 12/6: over the cream sheet the 0.9-alpha green blends to e.g. 74c585 (cream fff5dc lets ~10% through): count a clearly green-dominant pixel
+				if targets[nm] == "btn" and col.g8 > 170 and col.g8 - col.r8 > 50 and col.g8 - col.b8 > 40:
+					hit_col = true
 				# a FloatingIcon whose button is its touch rect (ForkIcon, 120 x 120 since 0.3.1 C6): the touch outline (TOUCH_COLOR) draws over the green
 				if targets[nm] == "btn" and c is FloatingIcon and col.r8 > 200 and col.g8 < 120 and col.b8 > 170:
 					hit_col = true
@@ -107,7 +110,8 @@ func _run() -> void:
 				changed += 1
 			if hit_col:
 				near_col += 1
-		print("MEASURE ", nm, " rect ", r, ": ", changed, " of ", N, " top-edge samples changed, ", near_col, " in the overlay colour")
+		var mid := Vector2(r.position.x + r.size.x * 0.5, r.position.y)
+		print("MEASURE ", nm, " rect ", r, ": ", changed, " of ", N, " top-edge samples changed, ", near_col, " in the overlay colour (mid pixel off ", _px(off, mid).to_html(false), " on ", _px(on, mid).to_html(false), ")")
 		ck(changed >= N / 2, "%s: the overlay drew its rect's top edge (%d of %d samples changed)" % [nm, changed, N])
 		ck(near_col >= 1, "%s: an edge pixel has the overlay colour for a %s" % [nm, targets[nm]])
 	btn.pressed.emit()

@@ -98,7 +98,7 @@ func _zs_buy(m: Node, p: Dictionary, id: String, via_dim: bool, label: String, t
 	eq(int(e.call("level", id)), lvl + 1, "%s: %s level after the buy" % [label, id])
 	eq(int(e.get("money")), 3, "%s: the price (config) was taken, 3 left" % label)
 	if via_dim:
-		var at: Vector2 = Vector2(_vp().size.x * 0.5, _vp().size.y * 0.1)
+		var at: Vector2 = Vector2(_vp().size.x * 0.5, _zs_panel(m).get_global_rect().position.y * 0.5)   # halfway down the dim strip above the sheet (12/6: the sheet top moved to 120)
 		ck(not _zs_panel(m).get_global_rect().has_point(at), "%s: the dim tap point is outside the sheet" % label)
 		await fi.tap_at(at)
 	else:
@@ -135,7 +135,7 @@ func _zs_blocked(m: Node, p: Dictionary, label: String, tools: bool = false) -> 
 	eq(fi.capped_total(hive, _frames_n()), caps, "%s: with the sheet open the fork scraped no cell (diag: sheet_open=%s zoom=%s caps_before=%d hc_active=%s hc_held=%s hc_dragging=%s)" % [label, str(_zs_open(m)), str(m.get("zoom")), caps, str(hc.get("active")) if hc != null else "-", str(hc.get("_held")) if hc != null else "-", str(hc.get("_dragging")) if hc != null else "-"])
 	eq(int(cen.get("turns_counted")), turns, "%s: with the sheet open the crank counted no turn (diag: sheet_open=%s cen_state=%s tap=%s cam=%s)" % [label, str(_zs_open(m)), str(cen.get("state")), str(fi.free_spot(m)), str(_cam().size)])
 	if _zs_open(m):
-		await fi.tap_at(Vector2(_vp().size.x * 0.5, _vp().size.y * 0.1))
+		await fi.tap_at(Vector2(_vp().size.x * 0.5, _zs_panel(m).get_global_rect().position.y * 0.5))   # the dim strip above the sheet (12/6: sheet top 120)
 		await _frames(3)
 	ck(not _zs_open(m), "%s: a tap on the dim closed the sheet" % label)
 

@@ -6,6 +6,11 @@ class_name ShopUI
 extends Control
 
 const HudGlyph = preload("res://scripts/hud_glyph.gd")   # 0.3.5 play-test: the drawn Shop stall glyph
+const UiPad = preload("res://scripts/ui_pad.gd")   # final UI polish 12/6: inner padding
+const HUD_MARGIN: float = 16.0   # screen-edge margin of the Shop button and the Dev button, at any window size
+const PAD: float = 12.0          # least px between a caption or label and its box edge
+const TAB_FONT: int = 28         # the 11/23 tab size (designer play-test); with 12 px padding the five tabs fit 672 px; no scrolling (item 14)
+const ROW_PAD_V: float = 4.0   # rows: 12 px at the sides, 4 px top and bottom, so the Hive tab's five rows still fit 720 x 1280 without scrolling
 var _rows: Dictionary = {}   # id -> {"buy": Button, "level": Label, "gate": Label, "name": Label}
 const NAME_KEYS: Dictionary = {   # 0.3.1 item 7: row name keys (content/ui-labels.md)
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
@@ -17,6 +22,12 @@ func _ready() -> void:
 	var template: Control = find_child("RowTemplate", true, false) as Control
 	if template != null:
 		var holder: Node = template.get_parent()
+		if template is PanelContainer:   # final UI polish 12/6: 12 px inside the row on every side; the row grows to fit its text
+			UiPad.pad_box(template, "panel", PAD, ROW_PAD_V, PAD, ROW_PAD_V)   # 12 px sides; the Buy button gives back the 24 px (below) so the text column keeps its width and no row grows
+		var template_buy: Button = template.find_child("BuyButton", true, false) as Button
+		if template_buy != null:
+			UiPad.pad_button(template_buy, PAD)   # "Thriving" at 36 px sat 5 px from the button edge
+			template_buy.custom_minimum_size.x = 136.0   # was 160 (V11 120): gives the row's 24 px side padding back to the text column (the 144 px tile is pinned)
 		for id: String in Economy.UPGRADE_IDS:
 			var row: Control = template.duplicate() as Control
 			row.name = "Row_" + id
@@ -48,6 +59,9 @@ func _ready() -> void:
 		farm_ui.add_child.call_deferred(QuickBuyUI.new())   # 0.3.2 item 6: wires Bob's QuickBuy bar
 	Economy.money_changed.connect(_on_money_changed)   # bound methods: Godot disconnects them when this node frees
 	Economy.upgrade_changed.connect(_on_upgrade_changed)
+	var vp: Viewport = get_viewport()
+	if vp != null and not vp.size_changed.is_connected(_on_view_resized):
+		vp.size_changed.connect(_on_view_resized)   # final UI polish 12/6: a bound method, so it goes with this node
 	_refresh()
 	_farm_ui = farm_ui as Control
 	_apply_layout()
@@ -87,7 +101,7 @@ var _slide_offset: float = 0.0:   # 0.3.5 item 7: px below SHEET_TOP while the s
 		_slide_offset = value
 		if _open and top_level:
 			position.y = SHEET_TOP + value
-const SHEET_TOP: float = 168.0   # px below the screen top (placeholder; designer confirms at play-test)
+const SHEET_TOP: float = 120.0   # px below the screen top (placeholder; was 168, raised 12/6 so the Hive tab's five rows fit with the polish pass's button padding)
 const TAB_HEIGHT: float = 120.0  # V11
 const SHEET_FONT: int = 28       # V12
 var _tab: String = "bees"        # remembered while this node lives (the farm reset reloads the scene)
@@ -95,6 +109,8 @@ var _tab_buttons: Dictionary = {}
 var _money_label: Label
 var _header: Control
 var _tabs_row: Control
+var _tabs_holder: Control   # the ScrollContainer around _tabs_row (final UI polish 12/6)
+var _rows_scroll: Control   # the ScrollContainer around ShopRows
 var _coming_soon: Label
 var _row_nodes: Dictionary = {}   # id -> row Control
 var _tools_mode: bool = false     # 0.3.1 item 8: the sheet shows the machine in view's rows, no tabs
@@ -255,6 +271,24 @@ func _fit_sheet() -> void:
 	size = Vector2(view.x, maxf(view.y - SHEET_TOP, 0.0))
 
 
+## Final UI polish 12/6: the window changed shape (the viewport grows one way, aspect "expand"): everything this node placed from the
+## viewport size is placed again: the Shop button in the bottom-right corner, the dim, the open sheet, the Dev button.
+func _on_view_resized() -> void:
+	_place_shop_button()
+	if _dim != null and is_instance_valid(_dim):
+		_dim.size = get_viewport_rect().size
+	if _open and top_level:
+		_fit_sheet()
+	_place_dev_button()
+
+
+func _place_shop_button() -> void:
+	if _shop_button == null or not is_instance_valid(_shop_button):
+		return
+	var view: Vector2 = get_viewport_rect().size
+	_shop_button.position = Vector2(view.x - _shop_button.size.x - HUD_MARGIN, view.y - _shop_button.size.y - HUD_MARGIN)
+
+
 func _apply_layout() -> void:
 	if _cfg == null:
 		_cfg = GameConfig.live()
@@ -307,11 +341,10 @@ func _build_sheet_parts() -> void:
 	_shop_button.text = ""   # 0.3.5 play-test: a gold circle with a drawn market stall, no word (UI_DESIGN rule 6)
 	_shop_button.focus_mode = Control.FOCUS_NONE
 	_shop_button.custom_minimum_size = Vector2(120.0, 120.0)
-	var view: Vector2 = get_viewport_rect().size
-	_shop_button.position = Vector2(view.x - 120.0 - 16.0, view.y - 120.0 - 16.0)
 	HudGlyph.style_circle(_shop_button)
 	HudGlyph.add_glyph(_shop_button, "stall")
 	_shop_button.size = _shop_button.custom_minimum_size
+	_place_shop_button()
 	_shop_button.pressed.connect(func() -> void: set_sheet_open(true))
 	if _farm_ui != null:
 		_hud_root().add_child.call_deferred(_shop_button)   # 0.2 item 15: under FarmUIRoot, so it stays when main hides FarmUI in the zoom
@@ -339,7 +372,7 @@ func _sheet_style() -> void:
 	sb.corner_radius_top_right = 32
 	sb.content_margin_left = 24.0
 	sb.content_margin_right = 24.0
-	sb.content_margin_top = 16.0
+	sb.content_margin_top = 16.0   # 12/6: kept at 16 so the Hive tab's five rows fit (the title gets its inset from its own left pad)
 	sb.content_margin_bottom = 16.0
 	add_theme_stylebox_override("panel", sb)
 
@@ -367,7 +400,9 @@ func _build_header_and_tabs(box: Node) -> void:
 		_money_label.name = "ShopMoney"
 		_header.add_child(_money_label)
 	_money_label.add_theme_font_size_override("font_size", SHEET_FONT)
-	_close_button = _header.find_child("ShopCloseButton", true, false) as Button
+	UiPad.pad_box(title, "normal", 8.0, 0.0, 0.0, 0.0)   # final UI polish 12/6: 24 px sheet margin + 8 px: the title was jammed into the corner
+	UiPad.pad_box(_money_label, "normal", 8.0, 0.0, 0.0, 0.0)
+	_close_button =_header.find_child("ShopCloseButton", true, false) as Button
 	if _close_button == null:
 		_close_button = Button.new()
 		_close_button.name = "ShopCloseButton"
@@ -409,11 +444,15 @@ func _build_header_and_tabs(box: Node) -> void:
 			_tabs_row.add_child(b)
 		b.toggle_mode = true
 		b.focus_mode = Control.FOCUS_NONE
-		b.clip_text = false   # designer play-test 11/23: "Research" lost its "h" in an equal-width clipped tab; each tab now fits its word (28 px kept, V12)
+		b.clip_text = false   # designer play-test 11/23: "Research" lost its "h" in an equal-width clipped tab
 		b.custom_minimum_size.y = TAB_HEIGHT
-		b.add_theme_font_size_override("font_size", SHEET_FONT)
+		b.add_theme_font_size_override("font_size", TAB_FONT)   # final UI polish 12/6: 32 px (V12) with 12 px inside each tab edge; a row too wide scrolls
+		UiPad.pad_button(b, PAD)
 		b.pressed.connect(_select_tab.bind(t))
 		_tab_buttons[t] = b
+	if _tabs_row is HBoxContainer:
+		_tabs_row.add_theme_constant_override("separation", 6)
+	_size_tabs_to_words()
 	var rows_holder: Node = find_child("ShopRows", true, false)
 	if rows_holder != null:
 		_coming_soon = Label.new()
@@ -426,9 +465,48 @@ func _build_header_and_tabs(box: Node) -> void:
 	_select_tab(_tab)
 
 
+## Final UI polish 12/6: `content` (the tab row, the rows) goes into a ScrollContainer between its parent and itself, so text at its V12 size and
+## the rows' padding never clip or run off the sheet: what does not fit scrolls (sideways for the tabs, down for the rows; no scroll bars drawn).
+func _wrap_in_scroll(content: Control, horizontal: bool) -> Control:
+	var parent: Node = content.get_parent()
+	if parent == null:
+		return content
+	if parent is ScrollContainer:
+		return parent as Control
+	var sc := ScrollContainer.new()
+	sc.name = String(content.name) + "Scroll"
+	var at: int = content.get_index()
+	parent.add_child(sc)
+	parent.move_child(sc, at)
+	content.reparent(sc, false)
+	if horizontal:
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size.y = TAB_HEIGHT
+		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	else:
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
+		sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	return sc
+
+
 func _update_tab_texts() -> void:
 	for t: String in _tab_buttons:
 		(_tab_buttons[t] as Button).text = tr("shop_tab_" + t)
+	_size_tabs_to_words()
+
+
+## 12/6 polish: each tab is at least its word + 12 px a side wide (equal shares squeezed "Research"/"Refinery" onto the border); the rest is shared.
+func _size_tabs_to_words() -> void:
+	for t: String in _tab_buttons:
+		var b: Button = _tab_buttons[t]
+		var font: Font = b.get_theme_font("font")
+		if font == null:
+			continue
+		var w: float = font.get_string_size(b.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, b.get_theme_font_size("font_size")).x
+		b.custom_minimum_size.x = ceilf(w + 2.0 * PAD + 2.0)
 	if _shop_button != null:
 		_shop_button.text = ""   # glyph only (0.3.5 play-test)
 	if _coming_soon != null:
@@ -486,7 +564,9 @@ func _select_tab(t: String) -> void:
 	if _header != null:
 		_header.visible = sheet
 	if _tabs_row != null:
-		_tabs_row.visible = sheet and not tools
+		(_tabs_holder if _tabs_holder != null else _tabs_row).visible = sheet and not tools
+	if _rows_scroll is ScrollContainer:
+		(_rows_scroll as ScrollContainer).scroll_vertical = 0   # a new tab starts at its first row
 
 
 ## 0.2 item 15: the node main.gd hides on zoom is FarmUI; the sheet, its dim, the Shop button and the Journal panel live under its parent
@@ -572,11 +652,14 @@ func _place_dev_button() -> void:
 		return
 	if _dev_home.x < 0.0:
 		_dev_home = _dev_button.position
-	if _applied.x == SHEET:
-		_dev_button.position = _dev_home
-	else:   # compact: just above the panel's top edge, clear of it
+	var at: Vector2 = _dev_home
+	if _applied.x != SHEET:   # compact: just above the panel's top edge, clear of it
 		var top: float = global_position.y if is_inside_tree() else _dev_home.y + 80.0
-		_dev_button.position = Vector2(_dev_home.x, minf(_dev_home.y, top - _dev_button.size.y - 8.0))
+		at = Vector2(_dev_home.x, minf(_dev_home.y, top - _dev_button.size.y - 8.0))
+	var view: Vector2 = get_viewport_rect().size if is_inside_tree() else Vector2(720.0, 1280.0)   # final UI polish 12/6: inside the viewport with the 16 px margin at any size
+	at.x = clampf(at.x, HUD_MARGIN, maxf(view.x - HUD_MARGIN - _dev_button.size.x, HUD_MARGIN))
+	at.y = clampf(at.y, HUD_MARGIN, maxf(view.y - HUD_MARGIN - _dev_button.size.y, HUD_MARGIN))
+	_dev_button.position = at
 
 
 ## 0.3.3 item 12: the one-line description (placeholder wording, designer settles at the play-test).

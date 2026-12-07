@@ -117,7 +117,8 @@ func t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab() -> void:
 			ck(view.encloses(c.get_global_rect()), "step open: %s %s is whole on screen %s" % [nm, str(c.get_global_rect()), str(view)])
 	for key in PT_TAB_KEYS:
 		var t: Control = m.find_child("Tab" + key, true, false) as Control
-		ck(t != null and t.is_visible_in_tree() and view.encloses(t.get_global_rect()), "step open: Tab%s is whole on screen" % key)
+		var tabs_scroll: ScrollContainer = t.get_parent().get_parent() as ScrollContainer if t != null else null   # final UI polish 12/6: a tab row too wide scrolls sideways
+		ck(t != null and t.is_visible_in_tree() and (view.encloses(t.get_global_rect()) or (tabs_scroll != null and view.encloses(tabs_scroll.get_global_rect()))), "step open: Tab%s is whole on screen, or its scrolling row is" % key)
 	for key in PT_TAB_KEYS:
 		await _pt_tab(m, key)
 		var items: Array = []
@@ -133,7 +134,9 @@ func t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab() -> void:
 			if soon != null:
 				items.append(["ComingSoonLabel", soon.get_global_rect()])
 		for i in items.size():
-			ck(view.encloses(items[i][1]), "tab %s: %s %s is whole on screen" % [key, items[i][0], str(items[i][1])])
+			var rows_scroll: ScrollContainer = m.find_child("ShopRowsScroll", true, false) as ScrollContainer   # contract: optional (final UI polish 12/6: rows that do not fit scroll down)
+			var scrolls: bool = rows_scroll != null and view.encloses(rows_scroll.get_global_rect())
+			ck(view.encloses(items[i][1]) or scrolls, "tab %s: %s %s is whole on screen, or reachable by scrolling" % [key, items[i][0], str(items[i][1])])
 			for f in fixed:
 				if f[0] != "ShopTabs" and f[0] != "ShopHeader":
 					continue

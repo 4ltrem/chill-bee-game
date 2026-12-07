@@ -9,6 +9,7 @@ extends Node3D
 enum Zoom { NONE, OPENING, RISING, WORKING, LOWERING, CLOSE_DELAY, BACK_LOWERING, CLOSING }
 
 const JarFlight := preload("res://scripts/jar_flight.gd")
+const UiPadScript := preload("res://scripts/ui_pad.gd")
 const MAX_FLIGHTS: int = 40   # most cell flights launched at once when the pile loads (flight nodes, not cells drawn: every cell still lands)
 
 ## C17: emitted when the zoom stage or the second stop changes, so the Shop's buttons and quick-buy update on the event, not every frame.
@@ -85,6 +86,8 @@ func _ready() -> void:
 		_fork_icon.reparent.call_deferred(_farm_ui.get_parent(), false)   # 0.3.3 item 13: like Spin, under FarmUIRoot so it stays when FarmUI hides in the zoom
 	_centrifuge_icon = find_child("CentrifugeIcon", true, false) as FloatingIcon
 	_sell_icon = find_child("SellIcon", true, false) as FloatingIcon
+	if _sell_icon != null:
+		UiPadScript.pad_button(_sell_icon, 12.0)   # final UI polish 12/6: "Vendre 12 $" at 38 px sat ~10 px from the pill's end
 	var sfx: SfxPlayer = null   # 0.3.4 item 3: Bob's scene node if present (found by type), or one made here
 	for child in get_children():
 		if child is SfxPlayer:
