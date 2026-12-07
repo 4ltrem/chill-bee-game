@@ -448,6 +448,9 @@ func _build_header_and_tabs(box: Node) -> void:
 		b.custom_minimum_size.y = TAB_HEIGHT
 		b.add_theme_font_size_override("font_size", TAB_FONT)   # final UI polish 12/6: 32 px (V12) with 12 px inside each tab edge; a row too wide scrolls
 		UiPad.pad_button(b, PAD)
+		# designer 12/6 (play-test row 18): no hover change on the selected tab; it keeps its pressed look under the mouse
+		b.add_theme_stylebox_override("hover_pressed", b.get_theme_stylebox("pressed"))
+		b.add_theme_color_override("font_hover_pressed_color", b.get_theme_color("font_pressed_color"))
 		b.pressed.connect(_select_tab.bind(t))
 		_tab_buttons[t] = b
 	if _tabs_row is HBoxContainer:
