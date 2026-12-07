@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 472d224a-a84f-4a66-bfff-00b669226a91
-  modified: 2026-12-03T05:20:25.509Z
+  modified: 2026-12-07T01:30:49.798Z
 ---
 
 Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 3, 6, 8, 9b, 10, 11, 12 (left part).
@@ -36,6 +36,10 @@ Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 
    human step in the condition. Comparison written up in GOAL_AGENT.md "Compared with Claude Code's `/goal`".
 
 9. **Assignment 4 grader's next steps.** BUILT: `_tools/voice_check.py` (11/17) and `_tools/source_cache.py` (11/20; no Haiku pass, see MILESTONES.md Open). The content-run gate is lifted.
+
+9a. **Assignment 5 and 7 grader feedback** (logged 2026-12-06, MILESTONES.md Open). A5's next step, "cap the visual
+   fix-its so they escalate instead of grinding", is covered by goal_agent.py's visual-number stop (since 11/22). A7: no
+   next step. A3 to A7 now all have their feedback on file.
 
 9b. **Assignment 6 grader's next steps** (feedback received 2026-11-30). SCHEDULED by the designer 2026-11-30:
    both built BEFORE the next `style_loop.py` run (MILESTONES.md Open). If asked to start a style run first, build
