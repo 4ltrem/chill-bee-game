@@ -75,6 +75,14 @@ shop_note_spigot,−%d%% bottling time,−%d %% de temps de mise en pot
 shop_note_faster_delivery,−%d%% truck trip time,−%d %% de durée du trajet du camion
 shop_note_auto_sell,Sells full crates by itself,Vend les caisses pleines tout seul
 shop_note_plant_patch,+%d Habitat Health,+%d de santé de l'habitat
+quick_note_swarm,+%d%% Filling,+%d %% Remplissage
+quick_note_flight,+%d%% Speed,+%d %% Vitesse
+quick_note_heated_fork,+%d%% Reach,+%d %% Portée
+quick_note_gearing,−%d%% Turns,−%d %% Tours
+quick_note_spigot,−%d%% Bottling,−%d %% Mise en pot
+quick_note_faster_delivery,−%d%% Trip,−%d %% Trajet
+quick_note_auto_sell,Sells by itself,Vend seul
+quick_note_plant_patch,+%d Health,+%d Santé
 journal_bumble_bees,Bumble Bees,Bourdons
 welcome_play,Play,Jouer
 settings_title,Settings,Paramètres

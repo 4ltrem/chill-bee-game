@@ -69,6 +69,14 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_note_faster_delivery | row note (placeholder) | −%d%% truck trip time |
 | shop_note_auto_sell | row note (placeholder) | Sells full crates by itself |
 | shop_note_plant_patch | row note (placeholder) | +%d Habitat Health |
+| quick_note_swarm | quick-buy bar effect, one line | +%d%% Filling |
+| quick_note_flight | quick-buy bar effect, one line | +%d%% Speed |
+| quick_note_heated_fork | quick-buy bar effect, one line | +%d%% Reach |
+| quick_note_gearing | quick-buy bar effect, one line | −%d%% Turns |
+| quick_note_spigot | quick-buy bar effect, one line | −%d%% Bottling |
+| quick_note_faster_delivery | quick-buy bar effect, one line | −%d%% Trip |
+| quick_note_auto_sell | quick-buy bar effect, one line | Sells by itself |
+| quick_note_plant_patch | quick-buy bar effect, one line | +%d Health |
 | journal_bumble_bees | Journal panel entry title | Bumble Bees |
 | welcome_play | welcome overlay button | Play |
 | settings_title | Settings sheet title | Settings |
@@ -143,6 +151,14 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_note_faster_delivery | note de ligne (placeholder) | −%d %% de durée du trajet du camion |
 | shop_note_auto_sell | note de ligne (placeholder) | Vend les caisses pleines tout seul |
 | shop_note_plant_patch | note de ligne (placeholder) | +%d de santé de l'habitat |
+| quick_note_swarm | effet court, barre d'achat rapide | +%d %% Remplissage |
+| quick_note_flight | effet court, barre d'achat rapide | +%d %% Vitesse |
+| quick_note_heated_fork | effet court, barre d'achat rapide | +%d %% Portée |
+| quick_note_gearing | effet court, barre d'achat rapide | −%d %% Tours |
+| quick_note_spigot | effet court, barre d'achat rapide | −%d %% Mise en pot |
+| quick_note_faster_delivery | effet court, barre d'achat rapide | −%d %% Trajet |
+| quick_note_auto_sell | effet court, barre d'achat rapide | Vend seul |
+| quick_note_plant_patch | effet court, barre d'achat rapide | +%d Santé |
 | journal_bumble_bees | titre de la fiche du Carnet | Bourdons |
 | welcome_play | bouton de l'écran d'accueil | Jouer |
 | settings_title | titre de la feuille des paramètres | Paramètres |
@@ -210,6 +226,14 @@ shop_note_spigot,"−%d%% bottling time","−%d %% de temps de mise en pot"
 shop_note_faster_delivery,"−%d%% truck trip time","−%d %% de durée du trajet du camion"
 shop_note_auto_sell,"Sells full crates by itself","Vend les caisses pleines tout seul"
 shop_note_plant_patch,"+%d Habitat Health","+%d de santé de l'habitat"
+quick_note_swarm,"+%d%% Filling","+%d %% Remplissage"
+quick_note_flight,"+%d%% Speed","+%d %% Vitesse"
+quick_note_heated_fork,"+%d%% Reach","+%d %% Portée"
+quick_note_gearing,"−%d%% Turns","−%d %% Tours"
+quick_note_spigot,"−%d%% Bottling","−%d %% Mise en pot"
+quick_note_faster_delivery,"−%d%% Trip","−%d %% Trajet"
+quick_note_auto_sell,"Sells by itself","Vend seul"
+quick_note_plant_patch,"+%d Health","+%d Santé"
 journal_bumble_bees,"Bumble Bees","Bourdons"
 welcome_play,"Play","Jouer"
 settings_title,"Settings","Paramètres"

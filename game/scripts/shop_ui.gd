@@ -5,6 +5,7 @@
 class_name ShopUI
 extends Control
 
+const HudGlyph = preload("res://scripts/hud_glyph.gd")   # 0.3.5 play-test: the drawn Shop stall glyph
 var _rows: Dictionary = {}   # id -> {"buy": Button, "level": Label, "gate": Label, "name": Label}
 const NAME_KEYS: Dictionary = {   # 0.3.1 item 7: row name keys (content/ui-labels.md)
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
@@ -303,12 +304,13 @@ func _build_sheet_parts() -> void:
 		return
 	_shop_button = Button.new()   # the Shop icon: bottom-right of the farm HUD (placement is Bob's call; see the 0.2.1 handoff)
 	_shop_button.name = "ShopButton"
-	_shop_button.text = tr("shop_title")
+	_shop_button.text = ""   # 0.3.5 play-test: a gold circle with a drawn market stall, no word (UI_DESIGN rule 6)
 	_shop_button.focus_mode = Control.FOCUS_NONE
-	_shop_button.custom_minimum_size = Vector2(120.0, 96.0)
-	_shop_button.add_theme_font_size_override("font_size", 32)
+	_shop_button.custom_minimum_size = Vector2(120.0, 120.0)
 	var view: Vector2 = get_viewport_rect().size
-	_shop_button.position = Vector2(view.x - 120.0 - 16.0, view.y - 96.0 - 16.0)
+	_shop_button.position = Vector2(view.x - 120.0 - 16.0, view.y - 120.0 - 16.0)
+	HudGlyph.style_circle(_shop_button)
+	HudGlyph.add_glyph(_shop_button, "stall")
 	_shop_button.size = _shop_button.custom_minimum_size
 	_shop_button.pressed.connect(func() -> void: set_sheet_open(true))
 	if _farm_ui != null:
@@ -428,7 +430,7 @@ func _update_tab_texts() -> void:
 	for t: String in _tab_buttons:
 		(_tab_buttons[t] as Button).text = tr("shop_tab_" + t)
 	if _shop_button != null:
-		_shop_button.text = tr("shop_title")
+		_shop_button.text = ""   # glyph only (0.3.5 play-test)
 	if _coming_soon != null:
 		_coming_soon.text = tr("shop_coming_soon")
 	if _money_label != null:
@@ -584,8 +586,17 @@ static func desc_text(id: String) -> String:
 
 ## 0.3.3 item 12 (and item 18's quick-buy label): what the next level adds, its number read from config. "" for an unknown id.
 static func note_text(id: String) -> String:
+	return _effect_text(id, "shop_note_")
+
+
+## 0.3.5 play-test: the short one-line effect for the quick-buy bar (keys quick_note_*), same numbers as note_text.
+static func quick_note_text(id: String) -> String:
+	return _effect_text(id, "quick_note_")
+
+
+static func _effect_text(id: String, key_prefix: String) -> String:
 	var cfg: GameConfig = Economy.config
-	var fmt: String = TranslationServer.translate("shop_note_" + ("spigot" if id == "spigot_flow" else id))   # csv key is shop_note_spigot
+	var fmt: String = TranslationServer.translate(key_prefix + ("spigot" if id == "spigot_flow" else id))   # csv key is shop_note_spigot
 	match id:
 		"swarm": return fmt % roundi(cfg.swarm_fill_bonus_per_level * 100.0)
 		"flight": return fmt % roundi(cfg.flight_speed_bonus_per_level * 100.0)

@@ -67,6 +67,11 @@ func _qb_shown(m: Node) -> bool:
 	return b != null and k != null and b.is_visible_in_tree() and k.is_visible_in_tree()
 
 
+## 0.3.5 play-test: the short one-line effect the bar shows for `id` (ShopUI.quick_note_text, called through the script: it compiles before the Economy autoload).
+func _qb_quick_note(id: String) -> String:
+	return str((load("res://scripts/shop_ui.gd") as GDScript).call("quick_note_text", id))
+
+
 ## The bar's name label: the first visible Label under QuickBuy (the spec names no node for it).
 func _qb_name(m: Node) -> Label:
 	var b: Control = _qb_bar(m)
@@ -102,8 +107,9 @@ func _qb_problems(m: Node, lang: String) -> Array:
 	if note == null or lvl == null:
 		out.append("the Shop row Row_%s has no RowNote or LevelLabel to compare the bar with" % n)
 	else:
-		if not texts.has(note.text):
-			out.append("no bar label shows the Shop row's RowNote '%s' (%s) for next=%s; labels: %s" % [note.text, lang, n, str(texts)])
+		var quick: String = _qb_quick_note(n)   # 0.3.5 play-test: the bar shows the short quick_note, not the row's RowNote
+		if not texts.has(quick):
+			out.append("no bar label shows the quick note '%s' (%s) for next=%s; labels: %s" % [quick, lang, n, str(texts)])
 		if not texts.has(lvl.text):
 			out.append("no bar label shows the Shop row's LevelLabel '%s' for next=%s; labels: %s" % [lvl.text, n, str(texts)])
 	if _cb_digits(btn.text) != _qb_cost(n):

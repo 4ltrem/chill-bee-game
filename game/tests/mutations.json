@@ -3212,7 +3212,7 @@
  {
   "name": "0.3.3 item 18: QuickBuyName shows the row's name, not its note",
   "file": "scripts/quick_buy_ui.gd",
-  "find": "_name.text = ShopUI.note_text(_next)",
+  "find": "_name.text = ShopUI.quick_note_text(_next)",
   "replace": "_name.text = TranslationServer.translate(str(NAME_KEYS[_next]))",
   "expect": [
    "t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice"

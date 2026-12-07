@@ -248,6 +248,9 @@ func _run() -> void:
 		"t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice", "t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice",
 		# 0.3.3 item 18 (written from game/specs/0.3.3-playtest-fixes.md before the code): the quick-buy label says what the upgrade does
 		"t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice",
+		# 0.3.5 play-test 12/6 (test_quickbuy.gd): short one-line effect text, the name above the preview, Journal and Shop as drawn gold circles
+		"t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr", "t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview",
+		"t_journal_and_shop_buttons_have_no_text_a_glyph_120_px_and_do_not_overlap",
 		# 0.3.3 item 12 (written from game/specs/0.3.3-playtest-fixes.md before the code): what each upgrade does, on its row (test_rowdesc.gd, helpers in test_helpers_12.gd)
 		"t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice", "t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice",
 		"t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice", "t_rownote_hidden_at_max_level_shown_below_twice",

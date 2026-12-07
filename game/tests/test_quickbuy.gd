@@ -418,6 +418,92 @@ func t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr() -> void:
 	_fin()
 
 
+## 0.3.5 play-test 12/6: in English and French every upgrade's quick_note is one line in the bar: QuickBuyName does not wrap, its minimum width fits its rect and it is one line tall.
+func t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr() -> void:
+	for lang in ["en", "fr"]:
+		var m: Node = await _qb_farm(lang)
+		if m == null:
+			_fin()
+			return
+		_eco().call("reset")
+		await _frames(3)
+		_qb_money(1000000000)
+		await _frames(3)
+		var nm: Label = m.find_child("QuickBuyName", true, false) as Label
+		var bar: Control = _qb_bar(m)
+		ck(nm != null and bar != null and _qb_shown(m), "%s: the bar and QuickBuyName show" % lang)
+		if nm == null or bar == null:
+			continue
+		eq(nm.autowrap_mode, TextServer.AUTOWRAP_OFF, "%s: QuickBuyName does not wrap" % lang)
+		for id in QB_IDS:
+			var text: String = _qb_quick_note(id)
+			ck(text != "" and not text.begins_with("quick_note_"), "%s %s: the quick_note is translated ('%s')" % [lang, id, text])
+			nm.text = text
+			await _frames(3)
+			ck(nm.get_combined_minimum_size().x <= nm.size.x + 0.5, "%s %s: '%s' needs %s px, the label is %s px wide" % [lang, id, text, str(nm.get_combined_minimum_size().x), str(nm.size.x)])
+			eq(nm.get_line_count(), 1, "%s %s: '%s' is one line" % [lang, id, text])
+			ck(_cb_viewport().encloses(bar.get_global_rect()), "%s %s: the bar %s stays whole on screen" % [lang, id, str(bar.get_global_rect())])
+		_pt_drop(m)
+	_fin()
+
+
+## 0.3.5 play-test 12/6: QuickBuyTitle reads the offered row's name (28 px) in English and French, and sits above the PreviewTile, left-aligned over it.
+func t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview() -> void:
+	var keys: Dictionary = (load("res://scripts/shop_ui.gd") as GDScript).get_script_constant_map()["NAME_KEYS"]
+	for lang in ["en", "fr"]:
+		var m: Node = await _qb_farm(lang)
+		if m == null:
+			_fin()
+			return
+		_eco().call("reset")
+		await _frames(3)
+		_qb_money(1000000000)
+		await _frames(3)
+		var title: Label = m.find_child("QuickBuyTitle", true, false) as Label
+		var tile: Control = _qb_bar(m).find_child("PreviewTile", true, false) as Control if _qb_bar(m) != null else null
+		ck(title != null and tile != null and _qb_shown(m), "%s: QuickBuyTitle, PreviewTile and the bar exist" % lang)
+		if title == null or tile == null:
+			continue
+		var n: String = _qb_next()
+		eq(title.text, _cb_tr(str(keys[n]), lang), "%s: QuickBuyTitle reads the name of '%s'" % [lang, n])
+		eq(title.get_theme_font_size("font_size"), PT_TAB_FONT, "%s: the title is 28 px (V12)" % lang)
+		ck(title.get_global_rect().end.y <= tile.get_global_rect().position.y + 0.5, "%s: the title %s is above the preview %s" % [lang, str(title.get_global_rect()), str(tile.get_global_rect())])
+		ck(absf(title.get_global_rect().position.x - tile.get_global_rect().position.x) <= 1.0, "%s: the title is left-aligned over the preview" % lang)
+		await _pt_tap(_qb_btn(m))   # a buy moves the title to the next upgrade
+		await _frames(3)
+		var n2: String = _qb_next()
+		if n2 != "":
+			eq(title.text, _cb_tr(str(keys[n2]), lang), "%s: after a buy QuickBuyTitle reads '%s'" % [lang, n2])
+		_pt_drop(m)
+	_eco().call("reset")
+	_fin()
+
+
+## 0.3.5 play-test 12/6: JournalButton and ShopButton have no text, a drawn glyph child, at least 120 x 120 (V11), and their rects do not overlap.
+func t_journal_and_shop_buttons_have_no_text_a_glyph_120_px_and_do_not_overlap() -> void:
+	for lang in ["en", "fr"]:
+		var m: Node = await _qb_farm(lang)
+		if m == null:
+			_fin()
+			return
+		await _frames(5)
+		var rects: Array = []
+		for nm in ["JournalButton", "ShopButton"]:
+			var b: Button = _nn(m, nm) as Button
+			ck(b != null, "%s: %s exists" % [lang, nm])
+			if b == null:
+				continue
+			eq(b.text, "", "%s: %s has no text" % [lang, nm])
+			ck(b.get_node_or_null("HudGlyph") != null, "%s: %s has a drawn glyph child" % [lang, nm])
+			ck(b.size.x >= 120.0 - 0.5 and b.size.y >= 120.0 - 0.5, "%s: %s is at least 120 x 120 (is %s)" % [lang, nm, str(b.size)])
+			rects.append(b.get_global_rect())
+		if rects.size() == 2:
+			ck(not (rects[0] as Rect2).intersects(rects[1] as Rect2), "%s: Journal %s and Shop %s do not overlap" % [lang, str(rects[0]), str(rects[1])])
+			ck(_cb_viewport().encloses(rects[1] as Rect2), "%s: the Shop button %s is on screen" % [lang, str(rects[1])])
+		_pt_drop(m)
+	_fin()
+
+
 ## T18.1 (0.3.3 item 18): QuickBuyName is the offered row's RowNote (not its name), in English and French; after a Buy it is the new row's RowNote; the button stays the price. Twice.
 # goal T18.1
 func t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice() -> void:
@@ -448,7 +534,9 @@ func t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice() -> v
 					break
 				seen.append(note.text)
 				ck(note.text != "", "%s step before: the row's RowNote has text" % S)
-				eq(nm.text, note.text, "%s step before: QuickBuyName equals the row's RowNote" % S)
+				var short_note: String = _qb_quick_note(n)
+				ck(short_note != "" and short_note != note.text, "%s step before: the short quick_note differs from the RowNote ('%s')" % [S, short_note])
+				eq(nm.text, short_note, "%s step before: QuickBuyName is the short quick_note (0.3.5 play-test)" % S)
 				ck(nm.is_visible_in_tree(), "%s step before: QuickBuyName shows" % S)
 				var name_label: Label = row.find_child("NameLabel", true, false) as Label   # the row's own name (no ShopUI class reference: it compiles shop_ui.gd before the Economy autoload)
 				var row_name: String = name_label.text if name_label != null else ""
@@ -463,7 +551,7 @@ func t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice() -> v
 				var row2: Node = m.find_child("Row_" + n2, true, false)
 				var note2: Label = row2.find_child("RowNote", true, false) as Label if row2 != null else null
 				if note2 != null:
-					eq(nm.text, note2.text, "%s step after: QuickBuyName equals the new row's RowNote (%s)" % [S, n2])
+					eq(nm.text, _qb_quick_note(n2), "%s step after: QuickBuyName is the new row's quick_note (%s)" % [S, n2])
 				eq(_cb_digits(_qb_btn(m).text), _qb_cost(n2), "%s step after: the button's text is the new price" % S)
 				if n != n2:
 					break

@@ -5,6 +5,7 @@ class_name JournalUI
 extends Node
 
 const ENTRY_ID: String = "BUMBLE_BEES"
+const HudGlyph = preload("res://scripts/hud_glyph.gd")   # 0.3.5 play-test: the drawn bee glyph
 
 var _panel: Control
 var _title: Label
@@ -37,7 +38,11 @@ func _ready() -> void:
 		open_button.pressed.connect(open)
 		# 0.3 item 4: hidden until Habitat Health is thriving; habitat_changed also covers Reset.
 		_open_button = open_button
-		_open_button.text = tr("journal_icon")   # 0.3.1 item 1: farm-view icon under FarmUI, labelled through tr()
+		_open_button.text = ""   # 0.3.5 play-test: a gold circle with a drawn bee, no word (UI_DESIGN rule 6)
+		HudGlyph.style_circle(_open_button)
+		HudGlyph.add_glyph(_open_button, "bee")
+		_open_button.offset_top = -272.0   # 120 x 120 above the Shop button (-136 .. -16), 16 px apart
+		_open_button.offset_bottom = -152.0
 		Economy.habitat_changed.connect(func(h: int) -> void:
 			if h <= Economy.config.habitat_health_start:   # a reset ends a Dev unlock
 				_forced = false
@@ -90,8 +95,6 @@ func close() -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_TRANSLATION_CHANGED:
-		if _open_button != null:
-			_open_button.text = tr("journal_icon")
 		_refresh_text()   # C20: hidden or shown, the panel's labels follow the language
 
 

@@ -8,10 +8,13 @@ extends Node
 const BAR: String = "QuickBuy"
 const MIN_BUTTON_PX: float = 120.0   # V11
 const FONT_PX: int = 28              # V12
+const TILE_PX: float = 112.0       # 0.3.5 play-test: was 136; the title line now sits above it
+const BUTTON_W_PX: float = 136.0   # was 160; still over V11's 120
 const NAME_KEYS: Dictionary = ShopUI.NAME_KEYS   # the Shop row's own tr() keys
 
 var _bar: Control
 var _name: Label
+var _title: Label
 var _price: Label
 var _level: Label
 var _button: Button
@@ -59,6 +62,9 @@ func _bind() -> void:
 		_level.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_button.get_parent().add_child(_level)
 		_button.get_parent().move_child(_level, _button.get_index())
+	if _name != null:
+		_name.autowrap_mode = TextServer.AUTOWRAP_OFF   # 0.3.5 play-test: the short effect text is one line
+	_build_stack()
 	if _button != null:
 		_button.custom_minimum_size.y = maxf(_button.custom_minimum_size.y, MIN_BUTTON_PX)
 		_button.add_theme_font_size_override("font_size", FONT_PX)
@@ -72,6 +78,45 @@ func _bind() -> void:
 	_main = n
 	_victory = root.find_child("VictoryOverlay", true, false)
 	_refresh()
+
+
+## 0.3.5 play-test: QuickBuyStack (a VBox in the bar) holds QuickBuyTitle (the upgrade's name, 28 px, one line) above the existing QuickBuyRow.
+## The bar's bottom edge is anchored, so it grows upward by the title's height.
+func _build_stack() -> void:
+	var row: Control = _bar.find_child("QuickBuyRow", true, false) as Control
+	if row == null or _bar.find_child("QuickBuyStack", true, false) != null:   # contract: optional
+		return
+	var stack := VBoxContainer.new()
+	stack.name = "QuickBuyStack"
+	stack.add_theme_constant_override("separation", 4)
+	stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var parent: Node = row.get_parent()
+	var at: int = row.get_index()
+	parent.add_child(stack)
+	parent.move_child(stack, at)
+	_title = Label.new()
+	_title.name = "QuickBuyTitle"
+	_title.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_title.clip_text = true
+	_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title.add_theme_font_size_override("font_size", FONT_PX)   # the bar's own cream label colour (the panel is dark brown; ink would vanish)
+	var top := HBoxContainer.new()   # name left, level right: the level leaves the row so the one-line effect fits the 552 px slot in French
+	top.name = "QuickBuyTitleRow"
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	top.add_theme_constant_override("separation", 12)
+	stack.add_child(top)
+	top.add_child(_title)
+	if _level != null:
+		_level.reparent(top, false)
+		_level.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	row.reparent(stack, false)
+	var tile: Control = row.find_child("PreviewTile", true, false) as Control   # contract: optional
+	if tile != null:
+		tile.custom_minimum_size = Vector2(TILE_PX, TILE_PX)
+	if _button != null:
+		_button.custom_minimum_size.x = BUTTON_W_PX
 
 
 ## The Shop row to offer, or "" when none is left (all maxed or locked).
@@ -106,7 +151,9 @@ func _refresh() -> void:
 		return
 	PreviewTile.fill(_bar.find_child("PreviewTile", true, false) as Control, _next, Economy.level(_next), Economy.max_level(_next))   # item 19: the icon of the level Buy gives; 0.3.2 item 7: re-rendered once when the next upgrade changes
 	if _name != null:
-		_name.text = ShopUI.note_text(_next)   # 0.3.3 item 18: the effect, as the Shop row's RowNote
+		_name.text = ShopUI.quick_note_text(_next)   # 0.3.5 play-test: the short one-line effect (quick_note_*), not the Shop row's RowNote
+	if _title != null:
+		_title.text = tr(ShopUI.NAME_KEYS[_next])
 	if _level != null:
 		_level.text = ShopUI.level_text(_next)
 	var price: String = _price_text(_next)
@@ -129,6 +176,16 @@ func _sync_visibility() -> void:
 		var box := StyleBoxEmpty.new()
 		box.content_margin_left = _pad_applied
 		_name.add_theme_stylebox_override("normal", box)
+		if _title != null:   # the title line gets the same inset: name from the left edge, level from the right
+			var tb := StyleBoxEmpty.new()
+			tb.content_margin_left = maxf(_pad_applied, 16.0)
+			tb.content_margin_top = 8.0
+			_title.add_theme_stylebox_override("normal", tb)
+		if _level != null and _title != null and _level.get_parent() == _title.get_parent():
+			var lb := StyleBoxEmpty.new()
+			lb.content_margin_right = 16.0
+			lb.content_margin_top = 8.0
+			_level.add_theme_stylebox_override("normal", lb)
 	var want: bool = cfg.shop_layout == 1 and cfg.bottom_slot == 1 and _next != "" and _covered() == false
 	if _bar.visible != want:
 		_bar.visible = want

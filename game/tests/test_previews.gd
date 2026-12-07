@@ -130,7 +130,8 @@ func t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice() -> voi
 			var tr: Rect2 = tile.get_global_rect()
 			var br: Rect2 = bar.get_global_rect()
 			ck(br.grow(0.5).encloses(tr), "%s step before: the tile %s is inside the bar %s" % [L, str(tr), str(br)])
-			near(tr.size.y, br.size.y, 8.0, "%s step before: the tile is the bar's height" % L)
+			var row_c: Control = bar.find_child("QuickBuyRow", true, false) as Control   # 0.3.5: the title line sits above the row, so the tile fills the row, not the bar
+			near(tr.size.y, row_c.get_global_rect().size.y if row_c != null else br.size.y, 8.0, "%s step before: the tile is the row's height" % L)
 			eq(_pt_covers(tile, tr.get_center()), [], "%s step before: nothing draws over the tile (seen)" % L)
 			eq(_pv_tile(m.find_child("Row_" + n, true, false)) != null, true, "%s step before: the Shop row of %s has a tile to compare" % [L, n])
 			var want: PackedByteArray = _pv_bytes(_pv_tile(m.find_child("Row_" + n, true, false)))
