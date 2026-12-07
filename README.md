@@ -4,6 +4,8 @@ Multi-Agent AI for Game Development Assignment repo.
 
 **Chill Bee Game** is a cozy, mobile-first beekeeping idle game. You start by harvesting honey by hand, automate the farm step by step, and then reset it for permanent bonuses. A share of the game's revenue funds real-world bee conservation. The working titles are *Digibees*, *My Bee Hotel* and *Pocket Hive*.
 
+Play it! >>> https://4ltrem.itch.io/chill-bee-game <<<
+
 The full design is in [GDD.md](GDD.md). The document is a **first draft**: the systems are mostly defined, but most of the numbers are not yet (see [Outstanding TBDs](#outstanding-tbds)).
 
 ---
