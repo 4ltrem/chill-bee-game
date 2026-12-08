@@ -1,7 +1,7 @@
 ---
 author: gerard
 type: design
-status: proposed
+status: applied
 decided: 2026-12-08
 decision: option A (one more outlet per level, jars fill together at today's pour time, -14% cut retired) plus a compose_variant look round of r1-b's parts on Design Votes; no empty jar left = bottling pauses with honey in the bucket; Terry fits the jars-per-level curve to the bucket batch sizes; the crate is a soft cap that the later Jar Crate Tiers upgrade lifts. Numbers go to Terry before the GDD apply.
 description: Spigot Flow fills more jars at once instead of filling one jar faster - each level adds a spigot outlet (Y-branch look), jars fill side by side at today's pour time, outlets with no free empty jar or crate slot stay shut, and the per-jar time cut is retired; counts per level, costs and the pour time go to Terry

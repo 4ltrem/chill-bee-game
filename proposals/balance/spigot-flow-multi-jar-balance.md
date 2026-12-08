@@ -1,7 +1,7 @@
 ---
 author: terry
 type: balance
-status: proposed
+status: applied
 decided: 2026-12-08
 decision: curve [1, 2, 4, 6] at max level 3, $30 x 1.30 ($30, 39, 50); the tier 1 crate holds 10 jars (its two cells hold about as much floor as the old crate half that showed 10), so the pause rule never binds before the truck is full and pacing stays 14.0 / 24.8 min with no truck change; tier 2/3 counts are left to the Jar Crate Tiers proposal; the Shop shows Spigot levels as-is (no hiding or crate note). Next: GDD apply, and spec 0.3.7 items 3-4 change from 2 places to 10 jar places in the tier 1 crate
 description: Numbers for the decided multi-jar Spigot Flow (option A) - jars at once 1, 2, 4, 6 (one Spigot level per crate tier, max level 3; or 1-6 at max 5), $30 x 1.30, pour 3.0 s per round; the decided pause rule with the 2-slot tier 1 crate pushes victory from 24.8 to about 32 min and the post-victory cap from $120 to $53/min, so a truck trip of 15 s (or crate tiers sooner) is needed to hold the 25-minute target

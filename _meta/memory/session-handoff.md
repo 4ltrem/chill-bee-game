@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-08T21:53:19.555Z
+  modified: 2026-12-08T22:06:28.070Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**NEXT (12/8 night, job DONE): both Spigot proposals APPLIED to the GDD** (status applied; GDD §2 farm + Stage 3 pour rounds and pause rule, §3 Spigot Flow [1,2,4,6] max 3 + Income side 26 s at level 1, §4 Centrifuge Tiers even batches, Jar Crate Tiers tier 1 = 10 jars, Glossary Outlet / Pour round; README TBDs 101/102/114; links.py 0 broken). Next jobs: (1) spec 0.3.7 items 3-4: 10 jar places in `props/jar_crate.tscn` (5 per cell) before the 0.3.7 goal run; (2) Bob promotes spigot r6-c into `props/spigot_levels.tscn`, now as 3 groups with 2/4/6 outlets (the GDD's max level 3), then icons spigot_flow 1-3 reshot; (3) the 0.3.6 spec items 6-7 still say 5 Spigot levels and the widening: check against the GDD before any run.
 
 **NEXT (12/8 evening, job DONE): Terry's Spigot multi-jar numbers DECIDED** (`proposals/balance/spigot-flow-multi-jar-balance.md`, ledger in its frontmatter; model `proposals/balance/models/spigot-multi-jar/multijar_model.py`): curve [1,2,4,6], max level 3, $30 x 1.30; **tier 1 crate holds 10 jars** (designer: the two cells cover the old half that held 10), so the pause never binds and pacing stays 14.0 / 24.8 min, with no truck change; t2/t3 counts are left to the Jar Crate Tiers proposal; the Shop shows levels as-is. Next jobs: (1) GDD apply of both Spigot proposals (CONTEXT.md step 4); (2) spec 0.3.7 items 3-4: 2 jar places become 10 in `props/jar_crate.tscn` (5 per cell, fit checked on shots), BEFORE the 0.3.7 goal run. Terry's missing inputs: Centrifuge/Crate Tier values, Deep Frame jars per level. Terry's model scripts now live in `proposals/balance/models/<topic>/` (5dc884f); `ce_sim.py` (course-ending) is not on the main machine: if the other machine has `game/reports/_runs/terry-course-ending/`, move it there too.
 
