@@ -9,7 +9,9 @@ Generator → Evaluator → Refiner, built like generate.py. Each round:
   1. (from round 2) Bob gets only the open FAIL rows not held for the designer and edits
      game/scenes/ and game/materials/ (the diff goes on the blackboard);
   2. game/tests/style_shots.gd renders the fixed shot set into game/reports/style/SLUG/run-N/round-N/;
-  3. style_check.py measures the script rules (its table goes on the blackboard);
+  3. style_check.py measures the script rules (its table goes on the blackboard); its blocking rows go first to
+     Bob or Patricia, and the shots are rendered and measured again, up to SCRIPT_PASSES times or until no edit
+     survives (A6 grader, 2026-11-30: the cheap path first, so Vera gets only the calls only judgement can make);
   4. Vera, the style critic, judges the shots and the table and replies with a verdict block.
 The round passes only when Vera says PASS and style_check.py has no blocking row.
 
@@ -18,7 +20,9 @@ _meta/sessions/runs/style-SLUG-run-N-sandbox/ (gitignored), never on game/ itsel
 game/reports/style/SLUG/run-N/sandbox.patch for the designer to review and `git apply` (--live edits the game).
 After each Bob edit, the loop puts back any change to motion, to the size or place of the props the
 designer picked, or to the UI (the FarmUIRoot tree and its StyleBoxes are not Bob's), then runs the
-unit suite on the copy (the test gate, --no-gate skips it); a round that fails it is undone.
+unit suite on the copy (the test gate, --no-gate skips it); a turn that fails it is undone. A failure the baseline
+did not have is re-run once first (alone, by name; A6 grader: a flaky real-time check undid a good colour fix in
+STYLE_LOOP.md run 5): only a failure that repeats undoes the turn, and the board names the tests re-run.
 
 The loop's choices (designer, 2026-11-20: the assets are generated, so the loop decides): a row whose
 Fix ends "(designer)" and lists an option A (by convention the option that fits the current guide,
@@ -237,13 +241,15 @@ def make_sandbox(live, where):
 
 
 GATE = ("unit",)  # the gate's suites: unit holds the layout, UI-placement and icon tests
+SCRIPT_PASSES = 2  # A6 grader (b): cheap refiner passes on style_check's blocking rows before Vera, per round
 
 
-def gate(game):
-    """Run the gate's suites on a game folder (fast flags); return (passed, one-line summary)."""
+def gate(game, only=None):
+    """Run the gate's suites on a game folder (fast flags), or only the named tests; return (passed, one-line
+    summary, failing test names)."""
     out = game / "reports" / "gate.json"
     cmd = [sys.executable, "-I", str(g.ROOT / "_tools" / "godot_run.py"), *GATE, "--root", str(game),
-           "--time-scale", "6", "--skip-x1", "--json", str(out)]
+           "--time-scale", "6", "--skip-x1", "--json", str(out)] + (["--only", ",".join(only)] if only else [])
     try:
         subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=1800)
         results = json.loads(out.read_text(encoding="utf-8"))
@@ -260,6 +266,19 @@ def gate(game):
         parts.append(f"{r['suite']} {r['status']} ({t.get('passed', '?')} passed, {t.get('failed', '?')} failed)"
                      + (f": {fails}" if fails else ""))
     return passed, "; ".join(parts), failing
+
+
+def recheck(game, new):
+    """A6 grader (a): re-run the gate's new failures once, alone by name (the whole gate when one is not a test name).
+    Returns (the failures that repeat, the re-run's summary); a run that fails with no test name repeats them all."""
+    names = [t for t in new if t.startswith("t_")]
+    passed, summary, again = gate(game, only=names if len(names) == len(new) else None)
+    if passed:
+        return [], summary
+    repeat = [t for t in new if t in again]
+    if not repeat and not any(t.startswith("t_") for t in again):
+        repeat = list(new)   # the re-run itself broke (no test named): not a flake
+    return repeat, summary
 
 
 def restore(game, before):
@@ -302,12 +321,20 @@ def refine(board, game, n, rows, who, usage, run_folder, test_gate, label):
         print(f"round {n}: test gate on {g.NAMES[who]}'s edits...", flush=True)
         _, summary, failing = gate(game)
         new = sorted(failing - test_gate)   # test_gate: what already failed before the run (the baseline)
+        flaky, rerun = [], ""
+        if new:   # A6 grader (a): re-run once before undoing; only a failure that repeats undoes the turn
+            print(f"round {n}: re-running {', '.join(new)} once...", flush=True)
+            repeat, again = recheck(game, new)
+            flaky, new = [t for t in new if t not in repeat], repeat
+            rerun = (f" Re-ran {', '.join(flaky + new)} once: " + (f"{', '.join(new)} failed again" if new else "")
+                     + ("; " if new and flaky else "") + (f"{', '.join(flaky)} passed (flaky, not "
+                     f"{g.NAMES[who]}’s)" if flaky else "") + f". (re-run: {again})")
         if new:
             restore(game, before)
         g.append(board, f"\n### Test gate ({g.NAMES[who]}), round {n}\n\n"
                         + (f"FAIL: {g.NAMES[who]}’s edits this round were undone, they broke {', '.join(new)}"
                            if new else "PASS: no test fails that passed before the run")
-                        + f". ({summary})\n")
+                        + f". ({summary}){rerun}\n")
     return diff(before, snapshot(game))
 
 
@@ -404,6 +431,8 @@ def main(argv=None):
     ap.add_argument("--max-tokens", type=int, default=600_000)
     ap.add_argument("--live", action="store_true", help="let Bob edit the game itself instead of a sandbox copy")
     ap.add_argument("--no-gate", action="store_true", help="skip the test gate after Bob's edits")
+    ap.add_argument("--judge-only", action="store_true", help="no refiner turn before Vera (goal_agent's style "
+                    "check: the game is live, a sandbox fix would not reach it; its fix round is Bob's)")
     ap.add_argument("--time-scale", type=float, default=6.0,
                     help="CB_TIME_SCALE for the style shots (default 6; 1 = real speed)")
     a = ap.parse_args(argv)
@@ -451,9 +480,11 @@ def main(argv=None):
         for n in range(start, a.max_rounds + 1):
             g.append(board, f"\n## Round {n}\n")
             g.set_live_tag(f"style {a.slug} · r{n}")
+            tried = set()   # rows the refiners got this round with no edit surviving: not sent again before Vera
             if bob_rows:
                 changes = refine_all(board, game, n, bob_rows, usage, run_folder, baseline,
                                      "### Changes ({who}), round " + str(n), f"round-{n}")
+                tried = set() if changes else set(bob_rows)
             shots = base / f"round-{n}"
             print(f"round {n}: rendering shots...", flush=True)
             try:
@@ -467,6 +498,26 @@ def main(argv=None):
             blocking = [r for r in rows if not r["minor"]]
             g.append(board, f"\n### style_check.py, round {n}\n\nShots: `{shots.relative_to(g.ROOT).as_posix()}/`\n\n"
                             f"{table or 'No rows: every script rule passes.'}\n")
+            for k in range(1, 0 if a.judge_only else SCRIPT_PASSES + 1):   # A6 grader (b): the cheap path before Vera
+                cheap = [r for r in open_rows(rows, None)[0] if r not in tried]
+                if not cheap:
+                    break
+                g.append(board, f"\n### Script rows first, round {n} (pass {k})\n\nstyle_check.py has {len(cheap)} "
+                                f"blocking row(s): they go to Bob or Patricia and are measured again before Vera.\n")
+                print(f"round {n}: {len(cheap)} script row(s) to the refiners first (pass {k})...", flush=True)
+                d = refine_all(board, game, n, cheap, usage, run_folder, baseline,
+                               "### Changes ({who}), script rows, round " + f"{n} (pass {k})", f"round-{n}-script-{k}")
+                if not d:
+                    g.append(board, "\nNo edit survived: Vera gets these rows as they are.\n")
+                    break
+                changes = "\n".join(x for x in (changes, d) if x)
+                print(f"round {n}: rendering shots again...", flush=True)
+                render(game, shots)
+                rows = style_check.run(game, g.ROOT / "STYLE_GUIDE.md", shots=shots)
+                table = style_check.table(rows) if rows else ""
+                blocking = [r for r in rows if not r["minor"]]
+                g.append(board, f"\n### style_check.py, round {n}, measured again (pass {k})\n\n"
+                                f"{table or 'No rows: every script rule passes.'}\n")
             print(f"round {n}: style_check {len(blocking)} blocking row(s); Vera checking...", flush=True)
             prompt = critic_prompt(n, shots.relative_to(g.ROOT).as_posix(), table, previous_block, changes,
                                    a.note if a.resume and n == start else None, choices)

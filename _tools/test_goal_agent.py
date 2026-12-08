@@ -462,7 +462,8 @@ class Loop(unittest.TestCase):
         bob_fix = [p for a, p in self.calls if a == ga.BUILDER][-1]
         self.assertIn("5 upright frames", bob_fix)
         self.assertIn("pick/C3/round-0/hive.png", bob_fix)
-        self.assertTrue(any("style_loop.py" in " ".join(c) and "9.9-goal-c3" in c for c in self.cmds))
+        self.assertTrue(any("style_loop.py" in " ".join(c) and "9.9-goal-c3" in c and "--judge-only" in c
+                            for c in self.cmds))                            # A6 (b): no sandbox refiner in a check
         self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))  # PASS in fix round 1: committed
         self.assertIn("Check `pick match`: PASS", board)
 

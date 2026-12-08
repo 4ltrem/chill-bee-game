@@ -1488,7 +1488,7 @@ def checks(spec, goal, base, version, suites=()):
         # one style-loop round (render, style_check, Vera; no Bob): a FAIL goes to Bob in the fix round. Each fix
         # round's call is the next run-N/ under style/<version>-goal-<id>/ (naming review, 2026-11-21).
         slug = f"{version}-goal-{goal['id']}".lower()
-        out.append(("style", py + ["_tools/style_loop.py", slug, "--max-rounds", "1", "--request",
+        out.append(("style", py + ["_tools/style_loop.py", slug, "--max-rounds", "1", "--judge-only", "--request",
                                    f"goal_agent {version} {goal['id']}: check Bob's change against STYLE_GUIDE.md"], None))
     if goal["kind"] == "test":
         out.append(("mutations", py + ["_tools/mutate.py", "--since", base, "--budget", str(MUTATE_BUDGET_S)], None))

@@ -1339,7 +1339,7 @@ class StyleLoop(unittest.TestCase):
         g.ROOT = self.root
         sl.render = self.fake_render
         self.gates = []
-        sl.gate = lambda game: (self.gates.append(game) or (True, "unit PASS (fake)", set()))
+        sl.gate = lambda game, only=None: (self.gates.append(game) or (True, "unit PASS (fake)", set()))
 
     def tearDown(self):
         g.ROOT, g.run_agent, self.sl.render, self.sl.gate = self.saved
@@ -1393,17 +1393,35 @@ class StyleLoop(unittest.TestCase):
         self.assertEqual(calls, [self.sl.CRITIC])
         self.assertIn("result: pass", self.board())
 
-    def test_script_fail_then_bob_fixes_then_pass(self):
+    def test_script_rows_go_to_bob_and_are_measured_again_before_vera(self):
+        """A6 grader (b), 2026-11-30: style_check's blocking rows take the cheap path first; Vera judges once they clear."""
         self.mat(NEON)
-        calls, prompts = self.fake(["PASS", "PASS"])  # Vera passes, but the script blocks round 1
+        calls, prompts = self.fake(["PASS"])
         self.assertEqual(self.run_loop(), 0)
-        self.assertEqual(calls, [self.sl.CRITIC, self.sl.BUILDER, self.sl.CRITIC])
-        self.assertIn("V1", prompts[1])
-        self.assertIn("ground_patch", prompts[1])
+        self.assertEqual(calls, [self.sl.BUILDER, self.sl.CRITIC])          # Bob first, then Vera once, in round 1
+        self.assertIn("V1", prompts[0])
+        self.assertIn("ground_patch", prompts[0])
+        self.assertIn("(no rows: the script rules all pass)", prompts[1])   # Vera sees the re-measured table
         board = self.board()
-        self.assertIn("### Changes (Bob), round 2", board)
-        self.assertIn("No rows: every script rule passes.", board)
-        self.assertIn("Your round 1 verdict", prompts[2])
+        self.assertIn("### Script rows first, round 1 (pass 1)", board)
+        self.assertIn("### Changes (Bob), script rows, round 1 (pass 1)", board)
+        self.assertIn("### style_check.py, round 1, measured again (pass 1)\n\nNo rows: every script rule passes.", board)
+        self.assertNotIn("## Round 2", board)
+
+    def test_judge_only_sends_no_row_to_the_refiners(self):
+        self.mat(NEON)                                                      # goal_agent's one-round check
+        calls, _ = self.fake(["PASS"])
+        self.assertEqual(self.run_loop("--max-rounds", "1", "--judge-only"), 1)
+        self.assertEqual(calls, [self.sl.CRITIC])
+        self.assertNotIn("Script rows first", self.board())
+
+    def test_script_rows_reach_vera_when_no_edit_survives(self):
+        self.mat(NEON)
+        calls, prompts = self.fake(["PASS", "PASS"], fixes=False)           # Bob changes nothing
+        self.assertEqual(self.run_loop("--max-rounds", "2"), 1)
+        self.assertEqual(calls, [self.sl.BUILDER, self.sl.CRITIC] * 2)      # never the same rows twice before Vera
+        self.assertIn("No edit survived: Vera gets these rows as they are.", self.board())
+        self.assertIn("V1", prompts[1])                                     # the row is in Vera's table
 
     def test_max_rounds(self):
         calls, _ = self.fake(["FAIL", "FAIL"], fixes=False)
@@ -1418,9 +1436,9 @@ class StyleLoop(unittest.TestCase):
 
     def test_sandbox_leaves_the_game_alone_and_writes_a_patch(self):  # designer, 2026-11-20
         self.mat(NEON)
-        calls, prompts = self.fake(["PASS", "PASS"])
+        calls, prompts = self.fake(["PASS"])
         self.assertEqual(self.run_loop(), 0)
-        self.assertIn("_meta/sessions/runs/style-s-run-1-sandbox/game/scenes/", prompts[1])
+        self.assertIn("_meta/sessions/runs/style-s-run-1-sandbox/game/scenes/", prompts[0])
         live = (self.root / "game" / "materials" / "ground_patch.tres").read_text(encoding="utf-8")
         self.assertIn(NEON, live)                                    # the game itself is unchanged
         patch = (self.root / "game" / "reports" / "style" / "s" / "run-1" / "sandbox.patch").read_text(encoding="utf-8")
@@ -1433,8 +1451,8 @@ class StyleLoop(unittest.TestCase):
         self.mat(NEON)
         runs = []   # the baseline already fails t_old; Bob's turn adds t_layout_objects_on_cells
 
-        def gate(game):
-            runs.append(game)
+        def gate(game, only=None):
+            runs.append(only)
             return False, "unit FAIL", {"t_old"} | ({"t_layout_objects_on_cells"} if len(runs) > 1 else set())
         self.sl.gate = gate
         self.fake(["PASS", "PASS"])
@@ -1442,11 +1460,32 @@ class StyleLoop(unittest.TestCase):
         sand = self.root / "_meta" / "sessions" / "runs" / "style-s-run-1-sandbox" / "game" / "materials" / "ground_patch.tres"
         self.assertIn(NEON, sand.read_text(encoding="utf-8"))
         self.assertIn("FAIL: Bob’s edits this round were undone, they broke t_layout_objects_on_cells", self.board())
+        self.assertIn("Re-ran t_layout_objects_on_cells once: t_layout_objects_on_cells failed again", self.board())
+        self.assertEqual(runs[2], ["t_layout_objects_on_cells"])           # A6 (a): the re-run is that test alone
         self.assertNotIn("broke t_old", self.board())                  # a baseline failure is not his
+
+    def test_a_new_gate_failure_that_passes_on_its_rerun_keeps_the_turn(self):
+        """A6 grader (a), STYLE_LOOP.md run 5: a flaky real-time check undid a colour fix it couldn't have caused."""
+        self.mat(NEON)
+        runs = []
+
+        def gate(game, only=None):   # baseline green; Bob's turn shows t_flaky red; alone it passes
+            runs.append(only)
+            if only:
+                return True, "unit PASS (1 passed)", set()
+            return (len(runs) == 1), "unit", (set() if len(runs) == 1 else {"t_flaky"})
+        self.sl.gate = gate
+        self.fake(["PASS"])
+        self.assertEqual(self.run_loop(), 0)                           # Bob's fix stays and the round passes
+        board = self.board()
+        self.assertIn("PASS: no test fails that passed before the run", board)
+        self.assertIn("Re-ran t_flaky once: t_flaky passed (flaky, not Bob’s)", board)
+        sand = self.root / "_meta" / "sessions" / "runs" / "style-s-run-1-sandbox" / "game" / "materials" / "ground_patch.tres"
+        self.assertIn(MEADOW, sand.read_text(encoding="utf-8"))
 
     def test_a_baseline_failure_does_not_undo_a_turn(self):
         self.mat(NEON)
-        self.sl.gate = lambda game: (False, "unit FAIL", {"t_old"})
+        self.sl.gate = lambda game, only=None: (False, "unit FAIL", {"t_old"})
         self.fake(["PASS", "PASS"])
         self.assertEqual(self.run_loop(), 0)                           # Bob's fix stays and the round passes
         self.assertIn("PASS: no test fails that passed before the run", self.board())
@@ -1586,6 +1625,8 @@ class StyleLoop(unittest.TestCase):
         self.assertIn("recolour to cream (0.9, 0.85, 0.7) (ΔE 13.0) (the loop's choice A)", fixes[held[2]])
 
     def test_designer_stop_then_resume(self):
+        self.addCleanup(setattr, self.sl, "SCRIPT_PASSES", self.sl.SCRIPT_PASSES)
+        self.sl.SCRIPT_PASSES = 0   # the script row reaches Vera, so Bob fixes it meanwhile (the path under test)
         self.mat(NEON)
         calls, prompts = self.fake(["FAIL:guide", "PASS"])
         self.assertEqual(self.run_loop(), 1)
