@@ -4293,6 +4293,22 @@
   "suite": "unit"
  },
  {
+  "name": "0.3.6 item 8 T8.1: icon_path gives the owned level, not the one Buy gives",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level)) + \".png\"",
+  "replace": "str(mini(level, max_level)) + \".png\"",
+  "expect": ["t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 8 T8.1: icon_path stops the Swarm at level 9",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level)) + \".png\"",
+  "replace": "str(mini(level + 1, 9)) + \".png\"",
+  "expect": ["t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
   "name": "0.3.6 item 10 T10.1: Faster Delivery max level stays 4 in Economy",
   "file": "scripts/economy.gd",
   "find": "\"faster_delivery\": return config.faster_delivery_max_level",
