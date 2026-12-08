@@ -1,0 +1,742 @@
+{
+ "spec": "0.3.6-after-final-polish.md",
+ "version": "0.3.6",
+ "at": "2026-12-08T02:51:31-05:00",
+ "unit_log": "game/reports/_runs/20261206-231116/unit.log",
+ "goals": {
+  "C2": {
+   "kind": "change",
+   "title": "The Heated Fork icon's ellipse sits on the tines",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "ReachRing",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C3": {
+   "kind": "change",
+   "title": "A stale Settings mutation fixed",
+   "owners": [],
+   "items": [
+    3
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C4": {
+   "kind": "change",
+   "title": "The replay drag fixture re-recorded, and its two tests restored",
+   "owners": [],
+   "items": [
+    4
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C5": {
+   "kind": "change",
+   "title": "The audio exit leak in headless starts",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C6": {
+   "kind": "change",
+   "title": "The Spigot shows its level's look on the centrifuge",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "PatchNumber",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SpigotJar",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel1",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel5",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C7": {
+   "kind": "change",
+   "title": "Per-level Spigot Flow icons from the new look.",
+   "owners": [],
+   "items": [
+    7
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C8": {
+   "kind": "change",
+   "title": "Per-level Swarm icons",
+   "owners": [],
+   "items": [
+    8
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C9": {
+   "kind": "change",
+   "title": "Per-level Flight Endurance icons",
+   "owners": [],
+   "items": [
+    9
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C10": {
+   "kind": "change",
+   "title": "Faster Delivery gets a fifth level: spoiler and ram bar",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "DecalsBold",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "DecalsSmall",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "FlamesTop",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C11": {
+   "kind": "change",
+   "title": "The Plant patch tile shows the patch number",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "PatchNumber",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel1",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel5",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T.1": {
+   "kind": "test",
+   "title": "every run sets `show_hint = false` and `juice_enabled = false` except ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "depends": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T2.1": {
+   "kind": "test",
+   "title": "item 2: with no `Honeycomb` and the icon recipe's camera, the `ReachRi",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [
+    "C2"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T3.1": {
+   "kind": "test",
+   "title": "item 3: the fixed mutation is CAUGHT, and every other mutation's `find",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [
+    "C3"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T4.1": {
+   "kind": "test",
+   "title": "item 4: the re-recorded fixture and the two restored tests, as above;",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [
+    "C4"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T5.1": {
+   "kind": "test",
+   "title": "item 5: 10 headless starts through `godot_run.py start` show no leaked",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [
+    "C5"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.1": {
+   "kind": "test",
+   "title": "item 6: with `spigot_level_override` 0..5, exactly the expected one of",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.2": {
+   "kind": "test",
+   "title": "item 6: each `SpigotLevel<n>` group's tip is within 0.05 m of today's ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T7.1": {
+   "kind": "test",
+   "title": "item 7: `PreviewTile.icon_path` gives `spigot_flow_<n>` for each level",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [
+    "C7"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T8.1": {
+   "kind": "test",
+   "title": "item 8: `PreviewTile.icon_path` gives `swarm_<n>` for each level Buy g",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [
+    "C8"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T9.1": {
+   "kind": "test",
+   "title": "item 9: `PreviewTile.icon_path` gives `flight_<n>` for each level Buy ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [
+    "C9"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T10.1": {
+   "kind": "test",
+   "title": "item 10: `Economy.max_level(\"faster_delivery\")` is 5; `groups_shown` s",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [
+    "C10"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T11.1": {
+   "kind": "test",
+   "title": "item 11: the Plant patch tile's number is owned + 1 at 0, 1 and one be",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [
+    "C11"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  }
+ },
+ "order": [
+  {
+   "id": "C6",
+   "score": 14.57,
+   "factors": {
+    "unblocks": 3,
+    "value": 3,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C2",
+   "score": 11.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 3,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C11",
+   "score": 11.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 3,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C3",
+   "score": 10.0,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C4",
+   "score": 10.0,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C7",
+   "score": 10.0,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C8",
+   "score": 10.0,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C9",
+   "score": 10.0,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.0,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C10",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C5",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T2.1",
+   "score": 5.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.2",
+   "score": 5.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T10.1",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.1",
+   "score": 1.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C3",
+     "C4",
+     "C5",
+     "C7",
+     "C8",
+     "C9",
+     "C11"
+    ]
+   }
+  },
+  {
+   "id": "T11.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C11"
+    ]
+   }
+  },
+  {
+   "id": "T3.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C3"
+    ]
+   }
+  },
+  {
+   "id": "T4.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C4"
+    ]
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C5"
+    ]
+   }
+  },
+  {
+   "id": "T7.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C7"
+    ]
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C8"
+    ]
+   }
+  },
+  {
+   "id": "T9.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C9"
+    ]
+   }
+  }
+ ],
+ "ambiguous": []
+}

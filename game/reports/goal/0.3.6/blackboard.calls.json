@@ -1,0 +1,42 @@
+[
+ {
+  "call": "Quinn, C6",
+  "tokens": 202412,
+  "final": 34790,
+  "turns": 12,
+  "seconds": 31,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Patricia, C6",
+  "tokens": 199695,
+  "final": 27808,
+  "turns": 11,
+  "seconds": 38,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Bob, C6",
+  "tokens": 235058,
+  "final": 38174,
+  "turns": 12,
+  "seconds": 59,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Patricia, C6 fix 1",
+  "tokens": 73502,
+  "final": 20199,
+  "turns": 6,
+  "seconds": 11,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C6 fix 2",
+  "tokens": 197742,
+  "final": 29602,
+  "turns": 12,
+  "seconds": 26,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ }
+]
