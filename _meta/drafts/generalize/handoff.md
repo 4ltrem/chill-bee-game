@@ -28,6 +28,12 @@ Steps 1-8 above: [02-principles.md](02-principles.md) (36 rules), [03-patterns.m
 
 [extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**.
 
+## Session 3 (machinery), run 2026-12-08: step 1 done, stopped at the checkpoint
+
+- Step 1 inventory: [07-inventory.md](07-inventory.md) (verdict counts, capability matrix, 9 uncertain rows), rows in `raw/8-machinery-*.md`. 80 files: port 9, port + config 34, template 24, drop 13; memories: behaviour 14, behaviour + guard 5, guard-backed 2, project fact 24.
+- Ran as a subagent with no question tool, so the checkpoint questions were handed to the main session. Nothing ported; `07-portable/` not started.
+- NEXT: ask the 9 uncertain rows in AskUserQuestion, then step 2 (build `07-portable/`) in a fresh session.
+
 ## Still open
 
 - Session 1 files are committed (e9cd608). Ask the designer before committing session 2's.
