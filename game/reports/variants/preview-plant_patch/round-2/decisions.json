@@ -1,0 +1,10 @@
+{
+ "question": "plantprev2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/plantprev2-*.json",
+ "pick": null,
+ "votes": {"preview-plant_patch-r2-a": "no", "preview-plant_patch-r2-b": "maybe", "preview-plant_patch-r2-c": "no"},
+ "notes": {"preview-plant_patch-r2-b": "we need to discuss this"},
+ "discussion": "Designer 12/8: likes r2-b's separate patch levels; keep that model for later (fits the watering mechanic). For now keep the original flower_patch icon and show the patch number in the preview's upper-right corner. Backlog: the trowel model, a future sequence where a bee plants flowers brought on the truck bed with it, and the sproutling (r1-a). The flowering system needs a bigger discussion (README TBD).",
+ "next": "No promotion. Spec item: patch-count number in the upper-right of the Plant patch preview tile."
+}

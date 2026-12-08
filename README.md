@@ -126,6 +126,7 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 - [ ] Max levels for the starting-hives and starting-wildflower-plot Crystal options
 - [ ] Native bee species: provisional effects set (Terry); Glowcap digger pollination value, real values and run length with native bees still to confirm
 - [ ] Flower list for the habitat tree
+- [ ] Flowering system: a bigger design discussion (designer 2026-12-08). Kept for it: the per-level patch model (`game/scenes/variants/preview-plant_patch-r2/preview-plant_patch-r2-b.tscn`, separate patch levels, fits the watering mechanic), the trowel and the sproutling (`preview-plant_patch-r1-a.tscn`), and a future sequence where a bee plants flowers brought on the truck bed with the trowel
 - [ ] Honey glow as a top-level mark (designer idea 2026-12-08, progression and art direction): subtle honey glow marks an upgrade's final level, mainly for researched items (e.g. a honey-drop booster on the truck); needs a STYLE_GUIDE V2 decision, since today only honey itself glows
 
 ### Leaderboards
