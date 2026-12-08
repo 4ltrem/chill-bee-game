@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T12:06:36-05:00",
+ "at": "2026-12-08T12:27:55-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -46,8 +46,14 @@
     3
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "3a846e4",
@@ -55,7 +61,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -341,9 +347,20 @@
      "name": "t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "ec7ac52",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -381,7 +398,7 @@
   },
   "T3.1": {
    "kind": "test",
-   "title": "item 3: the fixed mutation is CAUGHT, and every other mutation's `find",
+   "title": "item 3: the fixed mutation is CAUGHT and its `find` occurs exactly onc",
    "owners": [
     "Quinn"
    ],
@@ -391,9 +408,21 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "ec7ac52",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -597,18 +626,6 @@
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "T3.1",
-   "score": 1.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": []
 }
