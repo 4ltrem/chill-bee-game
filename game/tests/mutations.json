@@ -3773,6 +3773,22 @@
   "suite": "unit"
  },
  {
+  "name": "0.3.6 item 4: the replay drops every recorded drag motion, so the tines never cross the comb and the bucket stays empty",
+  "file": "tests/replay_core.gd",
+  "find": "\t\t\t\tif e != null:\n\t\t\t\t\troot.push_input(e)",
+  "replace": "\t\t\t\tif e != null and not (e is InputEventMouseMotion or e is InputEventScreenDrag):\n\t\t\t\t\troot.push_input(e)",
+  "expect": ["t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 4: the replay never feeds the last events (Back's press), so the zoom never closes (leave step)",
+  "file": "tests/replay_core.gd",
+  "find": "\t\t\t\tif e != null:\n\t\t\t\t\troot.push_input(e)",
+  "replace": "\t\t\t\tif e != null and i < evs.size() - 2:\n\t\t\t\t\troot.push_input(e)",
+  "expect": ["t_replay_fill_and_back"],
+  "suite": "unit"
+ },
+ {
   "name": "0.3.5 item 11 T11.1: Reduce motion leaves the flower sway amplitude on",
   "file": "scripts/flower_patch.gd",
   "find": "\tif not Economy.config.juice_enabled:\n\t\treturn false\n\treturn Juice.instance == null or not Juice.instance.reduce_motion",

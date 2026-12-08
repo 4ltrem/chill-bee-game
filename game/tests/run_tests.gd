@@ -16,6 +16,7 @@ const FIXED_FPS_TESTS: Array[String] = [
 	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
 	"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",   # T13.1: per-frame fork samples against +-0.05 s
 	"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",   # 0.3.5 T1.2: replays one drag motion per frame, as the 0.1.3 fixture
+	"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",   # 0.3.6 item 4: replay one drag motion per frame (each sets x1 itself)
 ]
 
 
@@ -293,6 +294,8 @@ func _run() -> void:
 		"t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice", "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
 		"t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
 		"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+		# 0.3.6 item 4 (game/specs/0.3.6-after-final-polish.md; test_replay.gd): the re-recorded drag fixture, tines over the comb
+		"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",
 			# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code; test_flower_sway.gd): flower sway off with Reduce motion / juice off (T11.1)
 			"t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice", "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
 		# 0.3.5 item 5 (written from game/specs/0.3.5-juice-pass.md before the code; test_pour.gd): pour stream and landing squash (T5.1)
