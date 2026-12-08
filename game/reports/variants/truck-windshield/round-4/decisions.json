@@ -1,0 +1,15 @@
+{
+ "question": "windshieldr4",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/windshieldr4-*.json",
+ "pick": "truck-windshield-r4-c",
+ "votes": {"truck-windshield-r4-a": "no", "truck-windshield-r4-b": "no", "truck-windshield-r4-c": "yes"},
+ "notes": {},
+ "history": {
+  "r1": "a flat pane maybe 'too big, has to fit with all tiers'; c split pane maybe 'I like the wiper'; b no",
+  "r2": "smaller pane + wiper in the 0.25 band between ram guard and roof flames: a maybe 'almost there, can go behind the ram guard a little bit'",
+  "r3": "whole pane moved down: misread; designer 'make it longer, the height was fine, just extrude downwards'",
+  "r4": "r2-a top kept, pane + side frames extended down 0.05/0.10/0.15: c (+0.15, pane 0.30) YES"
+ },
+ "next": "Bob promotes the Windshield group of r4-c into props/truck.tscn (spec 0.3.7 item 5)"
+}
