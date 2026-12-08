@@ -1,0 +1,9 @@
+{
+ "question": "beelegs3",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/beelegs3-*.json, then the designer's note in session 12/8",
+ "pick": null,
+ "votes": {"bee-legs-r3-a": "no", "bee-legs-r3-b": "no", "bee-legs-r3-c": "no"},
+ "notes": {"all": "the skinny legs don't look as detailed as the bigger ones I had voted on, and the basket is a gold ball which isn't a basket; needs a bigger conversation on bee tools (planting shovel, basket, watering, etc)"},
+ "next": "Parked. Reference for legs = bee-legs-r1-c thickness (the 'bigger ones', maybe). The pollen basket goes to the bee tools discussion (README TBD), with the trowel and watering. No further leg rounds until then."
+}
