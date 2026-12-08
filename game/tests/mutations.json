@@ -4283,5 +4283,21 @@
   "replace": "Vector3(ra, 0.01, rb)), centre - (cb.x * ra * 0.1 if heated_level() >= 5 else Vector3.ZERO))   # Basis.scaled_local",
   "expect": ["t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 10 T10.1: Level5 shows from level 4",
+  "file": "scripts/truck.gd",
+  "find": "\"Level5\": level >= 5,",
+  "replace": "\"Level5\": level >= 4,",
+  "expect": ["t_delivery_fifth_level_max_groups_and_trip"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 10 T10.1: Faster Delivery max level stays 4 in Economy",
+  "file": "scripts/economy.gd",
+  "find": "\"faster_delivery\": return config.faster_delivery_max_level",
+  "replace": "\"faster_delivery\": return mini(config.faster_delivery_max_level, 4)",
+  "expect": ["t_delivery_fifth_level_max_groups_and_trip"],
+  "suite": "unit"
  }
 ]

@@ -335,6 +335,8 @@ func _run() -> void:
 		"t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
 		# 0.3.6 item 2 (written from game/specs/0.3.6-after-final-polish.md before the code; test_fork_icon.gd, helpers in test_helpers_20.gd): the Heated Fork icon's ring on the tines (T2.1)
 		"t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice",
+		# 0.3.6 item 10 (written from game/specs/0.3.6-after-final-polish.md before the code; test_delivery.gd): Faster Delivery's fifth level (T10.1)
+		"t_delivery_fifth_level_max_groups_and_trip",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

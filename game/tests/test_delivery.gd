@@ -106,3 +106,29 @@ func t_delivery_trip_time_by_level() -> void:
 		ck(not t.get("away"), "Faster Delivery %d: back by %.1f s + 0.1" % [n, want])
 	_eco().call("reset")
 	_fin()
+
+
+## 0.3.6 item 10: Faster Delivery has five levels. Economy.max_level is 5 (and equals the config), groups_shown shows Level5 only at 5
+## and keeps 0-4 as before, and trip_seconds() at level 5 is truck_trip_seconds x (1 - cut x 5) = 7.5 s.
+# goal T10.1
+func t_delivery_fifth_level_max_groups_and_trip() -> void:
+	var max_cfg: int = int(cv("faster_delivery_max_level"))
+	eq(max_cfg, 5, "config faster_delivery_max_level is 5")
+	eq(int(_eco().call("max_level", "faster_delivery")), max_cfg, "Economy.max_level(faster_delivery) is the config value")
+	var truck_script: GDScript = load("res://scripts/truck.gd") as GDScript
+	ck(truck_script != null, "truck.gd loads")
+	if truck_script != null:
+		for n in range(0, max_cfg + 1):
+			var got: Dictionary = truck_script.call("groups_shown", n)
+			var want: Dictionary = _expected_groups(n)
+			for g: String in want:
+				eq(got.get(g, null), want[g], "groups_shown(%d)[%s]" % [n, g])
+	_delivery_level(max_cfg)
+	var t: Object = await _mk_truck()
+	if t == null:
+		_fin()
+		return
+	var want_s: float = float(cv("truck_trip_seconds")) * (1.0 - float(cv("faster_delivery_trip_cut_per_level")) * float(max_cfg))
+	ck(absf(float(t.call("trip_seconds")) - want_s) < 0.01, "trip_seconds() at level %d is %.2f s (got %.2f)" % [max_cfg, want_s, float(t.call("trip_seconds"))])
+	_eco().call("reset")
+	_fin()
