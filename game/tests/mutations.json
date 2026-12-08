@@ -3427,7 +3427,7 @@
  {
   "name": "0.3.4 item 7: the choice is never saved to the file",
   "file": "scripts/settings_ui.gd",
-  "find": "f.store_string(JSON.stringify(_audio_on))",
+  "find": "f.store_string(JSON.stringify(data))",
   "replace": "f.store_string(\"{}\")",
   "expect": [
    "t_settings_audio_choice_survives_reload_of_settings_json_twice"
