@@ -4299,5 +4299,13 @@
   "replace": "\"faster_delivery\": return mini(config.faster_delivery_max_level, 4)",
   "expect": ["t_delivery_fifth_level_max_groups_and_trip"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 5 T5.1: the exit no longer stops the players",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t\t\tp.stop()\n\t\t\tp.stream = null",
+  "replace": "\t\t\tpass",
+  "expect": ["t_audio_players_all_stopped_when_main_leaves_the_tree_twice"],
+  "suite": "unit"
  }
 ]

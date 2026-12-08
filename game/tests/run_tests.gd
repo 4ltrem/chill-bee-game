@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_fork_icon.gd"
+extends "res://tests/test_leak.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -337,6 +337,8 @@ func _run() -> void:
 		"t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice",
 		# 0.3.6 item 10 (written from game/specs/0.3.6-after-final-polish.md before the code; test_delivery.gd): Faster Delivery's fifth level (T10.1)
 		"t_delivery_fifth_level_max_groups_and_trip",
+		# 0.3.6 item 5 (written from game/specs/0.3.6-after-final-polish.md before the code; test_leak.gd): no AudioStreamPlayer still playing when main leaves the tree (T5.1; the 10 starts are Rex's)
+		"t_audio_players_all_stopped_when_main_leaves_the_tree_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
