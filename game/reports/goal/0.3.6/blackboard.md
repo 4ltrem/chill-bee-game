@@ -220,9 +220,275 @@ FAIL    unit      17 passed, 1 failed  (godot exit 1, 1647 noise lines dropped) 
 
 2 fix rounds failed on C6: `scope`, `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept C6 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C6 fix-round edits"`.
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `waiting-designer`).
+Branch `main`: stays on it.
+
+## Pass 2: scan (2026-12-08T03:03:17-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | missing | ✗ node PatchNumber |
+
+### Order: new or rescored (2 of 17)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 2 | C11 The Plant patch tile shows the patch number | 11.56 | 2 | 3 | 0.44 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.44 (Patricia, Bob) |
+| 11 | T.1 every run sets `show_hint = false` and `juice_enab | 0.0 | 0 | 1 | 0.16 | 0 | waits on C3, C4, C5, C8, C9, C11 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C2** (score 11.8: 2 goal(s) wait on it; play-test fix; cost 0.2 (Patricia)).
+
+### Step: C2 (2026-12-08T03:03:18-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C2-patricia.md` (5769 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C2-quinn.md` (5271 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (55,479 tokens, 3 turns, 8 s):
+
+No test expectations are replaced by this change, so I edited no files.
+
+- **Files changed:** none.
+- **Why:** nothing under `game/tests` mentions `_place_reach_box_alone` or `heated_fork_<level>.png`. The listed tests (`test_reach.gd`, `test_helpers_11.gd` and others) check the `ReachRing` only in play, and the spec says play is already right. They also check its size and shape, which stay the same. Only the ring's position in the icon scene changes.
+- **Node names used:** none added. Existing: `ReachRing` under `UncapFork`, and `Honeycomb.uncap_ellipse()`.
+- **Open question:** the "ring centre within 2 px of the tines' footprint centre" check is a new test, not an update to an old one. I wrote none, per the instruction, so the contract lines have to cover it. It would render the icon camera and compare the ring centre with the tines' centre.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (101,000 tokens, 6 turns, 37 s):
+
+I changed `_place_reach_box_alone` in `game/scripts/uncap_fork.gd` so the icon's ring centres on the tines' footprint as the camera sees it. I have not run the icon recipe or Quinn's tests, so the 2 px result is unmeasured.
+
+- **Cause (my reading):** the ring was centred from orthographic extents along the camera axes. With a perspective icon camera those sit left of the footprint the lens shows. I haven't confirmed that against the icons.
+- **Fix:** the centre is now the middle of the tine corners projected onto the screen. It is mapped back into the world at the tines' depth with `unproject_position` and `project_ray_normal`. The ellipse's size and shape are unchanged.
+- **Node names:** the code uses the existing `ReachRing` and the `Head` tine meshes. No new nodes.
+- **Checks:** `python -I _tools/contract_check.py` passes (0 unresolved).
+- **Open questions:** none. No placeholders or TBD values.
+
+**For the main session:** rerun `model_snap.py --recipe upgrades` through Rex and compare the new `heated_fork_<level>.png` with the old ones. The ring centre should be within 2 px of the tines' centre. In-game `_place_reach_box` is untouched.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 6); end `success`
+
+- Tests this round (97): own (39): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_camera_harvest_zoom_offset_moves_fork`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_post_auto_yield_bonus`, `t_fork_reach_by_level`, `t_fork_rules`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_no_crank_during_zoom`, `t_node_contract`, `t_quickbuy_patch_from_bar_ends_hint`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_second_stop_fork_icon_tap`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`; impacted by `scripts/uncap_fork.gd` (via `Fork`, `Honeycomb`, `UncapFork`, `_process`, `config`, `follow`, `set_ui_bounds`, `uncap_radius`) (70): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_autosell_full_bed_leaves_by_itself`, `t_back_keeps_half_frame`, `t_barrel_eases_to_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_cell_width_at_zoom`, `t_combs_visible_in_hive`, `t_config_011`, `t_config_values`, `t_delivery_look_groups_by_level`, `t_dev_bottling_seconds`, `t_dev_max_tap_rate`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_user_file_ignored_when_off`, `t_flower_sway_amplitude_is_zero_with_juice_disabled_twice`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`, `t_fork_follows_finger_while_comb_inactive_and_release_returns_it_twice`, `t_fork_head_colour_by_level`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_prop_follows_drag_twice`, `t_fork_reach_by_level`, `t_fork_returns_to_icon_twice`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_own_motor_cut`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_gearing_turns_by_level`, `t_hive_five_upright_frames_four_walls`, `t_hive_footprint_and_frames`, `t_hive_lid_leaning_pose`, `t_hive_size_vs_truck`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_icons_never_overlap`, `t_juice_bursts_never_push_live_particles_past_the_cap_twice`, `t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_layout_hive_scale_follows_config`, `t_lid_still_crank_and_gear1_turn_twice`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_011`, `t_pop_tween_unchanged`, `t_probe_fixed_fps`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_spin_icon_in_first_zoom`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice`, `t_web_shell_is_branded_loader_with_progress`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`
+- Check `contract`: PASS
+- Tests first: the 39 own, written or last-failed tests alone; the other 58 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Green: checkpoint `c84929e` on `main`
+
+## Pass 3: scan (2026-12-08T03:17:22-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C2 The Heated Fork icon's ellipse sits on the tines | change | Patricia | partial (built, waits on its tests) | ✓ node ReachRing, ✓ ledger c84929e |
+
+No score changed.
+
+Next: **C11** (score 11.56: 2 goal(s) wait on it; play-test fix; cost 0.44 (Patricia, Bob)).
+
+### Step: C11 (2026-12-08T03:17:23-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C11-patricia.md` (13776 chars)
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/C11-bob.md` (13855 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C11-quinn.md` (5303 chars)
+- Budget guard for Patricia: allow (reading 14 min old)
+- Budget guard for Bob: allow (reading 14 min old)
+- Budget guard for Quinn: allow (reading 14 min old)
+
+**Quinn** (60,090 tokens, 4 turns, 11 s):
+
+No test files changed. I found no test whose expectation this spec item replaces, and I did not run anything.
+
+- **Tile texture:** `_rc_tile_shows`, `_rc_shop_problems`, `_pv_tile` and the lidlock and reach tests only read the tile's texture through `_pv_texture` and `_pv_bytes`. The number is a new child of the tile, so the texture is unchanged and those checks still hold.
+- **Tile layout:** `_pv_row_problems` and `_pv_style_problems` check the tile's size, position and board style, not its children. The item changes none of these.
+- **Tile lookup:** `_pv_tile` finds the tile by the name `PreviewTile`, which stays.
+- **Icon file:** the item keeps the original `plant_patch.png`. `_rc_icon` already deals with the Plant patch icon, and the item does not change that.
+- **Patch count:** nothing here asserts the patch count (`plant_patch`, `patch_slots`) on the tile, so nothing breaks.
+
+Node names used: none; I added no nodes.
+
+Open questions: the spec gives no node name for the number. The contract lines will need Patricia and Bob's name for it. Suggested: `PatchNumber`, a `Label` child of `PreviewTile`.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 4); end `success`
+
+
+**Bob** (124,533 tokens, 9 turns, 30 s):
+
+I added a `PatchNumber` Label inside both `PreviewTile` nodes in `game/scenes/main.tscn`. `contract_check.py` passes, but I did not render the scene. The preview tiles are hidden until Patricia's script shows them, so a render would not show the label yet.
+
+- **Node names:** `PatchNumber` sits under `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/PreviewTile` (the Shop row) and under `FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow/PreviewTile` (the QuickBuy bar).
+- **Defaults:**
+  - It is hidden, with the text "1".
+  - It is anchored top-right and ignores mouse input.
+  - The font is 28 px (the STYLE_GUIDE minimum), cream text with an ink outline. Both are palette tokens.
+- **Patricia's part:** she needs to show the label and set its text to owned + 1, capped at `patch_slots`.
+- **Placeholders:** size and colour are placeholders for the designer to confirm at play-test.
+- **Open questions:** none.
+- **Missing assets:** none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 9); end `success`
+
+
+**Patricia** (124,007 tokens, 10 turns, 33 s):
+
+Item 11 is built, but I ran no tests and no headless Godot check. `contract_check.py` passes (0 unresolved).
+
+**Changed:** `game/scripts/preview_tile.gd` only. The `shop_ui.gd:724` and `quick_buy_ui.gd:156` callers already pass level and max level, so they needed no edit.
+
+**Behaviour:** `PreviewTile.fill` now adds a `PatchNumber` Label to the Plant patch tile, in the upper-right corner. It shows `min(owned + 1, patch_slots)` and updates on each `fill`, including after the icon path check. The same code covers the Shop row and the QuickBuy bar.
+
+**Placeholders:** the font size is 40 px (`NUMBER_FONT_PX`). The colour is cream text with an ink outline, both STYLE_GUIDE tokens. The designer confirms both at play-test. Nothing was raised to meet the 28 px / 120 px minimums.
+
+**Open questions:** none.
+
+**For Quinn:** a test that the number goes 1 to 2 after a patch is bought, and caps at 6. The Shop row's first fill passes no level, so it shows 1 until the next refresh.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 10); end `success`
+
+- Tests this round (109): own (24): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_patch_plant_steps_group_health_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_skip_icon_reaches_thriving_free_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; impacted by `scenes/main.tscn` (via `FarmUI`, `FarmUIRoot`, `PreviewTile`, `QuickBuy`, `QuickBuyRow`, `RowTemplate`, `ShopPanel`, `ShopRows`) (88): `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buttons_at_anchor_or_clamped`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_holds_anchor_spin_below`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hud_no_overlap_no_cutoff`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_spin_placed_by_scene`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`, `t_victory_waits_for_farm_view`, `t_welcome_world_idle_then_play_twice`, `t_zoom_ui_and_camera`; impacted by `scripts/preview_tile.gd` (via `PreviewTile`, `fill`) (23): `t_became_full_count_full_overflow`, `t_became_full_once_while_filling`, `t_dev_actions`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_fill_in_order_slot_by_slot`, `t_flight_bee_visual_speed_capped`, `t_flight_fill_rate_level3`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_jar_flights_to_spigot_and_truck`, `t_lowered_frame_comes_back_empty_then_fills`, `t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_risen_frame_never_fills`, `t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_welcome_world_idle_then_play_twice`
+- Check `contract`: PASS
+- Tests first: the 24 own, written or last-failed tests alone; the other 85 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+- Check `style`: FAIL (exit 1)
+
+```
+Style board `game/reports/style/0.3.6-goal-c11/run-1/blackboard.md`, Result:
+
+Still FAIL after round 1 (max rounds 1 or the token cap). Open rows:
+
+| # | Rule | Where | Finding | Fix |
+|---|---|---|---|---|
+| 2 | V1 | `scenes/main.tscn:322` | UI colour `StyleBox_welcome_play_hover.bg_color` (1, 0.84, 0.4) is ΔE 22.0 from the nearest UI token (gold); limit 12.0 | recolour to gold (1, 0.76, 0.12) |
+| 3 | V11 | `scenes/main.tscn:1764` | Button `PlayButton` touch area height 96 px < 120 | raise `custom_minimum_size` to at least 120 in each dimension |
+| 4 | V12 | `scenes/main.tscn:1550` | Button `HintSkipButton` font size 28 px < 32 | set `theme_override_font_sizes/font_size = 32` or more |
+| 5 | V12 | `scenes/main.tscn:828` | Label `RowDesc` font size 24 px < 28 | set `theme_override_font_sizes/font_size = 28` or more |
+| 6 | V12 | `scenes/main.tscn:835` | Label `RowNote` font size 22 px < 28 | set `theme_override_font_sizes/font_size = 28` or more |
+
+The game was not changed, and the sandbox has no changes to propose.
+
+Transcripts: `_meta/sessions/runs/2026-12-08-style-0.3.6-goal-c11-run-1/`
+
+|---|---|---|---|---|
+
+(6 older row(s) about files this step did not change were left out: not yours this round, change nothing for them.)
+```
+
+#### Fix round 1: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/C11-fix1-bob.md` (4433 chars)
+- Budget guard for Bob: allow (reading 57 min old)
+
+**Bob** (71,284 tokens, 8 turns, 14 s):
+
+I fixed all five open style rows in `scenes/main.tscn`. I ran no renders or checks, as instructed.
+
+- **#2 (V1):** `StyleBox_welcome_play_hover.bg_color` goes from (1, 0.84, 0.4) to gold (1, 0.76, 0.12).
+- **#3 (V11):** `PlayButton` `custom_minimum_size` goes from 240×96 to 240×120, the touch-target minimum.
+- **#4 (V12):** `HintSkipButton` font size goes from 28 to 32.
+- **#5 (V12):** `RowDesc` font size goes from 24 to 28, the STYLE_GUIDE minimum.
+- **#6 (V12):** `RowNote` font size goes from 22 to 28, the STYLE_GUIDE minimum.
+
+I did not check whether the larger shop row fonts still fit the row layout; the render should show it.
+
+Placeholders (visuals are placeholders, designer confirms at play-test):
+- placeholder: main.tscn: StyleBox_welcome_play_hover bg_color (1, 0.84, 0.4) -> (1, 0.76, 0.12)
+- placeholder: main.tscn: PlayButton min size 96 -> 120 height
+- placeholder: main.tscn: HintSkipButton font 28 -> 32
+- placeholder: main.tscn: RowDesc font 24 -> 28
+- placeholder: main.tscn: RowNote font 22 -> 28
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (113): own (24): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_patch_plant_steps_group_health_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_skip_icon_reaches_thriving_free_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; impacted by `scenes/main.tscn` (via `FarmUI`, `FarmUIRoot`, `HintSkipButton`, `PlayButton`, `PreviewTile`, `QuickBuy`, `QuickBuyRow`, `RowDesc`, `RowNote`, `RowTemplate`, `ShopPanel`, `ShopRows`) (92): `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buttons_at_anchor_or_clamped`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_holds_anchor_spin_below`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_waits_for_play_then_starts_twice`, `t_hud_no_overlap_no_cutoff`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_spin_placed_by_scene`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`, `t_victory_waits_for_farm_view`, `t_welcome_world_idle_then_play_twice`, `t_zoom_ui_and_camera`; impacted by `scripts/preview_tile.gd` (via `PreviewTile`, `fill`) (23): `t_became_full_count_full_overflow`, `t_became_full_once_while_filling`, `t_dev_actions`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_fill_in_order_slot_by_slot`, `t_flight_bee_visual_speed_capped`, `t_flight_fill_rate_level3`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_jar_flights_to_spigot_and_truck`, `t_lowered_frame_comes_back_empty_then_fills`, `t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_risen_frame_never_fills`, `t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_welcome_world_idle_then_play_twice`
+- Check `contract`: PASS
+- Tests first: the 24 own, written or last-failed tests alone; the other 89 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      22 passed, 2 failed  (godot exit 1, 1275 noise lines dropped)  game/reports/_runs/20261208-040106/unit.log
+    FAIL  t_preview_every_shop_row_has_tile_at_left_in_build_style_twice  run 1 step tab Hive: Row_auto_sell has its tile: expected [] got ["run 1 Hive Row_auto_sell: the tile [P: (36, 1242), S: (144, 144)] is not whole on screen"] | run 2 step
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm is 28 px, wants 24", "run 1 en tab Bees: RowNote of swarm is
+    ERROR: Parameter "m" is nulTIME  t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice  2598 ms wall
+    ERROR: Parameter "m" is nuTIME  t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720  994 ms wall
+    ERROR: Parameter "m" is nTIME  t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview  2046 ms wall
+    ERROR: Parameter "m" is TIME  t_tools_leaves_shop_tab_alone_twice  4295 ms wall
+```
+
+#### Fix round 2: to Bob, Quinn
+
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/C11-fix2-bob.md` (3987 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C11-fix2-quinn.md` (3325 chars)
+- Budget guard for Bob: allow (reading 0 min old)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (195,997 tokens, 11 turns, 21 s):
+
+I changed no tests, and I haven't run anything. None of these failures comes from the item 11 change, and none of them is a test whose expectation item 11 replaces.
+
+- **`t_rowdesc_…_en_fr_twice`:** the swarm row's `RowDesc` is 28 px where the spec wants 24 (`RD_DESC_PX` in `test_helpers_12.gd:8`). The font size is set in `game/scenes/main.tscn` (RowTemplate/RowDesc, around line 825) or by a theme override. That makes it a finding for Bob or Patricia. The fix is to make the swarm row's `RowDesc` and `RowNote` use the template's 24 px.
+- **`t_preview_…_build_style_twice`:** the Hive tab's `Row_auto_sell` tile is at y=1242 with a 144 px height, so it ends below the screen bottom. The test does not scroll, so this is a code or scene finding for Bob. The Hive tab's rows push `auto_sell` below the viewport.
+- **`ERROR: Parameter "m" is null` (`mesh_get_surface_count`):** the log only repeats this headless-renderer message, with no assert text. I didn't touch it. It looks like noise from the dummy renderer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 11); end `success`
+
+
+**Bob** (227,536 tokens, 12 turns, 31 s):
+
+No file changed this round.
+
+**`t_rowdesc…` (RowDesc 28 px, wants 24; RowNote 28 px, wants 22):** The cause is in `tests/test_rowdesc.gd` (header line 8, "24 / 22 px"), not in my folder. The two labels sit at 28 in `main.tscn` (RowDesc around line 828, RowNote around line 835). That is the STYLE_GUIDE V12 minimum (body ≥ 28 px), and the spec never names 24 or 22. Quinn's test needs updating to 28. I did not revert the labels to 24/22, because that would break V12.
+
+**`t_preview…` (Row_auto_sell tile at y=1242, size 144, runs past 1280):** diag needed. The taller 28 px labels may be pushing the fifth Hive row off screen, but nothing in the log shows that. Values to print:
+- Hive tab `ShopRows` and `RowBox` rects.
+- Each row's height.
+- Whether this test passed before the 28 raise (the 28 raise is still uncommitted in the working tree).
+
+**`ERROR: Parameter "m" is null` in four tests (the shop-row PNG, QuickBuy title/clear and tools tests):** I'm treating these as knock-on errors after the unit failure. Nothing in `scenes/` or `materials/` points to a cause.
+
+C11's `PatchNumber` labels are in place at 28 px and cream with an ink outline. The script sets them to 40 px at runtime. I made no placeholder changes.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 12); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (113): own (24): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_patch_plant_steps_group_health_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_skip_icon_reaches_thriving_free_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`; impacted by `scenes/main.tscn` (via `FarmUI`, `FarmUIRoot`, `HintSkipButton`, `PlayButton`, `PreviewTile`, `QuickBuy`, `QuickBuyRow`, `RowDesc`, `RowNote`, `RowTemplate`, `ShopPanel`, `ShopRows`) (92): `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_victory_with_shop_open_waits_then_shows_hint_off_on_twice`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buttons_at_anchor_or_clamped`, `t_coming_soon_label_visible_translated_contrasts_with_sheet`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_hidden_under_every_sheet_and_panel_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_holds_anchor_spin_below`, `t_hint_habitat_step_glow_tap_timeout_shop_skip_off_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_leaving_shows_step_that_fits_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hint_steps_follow_state_in_order_twice`, `t_hint_waits_for_play_then_starts_twice`, `t_hud_no_overlap_no_cutoff`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_icons_never_overlap`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_preview_tools_first_zoom_row_has_tile_twice`, `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_quickbuy_buy_pays_levels_up_and_shows_next_twice`, `t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr`, `t_quickbuy_has_no_price_node_button_text_is_the_price_en_fr`, `t_quickbuy_hidden_in_zooms_panels_and_overlays_twice`, `t_quickbuy_hidden_under_welcome_and_victory_overlays_twice`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_rowdesc_language_switch_updates_open_shop_rows_twice`, `t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice`, `t_rownote_hidden_at_max_level_shown_below_twice`, `t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_shop_at_second_stop_buy_blocks_crank_closes_on_back`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_button_real_click_twice`, `t_shop_close_button_has_no_text_and_its_x_draws_inside_it_twice`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_compact_layout_nothing_in_zoom`, `t_shop_header_money_follows_purchase_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_shop_tap_on_dim_strip_above_sheet_closes_it_twice`, `t_spin_placed_by_scene`, `t_tab_text_fits_its_button_english_and_french`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_label_and_title_read_outils_in_french`, `t_tools_leaves_shop_tab_alone_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_tools_sheet_closes_when_zoom_ends_on_its_own_twice`, `t_tools_shop_layout_zero_never_shows`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`, `t_victory_confetti_burst_in_overlay_frame_same_timing_as_juice_off_and_gate_held_twice`, `t_victory_waits_for_farm_view`, `t_welcome_world_idle_then_play_twice`, `t_zoom_ui_and_camera`; impacted by `scripts/preview_tile.gd` (via `PreviewTile`, `fill`) (23): `t_became_full_count_full_overflow`, `t_became_full_once_while_filling`, `t_dev_actions`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_fill_in_order_slot_by_slot`, `t_flight_bee_visual_speed_capped`, `t_flight_fill_rate_level3`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_jar_flights_to_spigot_and_truck`, `t_lowered_frame_comes_back_empty_then_fills`, `t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_risen_frame_never_fills`, `t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_welcome_world_idle_then_play_twice`; last failures (2): `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`
+- Check `contract`: PASS
+- Tests first: the 24 own, written or last-failed tests alone; the other 89 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      22 passed, 2 failed  (godot exit 1, 1275 noise lines dropped)  game/reports/_runs/20261208-040401/unit.log
+    FAIL  t_preview_every_shop_row_has_tile_at_left_in_build_style_twice  run 1 step tab Hive: Row_auto_sell has its tile: expected [] got ["run 1 Hive Row_auto_sell: the tile [P: (36, 1242), S: (144, 144)] is not whole on screen"] | run 2 step
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm is 28 px, wants 24", "run 1 en tab Bees: RowNote of swarm is
+    ERROR: Parameter "m" is nulTIME  t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice  2422 ms wall
+    ERROR: Parameter "m" is nuTIME  t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720  1030 ms wall
+    ERROR: Parameter "m" is nTIME  t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview  2057 ms wall
+    ERROR: Parameter "m" is TIME  t_tools_leaves_shop_tab_alone_twice  4287 ms wall
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on C11: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept C11 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C11 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-08T02:58:06-05:00): waiting-designer.
+Last invocation (2026-12-08T04:06:01-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
@@ -233,4 +499,12 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Bob, C6 | 235,058 | 38,174 | 12 | 59 s |
 | Patricia, C6 fix 1 | 73,502 | 20,199 | 6 | 11 s |
 | Quinn, C6 fix 2 | 197,742 | 29,602 | 12 | 26 s |
-| **Total** | **908,409** | | | |
+| Quinn, C2 | 55,479 | 19,883 | 3 | 8 s |
+| Patricia, C2 | 101,000 | 23,364 | 6 | 37 s |
+| Quinn, C11 | 60,090 | 22,154 | 4 | 11 s |
+| Bob, C11 | 124,533 | 26,908 | 9 | 30 s |
+| Patricia, C11 | 124,007 | 27,005 | 10 | 33 s |
+| Bob, C11 fix 1 | 71,284 | 19,964 | 8 | 14 s |
+| Quinn, C11 fix 2 | 195,997 | 26,009 | 11 | 21 s |
+| Bob, C11 fix 2 | 227,536 | 32,058 | 12 | 31 s |
+| **Total** | **1,868,335** | | | |

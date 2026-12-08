@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T02:51:31-05:00",
+ "at": "2026-12-08T03:17:22-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -20,10 +20,15 @@
      "kind": "node",
      "name": "ReachRing",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "c84929e",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -65,60 +70,6 @@
    ],
    "items": [
     5
-   ],
-   "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
-  },
-  "C6": {
-   "kind": "change",
-   "title": "The Spigot shows its level's look on the centrifuge",
-   "owners": [
-    "Patricia",
-    "Bob"
-   ],
-   "items": [
-    6
-   ],
-   "depends": [],
-   "status": "partial",
-   "evidence": [
-    {
-     "kind": "node",
-     "name": "PatchNumber",
-     "ok": false
-    },
-    {
-     "kind": "node",
-     "name": "SpigotJar",
-     "ok": true
-    },
-    {
-     "kind": "node",
-     "name": "SpigotLevel1",
-     "ok": false
-    },
-    {
-     "kind": "node",
-     "name": "SpigotLevel5",
-     "ok": false
-    }
-   ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
-  },
-  "C7": {
-   "kind": "change",
-   "title": "Per-level Spigot Flow icons from the new look.",
-   "owners": [],
-   "items": [
-    7
    ],
    "depends": [],
    "status": "missing",
@@ -208,16 +159,6 @@
      "kind": "node",
      "name": "PatchNumber",
      "ok": false
-    },
-    {
-     "kind": "node",
-     "name": "SpigotLevel1",
-     "ok": false
-    },
-    {
-     "kind": "node",
-     "name": "SpigotLevel5",
-     "ok": false
     }
    ],
    "built": false,
@@ -236,8 +177,6 @@
     3,
     4,
     5,
-    6,
-    7,
     8,
     9,
     10,
@@ -248,8 +187,6 @@
     "C3",
     "C4",
     "C5",
-    "C6",
-    "C7",
     "C8",
     "C9",
     "C10",
@@ -338,63 +275,6 @@
    "questions": [],
    "ambiguous": false
   },
-  "T6.1": {
-   "kind": "test",
-   "title": "item 6: with `spigot_level_override` 0..5, exactly the expected one of",
-   "owners": [
-    "Quinn"
-   ],
-   "items": [
-    6
-   ],
-   "depends": [
-    "C6"
-   ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
-  },
-  "T6.2": {
-   "kind": "test",
-   "title": "item 6: each `SpigotLevel<n>` group's tip is within 0.05 m of today's ",
-   "owners": [
-    "Quinn"
-   ],
-   "items": [
-    6
-   ],
-   "depends": [
-    "C6"
-   ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
-  },
-  "T7.1": {
-   "kind": "test",
-   "title": "item 7: `PreviewTile.icon_path` gives `spigot_flow_<n>` for each level",
-   "owners": [
-    "Quinn"
-   ],
-   "items": [
-    7
-   ],
-   "depends": [
-    "C7"
-   ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
-  },
   "T8.1": {
    "kind": "test",
    "title": "item 8: `PreviewTile.icon_path` gives `swarm_<n>` for each level Buy g",
@@ -474,34 +354,12 @@
  },
  "order": [
   {
-   "id": "C6",
-   "score": 14.57,
-   "factors": {
-    "unblocks": 3,
-    "value": 3,
-    "cost": 0.43,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C2",
-   "score": 11.8,
-   "factors": {
-    "unblocks": 2,
-    "value": 3,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C11",
-   "score": 11.57,
+   "score": 11.56,
    "factors": {
     "unblocks": 2,
     "value": 3,
-    "cost": 0.43,
+    "cost": 0.44,
     "ready": 1,
     "blocked_by": []
    }
@@ -519,17 +377,6 @@
   },
   {
    "id": "C4",
-   "score": 10.0,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C7",
    "score": 10.0,
    "factors": {
     "unblocks": 2,
@@ -595,33 +442,11 @@
    }
   },
   {
-   "id": "T6.2",
-   "score": 5.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T10.1",
    "score": 3.84,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T6.1",
-   "score": 1.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
     "cost": 0.16,
     "ready": 1,
     "blocked_by": []
@@ -639,7 +464,6 @@
      "C3",
      "C4",
      "C5",
-     "C7",
      "C8",
      "C9",
      "C11"
@@ -695,19 +519,6 @@
     "ready": 0,
     "blocked_by": [
      "C5"
-    ]
-   }
-  },
-  {
-   "id": "T7.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C7"
     ]
    }
   },
