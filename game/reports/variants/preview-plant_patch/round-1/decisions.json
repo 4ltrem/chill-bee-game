@@ -1,0 +1,9 @@
+{
+ "question": "plantprev1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/plantprev1-*.json",
+ "pick": null,
+ "votes": {"preview-plant_patch-r1-a": "maybe", "preview-plant_patch-r1-b": "no", "preview-plant_patch-r1-c": "no"},
+ "notes": {"preview-plant_patch-r1-a": "unclear which level this is for", "preview-plant_patch-r1-c": "+ is indistinguishable"},
+ "next": "r2 from a (trowel + sprout); must read as the patch purchase itself"
+}

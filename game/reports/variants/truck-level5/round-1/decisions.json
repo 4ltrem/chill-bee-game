@@ -1,0 +1,9 @@
+{
+ "question": "trucklv5",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/trucklv5-*.json",
+ "pick": null,
+ "votes": {"truck-level5-r1-a": "maybe", "truck-level5-r1-b": "no", "truck-level5-r1-c": "maybe"},
+ "notes": {"truck-level5-r1-a": "like the spoiler idea", "truck-level5-r1-c": "like the front ram bar idea"},
+ "next": "r2 by compose_variant: a's spoiler + c's grille/ram bar, with and without c's side pipes"
+}
