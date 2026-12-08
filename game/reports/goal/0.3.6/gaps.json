@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T04:50:24-05:00",
+ "at": "2026-12-08T05:29:25-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -61,9 +61,27 @@
     4
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -78,10 +96,16 @@
     5
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "c9195a8",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -93,10 +117,16 @@
     8
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "f7dee09",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -108,10 +138,16 @@
     9
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -141,10 +177,15 @@
      "kind": "node",
      "name": "FlamesTop",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "f006837",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -203,8 +244,21 @@
     "C10",
     "C11"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -260,8 +314,21 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -365,170 +432,80 @@
  },
  "order": [
   {
-   "id": "C4",
-   "score": 10.0,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C8",
-   "score": 10.0,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C9",
-   "score": 10.0,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.0,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C10",
-   "score": 9.8,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C5",
-   "score": 9.8,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T11.1",
-   "score": 5.84,
+   "score": 5.85,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.16,
+    "cost": 0.15,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T2.1",
-   "score": 5.84,
+   "score": 5.85,
    "factors": {
     "unblocks": 0,
     "value": 3,
-    "cost": 0.16,
+    "cost": 0.15,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T10.1",
-   "score": 3.84,
+   "score": 3.85,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.16,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 3.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 3.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T9.1",
+   "score": 3.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.15,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "T3.1",
-   "score": 1.84,
+   "score": 1.85,
    "factors": {
     "unblocks": 0,
     "value": 1,
-    "cost": 0.16,
+    "cost": 0.15,
     "ready": 1,
     "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C4",
-     "C5",
-     "C8",
-     "C9"
-    ]
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C4"
-    ]
-   }
-  },
-  {
-   "id": "T5.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C5"
-    ]
-   }
-  },
-  {
-   "id": "T8.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C8"
-    ]
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C9"
-    ]
    }
   }
  ],

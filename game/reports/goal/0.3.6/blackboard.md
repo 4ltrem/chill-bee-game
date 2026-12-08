@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -824,14 +824,391 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 415 registered tests match 415 functions
 
-## Result
+## Resumed 2026-12-08
 
-C4 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 9: scan (2026-12-08T05:10:39-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 3 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 The replay drag fixture re-recorded, and its two tests resto | change | - | done | ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ ledger 0.3.6 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom |
+| T4.1 item 4: the re-recorded fixture and the two restored tests,  | test | Quinn | done | ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom |
+
+### Order: new or rescored (11 of 11)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | C8 Per-level Swarm icons | 7.0 | 1 | 2 | 0.0 | 1 | 1 goal(s) wait on it; designer feature; cost 0.0 () |
+| 2 | C9 Per-level Flight Endurance icons | 7.0 | 1 | 2 | 0.0 | 1 | 1 goal(s) wait on it; designer feature; cost 0.0 () |
+| 3 | C10 Faster Delivery gets a fifth level: spoiler and ra | 6.8 | 1 | 2 | 0.2 | 1 | 1 goal(s) wait on it; designer feature; cost 0.2 (Patricia) |
+| 4 | C5 The audio exit leak in headless starts | 6.8 | 1 | 2 | 0.2 | 1 | 1 goal(s) wait on it; designer feature; cost 0.2 (Patricia) |
+| 5 | T11.1 item 11: the Plant patch tile's number is owned +  | 5.85 | 0 | 3 | 0.15 | 1 | play-test fix; cost 0.15 (Quinn) |
+| 6 | T2.1 item 2: with no `Honeycomb` and the icon recipe's  | 5.85 | 0 | 3 | 0.15 | 1 | play-test fix; cost 0.15 (Quinn) |
+| 7 | T10.1 item 10: `Economy.max_level("faster_delivery")` is | 3.85 | 0 | 2 | 0.15 | 1 | designer feature; cost 0.15 (Quinn) |
+| 8 | T3.1 item 3: the fixed mutation is CAUGHT, and every ot | 1.85 | 0 | 1 | 0.15 | 1 | housekeeping/handoff; cost 0.15 (Quinn) |
+| 9 | T5.1 item 5: 10 headless starts through `godot_run.py s | 0.0 | 0 | 2 | 0.15 | 0 | waits on C5 |
+| 10 | T8.1 item 8: `PreviewTile.icon_path` gives `swarm_<n>`  | 0.0 | 0 | 2 | 0.15 | 0 | waits on C8 |
+| 11 | T9.1 item 9: `PreviewTile.icon_path` gives `flight_<n>` | 0.0 | 0 | 2 | 0.15 | 0 | waits on C9 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C8** (score 7.0: 1 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C8 (2026-12-08T05:10:40-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C8-quinn.md` (2774 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (118,886 tokens, 7 turns, 16 s):
+
+I made one change, and it is a comment only: `tests/test_previews.gd` line 110. It said Swarm has no PNG, which item 8 replaces. I added the spec quote beside it. I did not run any tests.
+
+**Node names used:** none.
+
+**Left alone, because item 8 doesn't change what they expect:**
+- `_cb_victory_waits`, the `shop_row` tests in `test_lidlock.gd`, `test_rowdesc.gd` and `test_ui_press.gd`, and the previews bar test check rows generically or by config values. The bar test already handles rows with or without a PNG.
+- `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice` (`test_reach.gd`) only covers `RC_LEVELED` (`test_helpers_11.gd`), which has no `swarm`. I didn't add it, because that would be a new test and the contract lines write those.
+
+**Open question:** should `RC_LEVELED` in `test_helpers_11.gd` gain `swarm`, with `_rc_icon` mapping levels 1-3, 4-6, 7-9 and 10 to the Level1, Level4, Level7 and Level10 groups? That is the contract lines' call.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 6 (cap 30; CLI num_turns 7); end `success`
+
+- Tests this round (6): own (6): `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`; changed in `tests/test_previews.gd` (1): `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Green: checkpoint `f7dee09` on `main`
+
+## Pass 10: scan (2026-12-08T05:12:44-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 3 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C8 Per-level Swarm icons | change | - | partial (built, waits on its tests) | ✓ ledger f7dee09 |
+
+### Order: new or rescored (1 of 10)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 7 | T8.1 item 8: `PreviewTile.icon_path` gives `swarm_<n>`  | 3.85 | 0 | 2 | 0.15 | 1 | designer feature; cost 0.15 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C9** (score 7.0: 1 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C9 (2026-12-08T05:12:45-05:00)
+
+- No agent to brief: C9 has no code owner and no existing test to review; its test lines build it. Recorded as built: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
 docs agree with code and config
 contract: 146 lookups in 180 top-level scenes, 0 unresolved
 contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
-test_registry: OK, 415 registered tests match 415 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
+test_registry: OK, 415 registered tests match 415 functions
+
+## Pass 11: scan (2026-12-08T05:13:19-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 3 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C9 Per-level Flight Endurance icons | change | - | partial (built, waits on its tests) | ✓ ledger 0.3.6 |
+
+### Order: new or rescored (1 of 9)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 7 | T9.1 item 9: `PreviewTile.icon_path` gives `flight_<n>` | 3.85 | 0 | 2 | 0.15 | 1 | designer feature; cost 0.15 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C10** (score 6.8: 1 goal(s) wait on it; designer feature; cost 0.2 (Patricia)).
+
+### Step: C10 (2026-12-08T05:13:20-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C10-patricia.md` (13478 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C10-quinn.md` (4134 chars)
+- Budget guard for Patricia: override
+- Budget guard for Quinn: override
+
+**Quinn** (105,926 tokens, 9 turns, 15 s):
+
+I changed one file, `tests/test_delivery.gd`. I did not run any tests.
+
+**What changed**
+- **`_expected_groups`:** `FlamesTop` is now visible from level 4 up (`n >= 4`), and a new `Level5` entry is visible only at level 5. The spec line is quoted beside it.
+- **`t_delivery_look_groups_by_level`:** the max-level check was already `eq(max_l, 5, …)` when I went to edit it. The file had been changed on disk, so I left that line alone and added no comment there.
+- **`t_delivery_trip_time_by_level`:** only the doc comment changed, to list 7.5 s at level 5. The test already reads the cut and the max level from the config.
+
+**Node name used:** `Level5` (the existing group in `truck.tscn`).
+
+**Left as they are:** the other listed tests only read `faster_delivery`, either through `_shop_unlock_level()` / `auto_sell_unlock_delivery_level` or through `max_level`. No test in `test_dev.gd`, `test_economy.gd` or `touch_windowed.gd` mentions `faster_delivery`.
+
+**Open question:** `test_shop.gd` reads the config for cost and max level. I did not check whether any test asserts the 171-coin level-5 cost directly.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 9); end `success`
+
+
+**Patricia** (139,838 tokens, 9 turns, 28 s):
+
+Item 10 is in; I haven't run Quinn's tests.
+
+`contract_check.py` reports 0 unresolved.
+
+- **Files changed:**
+  - `game_config.gd:107`: `faster_delivery_max_level` is 5.
+  - `default_config.tres:94`: max level 5, to match.
+  - `truck.gd` `groups_shown`: adds `"Level5": level >= 5`, so level 5 shows everything level 4 shows plus `Level5`. Levels 0–4 keep it hidden.
+- **Node name used:** `Level5`, which already exists in `truck.tscn` (Spoiler, struts, grille bars).
+- **Trip time and cost:** no code change. Trip time already follows the cut rule, 7.5 s at level 5. The level-5 shop cost already follows the 60 × 1.30^4 growth.
+- **Test:** `test_delivery.gd` still had the old max of 4 at line 31. I changed it to 5. The file also had a `Level5` expectation and a 7.5 s comment that I didn't write.
+- **For Quinn:** shoot `faster_delivery_5.png` at level 5. That icon is not in my scripts.
+- **Placeholders:** the level-5 shop cost is a placeholder for Terry to recheck in 0.4.
+- **Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 9); end `success`
+
+- Tests this round (67): own (19): `t_config_011`, `t_config_012`, `t_config_placeholders_marked`, `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_user_file_ignored_when_off`, `t_phase2_auto_sell_sets_once_toast_once`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_shop_auto_sell_locked_until_delivery_1`, `t_shop_buttons_disabled_unaffordable_maxed_locked`, `t_shop_buy_deducts_and_levels`, `t_shop_compact_layout_lists_all_eight_rows_no_tabs`, `t_shop_no_row_overlaps_other_controls`, `t_shop_rows_order_and_level_text`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab`, `t_truck_autosell_waits_for_jar_in_flight`; calls a helper changed in `tests/test_delivery.gd` (1): `t_delivery_look_groups_by_level`; changed in `tests/test_delivery.gd` (2): `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`; impacted by `scripts/default_config.tres` (via `faster_delivery_max_level`) (2): `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`; impacted by `scripts/game_config.gd` (via `faster_delivery_max_level`) (2): `t_delivery_look_groups_by_level`, `t_delivery_trip_time_by_level`; impacted by `scripts/truck.gd` (via `DecalsBold`, `DecalsSmall`, `FlamesTop`, `Level5`, `Stacks`, `Truck`, `WheelFL`, `_home`, `_process`, `truck`) (51): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_autosell_full_bed_leaves_by_itself`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_bottling_starts_by_itself`, `t_bottling_timing`, `t_camera_first_zoom_v7`, `t_camera_second_stop_in_frame`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_look_groups_by_level`, `t_delivery_stacks_not_flame_material`, `t_economy_removed_jars`, `t_fork_rules`, `t_fork_shows_while_cranking_and_state_table`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_hive_size_vs_truck`, `t_icons_never_overlap`, `t_jar_flights_to_spigot_and_truck`, `t_jar_lands_in_crate_when_truck_away`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_layout_no_jar_outside_crate`, `t_layout_objects_on_cells`, `t_layout_truck_wheels_on_ground`, `t_lid_still_crank_and_gear1_turn_twice`, `t_node_contract`, `t_probe_fixed_fps`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sale_coins_plays_on_landing_not_at_the_sale_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_summary_after_sell`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_autosell_waits_for_jar_in_flight`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice`, `t_truck_wheels_roll_with_travel`, `t_wheel_rims`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice`
+- Check `contract`: PASS
+- Tests first: the 20 own, written or last-failed tests alone; the other 47 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Green: checkpoint `f006837` on `main`
+
+## Pass 12: scan (2026-12-08T05:21:18-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 3 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C10 Faster Delivery gets a fifth level: spoiler and ram bar | change | Patricia | partial (built, waits on its tests) | ✓ node DecalsBold, ✓ node DecalsSmall, ✓ node FlamesTop, ✓ ledger f006837 |
+
+No score changed.
+
+Next: **C5** (score 6.8: 1 goal(s) wait on it; designer feature; cost 0.2 (Patricia)).
+
+### Step: C5 (2026-12-08T05:21:19-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C5-patricia.md` (4512 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C5-quinn.md` (3202 chars)
+- Budget guard for Patricia: override
+- Budget guard for Quinn: override
+
+**Quinn** (16,383 tokens, 1 turns, 6 s):
+
+No files changed.
+
+Spec item 5 only changes what happens at exit: Patricia names the cause of the leaked `.ogg` playback and fixes it. It doesn't rename or remove any node, change a flow step, or change a value. So no expectation in the listed tests is replaced.
+
+- **`test_loops.gd`:** the three tests read `AudioStreamPlayer`, `bee_hum` and `meadow_bed`. They check the levels and playing state while the game runs, not behaviour at tree exit.
+- **`test_music.gd`:** the three tests read the music `AudioStreamPlayer`. Their checks (nothing plays without the ogg, playback at the music dB) are unaffected.
+- **`test_sfx.gd`:** the two tests read the SFX players. The truck volume and upgrade pitch checks are unaffected.
+
+I didn't open the test files; the comparison is against the spec text only. I wrote no new tests and ran nothing.
+
+Node names used: none new.
+
+Open question: if Patricia's fix changes how `sfx_player.gd` pools or frees its players (for example, a pool that is no longer created at start), these tests may need a second look. Her report should say so.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 1 (cap 30; CLI num_turns 1); end `success`
+
+
+**Patricia** (156,149 tokens, 11 turns, 38 s):
+
+I couldn't run the 10-start leak check, so the fix is unverified. A hook blocked `godot_run.py` here because Rex runs it. I have no Agent tool, so please have Rex run 10 headless starts and count `.ogg` leak lines. `contract_check.py` passes with 0 unresolved.
+
+**Cause (from reading the code, not from a run):** `AudioStreamPlayer.stop()` only queues the playback's release. The audio thread can still hold the looping `.ogg` playbacks (bee hum, meadow bed, music track) when the tree frees at `--quit-after`. The old `_exit_tree` never stopped the players, and a plain stop doesn't wait for the mixer.
+
+**Fix:** `_exit_tree` in both scripts now stops each player and sets `stream = null`. It then calls `AudioServer.lock()` and `unlock()`, so the audio thread finishes one round before exit.
+
+**Files changed:**
+- `game/scripts/sfx_player.gd`: loops over the child players (crank, hum, meadow, pool).
+- `game/scripts/music_player.gd`: new `_exit_tree` for the `Track` player.
+
+No new node names or placeholders. `godot_run.py` keeps its audio-noise rule. Quinn or Rex needs to confirm 10 of 10 clean; if any leak, that's fix round 2.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 8 (cap 30; CLI num_turns 11); end `success`
+
+- Tests this round (35): own (7): `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_music_player_loads_main_theme_ogg_and_plays_at_music_db_twice`, `t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_truck_arrive_volume_rises_over_the_return_leg_twice`; impacted by `scripts/music_player.gd` (via `MusicPlayer`, `SfxPlayer`, `_process`, `music_db`) (32): `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_gearing_gears_turn_opposite_twice`, `t_gearing_gears_visible_by_level`, `t_gearing_second_crank_late_clock_turns_gears_and_pours`, `t_lid_still_crank_and_gear1_turn_twice`, `t_music_player_loads_main_theme_ogg_and_plays_at_music_db_twice`, `t_music_player_plays_nothing_when_main_theme_ogg_is_absent_twice`, `t_probe_fixed_fps`, `t_sale_coins_fly_to_the_coin_icon_twice`, `t_sale_coins_plays_on_landing_not_at_the_sale_twice`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice`, `t_truck_arrive_volume_rises_over_the_return_leg_twice`, `t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice`, `t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice`, `t_zoom_home_outside_rack_keeps_bee_at_home_and_covered_home_hides_bees_twice`; impacted by `scripts/sfx_player.gd` (via `SfxPlayer`, `instance`) (22): `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_node_contract_011`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_spin_stream_runs_while_spinning_stops_with_barrel_and_when_camera_leaves_twice`, `t_welcome_shows_title_and_play_only`
+- Check `contract`: PASS
+- Tests first: the 7 own, written or last-failed tests alone; the other 28 and the windowed suites only if they pass
+- Check `tests`: PASS
+- Green: checkpoint `c9195a8` on `main`
+
+## Pass 13: scan (2026-12-08T05:29:25-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 3 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 The audio exit leak in headless starts | change | Patricia | partial (built, waits on its tests) | ✓ ledger c9195a8 |
+
+### Order: new or rescored (1 of 7)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 4 | T5.1 item 5: 10 headless starts through `godot_run.py s | 3.85 | 0 | 2 | 0.15 | 1 | designer feature; cost 0.15 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T11.1** (score 5.85: play-test fix; cost 0.15 (Quinn)).
+
+### Step: T11.1 (2026-12-08T05:29:25-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T11.1-quinn.md` (4389 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (585,409 tokens, 35 turns, 87 s):
+
+I wrote two tests for T11.1 and registered them. I haven't run them or the mutations, and I didn't try a Godot `--check-only` parse check.
+
+**Files**
+- New: `tests/test_helpers_19.gd` (shared `_pn_*` steps) and `tests/test_patch_number.gd`.
+- Edited: `run_tests.gd` (`extends` now `test_patch_number`; tests registered under the `# 0.3.6 item 11 (written from …)` comment) and `mutations.json` (4 mutations on `preview_tile.gd`).
+
+**Tests** (each tagged `# goal T11.1`)
+- `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`
+- `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`
+
+They check owned 0, 1, max-2, max-1 and max, plus real-tap buys. The number must be visible and uncovered, sit inside the tile's upper-right quarter, and use a palette colour.
+
+**Node names:** `Row_plant_patch`, `PreviewTile`, `QuickBuy`, `QuickBuyButton`. The number is the first `Label` under the tile, because the spec names no node.
+
+**Open questions**
+- Item 11: does "one below the max" mean owned = max-1 or max-2? Both are tested.
+- Item 11: what does the QuickBuy bar show at the max? I assumed it is hidden, so the max is only checked on the Shop row.
+- Item 11: the scene already has a hidden `PatchNumber` label, but `preview_tile.gd` never makes it visible. The tests will probably fail on that.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 14 (cap 30; CLI num_turns 35); end `success`
+
+- Tests this round (2): calls a helper changed in `tests/test_helpers_19.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/run_tests.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/test_patch_number.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 64 noise lines dropped)  game/reports/_runs/20261208-053112/unit.log
+    FAIL  t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice  run 1 step set owned 0: the bar's tile shows 1: expected [] got ["run 1 bar owned 0: the number is not visible"] | run 1 step set owned 1: the bar's tile shows 
+    FAIL  t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice  run 1 step set owned 0: the Shop tile shows 1: expected [] got ["run 1 owned 0: the number is not visible"] | run 1 step set owned 1: the Shop tile shows 2: e
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T11.1-fix1-quinn.md` (3255 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (104,964 tokens, 8 turns, 16 s):
+
+I found a probable test defect and fixed it, but I haven't confirmed it was the cause. I ran nothing, as instructed.
+
+- **Likely cause:** `_pn_label` in `tests/test_helpers_19.gd` returned the first `Label` anywhere under the tile. The game's number label is `PatchNumber`, created in `scripts/preview_tile.gd` line 24–37. If the tile holds another, hidden `Label`, the helper would pick that one and report "not visible".
+- **Fix 1:** `_pn_label` now looks for the `PatchNumber` node first and only falls back to the first `Label` if it isn't there.
+- **Fix 2 (diag):** the "number is not visible" message now also prints the label's path, its own `visible` flag, its text, the tile's `visible` flag and its parent's name. If the failure persists, the next check will show why.
+
+Nothing here contradicts the spec. The game code at `preview_tile.gd` lines 38–41 matches item 11: it shows owned + 1 and caps at the max. No open questions for the designer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): calls a helper changed in `tests/test_helpers_19.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/run_tests.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/test_patch_number.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; last failures (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 64 noise lines dropped)  game/reports/_runs/20261208-053227/unit.log
+    FAIL  t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice  run 1 step set owned 0: the bar's tile shows 1: expected [] got ["run 1 bar owned 0: the number is not visible (diag: label /root/Main/FarmUIRoot/FarmUI/QuickBu
+    FAIL  t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice  run 1 step set owned 0: the Shop tile shows 1: expected [] got ["run 1 owned 0: the number is not visible (diag: label /root/Main/PopupLayer/ShopPanel/ShopBox
+```
+
+#### Fix round 2: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/T11.1-fix2-bob.md` (3561 chars)
+- Budget guard for Bob: override
+
+**Bob** (129,452 tokens, 9 turns, 16 s):
+
+Nothing changed this round. The cause is in `scripts/`, which is Patricia's folder.
+
+**Cause:** both `PatchNumber` labels in `scenes/main.tscn` (lines 797 and 930) start with `visible = false`. The failing tests report `own visible false`.
+
+`game/scripts/preview_tile.gd`, `_set_patch_number` (lines 21–41), never sets `label.visible`. It sets only the text, which is correct ('1', '2', '5').
+
+**Why I didn't fix it in the scene:** the scene text is `"1"`. If I removed `visible = false`, every non-patch row and QuickBuy tile would show a stray "1".
+
+**For Patricia's round:**
+- At line 24, when `upgrade_id != "plant_patch"`, find the `PatchNumber` label and hide it before returning. That means moving the lookup above the early return at line 22.
+- After line 41, set `label.visible = true`.
+
+No placeholder values changed.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 7 (cap 15; CLI num_turns 9); end `success`
+
+- Bob changed nothing and named Patricia's folder: one more fix round goes there (L54)
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): calls a helper changed in `tests/test_helpers_19.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/run_tests.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/test_patch_number.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; last failures (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 64 noise lines dropped)  game/reports/_runs/20261208-053349/unit.log
+    FAIL  t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice  run 1 step set owned 0: the bar's tile shows 1: expected [] got ["run 1 bar owned 0: the number is not visible (diag: label /root/Main/FarmUIRoot/FarmUI/QuickBu
+    FAIL  t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice  run 1 step set owned 0: the Shop tile shows 1: expected [] got ["run 1 owned 0: the number is not visible (diag: label /root/Main/PopupLayer/ShopPanel/ShopBox
+```
+
+#### Fix round 3: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T11.1-fix3-quinn.md` (4102 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (35,181 tokens, 2 turns, 5 s):
+
+Nothing changed in `tests/`. The failure is a game bug in `scripts/`, so it goes to Patricia.
+
+The tests are right against spec item 11: "a number sits in the tile's upper-right corner … It updates when a patch is bought." Both failures report "the number is not visible", but the tile should show it.
+
+**Cause** (confirms Bob's analysis): in `game/scripts/preview_tile.gd`, `_set_patch_number` (lines 21–41) sets `label.text` but never sets `label.visible`. The `PatchNumber` labels in `scenes/main.tscn` (lines 797 and 930) start with `visible = false`, so the number never shows.
+
+**Proposed fix** (Patricia): add `label.visible = true` after line 41. Also hide the `PatchNumber` label on non-patch tiles by moving the lookup above the early return at line 22. Otherwise a non-patch tile could keep a stray "1" once the label is visible.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 2 (cap 15; CLI num_turns 2); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (2): calls a helper changed in `tests/test_helpers_19.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/run_tests.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; changed in `tests/test_patch_number.gd` (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`; last failures (2): `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 2 failed  (godot exit 1, 64 noise lines dropped)  game/reports/_runs/20261208-053445/unit.log
+    FAIL  t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice  run 1 step set owned 0: the bar's tile shows 1: expected [] got ["run 1 bar owned 0: the number is not visible (diag: label /root/Main/FarmUIRoot/FarmUI/QuickBu
+    FAIL  t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice  run 1 step set owned 0: the Shop tile shows 1: expected [] got ["run 1 owned 0: the number is not visible (diag: label /root/Main/PopupLayer/ShopPanel/ShopBox
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T11.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept T11.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T11.1 fix-round edits"`.
+
+## Result
+
+Last invocation (2026-12-08T05:35:17-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
@@ -857,4 +1234,13 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Quinn, C4 | 437,551 | 41,964 | 20 | 38 s |
 | Quinn, C4 fix 1 | 81,486 | 23,491 | 7 | 12 s |
 | Quinn, C4 fix 2 | 79,196 | 21,556 | 5 | 9 s |
-| **Total** | **2,764,762** | | | |
+| Quinn, C8 | 118,886 | 23,122 | 7 | 16 s |
+| Quinn, C10 | 105,926 | 23,755 | 9 | 15 s |
+| Patricia, C10 | 139,838 | 31,345 | 9 | 28 s |
+| Quinn, C5 | 16,383 | 16,383 | 1 | 6 s |
+| Patricia, C5 | 156,149 | 21,505 | 11 | 38 s |
+| Quinn, T11.1 | 585,409 | 58,758 | 35 | 87 s |
+| Quinn, T11.1 fix 1 | 104,964 | 25,076 | 8 | 16 s |
+| Bob, T11.1 fix 2 | 129,452 | 20,878 | 9 | 16 s |
+| Quinn, T11.1 fix 3 | 35,181 | 18,926 | 2 | 5 s |
+| **Total** | **4,156,950** | | | |
