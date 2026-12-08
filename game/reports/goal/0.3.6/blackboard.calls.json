@@ -102,5 +102,29 @@
   "turns": 12,
   "seconds": 31,
   "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C11",
+  "tokens": 40675,
+  "final": 23296,
+  "turns": 3,
+  "seconds": 9,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Bob, C11",
+  "tokens": 66565,
+  "final": 23236,
+  "turns": 3,
+  "seconds": 22,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Patricia, C11",
+  "tokens": 96008,
+  "final": 25597,
+  "turns": 6,
+  "seconds": 26,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
  }
 ]

@@ -63,12 +63,14 @@ Implements GDD 3 (Tree A: Worker Swarm Count) and 9 (Upgrade Shop panel) for Pro
 
 ## Scene nodes
 
-### `scenes/main.tscn` (169 nodes)
+### `scenes/main.tscn` (171 nodes)
 
 | Node | Type | Parent | Script |
 |---|---|---|---|
 | `PreviewTile` | TextureRect | `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox` |  |
+| `PatchNumber` | Label | `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/PreviewTile` |  |
 | `PreviewTile` | TextureRect | `FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow` |  |
+| `PatchNumber` | Label | `FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow/PreviewTile` |  |
 
 Duplicate names (`find_child` returns the first): `Column` under `FarmUIRoot/FarmUI/Margin` and `WelcomeOverlay/Center` and `VictoryOverlay/Center`, `PreviewTile` under `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox` and `FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow`
 

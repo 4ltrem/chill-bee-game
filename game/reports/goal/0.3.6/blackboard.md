@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: waiting-designer
+result: paused
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -486,9 +486,122 @@ FAIL    unit      22 passed, 2 failed  (godot exit 1, 1275 noise lines dropped) 
 
 2 fix rounds failed on C11: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept C11 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C11 fix-round edits"`.
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `waiting-designer`).
+Branch `main`: stays on it.
+
+## Pass 4: scan (2026-12-08T04:09:57-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | partial | ✓ node PatchNumber |
+
+### Order: new or rescored (3 of 16)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | C11 The Plant patch tile shows the patch number | 11.57 | 2 | 3 | 0.43 | 1 | 2 goal(s) wait on it; play-test fix; cost 0.43 (Patricia, Bob) |
+| 8 | T11.1 item 11: the Plant patch tile's number is owned +  | 5.84 | 0 | 3 | 0.16 | 1 | play-test fix; cost 0.16 (Quinn) |
+| 11 | T.1 every run sets `show_hint = false` and `juice_enab | 0.0 | 0 | 1 | 0.16 | 0 | waits on C3, C4, C5, C8, C9 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C11** (score 11.57: 2 goal(s) wait on it; play-test fix; cost 0.43 (Patricia, Bob)).
+
+### Step: C11 (2026-12-08T04:09:59-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C11-patricia.md` (13962 chars)
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/C11-bob.md` (14041 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C11-quinn.md` (5303 chars)
+- Budget guard for Patricia: allow (reading 3 min old)
+- Budget guard for Bob: allow (reading 3 min old)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (40,675 tokens, 3 turns, 9 s):
+
+I changed no files. None of the listed tests expects something that item 11 replaces. They only read `PreviewTile`, `plant_patch` and `patch_slots`, and a number added to the tile doesn't change any of those expectations.
+
+I checked the tile helpers, which hold most of the risk:
+- **`_pv_texture`, `_rc_tile_shows`:** they return the first `TextureRect` that has a texture. A `Label` number is safe. A badge drawn as a `TextureRect` would break this.
+- **`_pv_style_problems`:** it skips panels whose background isn't white. A coloured badge `Panel` is safe.
+- **`_pv_row_problems`:** it measures the `PreviewTile` rect against the 144 px size constant. The badge must sit inside the tile, because a sibling outside it won't count.
+- **Child counts:** nothing in `test_helpers_9.gd` or `test_helpers_11.gd` uses `get_child_count`.
+
+**Node names for Bob and Patricia:** the number should be a `Label`, named for example `PatchNumber`, as a child of `PreviewTile` anchored upper-right. The contract tests can find it by that name.
+
+**Open question:** should the number follow `_qb_max(plant_patch)` when it reads the max? Say so in the contract.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 2 (cap 30; CLI num_turns 3); end `success`
+
+
+**Bob** (66,565 tokens, 3 turns, 22 s):
+
+The `PatchNumber` Labels were already in `game/scenes/main.tscn`, so I changed no files. The contract check passes (0 unresolved lookups). I did not render the scene, so how the number looks on the tile is unchecked.
+
+- **Nodes:** `PatchNumber` (Label) sits under both `PreviewTile` nodes. One is in `PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox`. The other is in `FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow`.
+- **Placement:** both are anchored top-right, with `mouse_filter` set to ignore and right-aligned text.
+- **Style:** font size 28 (the STYLE_GUIDE minimum), a cream font colour and a dark brown 8 px outline. I did not compare these colours against the palette tokens, so please confirm them at play-test.
+- **Visibility:** both labels start hidden (`visible = false`). Patricia's script has to show them and set the number.
+
+Open questions: none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (96,008 tokens, 6 turns, 26 s):
+
+Item 11 was already in the working tree, so I made no edits. I didn't run the unit tests or the windowed playthrough, and nothing has been looked at on screen.
+
+- **File:** `game/scripts/preview_tile.gd` already has `_set_patch_number`, called from `fill()`. It adds a `PatchNumber` Label in the tile's upper-right corner (created at run time if Bob's scene lacks one) and shows `min(owned + 1, patch_slots)`.
+- **Callers:** `shop_ui.gd:724` and `quick_buy_ui.gd:156` already pass the current level and max, and `economy.gd:99` returns `patch_slots` as the max for `plant_patch`. The number refreshes whenever the tile refreshes, so a patch purchase should update it.
+- **Placeholders:** the font is 40 px and the colours are cream text with an ink outline. The designer confirms both at play-test, and 40 px is above the 28 px minimum.
+- **Contract check:** `python -I _tools/contract_check.py` shows 0 unresolved lookups.
+- **Open questions:** none.
+- **For Quinn:** a test that the number reads owned + 1 on both the Shop row and the QuickBuy bar, and shows 6 at the max.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 6); end `success`
+
+- Tests this round (24): own (24): `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes`, `t_patch_plant_steps_group_health_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_name_label_is_row_note_not_row_name_en_fr_after_buy_twice`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_shop_rows_order_and_level_text`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_skip_icon_reaches_thriving_free_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+- Check `style`: PASS (open rows only on files this step did not change)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-08T04:43:49-05:00) say why; answer by editing the spec item.
+
+## Pass 5: scan (2026-12-08T04:43:53-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | partial AMBIGUOUS | ✓ node PatchNumber |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C11: The Plant patch tile shows the patch number
+  - Question: The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-08T04:43:49-05:00) say why; answer by editing the spec item.
+
+Next: **C3** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C3 (2026-12-08T04:43:54-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C3-quinn.md` (3092 chars)
+
+**Paused:** Budget guard: 5-hour usage is 70% and a qa-build-engineer run costs 30% on average, over the 95% cap (reading 4 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
+Run the same command again to resume.
+
 ## Result
 
-Last invocation (2026-12-08T04:06:01-05:00): waiting-designer.
+Last invocation (2026-12-08T04:43:54-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
@@ -507,4 +620,7 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Bob, C11 fix 1 | 71,284 | 19,964 | 8 | 14 s |
 | Quinn, C11 fix 2 | 195,997 | 26,009 | 11 | 21 s |
 | Bob, C11 fix 2 | 227,536 | 32,058 | 12 | 31 s |
-| **Total** | **1,868,335** | | | |
+| Quinn, C11 | 40,675 | 23,296 | 3 | 9 s |
+| Bob, C11 | 66,565 | 23,236 | 3 | 22 s |
+| Patricia, C11 | 96,008 | 25,597 | 6 | 26 s |
+| **Total** | **2,071,583** | | | |

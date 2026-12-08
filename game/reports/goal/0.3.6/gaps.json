@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T03:17:22-05:00",
+ "at": "2026-12-08T04:43:53-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -153,18 +153,20 @@
     11
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "PatchNumber",
-     "ok": false
+     "ok": true
     }
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-08T04:43:49-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T.1": {
    "kind": "test",
@@ -354,17 +356,6 @@
  },
  "order": [
   {
-   "id": "C11",
-   "score": 11.56,
-   "factors": {
-    "unblocks": 2,
-    "value": 3,
-    "cost": 0.44,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C3",
    "score": 10.0,
    "factors": {
@@ -431,6 +422,17 @@
    }
   },
   {
+   "id": "T11.1",
+   "score": 5.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 3,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T2.1",
    "score": 5.84,
    "factors": {
@@ -465,21 +467,7 @@
      "C4",
      "C5",
      "C8",
-     "C9",
-     "C11"
-    ]
-   }
-  },
-  {
-   "id": "T11.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.16,
-    "ready": 0,
-    "blocked_by": [
-     "C11"
+     "C9"
     ]
    }
   },
@@ -549,5 +537,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C11"
+ ]
 }
