@@ -290,9 +290,10 @@ func _ready() -> void:
 	_apply_delivery_look(true)
 
 
-## 0.2 item 5 look: which part groups show at a Faster Delivery level (0 none; Stacks 1..4; DecalsSmall only 2; DecalsBold 3..4; FlamesTop only 4).
+## 0.2 item 5 look: which part groups show at a Faster Delivery level (0 none; Stacks 1..4; DecalsSmall only 2; DecalsBold 3..4; FlamesTop only 4; Level5 (spoiler, ram bar) only 5, 0.3.6 item 10).
 static func groups_shown(level: int) -> Dictionary:
 	return {
+		"Level5": level >= 5,
 		"Stacks": level >= 1,
 		"DecalsSmall": level == 2,
 		"DecalsBold": level >= 3,
