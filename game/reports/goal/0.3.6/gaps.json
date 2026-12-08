@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T05:29:25-05:00",
+ "at": "2026-12-08T06:08:12-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -200,12 +200,24 @@
     11
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "PatchNumber",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -214,7 +226,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -255,6 +267,18 @@
     {
      "kind": "test",
      "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
      "ok": true,
      "result": "PASS"
     }
@@ -314,21 +338,8 @@
    "depends": [
     "C4"
    ],
-   "status": "done",
-   "evidence": [
-    {
-     "kind": "test",
-     "name": "t_replay_fill_and_back",
-     "ok": true,
-     "result": "PASS"
-    },
-    {
-     "kind": "test",
-     "name": "t_replay_without_back_stays_in_zoom",
-     "ok": true,
-     "result": "PASS"
-    }
-   ],
+   "status": "missing",
+   "evidence": [],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -422,26 +433,33 @@
    "depends": [
     "C11"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   }
  },
  "order": [
-  {
-   "id": "T11.1",
-   "score": 5.85,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.15,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
   {
    "id": "T2.1",
    "score": 5.85,
@@ -455,6 +473,17 @@
   },
   {
    "id": "T10.1",
+   "score": 3.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T4.1",
    "score": 3.85,
    "factors": {
     "unblocks": 0,
