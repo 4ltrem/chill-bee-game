@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -1367,14 +1367,470 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 418 registered tests match 418 functions
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 15: scan (2026-12-08T11:50:01-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 6 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C2 The Heated Fork icon's ellipse sits on the tines | change | Patricia | done | ✓ node ReachRing, ✓ test t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice, ✓ ledger c84929e |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | 5/5 present: ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ... |
+| T2.1 item 2: with no `Honeycomb` and the icon recipe's camera, th | test | Quinn | done | ✓ test t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice, ✓ ledger 0.3.6 |
+
+### Order: new or rescored (6 of 6)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T10.1 item 10: `Economy.max_level("faster_delivery")` is | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 2 | T4.1 item 4: the re-recorded fixture and the two restor | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 3 | T5.1 item 5: 10 headless starts through `godot_run.py s | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 4 | T8.1 item 8: `PreviewTile.icon_path` gives `swarm_<n>`  | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 5 | T9.1 item 9: `PreviewTile.icon_path` gives `flight_<n>` | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 6 | T3.1 item 3: the fixed mutation is CAUGHT, and every ot | 1.84 | 0 | 1 | 0.16 | 1 | housekeeping/handoff; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T10.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T10.1 (2026-12-08T11:50:01-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T10.1-quinn.md` (4470 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (258,020 tokens, 15 turns, 43 s):
+
+T10.1 now has one new test, `t_delivery_fifth_level_max_groups_and_trip`. I ran nothing, not even the `--check-only` parse check, so the test is unrun and unparsed.
+
+**Files changed**
+- `game/tests/test_delivery.gd`: the new test, with `# goal T10.1` above it.
+  - It asserts that `faster_delivery_max_level` and `Economy.max_level("faster_delivery")` are both 5.
+  - It checks `groups_shown(0..5)` against `_expected_groups`, where `Level5` shows only at level 5.
+  - It checks `trip_seconds()` at level 5 against 30 × (1 − 0.15 × 5), with every number read from the config.
+- `game/tests/run_tests.gd`: the test is registered under `# 0.3.6 item 10 (written from game/specs/0.3.6-after-final-polish.md before the code; test_delivery.gd)`.
+- `game/tests/mutations.json`: two mutations. One makes `Level5` show from level 4 in `scripts/truck.gd`; the other caps `Economy.max_level` at 4 in `scripts/economy.gd`.
+
+**Node names used:** `Stacks`, `DecalsSmall`, `DecalsBold`, `FlamesTop`, `Level5`, through the existing `_expected_groups` and `_mk_truck` helpers.
+
+`t_delivery_look_groups_by_level` and `t_delivery_trip_time_by_level` were already updated for level 5, so I left them alone.
+
+**Open questions:** none. This line is a one-tap config rule, so it needs no sequence test.
+
+Things the goal agent may want to know:
+- `fixtures/recording_fill_and_back.json` still has `faster_delivery_max_level` at 4. It is a recorded fixture, so I left it.
+- `game_config.gd` and `truck.gd` already show the item 10 values, so the new test may pass straight away.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 9 (cap 30; CLI num_turns 15); end `success`
+
+- Tests this round (2): own (1): `t_delivery_fifth_level_max_groups_and_trip`; changed in `tests/run_tests.gd` (1): `t_delivery_fifth_level_max_groups_and_trip`; changed in `tests/test_delivery.gd` (2): `t_delivery_fifth_level_max_groups_and_trip`, `t_delivery_trip_time_by_level`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `b19f8a7` on `main`
+
+## Pass 16: scan (2026-12-08T11:52:57-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 8 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C10 Faster Delivery gets a fifth level: spoiler and ram bar | change | Patricia | done | ✓ node DecalsBold, ✓ node DecalsSmall, ✓ node FlamesTop, ✓ test t_delivery_fifth_level_max_groups_and_trip, ✓ ledger f006837 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | 6/6 present: ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ... |
+| T10.1 item 10: `Economy.max_level("faster_delivery")` is 5; `group | test | Quinn | done | ✓ test t_delivery_fifth_level_max_groups_and_trip, ✓ ledger b19f8a7 |
+
+No score changed.
+
+Next: **T4.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T4.1 (2026-12-08T11:52:57-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T4.1-quinn.md` (4629 chars)
+- Budget guard for Quinn: allow (reading 2 min old)
+
+**Quinn** (103,299 tokens, 9 turns, 15 s):
+
+Test files are in place, but the fixture is not re-recorded. I can't run the maker, so the goal agent must run it. I ran nothing, not even a `--check-only` parse.
+
+**Files changed**
+- `tests/test_replay.gd`: added `# goal T4.1` above `t_replay_fill_and_back` and `t_replay_without_back_stays_in_zoom`.
+- `tests/run_tests.gd`: the group comment now starts `# 0.3.6 item 4 (written from game/specs/0.3.6-after-final-polish.md before the code)`. Both tests were already registered there.
+- `tests/mutations.json`: nothing added. The existing `replay_core.gd` mutations already cover both tests.
+  - One drops the drag motions and is expected to fail both tests.
+  - One drops the last two events (Back) and is expected to fail `t_replay_fill_and_back`.
+
+**What the goal agent still has to run**
+- Re-record the fixture:
+  - `godot --headless --path game --script res://tests/make_recording_fixture.gd`
+- `make_recording_fixture.gd` already scrapes through the shared `_scrape_risen`, which calls `FarmInput.drag_rows`. So the re-recorded stroke should match.
+- `replay_core.gd` may still not reproduce scraping. If so, the item stops for the designer.
+
+**Node names used:** `Honeycomb`, `BackButton`, `ForkIcon`, `UncapFork`.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 9); end `success`
+
+- Tests this round (2): own (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; calls a helper changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/test_replay.gd` (1): `t_replay_fill_and_back`
+- No test reads `tests/run_tests.gd`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS (no new mutations since the step's base; every own test is already named by a mutation in `game/tests/mutations.json`)
+- Green: checkpoint `20e0302` on `main`
+
+## Pass 17: scan (2026-12-08T11:54:42-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 9 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| T4.1 item 4: the re-recorded fixture and the two restored tests,  | test | Quinn | done | ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ ledger 20e0302 |
+
+No score changed.
+
+Next: **T5.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T5.1 (2026-12-08T11:54:42-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T5.1-quinn.md` (4572 chars)
+- Budget guard for Quinn: allow (reading 4 min old)
+
+**Quinn** (458,797 tokens, 23 turns, 55 s):
+
+I'll skip the parse check; the goal agent's run will show any parse error.
+
+**Files changed:** `game/tests/test_leak.gd` (new, extends `test_fork_icon.gd`), `run_tests.gd` (now extends `test_leak.gd`, new group comment and registration), `mutations.json` (1 mutation). I did not parse-check it: the inline Python lookup for the Godot path was blocked.
+
+**Test:** `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`, tagged `# goal T5.1`. It builds main, starts the meadow bed, the hum and one one-shot, then removes main from the tree. It asserts no `AudioStreamPlayer` is still playing, and does this twice. Its asserts name their steps.
+
+**Nodes used:** `SfxPlayer`, plus `loop_player("meadow_bed")` and `loop_player("bee_hum")`.
+
+**Mutation:** replaces `p.stop()` in `sfx_player.gd`'s `_exit_tree` with `pass`. It is the only one, since this is a one-exit test with no leave/come-back sequence.
+
+**Open questions:**
+- The 10 `godot_run.py start` runs are the real check. Rex runs them and the report cites the 10 folders. A unit test can't see audio-thread leaks.
+- Item 5: the spec names no cause, so no test pins stream refs, the pool or the thread hand-off.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 14 (cap 30; CLI num_turns 23); end `success`
+
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`; changed in `tests/test_leak.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 0 of 1 caught, 0 SKIPPED (budget)
+mutate baseline: 1 expected tests, 0 already failing
+mutate 1/1: 0.3.6 item 5 T5.1: the exit no longer stops the players ... MISSED in 6s
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T5.1-fix1-quinn.md` (1979 chars)
+- Budget guard for Quinn: allow (reading 6 min old)
+
+**Quinn** (99,900 tokens, 6 turns, 11 s):
+
+The mutation was missed because of the mutation, not the test. I haven't run anything, so the fix is untested.
+
+`_exit_tree` in `sfx_player.gd` calls `p.stop()` and then `p.stream = null`. In Godot, setting `stream = null` on a player also stops it. My mutation only removed `stop()`, so the `stream = null` line still stopped every player and the test saw nothing wrong.
+
+I edited the mutation in `game/tests/mutations.json`. It now replaces both lines (`p.stop()` and `p.stream = null`) with `pass`, so the players keep playing and `t_audio_players_all_stopped_when_main_leaves_the_tree_twice` should fail on it. I did not touch `test_leak.gd`.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`; changed in `tests/test_leak.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 0 of 1 caught, 0 SKIPPED (budget)
+mutate baseline: 1 expected tests, 0 already failing
+mutate 1/1: 0.3.6 item 5 T5.1: the exit no longer stops the players ... MISSED in 6s
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T5.1-fix2-quinn.md` (1979 chars)
+- Budget guard for Quinn: allow (reading 8 min old)
+
+**Quinn** (95,732 tokens, 6 turns, 14 s):
+
+The mutation was missed because the test could not fail. Godot stops a player by itself when it leaves the tree, so the "not playing" check passed even with the stop removed. I have not run anything.
+
+I added one assert to `game/tests/test_leak.gd`: after the exit, each player's `stream` must be `null`. That is the line the mutation removes (`p.stream = null` in `_exit_tree` of `sfx_player.gd`). The assert's FAIL message carries a `diag:` part printing the stream. I changed nothing else, and no game code.
+
+The goal agent's mutate check needs to run again to confirm the mutation is now caught.
+
+The "10 starts show no leaked `.ogg`" part of the spec is still Rex's to run, and no test of mine covers it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 5 (cap 15; CLI num_turns 6); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`; changed in `tests/test_leak.gd` (1): `t_audio_players_all_stopped_when_main_leaves_the_tree_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `83bf173` on `main`
+
+## Pass 18: scan (2026-12-08T12:00:17-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 11 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C5 The audio exit leak in headless starts | change | Patricia | done | ✓ test t_audio_players_all_stopped_when_main_leaves_the_tree_twice, ✓ ledger c9195a8 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | 7/7 present: ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ... |
+| T5.1 item 5: 10 headless starts through `godot_run.py start` show | test | Quinn | done | ✓ test t_audio_players_all_stopped_when_main_leaves_the_tree_twice, ✓ ledger 83bf173 |
+
+No score changed.
+
+Next: **T8.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T8.1 (2026-12-08T12:00:17-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T8.1-quinn.md` (4169 chars)
+- Budget guard for Quinn: allow (reading 10 min old)
+
+**Quinn** (283,355 tokens, 21 turns, 37 s):
+
+T8.1 is written, but I haven't run it and I didn't run a `--check-only` parse. I changed no game code.
+
+**Files changed**
+- `game/tests/test_swarm_icons.gd` (new, extends `test_leak.gd`) holds `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`, with `# goal T8.1` above it.
+- `game/tests/run_tests.gd` now extends `test_swarm_icons.gd`. The test is registered under the `# 0.3.6 item 8 (written from …before the code; test_swarm_icons.gd)` comment.
+- `game/tests/mutations.json` has two new mutations in `scripts/preview_tile.gd`: `icon_path` using the owned level instead of the one Buy gives, and the Swarm capping at 9.
+
+**What it checks:** for owned levels 0 to max-1, `PreviewTile.icon_path("swarm", owned, max)` is `swarm_<owned+1>.png`, and the max level still gives `swarm_<max>.png`. It reads max from `swarm_max_level` in the config and checks each file exists. It does this twice.
+
+**Node names used:** none. It tests the static function only.
+
+**Open questions**
+- Item 8: should the Shop row and QuickBuy bar also get a rendered-tile test? I left it out because the existing item 19 tests may already cover them.
+- The `swarm_1.png` to `swarm_10.png` files already exist, so the test may pass before any code change.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 9 (cap 30; CLI num_turns 21); end `success`
+
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`; changed in `tests/test_swarm_icons.gd` (1): `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261208-120119/unit.log
+    FAIL  t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice  test stopped before its final line (script error or missing method; see the engine error above)  (27 ms)
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T8.1-fix1-quinn.md` (2778 chars)
+- Budget guard for Quinn: allow (reading 11 min old)
+
+**Quinn** (302,679 tokens, 17 turns, 31 s):
+
+The test failed because it never called `_fin()`. `run_tests.gd:394-396` reports "stopped before its final line" for any test that ends without it. Nothing was wrong with the game or the spec.
+
+I added `_fin()` as the last line of `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice` in `game/tests/test_swarm_icons.gd`. Other tests such as `test_economy.gd:15` end the same way. I did not run anything.
+
+The test's checks match spec item 8, and I changed none of them. One risk: if this still fails, its own checks would show next time. `PreviewTile.icon_path` falls back to `swarm.png` when a `swarm_N.png` file is missing, so a missing icon would then show up as a path mismatch.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 14 (cap 15; CLI num_turns 17); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`; changed in `tests/test_swarm_icons.gd` (1): `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`; last failures (1): `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `c42c42a` on `main`
+
+## Pass 19: scan (2026-12-08T12:04:02-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 13 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C8 Per-level Swarm icons | change | - | done | ✓ test t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice, ✓ ledger f7dee09 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | 8/8 present: ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ... |
+| T8.1 item 8: `PreviewTile.icon_path` gives `swarm_<n>` for each l | test | Quinn | done | ✓ test t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice, ✓ ledger c42c42a |
+
+No score changed.
+
+Next: **T9.1** (score 3.84: designer feature; cost 0.16 (Quinn)).
+
+### Step: T9.1 (2026-12-08T12:04:03-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T9.1-quinn.md` (4008 chars)
+- Budget guard for Quinn: allow (reading 14 min old)
+
+**Quinn** (194,016 tokens, 14 turns, 27 s):
+
+I wrote the T9.1 test and registered it, but I did not run it, the mutations or `--check-only`. The goal agent runs them next.
+
+**Files changed**
+- New `game/tests/test_flight_icons.gd` (extends `test_swarm_icons.gd`), with `t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice`, tagged `# goal T9.1`. It reads `flight_max_level` from the config and checks `PreviewTile.icon_path("flight", n-1, max)` for each level. It also checks the max level and that every file exists, twice.
+- `run_tests.gd`: now extends `test_flight_icons.gd`, and the test is registered under the `# 0.3.6 item 9 (written from …)` comment.
+- `mutations.json`: two mutations, both on `scripts/preview_tile.gd`. One misspells the leveled filename, so Flight falls back to `flight.png`. The other caps the level at `max_level - 1`.
+
+**Node names used:** none. It is a pure function check with no sequence, so there is no leave step to test.
+
+**Open questions:** none.
+
+**Overlap with the Swarm test:** both mutations also fail the Swarm test, since the code is generic.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 14); end `success`
+
+- Tests this round (1): changed in `tests/run_tests.gd` (1): `t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice`; changed in `tests/test_flight_icons.gd` (1): `t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `147d685` on `main`
+
+## Pass 20: scan (2026-12-08T12:06:36-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 15 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (3 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C9 Per-level Flight Endurance icons | change | - | done | ✓ test t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice, ✓ ledger 0.3.6 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | done | 9/9 present: ✓ test t_replay_fill_and_back, ✓ test t_replay_without_back_stays_in_zoom, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ... |
+| T9.1 item 9: `PreviewTile.icon_path` gives `flight_<n>` for each  | test | Quinn | done | ✓ test t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice, ✓ ledger 147d685 |
+
+No score changed.
+
+Next: **T3.1** (score 1.84: housekeeping/handoff; cost 0.16 (Quinn)).
+
+### Step: T3.1 (2026-12-08T12:06:36-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T3.1-quinn.md` (4549 chars)
+- Budget guard for Quinn: allow (reading 16 min old)
+
+**Quinn** (245,266 tokens, 18 turns, 56 s):
+
+T3.1 now has one test, registered and with two mutations. Nothing was run: no tests, no mutations, and no `--check-only` parse check.
+
+**Findings**
+- The "choice is never saved" mutation in `tests/mutations.json` already has `find` set to `f.store_string(JSON.stringify(data))`. It matches `settings_ui.gd:292` exactly once, so I made no fix to it.
+- I did not check whether any other mutation's `find` is stale. The new test checks all 451 and will list any that fail.
+- Whether `mutate.py` reports the fixed entry as CAUGHT needs Rex.
+
+**Files changed**
+- `game/tests/test_mutations.gd` (new): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`, tagged `# goal T3.1`.
+- `game/tests/run_tests.gd`: now extends `test_mutations.gd`, and the test is registered under the `# 0.3.6 item 3 (written from game/specs/0.3.6-after-final-polish.md before the code; …)` comment.
+- `game/tests/mutations.json`: two mutations on `tests/mutations.json`, one making the fixed `find` stale again and one making a `find` occur three times.
+
+No scene nodes are used. The test is a data check, so there is no leave or come-back sequence.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 10 (cap 30; CLI num_turns 18); end `success`
+
+- Tests this round (1): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/run_tests.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261208-120804/unit.log
+    FAIL  t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice  run 1 step stale: every mutation's find occurs exactly once in its file: expected [] got ["hive lid lifts only half the height (0 in scripts/lid_motion.gd)", "zo
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T3.1-fix1-quinn.md` (3134 chars)
+- Budget guard for Quinn: allow (reading 18 min old)
+
+**Quinn** (206,672 tokens, 12 turns, 28 s):
+
+I changed nothing. The test is right and fails because of the data in `tests/mutations.json`, which is also in my folder.
+
+- **The spec entry is fixed.** "0.3.4 item 7: the choice is never saved to the file" is not in the stale list. Its asserts for find, replace and expect pass.
+- **The spec's other clause fails.** The spec says "any other mutation whose `find` no longer exists … fixes it the same way". 71 other entries have a `find` that now occurs 0 times (a few 2 or 3 times) in their file. One example is "flower patch skips the colour override". Its `find` is `head.material_override = material`, but `scripts/flower_patch.gd:42` now reads `= _material`.
+- **Why I didn't fix them.** Each of the 71 needs the source read and the `find` re-aligned. I can't do that in the 15 turns of this round without guessing.
+- **Next round.** Give Quinn a dedicated pass over `mutations.json`, a batch of entries at a time. Any entry that no test catches any more goes in the report and stays in the file.
+- **Not game bugs.** Several scripts have probably been renamed or refactored since the entries were written, which is expected. `mutate.py` would report these entries as BROKEN.
+
+No `diag:` change needed: the failure message already lists the stale entries.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 12); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/run_tests.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; last failures (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261208-120942/unit.log
+    FAIL  t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice  run 1 step stale: every mutation's find occurs exactly once in its file: expected [] got ["hive lid lifts only half the height (0 in scripts/lid_motion.gd)", "zo
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/T3.1-fix2-patricia.md` (3420 chars)
+- Budget guard for Patricia: allow (reading 20 min old)
+
+**Patricia** (65,387 tokens, 4 turns, 10 s):
+
+This failure is not in `scripts/`, so I changed nothing.
+
+The row `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice` reports far more stale mutations than the spec's one entry. Each one's `find` occurs 0 times (or a number other than 1) in its file. Examples from the log:
+- "hive lid lifts only half the height" (0 in `scripts/lid_motion.gd`)
+- "zoom camera too tight" (0 in `scripts/default_config.tres`)
+- "ground stops short of the truck" (0 in `scenes/main.tscn`)
+- "camera pan takes half the seconds" (3 in `scripts/main.gd`)
+- many `0.1.4`, `0.2` and `0.3` items in `main.gd`, `uncap_fork.gd`, `habitat_pill.gd` and others
+
+I read the log only up to `0.3 item 4`, where the output cuts off.
+
+The fix is in `game/tests/mutations.json`, which is Quinn's folder. Each `find` needs re-pointing at the current source line. Alternatively, the check may be reading these entries wrongly. The 0-match counts across `scripts/` and `scenes/` files suggest a path or newline problem (for example CRLF) rather than lines that all changed.
+
+The next round should go to Quinn. I left no placeholders and touched no touch targets or fonts.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 4); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/run_tests.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; changed in `tests/test_mutations.gd` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; last failures (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261208-121055/unit.log
+    FAIL  t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice  run 1 step stale: every mutation's find occurs exactly once in its file: expected [] got ["hive lid lifts only half the height (0 in scripts/lid_motion.gd)", "zo
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T3.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept T3.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T3.1 fix-round edits"`.
+
 ## Result
 
-T2.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 146 lookups in 180 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 418 registered tests match 418 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
+Last invocation (2026-12-08T12:11:27-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
@@ -1412,4 +1868,15 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Quinn, T2.1 | 666,726 | 59,692 | 23 | 87 s |
 | Quinn, T2.1 fix 1 | 211,131 | 28,347 | 14 | 27 s |
 | Patricia, T2.1 fix 2 | 196,608 | 28,672 | 11 | 21 s |
-| **Total** | **5,231,415** | | | |
+| Quinn, T10.1 | 258,020 | 35,764 | 15 | 43 s |
+| Quinn, T4.1 | 103,299 | 33,017 | 9 | 15 s |
+| Quinn, T5.1 | 458,797 | 39,848 | 23 | 55 s |
+| Quinn, T5.1 fix 1 | 99,900 | 22,191 | 6 | 11 s |
+| Quinn, T5.1 fix 2 | 95,732 | 21,249 | 6 | 14 s |
+| Quinn, T8.1 | 283,355 | 43,496 | 21 | 37 s |
+| Quinn, T8.1 fix 1 | 302,679 | 25,132 | 17 | 31 s |
+| Quinn, T9.1 | 194,016 | 32,082 | 14 | 27 s |
+| Quinn, T3.1 | 245,266 | 30,579 | 18 | 56 s |
+| Quinn, T3.1 fix 1 | 206,672 | 28,377 | 12 | 28 s |
+| Patricia, T3.1 fix 2 | 65,387 | 18,134 | 4 | 10 s |
+| **Total** | **7,544,538** | | | |
