@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: paused
+result: waiting-designer
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -639,9 +639,180 @@ Next: **C3** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
 **Paused:** Budget guard: 5-hour usage is 75% and a qa-build-engineer run costs 30% on average, over the 95% cap (reading 1 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
 Run the same command again to resume.
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `paused`).
+Branch `main`: stays on it.
+
+## Pass 7: scan (2026-12-08T04:48:17-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+Next: **C3** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C3 (2026-12-08T04:48:18-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C3-quinn.md` (3092 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (94,946 tokens, 7 turns, 16 s):
+
+The "choice is never saved" mutation is fixed, but I did not fix the 61 other stale mutations. Nothing was run, as instructed.
+
+**Files changed**
+- `game/tests/mutations.json:3430`: `find` is now `f.store_string(JSON.stringify(data))`, which matches `settings_ui.gd:292`. `replace` and `expect` are unchanged.
+- `game/tests/check_mutation_finds.py` (new, read-only helper): lists mutations whose `find` is missing from their file.
+
+**Stale list**
+- The helper found 61 of 436 mutations stale.
+- 9 are `quick_buy.gd` mutations whose file is missing (names tagged "FIND TO ALIGN").
+- The other 52 have a `find` that no longer matches.
+- Because the list is that long, I didn't re-align the rest, since each needs its own replacement. Rex should run `python -I game/tests/check_mutation_finds.py` for the full list.
+
+**Not checked**
+- I could not confirm `mutate.py` reports the fixed mutation as CAUGHT.
+- Because nothing was run, I also can't say whether any mutation is uncaught.
+
+**Existing tests:** no expectation is replaced by this change, so I edited no tests.
+
+**Node names used:** none.
+
+**Open question:** should I re-align all 61 stale mutations in a follow-up?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 5 (cap 30; CLI num_turns 7); end `success`
+
+- Tests this round (4): own (4): `t_dev_save_only_edited_values`, `t_dev_user_file_ignored_when_off`, `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice`, `t_settings_audio_choice_survives_reload_of_settings_json_twice`
+- No test reads `tests/check_mutation_finds.py`: covered only by the end-of-run full suite
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Green: checkpoint `3a846e4` on `main`
+
+## Pass 8: scan (2026-12-08T04:50:24-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C3 A stale Settings mutation fixed | change | - | partial (built, waits on its tests) | ✓ ledger 3a846e4 |
+
+### Order: new or rescored (2 of 14)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 9 | T3.1 item 3: the fixed mutation is CAUGHT, and every ot | 1.84 | 0 | 1 | 0.16 | 1 | housekeeping/handoff; cost 0.16 (Quinn) |
+| 10 | T.1 every run sets `show_hint = false` and `juice_enab | 0.0 | 0 | 1 | 0.16 | 0 | waits on C4, C5, C8, C9 |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **C4** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C4 (2026-12-08T04:50:26-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C4-quinn.md` (3559 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (437,551 tokens, 20 turns, 38 s):
+
+Files changed:
+- `tests/test_replay.gd`: renamed `t_probe_replay_fill_and_back` and `t_probe_replay_without_back_stays_in_zoom` back to `t_replay_*`. Each has a comment quoting spec item 4.
+- `tests/run_tests.gd`: both tests are in the unit list and in `FIXED_FPS_TESTS`, since each sets x1 itself.
+- `tests/mutations.json`: two new mutations on `tests/replay_core.gd`. One drops the drag motions and expects both tests to fail. The other drops Back's events and expects `t_replay_fill_and_back` to fail.
+
+`tests/make_recording_fixture.gd` needed no edit. It already scrapes through `_scrape_risen`, which calls `fi.drag_rows(fi.rows(hc, cam))`, the tines-over-comb stroke.
+
+Nothing was run. The other listed tests only read these names, so I left them alone.
+
+Node names used: `Hive`, `Centrifuge`, `BackButton`, `Honeycomb`, `Pile`.
+
+Open questions:
+- Rex must run `godot --headless --path game --script res://tests/make_recording_fixture.gd` to re-record the fixture before the tests run.
+- Whether `replay_core.gd` reproduces scraping is unknown until those runs. If the bucket stays empty, the item stops for the designer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 13 (cap 30; CLI num_turns 20); end `success`
+
+- Tests this round (7): own (7): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_jar_fills_then_lid`, `t_lid_close_never_clips_hive`, `t_pop_tween_unchanged`, `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; calls a helper changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/run_tests.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 2 failed  (godot exit 1, 359 noise lines dropped)  game/reports/_runs/20261208-045128/unit.log
+    FAIL  t_replay_fill_and_back  the bucket holds 2 frames (20 cells): expected 20 got 2  (16065 ms)
+    FAIL  t_replay_without_back_stays_in_zoom  the bucket is still full: expected 20 got 2  (16174 ms)
+```
+
+#### Fix round 1: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C4-fix1-quinn.md` (2930 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (81,486 tokens, 7 turns, 12 s):
+
+I couldn't tell why the bucket holds 2 cells instead of 20 in `t_replay_fill_and_back` and `t_replay_without_back_stays_in_zoom`. So I changed no expectation, as the task asks, and added a `diag:` part to each failing assert. Nothing was run.
+
+- **What I changed:** both asserts in `game/tests/test_replay.gd` now print the last state dictionary and delivered/total events (plus the state count in the first). The next check will show whether the fixture was re-recorded, and whether the replay's drags reach the comb or the replay can't reproduce scraping.
+- **What I didn't verify:** whether `tests/fixtures/recording_fill_and_back.json` was re-recorded under the new pointer rule (tines over the comb). I only read `make_recording_fixture.gd`, which drives the scrape through `_scrape_risen`.
+- **If the diag shows the fixture is stale:** Rex must re-run `make_recording_fixture.gd`, which is a script run, not a code change.
+- **If it shows `replay_core.gd` can't reproduce scraping:** the spec says Quinn reports why and the item stops for the designer.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 7); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (7): own (7): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_jar_fills_then_lid`, `t_lid_close_never_clips_hive`, `t_pop_tween_unchanged`, `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; calls a helper changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/run_tests.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; last failures (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 2 failed  (godot exit 1, 359 noise lines dropped)  game/reports/_runs/20261208-045546/unit.log
+    FAIL  t_replay_fill_and_back  the bucket holds 2 frames (20 cells); diag: last={ "t": 12.071221333333, "stop": "farm", "zoom": "NONE", "bucket": 2, "pile": 0, "icons": ["Fork", "Centrifuge"] } delivered=82/82 states=8: expected 20 got 2  (1
+    FAIL  t_replay_without_back_stays_in_zoom  the bucket is still full; diag: last={ "t": 5.29095799999999, "stop": "zoom", "zoom": "WORKING", "bucket": 2, "pile": 0, "icons": ["Fork", "Back"] } delivered=80/80: expected 20 got 2  (16016 ms)
+```
+
+#### Fix round 2: to Quinn
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C4-fix2-quinn.md` (3213 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (79,196 tokens, 5 turns, 9 s):
+
+The two replay tests still fail, and I changed nothing in `tests/`. Both already carry a `diag:` part, so there was nothing to extend. I did not run any tests.
+
+- **Failures:** `t_replay_fill_and_back` and `t_replay_without_back_stays_in_zoom` both end with the bucket at 2 cells instead of 20. All recorded events were delivered (82/82 and 80/80).
+- **Game state:** in `t_replay_fill_and_back` the replay does end on the farm view with the zoom closed. In `t_replay_without_back_stays_in_zoom` it stays in the zoom, as that test expects. So the game's states are right, and only the scraping does no work.
+- **Cause:** the re-recorded drag does not uncap cells when `replay_core.gd` feeds it back. This is the case the 0.3.5 juice-pass spec (line 73) already notes: "`replay_core.gd` doesn't reproduce scraping".
+- **Next step:** per spec 0.3.6 item 4, I should state why in the report, and the item stops for the designer. `replay_core.gd` is outside the `tests/` files I may edit.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 5); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (7): own (7): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_jar_fills_then_lid`, `t_lid_close_never_clips_hive`, `t_pop_tween_unchanged`, `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; calls a helper changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/run_tests.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; changed in `tests/test_replay.gd` (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`; last failures (2): `t_replay_fill_and_back`, `t_replay_without_back_stays_in_zoom`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      5 passed, 2 failed  (godot exit 1, 359 noise lines dropped)  game/reports/_runs/20261208-050000/unit.log
+    FAIL  t_replay_fill_and_back  the bucket holds 2 frames (20 cells); diag: last={ "t": 12.0741119999997, "stop": "farm", "zoom": "NONE", "bucket": 2, "pile": 0, "icons": ["Fork", "Centrifuge"] } delivered=82/82 states=8: expected 20 got 2  (
+    FAIL  t_replay_without_back_stays_in_zoom  the bucket is still full; diag: last={ "t": 5.28574199999998, "stop": "zoom", "zoom": "WORKING", "bucket": 2, "pile": 0, "icons": ["Fork", "Back"] } delivered=80/80: expected 20 got 2  (16014 ms)
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on C4: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept C4 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C4 fix-round edits"`.
+
 ## Result
 
-Last invocation (2026-12-08T04:46:59-05:00): paused.
+Last invocation (2026-12-08T05:03:40-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
@@ -663,4 +834,8 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Quinn, C11 | 40,675 | 23,296 | 3 | 9 s |
 | Bob, C11 | 66,565 | 23,236 | 3 | 22 s |
 | Patricia, C11 | 96,008 | 25,597 | 6 | 26 s |
-| **Total** | **2,071,583** | | | |
+| Quinn, C3 | 94,946 | 23,606 | 7 | 16 s |
+| Quinn, C4 | 437,551 | 41,964 | 20 | 38 s |
+| Quinn, C4 fix 1 | 81,486 | 23,491 | 7 | 12 s |
+| Quinn, C4 fix 2 | 79,196 | 21,556 | 5 | 9 s |
+| **Total** | **2,764,762** | | | |

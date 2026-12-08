@@ -126,5 +126,37 @@
   "turns": 6,
   "seconds": 26,
   "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C3",
+  "tokens": 94946,
+  "final": 23606,
+  "turns": 7,
+  "seconds": 16,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C4",
+  "tokens": 437551,
+  "final": 41964,
+  "turns": 20,
+  "seconds": 38,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C4 fix 1",
+  "tokens": 81486,
+  "final": 23491,
+  "turns": 7,
+  "seconds": 12,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, C4 fix 2",
+  "tokens": 79196,
+  "final": 21556,
+  "turns": 5,
+  "seconds": 9,
+  "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
  }
 ]
