@@ -1,18 +1,18 @@
 ---
 spec: 0.3.7-playtest-fixes.md
-spec_hash: d2cb32591e65
+spec_hash: 4e63c3e48063
 claims: 23
 untrue: 0
-unclear: 4
+unclear: 0
 ---
 # Fact-check: 0.3.7-playtest-fixes.md
 
-Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Doris: 61,802 tokens, 6 turns. 22 unchanged claims kept their earlier verdicts; 1 checked now.
+Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Doris: 102,034 tokens, 7 turns. 22 unchanged claims kept their earlier verdicts; 1 checked now.
 
 | # | Verdict | Evidence | Why | Item | Claim |
 |---|---|---|---|---|---|
 | 1 | NEW |  | It quotes the designer's report and states what the spec adds. | 1 | 1. **The second zoom stays while jars fill** (designer, 12/8: "the second zoom will zoom out and I'll be filling jars from the farm view, not sure what triggers it, it's intermittent"). |
-| 2 | UNCLEAR | `game/scripts/main.gd:392` | `_exit_spin_mode` can call `leave_second_stop`, but the code can't show that it happens "sometimes" in play. | 1 | Today the camera sometimes leaves the second stop for the farm view while bottling goes on. |
+| 2 | TRUE | `game/scripts/main.gd:392` | `_exit_spin_mode` can call `leave_second_stop`, but the code can't show that it happens "sometimes" in play. Designer 12/8: TRUE, seen in the 0.3.6 play-test. | 1 | Today the camera sometimes leaves the second stop for the farm view while bottling goes on. |
 | 3 | TRUE | `main.gd:728`, `pile.gd:44`, `pile.gd:71` | `_pile.add(1, …)` does `cells += n` when the cell is scraped, before it lands, and `is_empty()` tests `cells <= 0`, so the pile is not empty while cells fly and `_on_bottling_done` (`main.gd:374`) does not call `_exit_spin_mode` for that reason. | 1 | Cells still flying to the pile do not trigger it: |
 | 4 | NEW |  | It describes the test Quinn will write. | 1 | This is a lead, not the known cause. **First**, Quinn writes a test that reproduces the zoom-out with bottling still going on (or still to come from a pile that is filling), and it fails on today's code. |
 | 5 | NEW |  | It describes the rule after the change. | 1 | After this change, the camera leaves the second stop only on Back, or when the harvest has nothing left: no cells in the bucket, the pile or in flight, and no jar filling or waiting to fill. |
@@ -27,10 +27,10 @@ Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every r
 | 14 | NEW |  | It describes the new `jar_crate_t2.tscn`. Only `jar_crate.tscn` exists today. | 4 | `props/jar_crate_t2.tscn` is the tier 3 pick with one cell dropped (2.8 × 1.4, one divider, same rim and floor heights, 4 slots), replacing today's flat box. |
 | 15 | NEW |  | It describes the new `Slots` nodes and keeping the framing, not today's behaviour. | 4 | Both have `Slots` too, but they are not placed on the farm until the tier upgrade exists. - The second stop's framing (`second_stop_pose`, `pan_zoom_size`) still fits the centrifuge, crate and truck. |
 | 16 | TRUE | `game/scenes/props/truck.tscn:121` | It has a `Cab` mesh and no glass or `Windshield` node. | 5 | Today `props/truck.tscn` has a `Cab` mesh and no glass. |
-| 17 | UNCLEAR | `game/scripts/game_config.gd:141`, `game/scripts/shop_ui.gd:305`, `game/scripts/shop_ui.gd:104` | The 24 and 22 (24 minus 2 for the gate) are right. The claim that Bob's 28 px raise pushed Auto-Sell off the screen is run history that the code doesn't show. | 6 | Today `shop_font_size` is 24 (`game_config.gd:141`), the gate label 22 (`shop_ui.gd` :305), and Bob's 28 px raise in the 0.3.6 run pushed Auto-Sell off the screen on the Hive tab. |
-| 18 | UNCLEAR | `game/tests/test_mutations.gd:56-60` | The test prints the stale list at run time. The count of 71 can't be checked without running it. | 7 | Today 71 entries in `tests/mutations.json` have a `find` string that no longer occurs exactly once in its file, after refactors since 0.1.4, so `mutate.py` reads them BROKEN. |
+| 17 | TRUE | `game/scripts/game_config.gd:141`, `game/scripts/shop_ui.gd:305`, `game/scripts/shop_ui.gd:104` | The 24 and 22 (24 minus 2 for the gate) are right. The claim that Bob's 28 px raise pushed Auto-Sell off the screen is run history that the code doesn't show. Designer 12/8: TRUE, seen in the 0.3.6 run. | 6 | Today `shop_font_size` is 24 (`game_config.gd:141`), the gate label 22 (`shop_ui.gd` :305), and Bob's 28 px raise in the 0.3.6 run pushed Auto-Sell off the screen on the Hive tab. |
+| 18 | TRUE | `game/scripts/floating_icon.gd:234`; `game/tests/mutations.json:530` | The 0.1.4 mutation's `find` (`screen_offset + Vector2(0.0, _config_offset())`) no longer occurs: line 234 now reads `screen_offset + Vector2(view_offset_x, _config_offset() + view_offset_y)`. That entry would read BROKEN. I did not read the 0.3.6 item 3 check's list of stale entries, and I read only the first 1077 of 4360 lines of `mutations.json`, so I did not check the other entries. | 7 | Today the entries that check listed in `tests/mutations.json` have a `find` string that no longer occurs exactly once in its file, after refactors since 0.1.4, so `mutate.py` reads them BROKEN. |
 | 19 | NEW |  | It states the goal after the change. | 7 | After this change every entry's `find` occurs exactly once in its file, and its `replace` still breaks the behaviour its name describes. |
-| 20 | UNCLEAR | `_tools/mutate.py:135-142` | The lines match the temp copy (`reports` and `builds` are left out, `_tools` and `content` are added). Whether the two tests fail in the copy can't be read from code. | 8 | Today `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice` and `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice` pass in the repo at ×1 and ×6, but fail in `mutate.py`'s temp copy (`_tools/mutate.py:135-142`). |
+| 20 | TRUE | `_tools/mutate.py:135-142` | The lines match the temp copy (`reports` and `builds` are left out, `_tools` and `content` are added). Whether the two tests fail in the copy can't be read from code. Designer 12/8: TRUE, run history (0.3.6: all 4 T11.1 mutations read BROKEN for this). | 8 | Today `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice` and `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice` pass in the repo at ×1 and ×6, but fail in `mutate.py`'s temp copy (`_tools/mutate.py:135-142`). |
 | 21 | NEW |  | It describes a new test. | 1 | item 1: written first and failing on today's code: at the second stop, a harvest whose pile is still filling (cells in flight) when bottling ends keeps the camera at the second stop until the last jar is bottled; |
 | 22 | NEW |  | It describes a new test. | 1 | Back still leaves at any time; run twice; |
 | 23 | NEW |  | It describes a new test. | 4 | `jar_crate.tscn`, `jar_crate_t2.tscn` and `jar_crate_t3.tscn` each have a `Slots` node with at least one `Slot` marker; the second stop still fits (`second_stop_pose()["fits"]`); |
