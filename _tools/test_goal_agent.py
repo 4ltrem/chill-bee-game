@@ -207,6 +207,50 @@ class Gaps(unittest.TestCase):
         for g in others:
             self.assertNotEqual(report[g]["status"], "done", g)             # no mark of its own: not built
 
+    def test_marks_are_scoped_by_spec_version(self):
+        """L63/L70: a `# goal <this version> <id>` mark counts wherever its test is registered; another version's never."""
+        spec = ga.parse_spec(SPEC)
+        found = ga.scan(FIX / "game", ledger_path=FIX / "none.json")
+        found["marks"] = {}
+        found["vmarks"] = {"9.9": {"T1.1": ["t_cost"]}, "9.8": {"T3.1": ["t_meter_fill"]}}   # t_cost: an economy group
+        report = ga.gaps(spec, found)
+        self.assertEqual([e["name"] for e in report["T1.1"]["evidence"] if e["kind"] == "test"], ["t_cost"])
+        self.assertEqual([e for e in report["T3.1"]["evidence"] if e["kind"] == "test"], [])   # 9.8's mark: not 9.9's
+        found["vmarks"] = {}
+        found["marks"] = {"T1.1": ["t_cost"]}                                # a bare mark keeps the group rule
+        self.assertNotIn("t_cost", [e["name"] for e in ga.gaps(spec, found)["T1.1"]["evidence"]])
+
+    def test_an_accepted_goal_is_done_and_a_built_one_with_no_mark_says_how_to_close_it(self):
+        """L63: set-aside and pre-L62 test goals had no marked test, so 0.3.2 waited on them forever."""
+        spec = ga.parse_spec(SPEC)
+        found = ga.scan(FIX / "game", ledger_path=FIX / "none.json")
+        found["marks"] = {"T3.1": ["t_meter_fill"]}                          # this spec's tests carry marks
+        found["ledger"] = {spec["file"]: {"T1.1": {"run": "t"}, "T.1": {"run": "t", "accepted": "set aside (designer)"}}}
+        report = ga.gaps(spec, found)
+        self.assertEqual(report["T.1"]["status"], "done")
+        self.assertIn({"kind": "accepted", "name": "set aside (designer)", "ok": True}, report["T.1"]["evidence"])
+        self.assertNotEqual(report["T1.1"]["status"], "done")
+        self.assertTrue(any("--requeue T1.1" in e["name"] for e in report["T1.1"]["evidence"]))
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            ga.print_plan(spec, report, [], [], FIX)
+        self.assertIn("(built, no marked test: --accept T1.1 --note, or --requeue T1.1)", out.getvalue())
+
+    def test_a_spec_stop_holds_an_unbuilt_change_until_answered(self):
+        """L57: 0.3.2 C7 was built past "**Stop:** the designer's pick" with empty preview tiles."""
+        self.assertEqual(ga.spec_stop("7. **Previews** **First, a vote:** Milo. **Stop:** the designer's pick. "
+                                      "**Then the build:** Bob."), "the designer's pick.")
+        self.assertEqual(ga.spec_stop("7. **Previews** **Stop:** the designer's pick (picked: r2-b, 11/24)."), "")
+        self.assertEqual(ga.spec_stop("7. **Previews** Bob builds it."), "")
+        spec = ga.parse_spec(SPEC)
+        spec["goals"]["C3"]["stop"] = "the designer's pick."
+        found = ga.scan(FIX / "game", ledger_path=FIX / "none.json")
+        report = ga.gaps(spec, found)
+        self.assertTrue(report["C3"]["ambiguous"])
+        self.assertIn("Spec **Stop:** the designer's pick.", report["C3"]["questions"][0])
+        found["ledger"] = {spec["file"]: {"C3": {"run": "t"}}}               # built already: no stop
+        self.assertFalse(ga.gaps(spec, found)["C3"]["questions"])
+
     def test_a_built_test_goal_on_a_red_item_waits_instead_of_rebuilding(self):
         spec, report, ranked, _ = plan(ledger=["H", "C2", "T.1"])           # T.1's evidence has C2's failing test
         self.assertEqual(report["T.1"]["status"], "partial")
@@ -753,7 +797,28 @@ class Loop(unittest.TestCase):
         self.assertIn("Manual fix: C3", board)
         ledger = json.loads((self.tmp / "game" / "reports" / "goal" / "ledger.json").read_text(encoding="utf-8"))
         self.assertIn("C3", ledger["9.9-fixture.md"])
+        self.assertEqual(ledger["9.9-fixture.md"]["C3"]["accepted"], "widened the test's tolerance")   # L63
         self.assertEqual(self.run_main("--accept", "C3")[0], 2)            # a note is required
+
+    def test_scan_keeps_versioned_marks_apart_from_bare_ones(self):
+        (self.tmp / "game" / "tests" / "test_marks.gd").write_text(
+            "# goal 9.9 T3.1\nfunc t_v() -> void:\n\tpass\n# goal 0.3 T3.1\nfunc t_old() -> void:\n\tpass\n"
+            "# goal T1.1\n## a doc line\nfunc t_b() -> void:\n\tpass\n", encoding="utf-8")
+        found = ga.scan(self.tmp / "game")
+        self.assertEqual(found["vmarks"], {"9.9": {"T3.1": ["t_v"]}, "0.3": {"T3.1": ["t_old"]}})
+        self.assertEqual(found["marks"], {"T1.1": ["t_b"]})
+
+    def test_requeue_removes_a_built_goal_from_the_ledger(self):
+        """L63: a ledger-built test goal with no marked test is built again by the next run."""
+        ledger_path = self.tmp / "game" / "reports" / "goal" / "ledger.json"
+        ledger_path.parent.mkdir(parents=True, exist_ok=True)
+        ledger_path.write_text(json.dumps({"9.9-fixture.md": {"T1.1": {"run": "t"}, "C3": {"run": "t"}}}), encoding="utf-8")
+        self.assertEqual(self.run_main("--requeue", "T3.1")[0], 2)          # not in the ledger
+        code, out, board = self.run_main("--requeue", "T1.1", "--note", "pre-L62 build, no test")
+        self.assertEqual((code, self.calls), (0, []))
+        self.assertEqual(list(json.loads(ledger_path.read_text(encoding="utf-8"))["9.9-fixture.md"]), ["C3"])
+        self.assertIn("### Re-queued: T1.1", board)
+        self.assertIn("pre-L62 build, no test", board)
 
     def test_budget_guard_pauses_never_skips(self):
         self.budget = (False, "Budget guard: 5-hour usage is 90%")

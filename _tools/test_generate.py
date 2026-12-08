@@ -1257,6 +1257,23 @@ class BuildToolsTest(unittest.TestCase):
             self.assertTrue(any(a[0] == 1 and b[0] == 2 and "crank" in shared for a, b, _, shared in pairs))
             self.assertEqual(sl.lint(p, out=lambda line: None), 1)
 
+    def test_spec_lint_warns_on_a_change_item_no_owner_line_names(self):
+        """L66: 0.3.3 items 20-28 had no Contract line; only Quinn ran and C23 built nothing."""
+        import spec_lint as sl
+        spec = ("---\nversion: 9.9\n---\n# 9.9\n\n## Changes\n\n"
+                "1. **Owned** The `TagNode` moves.\n\n2. **Nobody's** The `FillNode` fills.\n\n"
+                "3. **Tests only** (test-only) Restore two tests.\n\n4. **Also tests** No game change is asked.\n\n"
+                "## Contract\n\n- **Bob (`scenes/`):** item 1, the tag.\n- **Quinn (`tests/`):**\n"
+                "  - item 2: the fill;\n  - item 3: the two tests;\n  - item 4: a check.\n")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "9.9-x.md"
+            p.write_text(spec, encoding="utf-8")
+            rows = sl.ownerless_changes(p)
+            self.assertEqual([r.split(" ")[0] for r in rows], ["C2"])
+            out = []
+            self.assertEqual(sl.lint(p, out=out.append), 0)      # a WARN until the designer makes it a FAIL
+            self.assertTrue(any(l.startswith("WARN") and "C2 (item 2) has no Patricia or Bob line" in l for l in out))
+
     def test_spec_lint_pairs_a_full_screen_cover_with_a_timed_toast(self):
         # L52: 0.3 item 3 made the Shop full-height; item 4's 4 s toast played under it, unread
         import spec_lint as sl

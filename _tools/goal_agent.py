@@ -391,6 +391,18 @@ def dev_buttons(text):
     return out
 
 
+STOP_ANSWERED = re.compile(r"\((?:answered|picked|decided|done)\b", re.I)
+
+
+def spec_stop(body):
+    """L57: the text after a change item's `**Stop:**` (0.3.2 item 7: "**Stop:** the designer's pick."), or "" when
+    there is none or it is answered in place: `(answered: ...)`, `(picked: ...)`, `(decided ...)` or `(done ...)`."""
+    m = re.search(r"\*\*Stop:\*\*\s*(.+?)(?=\s*\*\*|\n\S|$)", body, re.S)
+    if not m or STOP_ANSWERED.search(m.group(1)):
+        return ""
+    return re.sub(r"\s+", " ", m.group(1)).strip()
+
+
 def parse_spec(path):
     """The spec's goals: {id: goal}. Goal fields: id, kind, item(s), title, text, owners, keys, nodes, value, depends."""
     text = Path(path).read_text(encoding="utf-8")
@@ -406,7 +418,7 @@ def parse_spec(path):
     for n, title, body in changes:
         goals[f"C{n}"] = {"id": f"C{n}", "kind": "change", "items": [n], "title": title, "text": body,
                           "owners": [], "keys": [], "nodes": [], "lines": {}, "value": value_of(title, body),
-                          "depends": []}
+                          "depends": [], "stop": spec_stop(body)}
     # config keys: those inside a change belong to it; a top-level Config paragraph's go to the change they name best
     for n, _, body in changes:
         if "Config and Dev mode" in body:
@@ -562,10 +574,10 @@ def scan(game, ledger_path=None):
                     groups.append(("", []))
                 groups[-1][1].extend(re.findall(r'"(t_\w+)"', s))
     results, log = unit_results(game), newest_unit_log(game)
-    marks = {}   # {goal id: [tests]} from Quinn's `# goal <ID>` line above each test function
-    for f in sorted((game / "tests").glob("*.gd")):
-        for gid, t in re.findall(r"^\s*#\s*goal\s+(?:\d+\.\d+(?:\.\d+)?\s+)?(\S+).*\n(?:[ \t]*#(?![ \t]*goal\b).*\n)*[ \t]*func\s+(t_\w+)", f.read_text(encoding="utf-8", errors="replace"), re.M):   # L51: `# goal 0.3 T6.1`
-            marks.setdefault(gid, []).append(t)
+    marks, vmarks = {}, {}   # {goal id: [tests]} from Quinn's bare `# goal <ID>` line above each test function, and
+    for f in sorted((game / "tests").glob("*.gd")):   # L63: {version: {goal id: [tests]}} from `# goal <version> <ID>`
+        for v, gid, t in re.findall(r"^\s*#\s*goal\s+(?:(\d+\.\d+(?:\.\d+)?)\s+)?(\S+).*\n(?:[ \t]*#(?![ \t]*goal\b).*\n)*[ \t]*func\s+(t_\w+)", f.read_text(encoding="utf-8", errors="replace"), re.M):   # L51: `# goal 0.3 T6.1`
+            (vmarks.setdefault(v, {}) if v else marks).setdefault(gid, []).append(t)
     handoffs = sorted(p.name for p in (game / "specs").glob("*handoff*.md"))
     handoff_text = {p.name: p.read_text(encoding="utf-8") for p in (game / "specs").glob("*handoff*.md")}
     ledger = {}
@@ -575,7 +587,7 @@ def scan(game, ledger_path=None):
     panel = game / "scripts" / "dev_panel.gd"   # every string literal there: a button's label is one
     buttons = set(re.findall(r'"([^"\n]+)"', panel.read_text(encoding="utf-8", errors="replace"))) if panel.is_file() else set()
     return {"keys": keys, "nodes": nodes, "classes": classes, "groups": groups, "x1": x1, "results": results, "dev_buttons": buttons,
-            "handoff_text": handoff_text, "marks": marks,
+            "handoff_text": handoff_text, "marks": marks, "vmarks": vmarks,
             "unit_log": log.relative_to(game.parent).as_posix() if log and game.parent in log.parents else
             (str(log) if log else None), "handoffs": handoffs, "ledger": ledger}
 
@@ -626,6 +638,10 @@ def gaps(spec, found):
             # was batched with the mutations line, its group comment named items 1-8, and all 12 lines read as done
             mine = set(tests_for(spec, found, []))
             marked = {k: [t for t in v if t in mine] for k, v in found.get("marks", {}).items()}
+            # L63: a mark naming this spec's version counts wherever its test is registered (0.3.2's carried T3.x sat
+            # under a 0.3.1 group comment); a mark naming another version never counts (it was in `marks` before)
+            for k, v in found.get("vmarks", {}).get(spec["version"], {}).items():
+                marked[k] = marked.get(k, []) + [t for t in v if t not in marked.get(k, [])]
             if any(marked.get(g) for g, x in spec["goals"].items() if x["kind"] == "test"):
                 tests, by_marks = marked.get(gid, []), True
         for t in tests:
@@ -646,6 +662,12 @@ def gaps(spec, found):
             status = "partial"
         else:
             status = "missing"
+        if built and entry.get("accepted"):   # L63: the designer accepted it by hand (set aside, no test by design)
+            ev.append({"kind": "accepted", "name": str(entry["accepted"])[:80], "ok": True})
+            status = "done"
+        elif built and by_marks and not tests:   # L63: a pre-L62 build left no marked test; it would wait forever
+            ev.append({"kind": "ledger", "name": f"built, but no test is marked `# goal {gid}`: `--accept {gid}` it "
+                       f"with a note, or `--requeue {gid}` to build it again (L63)", "ok": False})
         # a Quinn line added after the spec's tests were built (0.1.4 T14.4) shares its item's green tests: once
         # the ledger holds a test goal of the same single item, this one is done only when it is in the ledger too
         # (lines Quinn built before the goal agent, and spec-wide mutation lines, keep the old evidence rule)
@@ -660,9 +682,12 @@ def gaps(spec, found):
         waits = status == "partial" and goal["kind"] in ("change", "test") and built
         asks = [q for q in questions if goal["kind"] == "change" and set(q[0]) & set(goal["items"])
                 and len(q[0]) < len(changes)]
+        # L57: 0.3.2 C7 was built past its item's "**Stop:** the designer's pick": an unbuilt goal waits on it
+        stop = (f"Spec **Stop:** {goal['stop']} (answer it in the item: `(answered: ...)` or `(picked: ...)` after "
+                f"the Stop)") if goal.get("stop") and not built else None
         report[gid] = {"status": status, "evidence": ev, "built": built, "waits_on_tests": waits,
-                       "questions": [q[1] for q in asks] + ([held] if held else []),
-                       "ambiguous": (bool(AMBIGUOUS.search(goal["text"])) or bool(asks) or bool(held))
+                       "questions": [q[1] for q in asks] + ([held] if held else []) + ([stop] if stop else []),
+                       "ambiguous": (bool(AMBIGUOUS.search(goal["text"])) or bool(asks) or bool(held) or bool(stop))
                                     and status != "done"}
     # L63: a built change goal with no tests of its own (0.3.5 C10: item 10's test line names no item) and every
     # other check green is proven by the spec's test goals: done once all of them are done, so the run can close
@@ -1872,15 +1897,16 @@ def hold(spec, goal, run, ledger_path, question):
     ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
 
 
-def checkpoint(spec, batch, run, folder, ledger_path):
-    """Record the goals in the ledger and make a checkpoint commit of the game folders (never a push)."""
+def checkpoint(spec, batch, run, folder, ledger_path, accepted=None):
+    """Record the goals in the ledger and make a checkpoint commit of the game folders (never a push). `accepted`:
+    the --accept note, kept in each ledger entry so the scan counts the goal done (L63)."""
     code, branch = git("rev-parse", "--abbrev-ref", "HEAD")
     branch = branch.strip()
     if code or branch == "HEAD":   # detached: nowhere to commit
         return f"no commit: on `{branch}`"
     ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {}
     for b in batch:
-        ledger.setdefault(spec["file"], {})[b["id"]] = {"run": run, "at": now()}
+        ledger.setdefault(spec["file"], {})[b["id"]] = {"run": run, "at": now(), **({"accepted": accepted} if accepted else {})}
         pending_store(folder, b["id"], {})   # L69: built or accepted, so no stopped run's work is left to resume
     ledger_path.parent.mkdir(parents=True, exist_ok=True)
     ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
@@ -2631,6 +2657,8 @@ def main(argv=None):
                     "ACCEPT_SUITE runs, L67)")
     ap.add_argument("--note", default="", help="with --accept: the manual change, for the blackboard and GOAL_AGENT.md; "
                     "otherwise: the designer's answer the run resumes on (written under Resumed)")
+    ap.add_argument("--requeue", metavar="GOAL", help="remove GOAL from the ledger so the next run builds it again "
+                    "(L63: a ledger-built test goal with no marked test), and exit")
     ap.add_argument("--impact", metavar="GOAL", help="print the existing tests that read what GOAL touches (L39) and "
                     "the windowed suites its step would add, then exit; any goal, built or not")
     ap.add_argument("--changed", action="store_true", help="print the tests a round would run for every uncommitted "
@@ -2660,7 +2688,7 @@ def main(argv=None):
     if spec_lint.lint(path, out=lambda line: print("goal_agent: " + line)) and not (a.plan or a.dry_run):
         print("goal_agent: fix the FAIL lines in the spec first (python -I _tools/spec_lint.py SPEC)")
         return 2
-    if not (a.plan or a.dry_run or a.accept):   # L52: a build starts only from fact-checked claims
+    if not (a.plan or a.dry_run or a.accept or a.requeue):   # L52: a build starts only from fact-checked claims
         ok, msg = factcheck_gate(path)
         if not ok:
             print("goal_agent: " + msg)
@@ -2672,6 +2700,11 @@ def main(argv=None):
     command = f"goal_agent.py {' '.join(argv or sys.argv[1:])}"
     if a.accept and (a.accept not in spec["goals"] or not a.note):
         print("goal_agent: --accept needs a goal of this spec and a --note naming the manual change")
+        return 2
+    if a.requeue and (a.requeue not in spec["goals"] or a.accept or a.requeue not in json.loads(
+            (folder.parent / "ledger.json").read_text(encoding="utf-8") if (folder.parent / "ledger.json").is_file()
+            else "{}").get(spec["file"], {})):
+        print("goal_agent: --requeue needs a goal of this spec that the ledger holds (and no --accept)")
         return 2
     if board.is_file() and not board.read_text(encoding="utf-8").startswith("---"):
         print(f"goal_agent: {board.relative_to(ROOT).as_posix()} is in the old format (no front matter); convert it "
@@ -2695,12 +2728,24 @@ def main(argv=None):
             say(board, f"- Not accepted: the unit suite is red. Fix it, then run the same `--accept` again.\n")
             print(f"goal_agent: {goal['id']} not accepted: the unit suite is red (see the blackboard)")
             return 1
-        msg = checkpoint(spec, [goal], run, folder, folder.parent / "ledger.json")
+        msg = checkpoint(spec, [goal], run, folder, folder.parent / "ledger.json", accepted=a.note)
         say(board, f"- Accepted: {msg}\n")
         g.finish_board(board, [], "stopped", f"{goal['id']} accepted with a manual fix ({msg}). Rerun "
                        f"`goal_agent.py {spec['file']}` to build the rest.", transcripts(run))
         commit_state(spec, run, folder, folder.parent / "ledger.json", f"{goal['id']} accepted")
         print(f"goal_agent: {goal['id']} accepted: {msg}")
+        return 0
+    if a.requeue:   # L63: a ledger-built goal with no marked test is built again by the next run
+        ledger_path = folder.parent / "ledger.json"
+        ledger = json.loads(ledger_path.read_text(encoding="utf-8")) if ledger_path.is_file() else {}
+        entry = ledger.get(spec["file"], {}).pop(a.requeue, None)
+        ledger_path.write_text(json.dumps(ledger, indent=1), encoding="utf-8")
+        say(board, f"\n### Re-queued: {a.requeue} ({now()})\n\n- Removed from the ledger (was `{json.dumps(entry)}`), "
+                   f"so the next run builds it again (L63)." + (f" Note: {a.note}" if a.note else "") + "\n")
+        g.finish_board(board, [], "stopped", f"{a.requeue} re-queued. Rerun `goal_agent.py {spec['file']}` to build it.",
+                       transcripts(run))
+        commit_state(spec, run, folder, ledger_path, f"{a.requeue} re-queued")
+        print(f"goal_agent: {a.requeue} re-queued")
         return 0
     usage, built, result = [], 0, "done"
     wanted = [x.strip() for x in a.goal.split(",") if x.strip()] if a.goal else None   # obstacles item 8
@@ -2804,6 +2849,8 @@ def print_plan(spec, report, ranked, ambiguous, folder):
     for gid, r in report.items():
         if r["status"] != "done":
             extra = " (built, waits on tests)" if r["waits_on_tests"] else ""
+            if any(e["kind"] == "ledger" and not e["ok"] and "--requeue" in e["name"] for e in r["evidence"]):
+                extra = f" (built, no marked test: --accept {gid} --note, or --requeue {gid})"   # L63
             print(f"  {gid:6} {r['status']:8}{extra} {spec['goals'][gid]['title'][:60]}")
     if ranked:
         print("Order:")
