@@ -1,0 +1,11 @@
+#!/bin/sh
+# The enforcement floor: the same rules for every agent tool, caught at commit time.
+# Installed by install.py as .githooks/pre-commit (git config core.hooksPath .githooks).
+# The checks it runs are listed in _tools/project.json "checks.pre_commit" (check.py --staged, links, consistency).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+PY=python
+command -v "$PY" >/dev/null 2>&1 || PY=python3
+"$PY" -I _tools/floor.py pre-commit || {
+    echo "pre-commit: refused (above). Fix the cause; never skip the hook." >&2
+    exit 1
+}

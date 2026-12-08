@@ -1,0 +1,21 @@
+{
+  "_about": "Merged into .claude/settings.json by install.py --target claude-code --extras: usage logging, plan budget gate, status line (Claude plan data only).",
+  "statusLine": {
+    "type": "command",
+    "command": "python -I \"${CLAUDE_PROJECT_DIR:-.}/_tools/statusline.py\""
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Workflow",
+        "hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/budget_guard.py\"", "timeout": 15}]
+      }
+    ],
+    "SubagentStop": [
+      {"hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/log_subagent.py\"", "timeout": 30}]}
+    ],
+    "Stop": [
+      {"hooks": [{"type": "command", "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/log_session.py\"", "timeout": 30}]}
+    ]
+  }
+}

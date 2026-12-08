@@ -61,6 +61,23 @@ From [03-patterns.md §28](03-patterns.md#28-test-two-projects-first-week). Fixe
 - **Team use:** both test projects were solo; §4 above still holds.
 - **The test was a walk-through, not a run.** The first real week of either project will find what reasoning missed.
 
+## Machinery (session 3: what couldn't be ported or proven)
+
+Package: [07-portable/](07-portable/SETUP.md); inventory: [07-inventory.md](07-inventory.md).
+
+- **Behaviour probes not run.** Step 3.3 (headless "what's next", inline-python refusal, line edits, 150 words, end-of-day stops before commit) needs the owner's go and a cost estimate first; it was run as a subagent with no question tool. Estimate: 5 probes × 3 targets, about 30-60k tokens per Claude Code probe (one unplanned headless critic call in the sandbox cost 33k); Kilo and Codex CLIs are not installed on the build machine, so their probes are hand steps.
+- **Side by side was mechanical only:** the same 7 hook calls through this repo's live guard and each sandbox's shim gave identical decisions; no agent conversation was compared.
+- **Kilo and Codex never ran end to end.** The Kilo plugin (`guard.ts`), the `kilo run` and `codex exec` runner backends and the Codex event-log context reader follow the docs (2026-12-08) but were only tested through `hook_shim.py` with sample JSON.
+- **Cursor:** docs redirect to another vendor; shim support exists (`--tool cursor`), no installer target.
+- **Rule 7 (runner-only) outside Claude Code:** no other tool passes the calling agent's identity to a hook, so the rule cannot tell the runner from anyone else; leave `guard.runner_scripts` empty there.
+- **Context warning in Kilo and generic:** no context reading at all.
+- **Floor reach:** rules 3, 4, 5, 7, 8 are tool-time only; the floor adds different checks (inline code in committed scripts, whole-file rewrites of ≥20-line files, run-owned paths), not the same ones.
+- **Loops partly ported:** `goal_agent.py` (2701 lines) and `style_loop.py` run through `runner.py` with roles from `project.json`, but their gap scan, impact map, visual-number rules and scene-file locks are still the original engine's, marked as template sections. Their original suites (`test_generate.py` 1625 lines, `test_goal_agent.py` 1636 lines) were not ported; `test_loops.py` only smoke-tests the seam.
+- **Templates emptied** (owner 12/8): `prose_check`, `visual_check`, `code_map`, `test_registry`, `contract_check`, `critic_check`, `mutate` keep their interfaces and plumbing only.
+- **Not ported:** the original's model-mention, loop-number and run-estimate checks in `consistency.py` (kept in the file as templates, not called); `md_to_pdf.py`, `audit_data.py`, every engine runner.
+- **Docstrings still name the original roles** in `goal_agent.py`, `style_loop.py`, `spec_factcheck.py`, `watch.py` and the Claude extras (each file's header maps the names); runtime strings were made neutral.
+- **Open questions 6-7 (conservative defaults applied, owner to confirm):** borderline memories (handoff-rewrite habit, no commit unprompted, tunables in config, one shell dialect, one runner role, usage calibration, one-folder rule) stay out of the seed set; "150 words" and the main-session tier live in `project.json` `session` as settings, not memories.
+
 ## Appendix: game-only items (listed once, then dropped)
 
 - Engine and platform tools: test runner flags (shards, time scale, real-time tests), test registry format, engine path finder, class-cache refresh, export presets and web build, render scripts for props and screens, variant composer, gear-train generator, audio cut tool, pick-match render, dev-mode panel specifics.
