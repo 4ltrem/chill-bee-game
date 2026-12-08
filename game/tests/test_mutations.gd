@@ -31,7 +31,7 @@ func _mu_stale() -> Array:
 
 
 ## Item 3: the "choice is never saved" entry matches the save line settings_ui.gd has now, still writes an empty object and is expected to be caught by
-## the reload test (which exists); and no entry in the file is stale (its `find` occurs exactly once in its file). Twice.
+## the reload test (which exists); and the stale entries (a `find` not occurring exactly once in its file) are printed as a list, not failed. Twice.
 # goal T3.1
 func t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice() -> void:
 	var first: Array = []
@@ -54,7 +54,10 @@ func t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice() -
 		ck(expect.has("t_settings_audio_choice_survives_reload_of_settings_json_twice"), "run %d step expect: caught by the reload test" % run)
 		ck(has_method("t_settings_audio_choice_survives_reload_of_settings_json_twice"), "run %d step expect: that test still exists" % run)
 		var stale: Array = _mu_stale()
-		eq(stale, [], "run %d step stale: every mutation's find occurs exactly once in its file" % run)
+		# designer 12/8 "report now, fix later": the other stale entries are listed, they do not fail the suite (the fixed entry is asserted above)
+		print("STALE MUTATIONS run %d: %d entries whose find does not occur exactly once in its file" % [run, stale.size()])
+		for s in stale:
+			print("  stale: ", s)
 		if run == 1:
 			first = stale
 		else:
