@@ -1,0 +1,16 @@
+{
+ "question": "spigot-levels-r6",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/spigot-levels-r*-*.json",
+ "pick": "spigot-levels-r6-c",
+ "votes": {"spigot-levels-r6-a": "no", "spigot-levels-r6-b": "no", "spigot-levels-r6-c": "yes"},
+ "notes": {},
+ "history": {
+  "r2": "compose (Y/fan pairs, spacing 0.45/0.55/0.65): all no - 'all look the same', 'missing a joint piece'",
+  "r3": "Milo tree/bar/arc with one pipe into a hub and steel balls: tree maybe, bar no (clipping), arc no (too long); replace balls with angled cylinders",
+  "r4": "mitred cylinder joints; tree maybe - joints clip too far, need to be shorter",
+  "r5": "joint height 0.75/0.55/0.4: c (0.4) maybe - 'almost there'; still too long, pointy elbow tips",
+  "r6": "joint height 0.3/0.25/0.2 + flush r 0.12 filler spheres at every bend: c (0.2) YES"
+ },
+ "next": "Bob promotes r6-c into game/scenes/props/spigot_levels.tscn (Level1..5 = 2..6 outlets, multi-jar Spigot Flow option A) and checks the fit at the second stop; per-level icons spigot_flow_1..5 reshot; then 0.3.6 items 6-7 resume after Terry's numbers and the GDD apply"
+}
