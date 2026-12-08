@@ -1,7 +1,9 @@
 ---
 author: andrew
 type: audio
-status: draft
+status: approved
+decided: 2026-12-08
+decision: done as the record of the picks and licences; voted in three rounds, the picks shipped in the 0.3.4 audio build (designer, /next draft review)
 description: Soft, cozy sound effects for the harvest loop, the sale, purchases, UI taps, patch planting, the hint, victory and a meadow bed, all CC0
 ---
 # Sound effects: harvest loop (sfx-harvest-loop)
