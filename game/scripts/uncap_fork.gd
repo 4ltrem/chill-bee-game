@@ -144,6 +144,27 @@ func _place_reach_box_alone() -> void:
 	var cu: float = (lo.x + hi.x) * 0.5
 	var cv: float = (lo.y + hi.y) * 0.5
 	var centre: Vector3 = mid + cb.x * (cu - mid.dot(cb.x)) + cb.y * (cv - mid.dot(cb.y))
+	# C2 (0.3.6 item 2): with a perspective camera the orthographic extents above sit off the footprint the lens shows, so centre the
+	# ring on the screen-space centre of the projected tine corners, put back into the world at the tines' depth.
+	var slo := Vector2(INF, INF)
+	var shi := Vector2(-INF, -INF)
+	var projected_ok: bool = true
+	for mesh in (_tine_meshes if not _tine_meshes.is_empty() else _head_meshes):
+		var sbox: AABB = mesh.get_aabb()
+		for k in 8:
+			var sp: Vector3 = mesh.global_transform * sbox.get_endpoint(k)
+			if cam.is_position_behind(sp):
+				projected_ok = false
+				continue
+			var s: Vector2 = cam.unproject_position(sp)
+			slo = Vector2(minf(slo.x, s.x), minf(slo.y, s.y))
+			shi = Vector2(maxf(shi.x, s.x), maxf(shi.y, s.y))
+	if projected_ok and slo.x < INF:
+		var depth: float = (mid - cam.global_position).dot(-cam.global_basis.z)
+		var ray_dir: Vector3 = cam.project_ray_normal((slo + shi) * 0.5)
+		var cosa: float = ray_dir.dot(-cam.global_basis.z)
+		if cosa > 0.0001:
+			centre = cam.project_ray_origin((slo + shi) * 0.5) + ray_dir * (depth / cosa)
 	# icon only (designer 12/6 "fix it anyways"): the true growth (x6 at Heated 5) zooms the shot out until the fork is a speck, so the icon
 	# grows the ellipse by sqrt(grow): each level still visibly bigger, the fork stays the subject. In game the ring is the real reach.
 	var icon_grow: float = sqrt(maxf(grow, 0.0))
