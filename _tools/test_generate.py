@@ -1239,7 +1239,7 @@ class BuildToolsTest(unittest.TestCase):
 
     def test_spec_lint_catches_the_item_13_contradiction_and_multi_item_lines(self):
         import spec_lint as sl
-        spec = ("---\nversion: 9.9\n---\n# 9.9\n\n## Changes\n\n"
+        spec = ("---\nversion: 0.3.9\n---\n# 0.3.9\n\n## Changes\n\n"   # before 0.4: its ownerless items only WARN
                 "1. **Spin goes to the second stop** Pressing Spin moves the camera there. So the farm view never cranks.\n\n"
                 "2. **Centrifuge text sits on the centrifuge** `CentrifugeLabel` follows the lid anchor.\n\n"
                 "## Contract\n\n- **Quinn (`tests/`):**\n"
@@ -1267,12 +1267,17 @@ class BuildToolsTest(unittest.TestCase):
                 "  - item 2: the fill;\n  - item 3: the two tests;\n  - item 4: a check.\n")
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "9.9-x.md"
-            p.write_text(spec, encoding="utf-8")
+            p.write_text(spec.replace("version: 9.9", "version: 0.3.6"), encoding="utf-8")
             rows = sl.ownerless_changes(p)
             self.assertEqual([r.split(" ")[0] for r in rows], ["C2"])
             out = []
-            self.assertEqual(sl.lint(p, out=out.append), 0)      # a WARN until the designer makes it a FAIL
+            self.assertEqual(sl.lint(p, out=out.append), 0)      # before 0.4: a WARN
             self.assertTrue(any(l.startswith("WARN") and "C2 (item 2) has no Patricia or Bob line" in l for l in out))
+            for v, fails in (("0.4", 1), ("0.4.2", 1), ("1.0", 1), ("0.3.9", 0)):   # designer 12/8: FAIL from 0.4
+                p.write_text(spec.replace("version: 9.9", f"version: {v}"), encoding="utf-8")
+                out = []
+                self.assertEqual(sl.lint(p, out=out.append), fails, v)
+                self.assertEqual(any(l.startswith("FAIL") and "C2 (item 2)" in l for l in out), bool(fails), v)
 
     def test_spec_lint_pairs_a_full_screen_cover_with_a_timed_toast(self):
         # L52: 0.3 item 3 made the Shop full-height; item 4's 4 s toast played under it, unread

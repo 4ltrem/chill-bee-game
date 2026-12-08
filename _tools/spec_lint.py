@@ -7,9 +7,9 @@
 Two kinds of finding, read with goal_agent.parse_spec so the lint sees the spec the way the goal agent does:
   FAIL    a Quinn contract line names several items. parse_spec gives such a line a `T.n` id tied to all of them,
           so it waits on every one and a fix can't be traced to one change. Keep one item per line.
-  WARN    (L66) a `## Changes` item that no Patricia or Bob Contract line names: no one would build it. Add the
-          owner line, or mark a test-only item `(test-only)` / `No game change is asked.` (a WARN, not a FAIL, until
-          the designer decides: the live 0.3.6 spec has four such items; _meta/drafts/0.4/plan-goal-agent-learnings-scan.md)
+  FAIL    (L66) a `## Changes` item that no Patricia or Bob Contract line names: no one would build it. Add the
+          owner line, or mark a test-only item `(test-only)` / `No game change is asked.` A FAIL for spec version 0.4
+          and later, a WARN before (designer, 2026-12-08: the 0.3.x specs keep running).
   WARN    a Quinn line names no item and ties on keywords between items (also a `T.n` id). Name its item.
   REVIEW  two items' sentences meet on the same view (farm view, first zoom, second stop) and share a subject
           word, and one of them restricts it (never, only, not, hidden...) while the other asserts something there.
@@ -151,8 +151,14 @@ def check_lines(spec_path):
 TEST_ONLY = re.compile(r"No game change is asked|\(test-only\)", re.I)
 
 
+def strict_owners(spec_path):
+    """True when the spec's version (front matter, else file name) is 0.4 or later: an ownerless item FAILs there."""
+    m = re.match(r"(\d+)\.(\d+)", ga.parse_spec(spec_path)["version"] or "")
+    return bool(m) and (int(m.group(1)), int(m.group(2))) >= (0, 4)
+
+
 def ownerless_changes(spec_path):
-    """L66: rows (printed as WARN for now) for each `## Changes` item that no Patricia or Bob Contract line names (and no config key gives
+    """L66: rows (FAIL from 0.4, WARN before; strict_owners()) for each `## Changes` item that no Patricia or Bob Contract line names (and no config key gives
     to Patricia), unless its text marks it test-only (`No game change is asked.` or `(test-only)`). 0.3.3 items 20-28
     had no line: only Quinn was briefed, and C23 was held twice with nothing built."""
     spec = ga.parse_spec(spec_path)
@@ -180,7 +186,9 @@ def vague_changes(spec_path, only=None):
 def lint(spec_path, only=None, out=print):
     """Print the findings; return the number of FAILs."""
     fails, warns = check_lines(spec_path)
-    warns = warns + ownerless_changes(spec_path) + vague_changes(spec_path, only)   # L66: WARN until the designer says FAIL
+    owners = ownerless_changes(spec_path)   # L66 (designer, 2026-12-08): FAIL from spec version 0.4, WARN before
+    fails, warns = (fails + owners, warns) if strict_owners(spec_path) else (fails, warns + owners)
+    warns = warns + vague_changes(spec_path, only)
     name = Path(spec_path).name
     for f in fails:
         out(f"FAIL   {name}: {f}")

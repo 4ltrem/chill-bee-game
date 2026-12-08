@@ -8,7 +8,7 @@ metadata:
   modified: 2026-12-07T01:30:49.798Z
 ---
 
-Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 3, 6, 8, 9b, 10, 11, 12 (left part).
+Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 3, 6, 8, 10, 11, 12 (left part).
 
 1. **Episodic memory upgrade.** Use the session records (`_meta/sessions/*/decisions.md` in git; transcripts,
    subagent and `runs/` transcripts kept locally) so a future session can recall what happened in past ones,
@@ -41,9 +41,8 @@ Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 
    fix-its so they escalate instead of grinding", is covered by goal_agent.py's visual-number stop (since 11/22). A7: no
    next step. A3 to A7 now all have their feedback on file.
 
-9b. **Assignment 6 grader's next steps** (feedback received 2026-11-30). SCHEDULED by the designer 2026-11-30:
-   both built BEFORE the next `style_loop.py` run (MILESTONES.md Open). If asked to start a style run first, build
-   these first or say so. (a) The test gate re-runs a new failure once before undoing a turn. (b) style_check.py's
+9b. **Assignment 6 grader's next steps** (feedback received 2026-11-30). BUILT 2026-12-08
+   (`_meta/drafts/0.4/plan-style-loop-a6-steps.md`, commit 0d2b51a); the next `style_loop.py` run may start. (a) The test gate re-runs a new failure once before undoing a turn. (b) style_check.py's
    blocking rows go to Bob/Patricia and are re-measured before Vera is called.
 
 10. **Godot 4.2.1 -> 4.7.2 upgrade** (designer, 2026-11-17: assessed by a subagent, "add it to future-tbd").

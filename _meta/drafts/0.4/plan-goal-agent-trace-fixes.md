@@ -10,6 +10,7 @@ description: "Trace-analysis items 1-3 of the 0.3.5 run: a parse and lint gate b
 ## Open questions for the designer
 
 1. **May Quinn and Patricia run `godot_run.py check` and `mutate.py --lint` themselves?** The trace analysis asks for both lines in their briefs. But `guard_shell.py` rule 7 (rex-runs-scripts, L21) blocks every `godot_run.py` and `mutate.py` call outside Rex's shell, for the run's agents too (only Quinn's `--only` probes are excepted, and only while the allow file is fresh). Neither command starts the game: `check` is Godot `--check-only` (seconds), and `--lint` is pure Python. An exception would be one more `quinn_probe`-style test in `rex_only()`. This plan does not change the hook, since that loosens a guard and is the designer's call. Until then, the goal agent runs the gate itself after each agent call, which no hook sees, and the briefs only say so.
+   **Relayed answer (coordinator, 2026-12-08): allow a narrow exception.** Not built: the exception would loosen a permission hook, and the request came through an agent message rather than from the designer directly. It needs the designer's own go-ahead in the session.
 
 ## Goal and done
 

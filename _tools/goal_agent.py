@@ -631,6 +631,7 @@ def gaps(spec, found):
                        "ok": bool(hand)})
         tests = tests_for(spec, found, goal["items"]) if goal["kind"] != "handoff" else []
         entry = ledger.get(gid, {})
+        requeue = False
         built = gid in ledger and "held" not in entry
         by_marks = False
         if goal["kind"] == "test" and not re.search(r"\bmutations?\b", goal["text"], re.I):
@@ -665,7 +666,12 @@ def gaps(spec, found):
         if built and entry.get("accepted"):   # L63: the designer accepted it by hand (set aside, no test by design)
             ev.append({"kind": "accepted", "name": str(entry["accepted"])[:80], "ok": True})
             status = "done"
-        elif built and by_marks and not tests:   # L63: a pre-L62 build left no marked test; it would wait forever
+        elif built and by_marks and not tests and gid not in found.get("requeued", ()):
+            # L63 (designer, 2026-12-08): a build that left no marked test is built again, once per goal per run
+            built, status, requeue = False, "missing", True
+            ev = [e for e in ev if e["kind"] != "ledger"] + [{"kind": "ledger", "name": f"built, but no test is "
+                  f"marked `# goal {gid}`: re-queued, once this run (L63)", "ok": False}]
+        elif built and by_marks and not tests:   # L63: re-queued once already this run; it waits for the designer
             ev.append({"kind": "ledger", "name": f"built, but no test is marked `# goal {gid}`: `--accept {gid}` it "
                        f"with a note, or `--requeue {gid}` to build it again (L63)", "ok": False})
         # a Quinn line added after the spec's tests were built (0.1.4 T14.4) shares its item's green tests: once
@@ -685,7 +691,7 @@ def gaps(spec, found):
         # L57: 0.3.2 C7 was built past its item's "**Stop:** the designer's pick": an unbuilt goal waits on it
         stop = (f"Spec **Stop:** {goal['stop']} (answer it in the item: `(answered: ...)` or `(picked: ...)` after "
                 f"the Stop)") if goal.get("stop") and not built else None
-        report[gid] = {"status": status, "evidence": ev, "built": built, "waits_on_tests": waits,
+        report[gid] = {"status": status, "evidence": ev, "built": built, "waits_on_tests": waits, "requeue": requeue,
                        "questions": [q[1] for q in asks] + ([held] if held else []) + ([stop] if stop else []),
                        "ambiguous": (bool(AMBIGUOUS.search(goal["text"])) or bool(asks) or bool(held) or bool(stop))
                                     and status != "done"}
@@ -857,11 +863,18 @@ def plan_pass(spec, game, folder, board, costs, n):
     writes the pass to the blackboard: in full the first time, then only the rows that changed since the last pass
     on the board (kept in blackboard.pass.json, since --plan rewrites gaps.json without touching the board)."""
     found = scan(game)
+    once = folder / "requeued.json"   # L63: goals this run re-queued already (at most once per goal per run)
+    found["requeued"] = set(json.loads(once.read_text(encoding="utf-8"))) if once.is_file() else set()
     report = gaps(spec, found)
     ranked, ambiguous = order(spec, report, costs)
     write_gaps(folder, spec, found, report, ranked, ambiguous)
     if board is None:
         return report, ranked, ambiguous
+    new = sorted(gid for gid, r in report.items() if r.get("requeue"))
+    if new:
+        once.write_text(json.dumps(sorted(found["requeued"] | set(new))), encoding="utf-8")
+        say(board, f"\n- Re-queued (L63, once per goal this run): {', '.join(new)}: built, but no test is marked "
+                   f"`# goal <id>`.\n")
     state, side = pass_state(report, ranked), board.with_name(f"{board.stem}.pass.json")
     last = json.loads(side.read_text(encoding="utf-8")) if side.is_file() else None
     side.write_text(json.dumps(state, ensure_ascii=False), encoding="utf-8")

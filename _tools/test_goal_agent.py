@@ -229,7 +229,12 @@ class Gaps(unittest.TestCase):
         report = ga.gaps(spec, found)
         self.assertEqual(report["T.1"]["status"], "done")
         self.assertIn({"kind": "accepted", "name": "set aside (designer)", "ok": True}, report["T.1"]["evidence"])
-        self.assertNotEqual(report["T1.1"]["status"], "done")
+        self.assertEqual((report["T1.1"]["status"], report["T1.1"]["built"], report["T1.1"]["requeue"]),
+                         ("missing", False, True))                          # re-queued: built again, once per run
+        self.assertTrue(any("re-queued, once this run" in e["name"] for e in report["T1.1"]["evidence"]))
+        found["requeued"] = {"T1.1"}                                         # this run re-queued it already
+        report = ga.gaps(spec, found)
+        self.assertEqual((report["T1.1"]["requeue"], report["T1.1"]["waits_on_tests"]), (False, True))
         self.assertTrue(any("--requeue T1.1" in e["name"] for e in report["T1.1"]["evidence"]))
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
@@ -808,6 +813,28 @@ class Loop(unittest.TestCase):
         found = ga.scan(self.tmp / "game")
         self.assertEqual(found["vmarks"], {"9.9": {"T3.1": ["t_v"]}, "0.3": {"T3.1": ["t_old"]}})
         self.assertEqual(found["marks"], {"T1.1": ["t_b"]})
+
+    def test_a_built_goal_with_no_mark_is_requeued_once_per_run(self):
+        """L63 (designer, 2026-12-08): re-queue automatically, at most once per goal per run, then wait."""
+        game = self.tmp / "game"
+        (game / "tests" / "test_marks.gd").write_text("# goal 9.9 T3.1\nfunc t_v() -> void:\n\tpass\n", encoding="utf-8")
+        ledger = game / "reports" / "goal" / "ledger.json"
+        ledger.parent.mkdir(parents=True, exist_ok=True)
+        ledger.write_text(json.dumps({"9.9-fixture.md": {"T1.1": {"run": "t"}}}), encoding="utf-8")
+        spec = ga.parse_spec(game / "specs" / "9.9-fixture.md")
+        folder = game / "reports" / "goal" / "t"
+        folder.mkdir(parents=True, exist_ok=True)
+        board = folder / "blackboard.md"
+        board.write_text("---\nresult: running\n---\n", encoding="utf-8")
+        report, ranked, _ = ga.plan_pass(spec, game, folder, board, {}, 1)
+        self.assertTrue(report["T1.1"]["requeue"])
+        self.assertIn("T1.1", [e["id"] for e in ranked])                    # ready to build again
+        self.assertEqual(json.loads((folder / "requeued.json").read_text(encoding="utf-8")), ["T1.1"])
+        self.assertIn("Re-queued (L63, once per goal this run): T1.1", board.read_text(encoding="utf-8"))
+        report, ranked, _ = ga.plan_pass(spec, game, folder, board, {}, 2)  # built again, still no mark: waits
+        self.assertFalse(report["T1.1"]["requeue"])
+        self.assertTrue(report["T1.1"]["waits_on_tests"])
+        self.assertNotIn("T1.1", [e["id"] for e in ranked])
 
     def test_requeue_removes_a_built_goal_from_the_ledger(self):
         """L63: a ledger-built test goal with no marked test is built again by the next run."""
