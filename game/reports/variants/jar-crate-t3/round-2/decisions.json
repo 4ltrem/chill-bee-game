@@ -1,0 +1,12 @@
+{
+ "question": "cratet3r2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/cratet3r2-*.json",
+ "pick": "jar-crate-t3-r2-c",
+ "votes": {"jar-crate-t3-r2-c": "yes"},
+ "notes": {},
+ "history": {
+  "r1": "a maybe 'stage but don't use' (kept as a backup only), b maybe 'has to be less tall and needs a cavity for the jars', c no"
+ },
+ "next": "deep cavity (rim 0.345, floor 0.14, 6 slots) picked; Bob promotes it to props/jar_crate_t3.tscn (spec 0.3.7 item 4)"
+}

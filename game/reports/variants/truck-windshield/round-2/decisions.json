@@ -1,0 +1,9 @@
+{
+ "question": "windshieldr2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/windshieldr2-*.json",
+ "pick": null,
+ "votes": {"truck-windshield-r2-a": "maybe", "truck-windshield-r2-b": "no", "truck-windshield-r2-c": "no"},
+ "notes": {"truck-windshield-r2-a": "almost there can go behind the ram guard a little bit"},
+ "next": "r3 = compose_variant of r2-a with the Windshield group moved down 0.05 / 0.10 / 0.15 (a/b/c), its bottom behind the Level5 ram guard"
+}
