@@ -4235,5 +4235,37 @@
   "replace": "if _centrifuge != null:",
   "expect": ["t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the patch number shows the owned count, not owned + 1",
+  "file": "scripts/preview_tile.gd",
+  "find": "var shown: int = level + 1",
+  "replace": "var shown: int = level",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the patch number is not capped at patch_slots",
+  "file": "scripts/preview_tile.gd",
+  "find": "shown = mini(shown, max_level)",
+  "replace": "shown = shown",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the number is written once and never updates after a buy - twice step",
+  "file": "scripts/preview_tile.gd",
+  "find": "label.text = str(shown)",
+  "replace": "if label.text == \"\":\n\t\tlabel.text = str(shown)",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: no patch number is drawn at all",
+  "file": "scripts/preview_tile.gd",
+  "find": "\t_set_patch_number(tile, upgrade_id, level, max_level)\n\tvar path",
+  "replace": "\tvar path",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
+  "suite": "unit"
  }
 ]

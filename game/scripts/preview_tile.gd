@@ -19,9 +19,11 @@ const FILES: Dictionary = {   # Economy upgrade id -> preview file (spec item 7 
 ## 0.3.6 item 11: the Plant patch tile shows the patch Buy would give (owned + 1, the max at the max) in its upper-right corner.
 ## Size and colour are placeholders the designer confirms at play-test (cream text, ink outline: STYLE_GUIDE tokens).
 static func _set_patch_number(tile: Control, upgrade_id: String, level: int, max_level: int) -> void:
-	if upgrade_id != "plant_patch":
-		return
 	var label: Label = tile.find_child(NUMBER, false, false) as Label
+	if upgrade_id != "plant_patch":
+		if label != null:
+			label.visible = false
+		return
 	if label == null:
 		label = Label.new()
 		label.name = NUMBER
@@ -39,6 +41,7 @@ static func _set_patch_number(tile: Control, upgrade_id: String, level: int, max
 	if max_level > 0:
 		shown = mini(shown, max_level)
 	label.text = str(shown)
+	label.visible = true
 
 
 ## 0.3.3 item 19: the icon Buy would give: <id>_<min(level + 1, max)>.png when it exists (max level: the max icon), else <id>.png.
@@ -53,9 +56,18 @@ static func icon_path(upgrade_id: String, level: int, max_level: int) -> String:
 ## Draws `upgrade_id`'s model into `tile` once. Safe to call again: the same icon is a no-op, a new id or level re-renders once.
 ## `level` and `max_level` (the Economy's) pick the per-level icon; max_level 0 keeps the single <id>.png.
 static func fill(tile: Control, upgrade_id: String, level: int = 0, max_level: int = 0) -> void:
-	if tile == null or not FILES.has(upgrade_id):
+	if tile == null:
 		return
-	_set_patch_number(tile, upgrade_id, level, max_level)
+	_fill_image(tile, upgrade_id, level, max_level)
+	_set_patch_number(tile, upgrade_id, level, max_level)   # after the image exists, so the number draws above it
+	var number: Node = tile.find_child(NUMBER, false, false)
+	if number != null:
+		tile.move_child(number, tile.get_child_count() - 1)
+
+
+static func _fill_image(tile: Control, upgrade_id: String, level: int, max_level: int) -> void:
+	if not FILES.has(upgrade_id):
+		return
 	var path: String = icon_path(upgrade_id, level, max_level)
 	if str(tile.get_meta("preview_id", "")) == path:
 		return
