@@ -4339,5 +4339,21 @@
   "replace": "\t\t\tpass",
   "expect": ["t_audio_players_all_stopped_when_main_leaves_the_tree_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 3 T3.1: the choice-never-saved find goes stale again",
+  "file": "tests/mutations.json",
+  "find": "\"find\": \"f.store_string(JSON.stringify(data))\"",
+  "replace": "\"find\": \"f.store_string(JSON.stringify(_audio_on))\"",
+  "expect": ["t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 3 T3.1: a find occurs more than once in its file",
+  "file": "tests/mutations.json",
+  "find": "\"find\": \"f.store_string(JSON.stringify(data))\"",
+  "replace": "\"find\": \"FileAccess\"",
+  "expect": ["t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice"],
+  "suite": "unit"
  }
 ]
