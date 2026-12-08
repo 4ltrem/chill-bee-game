@@ -1,0 +1,132 @@
+{
+ "bee-legs-r3-a.png": {
+  "pass": false,
+  "summary": "V6 `Mesh_LegLoB` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegUpF` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegLoF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+  "rows": [
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-a.tscn:104",
+    "finding": "`Mesh_LegLoB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-a.tscn:80",
+    "finding": "`Mesh_LegUpF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-a.tscn:88",
+    "finding": "`Mesh_LegLoF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-a.tscn:96",
+    "finding": "`Mesh_LegUpB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   }
+  ]
+ },
+ "bee-legs-r3-b.png": {
+  "pass": false,
+  "summary": "V6 `Mesh_LegLoB` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegUpF` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegLoF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+  "rows": [
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-b.tscn:104",
+    "finding": "`Mesh_LegLoB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-b.tscn:80",
+    "finding": "`Mesh_LegUpF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-b.tscn:88",
+    "finding": "`Mesh_LegLoF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-b.tscn:96",
+    "finding": "`Mesh_LegUpB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   }
+  ]
+ },
+ "bee-legs-r3-c.png": {
+  "pass": false,
+  "summary": "V6 `Mesh_LegLoCM` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegUpCB` is 0.042 units thin (< 0.05) and is not a rim or handle; V6 `Mesh_LegLoCB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+  "rows": [
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:104",
+    "finding": "`Mesh_LegLoCM` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:112",
+    "finding": "`Mesh_LegUpCB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:120",
+    "finding": "`Mesh_LegLoCB` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:80",
+    "finding": "`Mesh_LegUpCF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:88",
+    "finding": "`Mesh_LegLoCF` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   },
+   {
+    "rule": "V6",
+    "where": "scenes/variants/bee-legs-r3/bee-legs-r3-c.tscn:96",
+    "finding": "`Mesh_LegUpCM` is 0.042 units thin (< 0.05) and is not a rim or handle",
+    "fix": "make its thinnest dimension 0.05 units",
+    "minor": false,
+    "designer": false
+   }
+  ]
+ }
+}
