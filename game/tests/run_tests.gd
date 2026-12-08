@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_swarm_icons.gd"
+extends "res://tests/test_flight_icons.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -341,6 +341,8 @@ func _run() -> void:
 		"t_audio_players_all_stopped_when_main_leaves_the_tree_twice",
 		# 0.3.6 item 8 (written from game/specs/0.3.6-after-final-polish.md before the code; test_swarm_icons.gd): per-level Swarm icons (T8.1)
 		"t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice",
+		# 0.3.6 item 9 (written from game/specs/0.3.6-after-final-polish.md before the code; test_flight_icons.gd): per-level Flight Endurance icons (T9.1)
+		"t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

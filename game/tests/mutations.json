@@ -4309,6 +4309,22 @@
   "suite": "unit"
  },
  {
+  "name": "0.3.6 item 9 T9.1: icon_path looks for a misspelled leveled file, so Flight falls back to flight.png",
+  "file": "scripts/preview_tile.gd",
+  "find": "DIR + upgrade_id + \"_\" + str(",
+  "replace": "DIR + upgrade_id + \"_lv\" + str(",
+  "expect": ["t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 9 T9.1: icon_path caps the level one below the max",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level)) + \".png\"",
+  "replace": "str(mini(level + 1, max_level - 1)) + \".png\"",
+  "expect": ["t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
   "name": "0.3.6 item 10 T10.1: Faster Delivery max level stays 4 in Economy",
   "file": "scripts/economy.gd",
   "find": "\"faster_delivery\": return config.faster_delivery_max_level",
