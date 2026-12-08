@@ -56,7 +56,7 @@ Every material colour must sit near one of these tokens (script: distance in Lab
   - steel (0.60, 0.66, 0.74)
   - steel dark (0.45, 0.50, 0.58)
   - iron (0.33, 0.33, 0.37)
-- **Glass**: bucket, jars
+- **Glass**: bucket, jars, truck windshield (designer, 2026-12-08)
   - glass (0.75, 0.85, 0.90), alpha ≤ 0.35
 - **Trail** (upgrade previews only; never emits): motion streaks and speed marks in the Shop preview icons (designer, 2026-12-08)
   - trail sky (0.78, 0.90, 0.98) *provisional*

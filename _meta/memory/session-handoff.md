@@ -5,12 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-08T19:47:24.575Z
+  modified: 2026-12-08T19:48:38.550Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
-**NEXT (12/8 newest): 0.3.7 Milo variants ON DESIGN VOTES** (sections cratet1r1, cratet3r1, windshieldr1; scenes `game/scenes/variants/jar-crate-t1-r1/`, `jar-crate-t3-r1/`, `truck-windshield-r1/`; shots `game/reports/variants/<prop>/round-1/`, all style_check PASS after t1-b base 0.04 -> 0.05). Next: read the votes -> decisions.json per round -> picks into spec 0.3.7 items 4-5 -> `spec_factcheck.py`. Open: STYLE_GUIDE Glass role lists only bucket + jars; the windshield needs a designer OK to add it.
+**NEXT (12/8 newest): 0.3.7 Milo variants ON DESIGN VOTES** (sections cratet1r1, cratet3r1, windshieldr1; scenes `game/scenes/variants/jar-crate-t1-r1/`, `jar-crate-t3-r1/`, `truck-windshield-r1/`; shots `game/reports/variants/<prop>/round-1/`, all style_check PASS after t1-b base 0.04 -> 0.05). Next: read the votes -> decisions.json per round -> picks into spec 0.3.7 items 4-5 -> `spec_factcheck.py`. STYLE_GUIDE Glass role now includes the truck windshield (designer OK 12/8).
 
 **NEXT (12/8 latest):** Spigot Flow multi-jar proposal DECIDED (`proposals/design/spigot-flow-multi-jar.md`, ledger in its frontmatter): option A (one more outlet per level, jars fill together, -14% cut retired), bottling pauses when no empty jar is left, Terry fits the jars-per-level curve to the bucket batches, crate = soft cap. Next jobs: (1) Terry models the numbers from its "Parameters for Terry" list -> designer decision -> GDD apply; (2) Spigot look: r2 (compose, spacing only) all NO (designer: "all look the same", "missing a joint piece"). r3 (Milo: one pipe into a hub, joints at bends): a tree MAYBE, b bar NO (clipping), c arc NO (too long); a and c: "replace ball with angled cylinders ... seamless". r4 (Milo: mitred cylinder joints): a tree MAYBE ("joints clip too far, need to be shorter"), arcs NO. r5 (r4-a, `Mesh_Joint` height 0.75/0.55/0.4): c MAYBE "almost there" (designer: joints still too long + pointy elbow tips). r6 (Milo, from r5-c: joint 0.3/0.25/0.2 + flush r 0.12 filler spheres at every bend): **PICKED r6-c (joint 0.2), designer 12/8**; decisions + round history in `game/reports/variants/spigot-levels/round-6/decisions.json`. Next for the look: Bob promotes `game/scenes/variants/spigot-levels-r6/spigot-levels-r6-c.tscn` into `props/spigot_levels.tscn` (replaces the r1-b groups; check fit at the second stop), then reshoot spigot_flow_1..5 icons; then Bob promotes into `props/spigot_levels.tscn` (check fit at the second stop; fan's outer nozzles sit ~0.3 apart, under a jar's 0.34 width) and 0.3.6 items 6-7 resume. Spec 0.3.7 Milo variants (items 4, 5) still waiting too.
 
