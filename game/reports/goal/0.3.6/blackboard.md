@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: paused
+result: stopped
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -599,9 +599,28 @@ Next: **C3** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
 **Paused:** Budget guard: 5-hour usage is 70% and a qa-build-engineer run costs 30% on average, over the 95% cap (reading 4 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
 Run the same command again to resume.
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md --accept C11 --note Built in fix rounds 1-2 (PatchNumber labels in main.tscn, number in preview_tile.gd), saved by checkpoint df99333 with the row text back to 24/22 (designer 12/8); the resumed step's tests, contract, ui shots and style checks all PASS (board, step C11 04:43)` (the run had stopped: `paused`).
+
+### Manual fix: C11 (2026-12-08T04:45:43-05:00)
+
+- Change (orchestrator, Process 9): Built in fix rounds 1-2 (PatchNumber labels in main.tscn, number in preview_tile.gd), saved by checkpoint df99333 with the row text back to 24/22 (designer 12/8); the resumed step's tests, contract, ui shots and style checks all PASS (board, step C11 04:43)
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 146 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 413 registered tests match 413 functions
+
 ## Result
 
-Last invocation (2026-12-08T04:43:54-05:00): paused.
+C11 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 146 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 413 registered tests match 413 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
