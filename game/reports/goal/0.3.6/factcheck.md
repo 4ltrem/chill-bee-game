@@ -1,6 +1,6 @@
 ---
 spec: 0.3.6-after-final-polish.md
-spec_hash: e3d575be55d8
+spec_hash: a059ebbfb4e4
 claims: 17
 untrue: 0
 unclear: 0
