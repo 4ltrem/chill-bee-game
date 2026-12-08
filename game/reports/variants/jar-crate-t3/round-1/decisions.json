@@ -1,0 +1,12 @@
+{
+ "question": "cratet3r1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/cratet3r1-*.json",
+ "pick": null,
+ "votes": {"jar-crate-t3-r1-a": "maybe", "jar-crate-t3-r1-b": "maybe", "jar-crate-t3-r1-c": "no"},
+ "notes": {
+  "jar-crate-t3-r1-a": "stage but don't use",
+  "jar-crate-t3-r1-b": "has to bee less tall and needs a cavity for the jars to go into"
+ },
+ "next": "round 2 from b: lower, with a cavity the jars sit down into; a kept as a staged alternate"
+}

@@ -1,0 +1,12 @@
+{
+ "question": "windshieldr1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/windshieldr1-*.json",
+ "pick": null,
+ "votes": {"truck-windshield-r1-a": "maybe", "truck-windshield-r1-b": "no", "truck-windshield-r1-c": "maybe"},
+ "notes": {
+  "truck-windshield-r1-a": "too big has to fit with all tiers",
+  "truck-windshield-r1-c": "I like the wiper"
+ },
+ "next": "round 2: smaller pane that fits with every truck level group (Level5 grille/spoiler, decals, flames), keeping c's wiper"
+}
