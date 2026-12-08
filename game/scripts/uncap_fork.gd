@@ -47,9 +47,8 @@ func _ready() -> void:
 			if String(mesh.name).begins_with("Tine"):
 				_tine_meshes.append(mesh)   # the footprint is the tines only: the crossbar and ferrule pulled its centre off the tines
 			var m: Material = mesh.material_override if mesh.material_override != null else mesh.get_active_material(0)
-			if m is StandardMaterial3D:
+			if _head_material == null and m is StandardMaterial3D:   # first material wins; keep looping so every Tine is collected
 				_head_material = m as StandardMaterial3D
-				break
 	else:
 		CellFlight.warn_once("ForkHead", "uncap_fork.gd: no Head node (see game/specs/0.2-node-handoff.md).")
 	if _head_material != null:

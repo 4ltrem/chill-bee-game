@@ -4267,5 +4267,21 @@
   "replace": "\tvar path",
   "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 2 T2.1: the icon ring sits a little left of the tines (screen-left shift)",
+  "file": "scripts/uncap_fork.gd",
+  "find": "Vector3(ra, 0.01, rb)), centre)   # Basis.scaled_local",
+  "replace": "Vector3(ra, 0.01, rb)), centre - cb.x * ra * 0.1)   # Basis.scaled_local",
+  "expect": ["t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 2 T2.1: the icon ring is off the tines at Heated Fork 5 only",
+  "file": "scripts/uncap_fork.gd",
+  "find": "Vector3(ra, 0.01, rb)), centre)   # Basis.scaled_local",
+  "replace": "Vector3(ra, 0.01, rb)), centre - (cb.x * ra * 0.1 if heated_level() >= 5 else Vector3.ZERO))   # Basis.scaled_local",
+  "expect": ["t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice"],
+  "suite": "unit"
  }
 ]
