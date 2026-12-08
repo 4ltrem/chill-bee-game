@@ -46,7 +46,7 @@ Run them with `python -I _tools/<name>.py` (except `contact_sheet.py`, which nee
 | Records | `session_digest.py` | prints an exported session's designer messages and quiz answers, each after the question it answers, for logging decisions after the fact (`--out` writes a gitignored `digest.txt` beside the transcript) |
 | Goal agent | `spec_factcheck.py` | fact-checks a spec's sentences about how the game behaves today (one Doris call) into `game/reports/goal/<version>/factcheck.md`; goal_agent refuses a build run unless it matches the spec's text and every row is TRUE or NEW (L52; `--no-agent` prints the claims only) |
 | Goal agent | `test_goal_agent.py` | tests the reasoning layer on `fixtures/goal/` and the loop with fake agents |
-| Usage | `runlog.py` | keeps the run log (`_meta/agent-runs.csv`) and calibrates usage |
+| Usage | `runlog.py` | keeps the run log (`_meta/agent-runs.csv`) and calibrates usage (`--calibrate SINCE [UNTIL]`; a bare date reads as UTC); tests in `test_runlog.py` |
 | Usage | `log_subagent.py`, `log_session.py` | SubagentStop and Stop hooks that log subagents and the orchestrator |
 | Usage | `context_guard.py` | PostToolUse and UserPromptSubmit hook: warns once per threshold (50%, 75% of the window) as the context fills, so the main session rewrites the handoff and the designer runs /clear |
 | Usage | `statusline.py` | saves plan-usage readings and shows what runs now (from `live.py`) |

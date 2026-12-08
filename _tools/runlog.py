@@ -73,7 +73,11 @@ def upsert(row, root=None):
 
 
 def parse_ts(s):
-    return datetime.datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
+    """ISO time -> aware datetime; a time with no offset (e.g. a bare date "2026-12-01") is read as UTC."""
+    if not s:
+        return None
+    t = datetime.datetime.fromisoformat(s.replace("Z", "+00:00"))
+    return t if t.tzinfo else t.replace(tzinfo=datetime.timezone.utc)
 
 
 def usage_at(ts, root=None, after=False):
