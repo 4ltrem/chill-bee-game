@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T04:43:53-05:00",
+ "at": "2026-12-08T04:46:57-05:00",
  "unit_log": "game/reports/_runs/20261206-231116/unit.log",
  "goals": {
   "C2": {
@@ -159,14 +159,17 @@
      "kind": "node",
      "name": "PatchNumber",
      "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-08T04:43:49-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "T.1": {
    "kind": "test",
@@ -537,7 +540,5 @@
    }
   }
  ],
- "ambiguous": [
-  "C11"
- ]
+ "ambiguous": []
 }

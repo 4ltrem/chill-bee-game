@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: stopped
+result: paused
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -613,14 +613,35 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 413 registered tests match 413 functions
 
+## Resumed 2026-12-08
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 6: scan (2026-12-08T04:46:57-05:00)
+
+Unit results from `game/reports/_runs/20261206-231116/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | partial (built, waits on its tests) | ✓ node PatchNumber, ✓ ledger 0.3.6 |
+
+No score changed.
+
+Next: **C3** (score 10.0: 2 goal(s) wait on it; designer feature; cost 0.0 ()).
+
+### Step: C3 (2026-12-08T04:46:59-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C3-quinn.md` (3092 chars)
+
+**Paused:** Budget guard: 5-hour usage is 75% and a qa-build-engineer run costs 30% on average, over the 95% cap (reading 1 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
+Run the same command again to resume.
+
 ## Result
 
-C11 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 146 lookups in 180 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 413 registered tests match 413 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
+Last invocation (2026-12-08T04:46:59-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
