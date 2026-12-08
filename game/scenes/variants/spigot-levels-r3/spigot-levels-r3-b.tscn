@@ -1,0 +1,353 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Material" path="res://materials/spigot.tres" id="m_spigot"]
+[ext_resource type="Material" path="res://materials/steel.tres" id="m_steel"]
+
+[sub_resource type="CylinderMesh" id="Mesh_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="Mesh_Nozzle"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="SphereMesh" id="Mesh_Hub"]
+material = ExtResource("m_steel")
+radius = 0.18
+height = 0.36
+
+[sub_resource type="CylinderMesh" id="Mesh_Collar"]
+material = ExtResource("m_steel")
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.16
+
+[sub_resource type="CylinderMesh" id="Mesh_Bar_0800"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.8
+
+[sub_resource type="CylinderMesh" id="Mesh_Bar_1200"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 1.2
+
+[sub_resource type="CylinderMesh" id="Mesh_Bar_1600"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 1.6
+
+[sub_resource type="CylinderMesh" id="Mesh_Bar_2000"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 2.0
+
+[sub_resource type="CylinderMesh" id="Mesh_Bar_2400"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 2.4
+
+[node name="SpigotLevels" type="Node3D"]
+
+[node name="Level1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 0)
+
+[node name="Pipe" type="Node3D" parent="Level1"]
+
+[node name="Tube" type="MeshInstance3D" parent="Level1/Pipe"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_Pipe")
+
+[node name="Hub" type="Node3D" parent="Level1"]
+
+[node name="Ball" type="MeshInstance3D" parent="Level1/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Hub")
+
+[node name="Branches" type="Node3D" parent="Level1"]
+
+[node name="Pose" type="Node3D" parent="Level1/Branches"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.6, 0.5)
+
+[node name="Bar" type="MeshInstance3D" parent="Level1/Branches/Pose"]
+mesh = SubResource("Mesh_Bar_0800")
+
+[node name="Joints" type="Node3D" parent="Level1"]
+
+[node name="J1" type="MeshInstance3D" parent="Level1/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J2" type="MeshInstance3D" parent="Level1/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="Nozzles" type="Node3D" parent="Level1"]
+
+[node name="N1" type="MeshInstance3D" parent="Level1/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N2" type="MeshInstance3D" parent="Level1/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="Level2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="Pipe" type="Node3D" parent="Level2"]
+
+[node name="Tube" type="MeshInstance3D" parent="Level2/Pipe"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_Pipe")
+
+[node name="Hub" type="Node3D" parent="Level2"]
+
+[node name="Ball" type="MeshInstance3D" parent="Level2/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Hub")
+
+[node name="Branches" type="Node3D" parent="Level2"]
+
+[node name="Pose" type="Node3D" parent="Level2/Branches"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.6, 0.5)
+
+[node name="Bar" type="MeshInstance3D" parent="Level2/Branches/Pose"]
+mesh = SubResource("Mesh_Bar_1200")
+
+[node name="Joints" type="Node3D" parent="Level2"]
+
+[node name="J1" type="MeshInstance3D" parent="Level2/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J2" type="MeshInstance3D" parent="Level2/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J3" type="MeshInstance3D" parent="Level2/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="Nozzles" type="Node3D" parent="Level2"]
+
+[node name="N1" type="MeshInstance3D" parent="Level2/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N2" type="MeshInstance3D" parent="Level2/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N3" type="MeshInstance3D" parent="Level2/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="Level3" type="Node3D" parent="."]
+
+[node name="Pipe" type="Node3D" parent="Level3"]
+
+[node name="Tube" type="MeshInstance3D" parent="Level3/Pipe"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_Pipe")
+
+[node name="Hub" type="Node3D" parent="Level3"]
+
+[node name="Ball" type="MeshInstance3D" parent="Level3/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Hub")
+
+[node name="Branches" type="Node3D" parent="Level3"]
+
+[node name="Pose" type="Node3D" parent="Level3/Branches"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.6, 0.5)
+
+[node name="Bar" type="MeshInstance3D" parent="Level3/Branches/Pose"]
+mesh = SubResource("Mesh_Bar_1600")
+
+[node name="Joints" type="Node3D" parent="Level3"]
+
+[node name="J1" type="MeshInstance3D" parent="Level3/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J2" type="MeshInstance3D" parent="Level3/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J3" type="MeshInstance3D" parent="Level3/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J4" type="MeshInstance3D" parent="Level3/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="Nozzles" type="Node3D" parent="Level3"]
+
+[node name="N1" type="MeshInstance3D" parent="Level3/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N2" type="MeshInstance3D" parent="Level3/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N3" type="MeshInstance3D" parent="Level3/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N4" type="MeshInstance3D" parent="Level3/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="Level4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Pipe" type="Node3D" parent="Level4"]
+
+[node name="Tube" type="MeshInstance3D" parent="Level4/Pipe"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_Pipe")
+
+[node name="Hub" type="Node3D" parent="Level4"]
+
+[node name="Ball" type="MeshInstance3D" parent="Level4/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Hub")
+
+[node name="Branches" type="Node3D" parent="Level4"]
+
+[node name="Pose" type="Node3D" parent="Level4/Branches"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.6, 0.5)
+
+[node name="Bar" type="MeshInstance3D" parent="Level4/Branches/Pose"]
+mesh = SubResource("Mesh_Bar_2000")
+
+[node name="Joints" type="Node3D" parent="Level4"]
+
+[node name="J1" type="MeshInstance3D" parent="Level4/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J2" type="MeshInstance3D" parent="Level4/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J3" type="MeshInstance3D" parent="Level4/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J4" type="MeshInstance3D" parent="Level4/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J5" type="MeshInstance3D" parent="Level4/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="Nozzles" type="Node3D" parent="Level4"]
+
+[node name="N1" type="MeshInstance3D" parent="Level4/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N2" type="MeshInstance3D" parent="Level4/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N3" type="MeshInstance3D" parent="Level4/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N4" type="MeshInstance3D" parent="Level4/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N5" type="MeshInstance3D" parent="Level4/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="Level5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Pipe" type="Node3D" parent="Level5"]
+
+[node name="Tube" type="MeshInstance3D" parent="Level5/Pipe"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_Pipe")
+
+[node name="Hub" type="Node3D" parent="Level5"]
+
+[node name="Ball" type="MeshInstance3D" parent="Level5/Hub"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0.5)
+mesh = SubResource("Mesh_Hub")
+
+[node name="Branches" type="Node3D" parent="Level5"]
+
+[node name="Pose" type="Node3D" parent="Level5/Branches"]
+transform = Transform3D(0, 1, 0, -1, 0, 0, 0, 0, 1, 0, 0.6, 0.5)
+
+[node name="Bar" type="MeshInstance3D" parent="Level5/Branches/Pose"]
+mesh = SubResource("Mesh_Bar_2400")
+
+[node name="Joints" type="Node3D" parent="Level5"]
+
+[node name="J1" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J2" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J3" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J4" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J5" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="J6" type="MeshInstance3D" parent="Level5/Joints"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.6, 0.5)
+mesh = SubResource("Mesh_Collar")
+
+[node name="Nozzles" type="Node3D" parent="Level5"]
+
+[node name="N1" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N2" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N3" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N4" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N5" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
+
+[node name="N6" type="MeshInstance3D" parent="Level5/Nozzles"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0.45, 0.5)
+mesh = SubResource("Mesh_Nozzle")
