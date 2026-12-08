@@ -40,4 +40,5 @@
 - [No hand-marked done](no-hand-marked-done.md) — never add test-only marks or hand accepts to make a check pass; expect the FAIL (old shipped boards may get --close)
 - [Music credit](music-credit.md) — music by Jemmy Lafontaine: credit stays in Settings next to the music controls + README Special Thanks
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters
+- [Source before spec item](source-before-spec-item.md) — trace each spec goal to the designer's own words; agent notes become play-test checks, not fixes
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)

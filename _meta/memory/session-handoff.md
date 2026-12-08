@@ -1,14 +1,16 @@
 ---
 name: session-handoff
-description: "Where work stands (2026-12-06 18:30): final 0.3.5 = dcfd301 with music + settings, tagged locally, builds rebuilt; next: designer play-check, then push + itch when told; read first"
+description: "Where work stands (2026-12-08): post-final; spec 0.3.6 after-final polish approved (30a459f), plan only, run not started; read first"
 metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-07T07:52:49.776Z
+  modified: 2026-12-08T06:13:36.654Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**12/8 POST-FINAL: spec `game/specs/0.3.6-after-final-polish.md` approved (ce13f16, 30a459f), designer said "plan only": `--plan` = 9 goals (C2 Heated Fork icon ellipse centring, C3 stale "choice is never saved" mutation + stale-find check, C4 replay fixture re-record + 2 tests restored, C5 audio exit leak, T.1-T5.1). Item 1 (coin size) DROPPED: the designer never asked for it (it was Patricia's 12/6 note); it's a play-test placeholder now. Plan flag: C3/C4 show no owner (cost 0.0, "()"), so check routing before the run. NEXT: the designer says run → `python -I _tools/goal_agent.py 0.3.6-after-final-polish.md` in the background. Other post-final picks offered: 0.4 Build from start (roadmap still `proposed`), Spigot levels (Milo first), Godot 4.7.2 (planner).**
 
 **12/6 23:30 SHIPPED: tag 0.3.5 = f66bcaf (selected-tab hover fix; unit 413/413 `_runs/20261206-231116`), main + tag pushed; builds from f66bcaf (exe 75.4 MB, web zip 12.1 MB). Itch: web zip UPLOADED by the designer (12/6 night). End of day done b46e00c (pushed). NEXT: designer resubmits the demo link if not done; then the after-final list (decisions.md Still open in `_meta/sessions/2026-12-06-2e720123/`).**
 **12/6 23:25 236026d: resize centring (Tools circle re-placed on size_changed, second stop centred; full unit 413/413 `_runs/20261206-230019`, ui 13, touch 4). Then the selected-tab hover (row 18; designer picked it for the last hour): shop_ui.gd hover_pressed = pressed, UNCOMMITTED until Rex's tests + windows/web rebuild pass. NEXT: commit it, ask the designer to move tag 0.3.5 (now dcfd301) to the latest commit, push + itch + demo link on their word. 54 transcripts still unexported (end of day).**
