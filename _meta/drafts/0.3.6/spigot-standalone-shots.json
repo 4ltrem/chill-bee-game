@@ -1,0 +1,5 @@
+      {"id": "spigot_flow", "file": "spigot_flow_1", "scene": "res://scenes/props/spigot_levels.tscn", "fit": "Level5", "hide": ["Level2", "Level3", "Level4", "Level5"], "call": [["Level1", "set_indexed", ["position:x", 3.0]]]},
+      {"id": "spigot_flow", "file": "spigot_flow_2", "scene": "res://scenes/props/spigot_levels.tscn", "fit": "Level5", "hide": ["Level1", "Level3", "Level4", "Level5"], "call": [["Level2", "set_indexed", ["position:x", 3.0]]]},
+      {"id": "spigot_flow", "file": "spigot_flow_3", "scene": "res://scenes/props/spigot_levels.tscn", "fit": "Level5", "hide": ["Level1", "Level2", "Level4", "Level5"], "call": [["Level3", "set_indexed", ["position:x", 3.0]]]},
+      {"id": "spigot_flow", "file": "spigot_flow_4", "scene": "res://scenes/props/spigot_levels.tscn", "fit": "Level5", "hide": ["Level1", "Level2", "Level3", "Level5"], "call": [["Level4", "set_indexed", ["position:x", 3.0]]]},
+      {"id": "spigot_flow", "file": "spigot_flow_5", "scene": "res://scenes/props/spigot_levels.tscn", "fit": "Level5", "hide": ["Level1", "Level2", "Level3", "Level4"]},
