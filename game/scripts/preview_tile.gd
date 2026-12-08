@@ -7,11 +7,38 @@ extends RefCounted
 const TILE: String = "PreviewTile"
 const IMAGE: String = "PreviewImage"
 const DIR: String = "res://assets/icons/upgrades/"
-const PX: int = 144   # 144 x 144 at 720 x 1280 (placeholder; the designer confirms at play-test)
+const NUMBER: String = "PatchNumber"
+const NUMBER_FONT_PX: int = 40   # placeholder size (designer confirms at play-test)
+const PX: int = 144  # 144 x 144 at 720 x 1280 (placeholder; the designer confirms at play-test)
 const FILES: Dictionary = {   # Economy upgrade id -> preview file (spec item 7 ids)
 	"swarm": "swarm", "flight": "flight_endurance", "heated_fork": "heated_fork", "gearing": "centrifuge_gearing",
 	"spigot_flow": "spigot_flow", "faster_delivery": "faster_delivery", "auto_sell": "auto_sell", "plant_patch": "wildflower_patch",
 }
+
+
+## 0.3.6 item 11: the Plant patch tile shows the patch Buy would give (owned + 1, the max at the max) in its upper-right corner.
+## Size and colour are placeholders the designer confirms at play-test (cream text, ink outline: STYLE_GUIDE tokens).
+static func _set_patch_number(tile: Control, upgrade_id: String, level: int, max_level: int) -> void:
+	if upgrade_id != "plant_patch":
+		return
+	var label: Label = tile.find_child(NUMBER, false, false) as Label
+	if label == null:
+		label = Label.new()
+		label.name = NUMBER
+		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		label.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+		label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		label.offset_top = 4.0
+		label.offset_right = -8.0
+		label.add_theme_font_size_override("font_size", NUMBER_FONT_PX)
+		label.add_theme_color_override("font_color", Color(1.0, 0.96, 0.86))   # cream
+		label.add_theme_color_override("font_outline_color", Color(0.20, 0.12, 0.02))   # ink
+		label.add_theme_constant_override("outline_size", 8)
+		tile.add_child(label)
+	var shown: int = level + 1
+	if max_level > 0:
+		shown = mini(shown, max_level)
+	label.text = str(shown)
 
 
 ## 0.3.3 item 19: the icon Buy would give: <id>_<min(level + 1, max)>.png when it exists (max level: the max icon), else <id>.png.
@@ -28,6 +55,7 @@ static func icon_path(upgrade_id: String, level: int, max_level: int) -> String:
 static func fill(tile: Control, upgrade_id: String, level: int = 0, max_level: int = 0) -> void:
 	if tile == null or not FILES.has(upgrade_id):
 		return
+	_set_patch_number(tile, upgrade_id, level, max_level)
 	var path: String = icon_path(upgrade_id, level, max_level)
 	if str(tile.get_meta("preview_id", "")) == path:
 		return

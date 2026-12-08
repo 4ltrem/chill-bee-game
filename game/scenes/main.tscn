@@ -793,6 +793,23 @@ mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
 
+[node name="PatchNumber" type="Label" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox/PreviewTile"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "1"
+horizontal_alignment = 2
+
 [node name="Info" type="VBoxContainer" parent="PopupLayer/ShopPanel/ShopBox/ShopRows/RowTemplate/RowBox"]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -908,6 +925,23 @@ size_flags_vertical = 4
 mouse_filter = 2
 expand_mode = 1
 stretch_mode = 5
+
+[node name="PatchNumber" type="Label" parent="FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow/PreviewTile"]
+visible = false
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_bottom = 40.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.96, 0.86, 1)
+theme_override_colors/font_outline_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "1"
+horizontal_alignment = 2
 
 [node name="QuickBuyName" type="Label" parent="FarmUIRoot/FarmUI/QuickBuy/QuickBuyRow"]
 layout_mode = 2
@@ -1513,7 +1547,7 @@ offset_left = 24.0
 offset_top = 156.0
 offset_right = 216.0
 offset_bottom = 276.0
-theme_override_font_sizes/font_size = 28
+theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBox_rect")
 theme_override_styles/hover = SubResource("StyleBox_rect")
 theme_override_styles/pressed = SubResource("StyleBox_rect_pressed")
@@ -1727,7 +1761,7 @@ color = Color(1, 0.761, 0.122, 1)
 polygon = PackedVector2Array(32, 0, 64, 18.5, 64, 55.5, 32, 74, 0, 55.5, 0, 18.5)
 
 [node name="PlayButton" type="Button" parent="WelcomeOverlay/Center/Column"]
-custom_minimum_size = Vector2(240, 96)
+custom_minimum_size = Vector2(240, 120)
 focus_mode = 0
 theme_override_colors/font_color = Color(0.2, 0.122, 0.02, 1)
 theme_override_colors/font_hover_color = Color(0.2, 0.122, 0.02, 1)
