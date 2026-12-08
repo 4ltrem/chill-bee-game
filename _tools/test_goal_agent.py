@@ -258,6 +258,7 @@ class Loop(unittest.TestCase):
         self.turn_caps, self.logs, self.code_idle, self.scope_rows, self.outs = [], [], False, [], []
         self.snapshot, self.diffs = {}, {}                                  # L42: what the step changed, per path
         self.mut_outs = []                                                  # mutate.py's outputs, in call order
+        self.lint_outs, self.lint_cmds = [], []                             # trace item 1: the lint gate's (code, out)
         ga.run_agent = self.fake_agent
         ga.run_cmd = self.fake_cmd
         ga.change_snapshot = lambda: {p: list(v) for p, v in self.snapshot.items()}
@@ -279,6 +280,9 @@ class Loop(unittest.TestCase):
 
     def fake_cmd(self, cmd, env=None, timeout=0):
         self.cmds.append(cmd)
+        if ("check" in cmd and any("godot_run.py" in c for c in cmd)) or "--lint" in cmd:   # the lint gate
+            self.lint_cmds.append(cmd)
+            return self.lint_outs.pop(0) if self.lint_outs else (0, "check: ok")
         if cmd[0] == "git":
             if cmd[1:3] == ["rev-parse", "--abbrev-ref"]:
                 return 0, "milestone/9.9\n"
@@ -1219,6 +1223,19 @@ class Loop(unittest.TestCase):
         with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
             godot_run.main(["unit", "--set", "shop_layout"])
 
+    def test_godot_run_check_command_and_verdict(self):
+        """Trace item 1: `godot_run.py check FILE` parses a script with --check-only; no game start."""
+        import godot_run
+        root = str(self.tmp / "game")
+        for path in ("game/tests/test_a.gd", "tests/test_a.gd", str(self.tmp / "game" / "tests" / "test_a.gd")):
+            self.assertEqual(godot_run.check_command(path, root)[1:], ["--headless", "--path", root, "--check-only",
+                                                                       "-s", "res://tests/test_a.gd"])
+        self.assertTrue(godot_run.check_failed(0, "SCRIPT ERROR: Parse Error: Unexpected indent"))   # exit 0 lies
+        self.assertTrue(godot_run.check_failed(1, ""))
+        self.assertFalse(godot_run.check_failed(0, "Godot Engine v4.2.1.stable\n"))
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(io.StringIO()):
+            godot_run.main(["check"])                                       # no file named
+
     def test_godot_run_refuses_set_for_suites_that_ignore_it(self):
         """Item 7's tail: the windowed suites and start don't read --set, so asking for it there is an error,
         not a run that silently uses the default config."""
@@ -1285,6 +1302,21 @@ class Loop(unittest.TestCase):
             self.assertIn(text, line)
         self.assertIn("`unit` skipped", ga.tests_line([], ga.change_impact({}), set(), []))
 
+    def test_a_test_loading_a_changed_script_through_a_helper_runs(self):
+        """Trace item 2 (0.3.5 C7 -> C8): a test that loads a changed script by path, through a helper, runs too."""
+        self.impact_game()
+        game = self.tmp / "game"
+        (game / "scripts" / "hint.gd").write_text("extends Label\nfunc place() -> void:\n\tpass\n", encoding="utf-8")
+        (game / "tests" / "test_hint.gd").write_text(
+            'extends "res://tests/test_a.gd"\nfunc _hint() -> Node:\n\treturn load("res://scripts/hint.gd").new()\n'
+            "func t_hint_follows() -> void:\n\tvar h = _hint()\nfunc t_hint_unrelated() -> void:\n\teq(1, 1)\n",
+            encoding="utf-8")
+        self.diffs["game/scripts/hint.gd"] = "@@ -3 +3 @@\n-\treturn\n+\tpass\n"
+        imp = ga.change_impact({"game/scripts/hint.gd": False})
+        self.assertEqual(imp["tests"], {"t_hint_follows": ["loads `scripts/hint.gd`"]})
+        self.assertEqual(imp["uncovered"], [])
+        self.assertNotIn("t_hint_follows", ga.change_impact({"game/scripts/main.gd": False})["tests"])   # core: no
+
     def test_the_test_index_is_cached_and_reread_when_a_file_changes(self):
         self.impact_game()
         first = ga.test_index()
@@ -1340,6 +1372,87 @@ class Loop(unittest.TestCase):
         fix2 = [a for a, p in self.calls if "fix round 2" in p]
         self.assertEqual(len(fix2), 1)
         self.assertIn(fix2[0], (ga.PROGRAMMER, ga.BUILDER))                  # a code owner: not Quinn twice running
+
+    def quinn_writes_fixture(self):
+        """H and C3 built; Quinn's T3.1 step writes `tests/test_frames.gd` (a changed .gd file for the lint gate)."""
+        game = self.tmp / "game"
+        (game / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
+        (game / "reports" / "goal").mkdir(parents=True, exist_ok=True)
+        (game / "reports" / "goal" / "ledger.json").write_text(json.dumps(
+            {"9.9-fixture.md": {"H": {"run": "t"}, "C3": {"run": "t"}}}), encoding="utf-8")
+        fake = self.fake_agent
+        def agent(a, prompt, max_turns=None):
+            if a == ga.QA:
+                (game / "tests" / "test_frames.gd").write_text(
+                    "# goal T3.1\nfunc t_frames_scale() -> void:\n\tpass\n", encoding="utf-8")
+                self.snapshot = {"game/tests/test_frames.gd": [str(len(self.calls)), True]}
+            return fake(a, prompt, max_turns)
+        ga.run_agent = agent
+
+    def test_a_parse_error_goes_back_to_its_owner_as_a_lint_retry(self):
+        """Trace item 1 (0.3.5): Quinn's tests never parsed; each parse error cost a check run and a fix round."""
+        self.quinn_writes_fixture()
+        self.lint_outs = [(1, "CHECK FAIL game/tests/test_frames.gd\n    Parse Error: Unexpected indent (line 3)\n"
+                              "check: 0 of 1 ok\n"), (0, "CHECK PASS game/tests/test_frames.gd\ncheck: 1 of 1 ok\n")]
+        code, out, board = self.run_main("--goal", "T3.1")
+        self.assertIn(ga.LINT_LINE.strip()[:40], self.calls[0][1])          # Quinn's build brief says the gate runs
+        lint = [(a, p, cap) for (a, p), (_, cap) in zip(self.calls, self.turn_caps) if "lint retry" in p]
+        self.assertEqual([(a, cap) for a, _, cap in lint], [(ga.QA, ga.LINT_MAX_TURNS)])
+        self.assertIn("Parse Error: Unexpected indent (line 3)", lint[0][1])
+        self.assertIn("- Check `lint`: FAIL (Quinn)", board)
+        self.assertIn("- Check `lint`: PASS", board)
+        self.assertNotIn("Fix round", board)                                # a lint retry is not a fix round
+        self.assertEqual(self.lint_cmds[0][-2:], ["--refresh", "game/tests/test_frames.gd"])
+        tests = next(c for c in self.godot_cmds() if "unit" in c and "check" not in c)
+        self.assertNotIn("--refresh", tests)                                # the gate rebuilt the cache this round
+
+    def test_a_lint_failure_left_after_the_retries_runs_the_checks(self):
+        self.quinn_writes_fixture()
+        bad = (1, "CHECK FAIL game/tests/test_frames.gd\n    Parse Error: x\n")
+        self.lint_outs = [bad] * (ga.LINT_RETRIES + 1)
+        code, out, board = self.run_main("--goal", "T3.1", "--max-goals", "1")
+        self.assertEqual(sum("lint retry" in p for _, p in self.calls), ga.LINT_RETRIES)
+        self.assertIn(f"Lint still fails after {ga.LINT_RETRIES} retries", board)
+        self.assertTrue(any("unit" in c and "check" not in c for c in self.godot_cmds()))   # the checks still ran
+
+    def test_mutation_lint_runs_only_when_mutations_json_changed(self):
+        game = self.tmp / "game"
+        (game / "tests" / "mutations.json").write_text("[]", encoding="utf-8")
+        self.lint_outs = [(1, "LINT FAIL m1: `find` occurs 0 times in scripts/a.gd\nmutate --lint: 0 of 1 ok\n")]
+        bad, refreshed = ga.lint_gate({"game/tests/mutations.json": False})
+        self.assertEqual(list(bad), [ga.QA])
+        self.assertIn("LINT FAIL m1", bad[ga.QA])
+        self.assertFalse(refreshed)
+        self.assertEqual(self.lint_cmds[-1][-3:], ["--lint", "--since", "HEAD"])
+        self.assertEqual(ga.lint_gate({"game/scenes/x.tscn": False}), ({}, False))   # nothing to parse or lint
+        self.assertEqual(ga.lint_owner("game/scripts/a.gd"), ga.PROGRAMMER)
+        self.assertEqual(ga.lint_owner("game/scenes/a.gd"), ga.BUILDER)
+
+    def test_accept_is_refused_when_the_unit_suite_is_red(self):
+        """L67 and trace item 3: C23 and T7.1 were accepted on a few named tests and broke others."""
+        shutil.rmtree(self.tmp / "game" / "reports" / "_runs", ignore_errors=True)   # no green log to reuse
+        self.check_codes, self.outs = [1], ["FAIL    unit      1 passed, 1 failed\n    FAIL  t_x  broken\n"]
+        code, out, board = self.run_main("--accept", "C3", "--note", "hand fix")
+        self.assertEqual(code, 1)
+        self.assertEqual(self.godot_cmds()[0][-len(ga.ACCEPT_SUITE):], ga.ACCEPT_SUITE)
+        self.assertIn("- Check `unit suite`: FAIL (exit 1)", board)
+        self.assertIn("Not accepted", board)
+        self.assertFalse((self.tmp / "game" / "reports" / "goal" / "ledger.json").is_file())
+        self.assertFalse(any(c[:2] == ["git", "commit"] for c in self.cmds))
+
+    def test_accept_reuses_a_fresh_green_unit_log(self):
+        runs = self.tmp / "game" / "reports" / "_runs"
+        shutil.rmtree(runs, ignore_errors=True)
+        (runs / "21000101-000000").mkdir(parents=True)                      # began after every build change
+        (runs / "21000101-000000" / "unit.log").write_text("PASS  t_a\nRAN 1 of 1\n---- 1 passed, 0 failed\n",
+                                                            encoding="utf-8")
+        code, out, board = self.run_main("--accept", "C3", "--note", "hand fix")
+        self.assertEqual(code, 0)
+        self.assertEqual(self.godot_cmds(), [])
+        self.assertIn("- Check `unit suite`: PASS (reused `game/reports/_runs/21000101-000000`", board)
+        (runs / "21000102-000000").mkdir()                                  # a newer red full run: never an older green one
+        (runs / "21000102-000000" / "unit.log").write_text("FAIL  t_a  x\n---- 0 passed, 1 failed\n", encoding="utf-8")
+        self.assertIsNone(ga.fresh_green_unit())
 
     def test_a_code_owner_blaming_the_test_sends_the_next_round_to_quinn(self):
         self.written_fixture()                                              # the test is older than this step

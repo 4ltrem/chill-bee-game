@@ -72,6 +72,25 @@ class BudgetTest(unittest.TestCase):
         self.assertEqual((code, calls), (0, 2))
         self.assertEqual(Path(self.root, "scripts", "a.gd").read_text(encoding="utf-8"), "var x = AAA + BBB + CCC\n")
 
+    def test_lint_flags_a_find_that_is_not_there_once(self):
+        """Trace item 1 (0.3.5): three mutations had an extra tab in `find`; --lint finds that in a second, no Godot."""
+        ms = [{"name": "ok", "file": "scripts/a.gd", "find": "AAA"}, {"name": "tab", "file": "scripts/a.gd", "find": "\tBBB"},
+              {"name": "twice", "file": "scripts/a.gd", "find": " + "}, {"name": "gone", "file": "scripts/b.gd", "find": "x"}]
+        rows = dict(mutate.lint(ms, self.root))
+        self.assertEqual(sorted(rows), ["gone", "tab", "twice"])
+        self.assertIn("occurs 0 times", rows["tab"])
+        self.assertIn("occurs 2 times", rows["twice"])
+        out = io.StringIO()
+        with mock.patch.object(mutate.godot_run, "run_suite") as rs, contextlib.redirect_stdout(out):
+            code = mutate.main(["--file", self.mfile, "--root", self.root, "--lint"])
+        self.assertEqual((code, rs.call_count), (0, 0))                     # the three fixture mutations are fine
+        self.assertIn("mutate --lint: 3 of 3 ok", out.getvalue())
+        Path(self.mfile).write_text(json.dumps(ms), encoding="utf-8")
+        with mock.patch.object(mutate.godot_run, "run_suite") as rs, contextlib.redirect_stdout(io.StringIO()) as o:
+            code = mutate.main(["--file", self.mfile, "--root", self.root, "--lint"])
+        self.assertEqual((code, rs.call_count), (1, 0))
+        self.assertIn("LINT FAIL tab: `find` occurs 0 times", o.getvalue())
+
 
 if __name__ == "__main__":
     unittest.main()

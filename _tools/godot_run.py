@@ -28,6 +28,12 @@ Shot runs (by name only, not in `all`; PASS = exit 0 + COMPLETED): lid (lid_shot
 10% plus per-node penetration, into ROOT/../game/reports/votes/lid-close/<YYYY-MM-DD>/x<scale>/); style (style_shots.gd, into game/reports/style/_rex/<date>/x<scale>/); fixture (make_recording_fixture.gd, rewrites
 tests/fixtures/recording_fill_and_back.json; PASS = exit 0 + its "wrote" line).
 
+    python -I _tools/godot_run.py check [--refresh] FILE.gd ...
+
+`check` parses each script with Godot's --check-only (no game start, a few seconds each) and prints `CHECK PASS
+<file>` or `CHECK FAIL <file>` with its error lines; exit 1 when any fails (trace-analysis item 1, 0.3.5 run: Quinn's
+tests never parsed). goal_agent.py runs it on a step's changed scripts before the tests check; agents may run it.
+
 Why: agents used to read Godot's raw output, hundreds of lines a run, much of it engine noise (the
 headless dummy renderer's `mesh_get_surface_count` errors). Each raw log now goes to
 game/reports/_runs/<stamp>/<suite>.log and the agent sees only: the result, the counts, each FAIL line,
@@ -533,6 +539,46 @@ def refresh(root, timeout):
                    capture_output=True, timeout=timeout)
 
 
+CHECK_TIMEOUT = 120
+CHECK_ERROR = re.compile(r"Parse Error|SCRIPT ERROR|Failed to load script|Failed parse script")
+
+
+def check_command(path, root):
+    """Pure: the --check-only command for one script; `path` is absolute, repo-relative (game/...) or game-relative."""
+    p = Path(path)
+    p = p if p.is_absolute() else (Path(root).parent / p if p.parts[:1] == (Path(root).name,) else Path(root) / p)
+    rel = os.path.relpath(p, root).replace(os.sep, "/")
+    return [GODOT, "--headless", "--path", root, "--check-only", "-s", f"res://{rel}"]
+
+
+def check_failed(code, text):
+    """Pure: a check fails on a non-zero exit or any parse/script error line (the exit code alone is not trusted)."""
+    return bool(code) or bool(CHECK_ERROR.search(text or ""))
+
+
+def check_files(files, root, timeout=CHECK_TIMEOUT):
+    """Parse each .gd file; print one CHECK line per file (with up to 6 error lines on a FAIL). 0 when all pass."""
+    bad = 0
+    for f in files:
+        if not f.endswith(".gd"):
+            print(f"CHECK SKIP {f} (not a .gd script)")
+            continue
+        try:
+            r = subprocess.run(check_command(f, root), capture_output=True, text=True, encoding="utf-8",
+                               errors="replace", timeout=timeout)
+            code, text = r.returncode, (r.stdout or "") + (r.stderr or "")
+        except subprocess.TimeoutExpired:
+            code, text = 1, f"SCRIPT ERROR: --check-only timed out after {timeout} s"
+        if check_failed(code, text):
+            bad += 1
+            errs = [l.strip() for l in text.splitlines() if CHECK_ERROR.search(l) or re.search(r"\bat: |\.gd:\d+", l)]
+            print(f"CHECK FAIL {f}" + "".join(f"\n    {l}" for l in (errs or [f"exit {code}"])[:6]))
+        else:
+            print(f"CHECK PASS {f}")
+    print(f"check: {len(files) - bad} of {len(files)} ok")
+    return 1 if bad else 0
+
+
 def render(results, markdown=False, x1=()):
     """`x1`: the X1 test names (listed among the slowest, never a SLOW warning)."""
     lines = []
@@ -629,6 +675,13 @@ def main(argv=None):
                     help="a config override for the run (e.g. shop_layout=0), passed after `--` as ui_shots.py does; repeatable")
     ap.add_argument("--verbose", action="store_true", help="add Godot's --verbose (names what leaks at exit)")
     args = ap.parse_args(argv)
+    if args.suites[:1] == ["check"]:   # trace-analysis item 1: parse only, no suite
+        if not args.suites[1:]:
+            ap.error("check takes one or more .gd files")
+        root = os.path.abspath(args.root)
+        if args.refresh:
+            refresh(root, args.timeout or SUITE_TIMEOUT)
+        return check_files(args.suites[1:], root)
     global VERBOSE
     VERBOSE = args.verbose
     if any("=" not in s or s.startswith("=") for s in args.set):

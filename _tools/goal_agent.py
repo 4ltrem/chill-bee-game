@@ -23,9 +23,11 @@ its spec slice (generate.run_agent). A Change also gets Quinn, when existing tes
 (test_impact(): its nodes, keys and backticked names, and two-word phrases of its text such as second_stop): he
 updates the tests the spec makes stale beside the build (L39; `--impact GOAL` prints the list). Then
 contract_check.py, godot_run.py (unit + start, plus the windowed suites the impact list reaches), ui_shots.py after
-scene work, mutate.py --since after new tests. A round's unit run is `--only` the goal's own tests, the tests that read
+scene work, mutate.py --since after new tests. Before those checks, a lint gate parses the step's changed .gd files
+(godot_run.py check) and lints changed mutations (mutate.py --lint); a failure goes back to its owner as a short
+retry (LINT_RETRIES), not a fix round. A round's unit run is `--only` the goal's own tests, the tests that read
 what the step's changed files define (change_impact(), cached test index; core files count only their changed names),
-and the last check's failures; the board says which ran and why. There is no full unit run per step (L42): the run's
+and the last check's failures (and any test that loads a changed file by its res:// path); the board says which ran and why. There is no full unit run per step (L42): the run's
 end runs every suite once. A failing test that is not the goal's own is rerun alone once first: passing, it is
 logged flaky and gets no fix round. Failures go to the folder's owners (to Quinn alone when the failing test is one the
 step wrote, or a code owner's reply puts the fault in tests/), at most MAX_FIX_ROUNDS
@@ -92,6 +94,13 @@ MAX_FIX_ROUNDS = 2
 FIX_MAX_TURNS = 15   # approved 2026-11-08: Patricia's T14 fix 1 ran 36 turns, 777k tokens, 25 min
 BUILD_MAX_TURNS = 30   # designer, 2026-11-09: Bob's 0.2 C3 build call ran 47 turns, 1.09M tokens with no cap
 QUINN_BATCH_MAX = 3   # plan-fast-tests criterion 6: at most 3 test lines per Quinn call; the rest wait for a later step
+LINT_RETRIES = 2   # trace-analysis item 1: a parse or mutation-lint failure goes back to its owner this often, not a fix round
+LINT_MAX_TURNS = 8
+LINT_LINE = (" Right after you, the goal agent parses every .gd file you changed (`godot_run.py check`, Godot's "
+             "--check-only) and, if you changed `tests/mutations.json`, checks each new or changed `find` occurs exactly "
+             "once in its file, character for character (tabs included) (`mutate.py --lint --since HEAD`); a failure "
+             "comes back to you as a short retry. Re-read each edited block's indentation before you reply.")
+ACCEPT_SUITE = ["unit", "start", "--time-scale", "6", "--skip-x1", "--shards", "4"]   # L67, trace item 3: before --accept
 # a Quinn line saying its test is "shown failing on the current build" reports a bug the designer saw: its tests must
 # fail before any fix counts, and only a script or scene change can fix it (0.1.4 T14.3: the lid test passed on a
 # clipping lid, and the step was committed green with no lid change; approved 2026-11-08, A and B)
@@ -921,7 +930,7 @@ def briefs(spec, goal, batch, run, branch):
             f"agent runs every check right after you (team.md: scripts run on Rex, not Sonnet); a parse check with "
             f"Godot's `--check-only` is fine. A failing test is a finding: report it, never bend the test to the code. On the line just above each new test function, write "
             f"`# goal <ID>` with the contract line's ID below (the goal agent maps tests to lines by it)."
-            + INTERACTION_CHECKLIST + TEST_RULES
+            + INTERACTION_CHECKLIST + TEST_RULES + LINT_LINE
             + (" A line saying \"shown failing on the current build\" is a bug the designer saw in play: its test "
                "must fail on this build, on the check that shows the bug (a script error does not count); if it "
                "passes, it does not reproduce the bug. Where the line or spec text says what stays (keep, only, "
@@ -942,7 +951,8 @@ def briefs(spec, goal, batch, run, branch):
         other = "Bob works on the scenes in parallel" if agent == PROGRAMMER else "Patricia works on the scripts in parallel"
         out[agent] = head + (
             f"Build your part ({FOLDERS[agent]}) of this change. {other}; the handoff is your contract. Run "
-            f"`python -I _tools/contract_check.py` before you finish. {LAYOUT_RULE}{STYLE_MINIMUMS}{keys}\n{hand_ref}\nYour contract lines:\n{lines}\n\n"
+            f"`python -I _tools/contract_check.py` before you finish.{LINT_LINE if agent == PROGRAMMER else ''} "
+            f"{LAYOUT_RULE}{STYLE_MINIMUMS}{keys}\n{hand_ref}\nYour contract lines:\n{lines}\n\n"
             f"Spec text:\n{spec_slice(spec, goal)}{code_help(goal)}") + tail
     rows = test_impact(goal)
     if rows:   # L39 (b): the stale tests are updated beside the build, from the spec, not found red in fix rounds
@@ -1034,6 +1044,7 @@ CORE_FILES = {"game/scripts/main.gd", "game/scripts/game_config.gd", "game/scrip
               "game/scenes/main.tscn", "game/project.godot"}   # every test loads these: only their changed names count
 IMPACT_PATHS = ["game/scripts", "game/scenes", "game/materials", "game/tests", "game/translations", "game/project.godot"]
 TEST_MAP = "game/reports/_runs/test-map.json"   # the test index cache, by file mtime and size (gitignored with the logs)
+INDEX_VERSION = 2   # in each cache stamp: v2 records `res://` paths (trace item 2), so a v1 entry is read again
 HELPER_FILES = {"flow.gd", "replay_core.gd"}   # shared helpers the suites call, outside the unit chain
 GD_DECL = re.compile(r"^(?:@\w+(?:\([^)]*\))?\s+)*(?:static\s+)?(func|var|const|signal|enum|class)\s+(\w+)")
 GODOT_TYPES = re.compile(r"^(?:Node|Node2D|Node3D|Control|Label|Button|Panel|Camera3D|MeshInstance3D|Sprite3D|"
@@ -1073,6 +1084,7 @@ def index_file(text):
             cur = ""
         code = strip_comment(line)
         funcs[cur][0].update(idents(code))
+        funcs[cur][0].update(re.findall(r"res://[\w./-]+\w", code))   # trace item 2: the files it loads, by path
         funcs[cur][1].update(re.findall(r"([A-Za-z_]\w*)\s*\(", code))
     return {f: {"t": sorted(t), "c": sorted(c)} for f, (t, c) in funcs.items()}
 
@@ -1093,7 +1105,7 @@ def test_index(tests=None):
         if not suite:
             continue
         st = f.stat()
-        stamp = [st.st_mtime_ns, st.st_size]
+        stamp = [st.st_mtime_ns, st.st_size, INDEX_VERSION]
         hit = cache.get(f.name)
         if not isinstance(hit, dict) or hit.get("stamp") != stamp or hit.get("suite") != suite:
             hit = {"stamp": stamp, "suite": suite,
@@ -1335,11 +1347,14 @@ def change_impact(changes, tests=None):
             hit = tests_reading(index, every)[0]
             if hit:
                 out["widened"].append(path)
+        # trace item 2: a test that loads the file by path, itself or through a helper (core files: every test does)
+        loads = set(tests_reading(index, {"res://" + rel})[0]) - set(hit) if path not in CORE_FILES else set()
+        add(sorted(loads), f"loads `{rel}`")
         if hit:
             via = sorted(set().union(*map(set, hit.values())))
             add(sorted(hit), f"impacted by `{rel}` (via " + ", ".join(f"`{v}`" for v in via[:12])
                 + (f" and {len(via) - 12} more" if len(via) > 12 else "") + ")")
-        else:
+        elif not loads:
             out["uncovered"].append(path)
     return out
 
@@ -1453,6 +1468,46 @@ def checks(spec, goal, base, version, suites=()):
     if goal["kind"] == "test":
         out.append(("mutations", py + ["_tools/mutate.py", "--since", base, "--budget", str(MUTATE_BUDGET_S)], None))
     return out   # step() adds `--tests <own tests>` to `mutations`: Quinn marks them after this list is made
+
+
+def lint_owner(path):
+    """The agent whose folder holds a build file (mutations.json and tests: Quinn), or None."""
+    return next((a for a, folders in SCOPE.items() if path.startswith(folders)), None)
+
+
+def lint_gate(changes):
+    """Trace-analysis item 1: parse the step's changed .gd files (`godot_run.py check --refresh`) and, when
+    mutations.json changed, lint its new or changed `find` strings (`mutate.py --lint --since HEAD`). Returns
+    ({agent: failure text}, refreshed): empty when all pass or nothing was checked; refreshed when the class cache
+    was rebuilt (the tests check then skips its own --refresh)."""
+    bad, refreshed = {}, False
+    gd = sorted(p for p in changes if p.endswith(".gd") and lint_owner(p) and (ROOT / p).is_file())
+    if gd:
+        code, out = run_cmd([sys.executable, "-I", "_tools/godot_run.py", "check", "--refresh", *gd])
+        refreshed = True
+        failed = re.findall(r"^CHECK FAIL (\S+)", out, re.M) or (gd if code else [])
+        for p in failed:
+            rows = re.search(rf"^CHECK FAIL {re.escape(p)}\n((?:    .*\n?)*)", out, re.M)
+            text = f"`{p}` does not parse (`python -I _tools/godot_run.py check {p}`):\n" + (
+                rows.group(1).rstrip() if rows else summary_of(out, 6))
+            owner = lint_owner(p)
+            bad[owner] = (bad[owner] + "\n" if owner in bad else "") + text
+    if "game/tests/mutations.json" in changes and (ROOT / "game/tests/mutations.json").is_file():
+        code, out = run_cmd([sys.executable, "-I", "_tools/mutate.py", "--lint", "--since", "HEAD"])
+        if code:
+            rows = "\n".join(re.findall(r"^LINT FAIL .*$", out, re.M)) or summary_of(out, 6)
+            bad[QA] = (bad[QA] + "\n" if QA in bad else "") + (
+                "`tests/mutations.json`: each `find` must occur exactly once in its file (copy it from the file, tabs "
+                "included):\n" + rows)
+    return bad, refreshed
+
+
+def lint_briefs(spec, goal, bad, run, n):
+    """{agent: prompt} for a lint retry: only the parse or lint errors, a small turn cap, no fix round."""
+    return {a: (f"Goal agent run `{run}`, goal {goal['id']} of `game/specs/{spec['file']}`, lint retry {n}: a file "
+                f"you changed does not parse or lint. Fix only these errors, in your folder ({FOLDERS[a]}); change "
+                f"nothing else and do not run the tests. Do not commit. You have {LINT_MAX_TURNS} turns.\n\n{text}\n\n"
+                f"Reply in at most 60 words: what was wrong.") for a, text in bad.items()}
 
 
 def mutate_skipped(out):
@@ -1682,16 +1737,50 @@ def fresh_green_full():
             return None
         if s != "start" and not re.search(r"^---- \d+ (passed|checks), 0 failed", text, re.M):
             return None
+    return log if newer_than_build(log) else None
+
+
+def newer_than_build(log):
+    """True when the log's run folder (named %Y%m%d-%H%M%S) began after the last change to any build file."""
     try:
         began = datetime.datetime.strptime(log.parent.name, "%Y%m%d-%H%M%S").timestamp()
     except ValueError:
-        return None
+        return False
     for rel in BUILD_PATHS:
         p = ROOT / rel
         for f in ([p] if p.is_file() else p.rglob("*") if p.is_dir() else []):
             if f.is_file() and not f.name.endswith((".uid", ".import")) and f.stat().st_mtime > began:
-                return None
-    return log
+                return False
+    return True
+
+
+def fresh_green_unit():
+    """L67, trace item 3: the newest full (non-CB_ONLY) unit log, when it is green (no FAIL, no script or parse error,
+    a `RAN n of n` line with equal numbers when it has one, a `---- N passed, 0 failed` total) and began after the
+    last build change; else None. The newest such log is judged, never an older green one."""
+    log = newest_unit_log(ROOT / "game")
+    if not log:
+        return None
+    text = log.read_text(encoding="utf-8", errors="replace")
+    ran = re.search(r"^RAN (\d+) of (\d+)", text, re.M)
+    if re.search(r"^\s*FAIL\s", text, re.M) or re.search(r"^\s*(?:SCRIPT ERROR|Parse Error)\b", text, re.M) \
+            or (ran and ran.group(1) != ran.group(2)) or not re.search(r"^---- \d+ passed, 0 failed", text, re.M):
+        return None
+    return log if newer_than_build(log) else None
+
+
+def accept_suite(board):
+    """L67, trace item 3: before --accept, the unit suite (sharded) and start must be green: a fresh green unit log is
+    reused, else ACCEPT_SUITE runs. Returns (ok, text for the board)."""
+    reused = fresh_green_unit()
+    if reused:
+        return True, (f"PASS (reused `{reused.parent.relative_to(ROOT).as_posix()}`: green, and no build file changed "
+                      f"since it began)")
+    code, out, stuck = run_tests_once_more([sys.executable, "-I", "_tools/godot_run.py", *ACCEPT_SUITE], board,
+                                           "unit suite")
+    if code == 0 and not stuck:
+        return True, f"PASS (`godot_run.py {' '.join(ACCEPT_SUITE)}`)"
+    return False, f"FAIL (exit {code})\n\n```\n{summary_of(out, 20)}\n```"
 
 
 def play_only_flaky(output, env, board):
@@ -1893,7 +1982,26 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
     for rnd in range(rounds + 2):
         failed = [("scope", scope_rows.pop())] if scope_rows else []
         g.set_live_tag(f"goal {run} · {ids} checks" + (f" r{rnd}" if rnd else ""))
-        named = " ".join(b["text"] for b in batch) + " " + goal["text"]   # L65: the set-aside tests this goal brings back
+        refreshed = False
+        for n_lint in range(LINT_RETRIES + 1 if cmds else 0):   # trace item 1: parse and lint before the checks
+            changes = step_changes(start_snap)
+            bad, refreshed = lint_gate(changes)
+            if not bad:
+                if refreshed or "game/tests/mutations.json" in changes:
+                    say(board, "- Check `lint`: PASS\n")
+                break
+            say(board, f"- Check `lint`: FAIL ({', '.join(g.NAMES[a] for a in bad)})\n\n```\n"
+                       + "\n".join(bad.values()) + "\n```\n")
+            if n_lint == LINT_RETRIES:
+                say(board, f"- Lint still fails after {LINT_RETRIES} retries: the checks run, and a fix round follows\n")
+                break
+            lint = lint_briefs(spec, goal, bad, run, n_lint + 1)
+            keep_briefs(folder, board, lint, f"{goal['id']}-lint{rnd}-{n_lint + 1}")
+            ok = call_agents(lint, board, usage, run, f"{ids} lint {n_lint + 1}", max_turns=LINT_MAX_TURNS)
+            keep_pending()
+            if not ok:
+                return "paused"
+        named =" ".join(b["text"] for b in batch) + " " + goal["text"]   # L65: the set-aside tests this goal brings back
         own = [t for t in (own_tests(spec, goal, batch) if cmds else []) if not set_aside(t, named)]
         impact = change_impact(step_changes(start_snap)) if cmds else change_impact({})
         wrote = impact["written"]   # tests this step wrote or changed: a failure in one goes to Quinn first
@@ -1903,6 +2011,8 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
         red_now = {}
         for label, cmd, env in cmds:
             if label == "tests":   # L42: no full unit run per step; the run's end runs every suite once
+                if refreshed:   # the lint gate rebuilt the class cache this round
+                    cmd = [c for c in cmd if c != "--refresh"]
                 at = cmd.index("--time-scale")
                 cmd = cmd[:at] + [s for s in impact["suites"] if s not in cmd] + cmd[at:]
                 if focus:
@@ -2517,7 +2627,8 @@ def main(argv=None):
                     "counts done is skipped with one line (exit 0), one not ready stops the run")
     ap.add_argument("--run", help="run folder name under game/reports/goal/ (default: the spec's version)")
     ap.add_argument("--accept", metavar="GOAL", help="after a stop: record GOAL as green with a manual fix (Process 9), "
-                    "checkpoint it, and exit; run the checks first")
+                    "checkpoint it, and exit; it first needs the unit suite green (a fresh green log, else "
+                    "ACCEPT_SUITE runs, L67)")
     ap.add_argument("--note", default="", help="with --accept: the manual change, for the blackboard and GOAL_AGENT.md; "
                     "otherwise: the designer's answer the run resumes on (written under Resumed)")
     ap.add_argument("--impact", metavar="GOAL", help="print the existing tests that read what GOAL touches (L39) and "
@@ -2578,6 +2689,12 @@ def main(argv=None):
     if a.accept:
         goal = spec["goals"][a.accept]
         say(board, f"\n### Manual fix: {goal['id']} ({now()})\n\n- Change (orchestrator, Process 9): {a.note}\n")
+        ok, text = accept_suite(board)   # L67, trace item 3: a hand accept on a few named tests broke others twice
+        say(board, f"- Check `unit suite`: {text}\n")
+        if not ok:
+            say(board, f"- Not accepted: the unit suite is red. Fix it, then run the same `--accept` again.\n")
+            print(f"goal_agent: {goal['id']} not accepted: the unit suite is red (see the blackboard)")
+            return 1
         msg = checkpoint(spec, [goal], run, folder, folder.parent / "ledger.json")
         say(board, f"- Accepted: {msg}\n")
         g.finish_board(board, [], "stopped", f"{goal['id']} accepted with a manual fix ({msg}). Rerun "

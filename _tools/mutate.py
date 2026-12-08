@@ -27,6 +27,10 @@ copy and the baseline) is checked before each mutation; the first mutation of a 
 makes progress; the ones not started print `SKIPPED (budget)`. SKIPPED is neither CAUGHT nor
 MISSED: it alone never makes the exit code non-zero, and the summary line counts it apart:
 `mutate: C of R caught, S SKIPPED (budget)` (R = mutations run).
+
+--lint only checks that each picked mutation's `find` occurs exactly once in its file (`LINT FAIL <name>: ...` rows,
+exit 1 on any): no Godot, no copy, a second. goal_agent.py runs `--lint --since HEAD` when a step changed
+mutations.json, before the tests check (trace-analysis item 1).
 """
 import argparse
 import json
@@ -100,6 +104,21 @@ def old_mutations(ref, path):
     return json.loads(out.stdout) if out.returncode == 0 else []
 
 
+def lint(mutations, root):
+    """[(name, reason)] for each mutation whose `find` does not occur exactly once in its file, or whose file is
+    missing (trace-analysis item 1: three 0.3.5 mutations had an extra tab in `find`, found only by a full run)."""
+    rows = []
+    for m in mutations:
+        path = os.path.join(root, m.get("file", ""))
+        if not m.get("file") or not os.path.isfile(path):
+            rows.append((m.get("name", "?"), f"file `{m.get('file')}` not found"))
+            continue
+        count = open(path, encoding="utf-8").read().count(m.get("find") or "\0")
+        if count != 1:
+            rows.append((m.get("name", "?"), f"`find` occurs {count} times in {m['file']}"))
+    return rows
+
+
 def sweep_stale(hours=6):
     """Remove cbg-mutate-* temp copies left by killed runs (older than `hours`)."""
     base = tempfile.gettempdir()
@@ -120,6 +139,8 @@ def main(argv=None):
     ap.add_argument("--tests", help="comma-separated test names: keep only mutations whose `expect` names one")
     ap.add_argument("--budget", type=float, help="seconds, counted from after the copy and baseline; mutations not started by "
                     "then are SKIPPED (budget); the first mutation always starts")
+    ap.add_argument("--lint", action="store_true", help="only check each picked mutation's `find` occurs once in its "
+                    "file (no Godot, no copy); exit 1 on any row")
     args = ap.parse_args(argv)
     mutations = json.load(open(args.file, encoding="utf-8"))
     if args.names:
@@ -128,6 +149,12 @@ def main(argv=None):
         mutations = changed_since(mutations, old_mutations(args.since, args.file))
     if args.tests is not None:
         mutations = filter_tests(mutations, args.tests)
+    if args.lint:
+        rows = lint(mutations, os.path.abspath(args.root))
+        for name, why in rows:
+            print(f"LINT FAIL {name}: {why}")
+        print(f"mutate --lint: {len(mutations) - len(rows)} of {len(mutations)} ok")
+        return 1 if rows else 0
     sweep_stale()
     if not mutations:
         print("mutate: no mutations to run")
