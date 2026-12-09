@@ -139,7 +139,7 @@ transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.3, 1.15)
 mesh = SubResource("Mesh_spigot")
 
 [node name="SpigotJar" parent="." instance=ExtResource("2_jar")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 1.9)
 visible = false
 
 [node name="CentrifugeStand" type="Node3D" parent="."]
@@ -161,7 +161,7 @@ transform = Transform3D(0.342, -0.9397, 0, 0.9397, 0.342, 0, 0, 0, 1, -1.2755, 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 
 [node name="SpigotLevel1" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.9)
 visible = false
 
 [node name="Pipe" type="Node3D" parent="SpigotLevel1"]
@@ -221,7 +221,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.45, 1)
 mesh = SubResource("Mesh_Nozzle")
 
 [node name="SpigotLevel2" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.9)
 visible = false
 
 [node name="Pipe" type="Node3D" parent="SpigotLevel2"]
@@ -349,7 +349,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0.45, 1)
 mesh = SubResource("Mesh_Nozzle")
 
 [node name="SpigotLevel3" type="Node3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0.9)
 visible = false
 
 [node name="Pipe" type="Node3D" parent="SpigotLevel3"]

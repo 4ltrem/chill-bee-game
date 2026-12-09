@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-09T21:17:58.789Z
+  modified: 2026-12-09T21:36:00.107Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**NEXT (12/9 17:00): Bob's nozzle question DECIDED: b** (Design Votes `nozzler1`, `game/reports/variants/centrifuge-nozzle/round-1/decisions.json`). Applied to `props/centrifuge.tscn` (SpigotJar z 1.9, SpigotLevel1..3 z 0.9; uncommitted until Rex's test run is read). Stale goal-run lock removed (designer "overwrite"); note at the end of the 0.3.6 blackboard; pass a `--note` naming the change on the next rerun. T6 fix still waits for the 12/12 reset (below).
 
 **NEXT (12/9 15:45, weekly 88% -> budget session): C7 ACCEPTED** (designer chose `--accept`; icons 4/5 deleted in checkpoint 0acdc12, state 359a861; Rex start 0 errors `_runs/20261209-153456`, icon test pass `-153506`). **T6 DIAGNOSED** in `_meta/drafts/0.3.6/t6-diagnosis.md`: the rounds test now PASSES (`_runs/20261209-153549`). The streams test fails only for rounds of 2+ jars (1-jar rounds pass everywhere). Next = the one-round brief there (peak-stream probe, then Patricia or Quinn fixes), after the weekly reset Sat 12/12 9:00.
 

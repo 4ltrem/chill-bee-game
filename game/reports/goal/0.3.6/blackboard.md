@@ -2356,3 +2356,7 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Patricia, T3.1 fix 2 | 65,387 | 18,134 | 4 | 10 s |
 | Quinn, T.1, T3.1 | 364,476 | 44,885 | 17 | 29 s |
 | **Total** | **7,909,014** | | | |
+
+## Main session note 2026-12-09
+- Stale `_meta/usage/goal-run.lock` (pid 24964, run killed at 14:33 by low memory) removed by the designer ("overwrite").
+- Nozzle depth decided on Design Votes (`nozzler1`, pick b, `game/reports/variants/centrifuge-nozzle/round-1/decisions.json`): `props/centrifuge.tscn` now has `SpigotJar` at z 1.9 and `SpigotLevel1..3` at z 0.9 (pipe starts at the bucket wall). Bob's open question (line ~1995) is closed; the outlet jar spots and streams follow these nodes.

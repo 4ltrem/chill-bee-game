@@ -1194,6 +1194,12 @@ class BuildToolsTest(unittest.TestCase):
                         "cat a.py | python", "sed -i 's/a/b/' GDD.md", "echo x >> GDD.md", "echo x | tee GDD.md",
                         "cd _tools && ls", f'cd "{repo}" && git status', f"cat {repo}/GDD.md"]:
                 self.assertIsNotNone(sh(bad), bad)
+            bb = Path(repo) / "game" / "reports" / "goal" / "0.3.6"
+            bb.mkdir(parents=True)
+            (bb / "blackboard.md").write_text("x", encoding="utf-8")
+            self.assertIsNone(sh("cat >> game/reports/goal/0.3.6/blackboard.md <<'EOF'\n## note\nEOF"))
+            self.assertIsNotNone(sh("cat > game/reports/goal/0.3.6/blackboard.md <<'EOF'\nx\nEOF"))
+            self.assertIsNotNone(sh("echo x >> GDD.md && echo y >> game/reports/goal/0.3.6/blackboard.md"))
             self.assertIsNotNone(sh("'x' | Set-Content GDD.md", "PowerShell"))
             self.assertIsNotNone(sh("@'\nx\n'@ | python -", "PowerShell"))
             for ok in ["python -I _tools/links.py", "git commit -m \"$(cat <<'EOF'\nmsg\nEOF\n)\"",
