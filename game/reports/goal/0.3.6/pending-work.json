@@ -1,1 +1,8 @@
-{}
+{
+ "T6.1": {
+  "game/tests/mutations.json": "b4c453c62faaacbfa1b114bd7b088df5d9f27384",
+  "game/tests/run_tests.gd": "81dea5fd4cf4e30f45dbccd21bb55831bb5483c8",
+  "game/tests/test_helpers_21.gd": "d663a3120d6a4bc69e3461d058b4867740e21569",
+  "game/tests/test_spigot_levels.gd": "6544fb1e634df6649dd54312ad03e371866cb4c4"
+ }
+}

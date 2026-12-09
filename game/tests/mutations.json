@@ -4355,5 +4355,69 @@
   "replace": "\"find\": \"FileAccess\"",
   "expect": ["t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.1: the group shown is one level off",
+  "file": "scripts/centrifuge.gd",
+  "find": "_spigot_levels[i].visible = (i + 1) == level",
+  "replace": "_spigot_levels[i].visible = (i + 2) == level",
+  "expect": ["t_spigot_group_shown_by_level_max_level_three_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.1: Spigot Flow max level is 5 again",
+  "file": "scripts/game_config.gd",
+  "find": "var spigot_flow_max_level: int = 3 ",
+  "replace": "var spigot_flow_max_level: int = 5 ",
+  "expect": ["t_spigot_group_shown_by_level_max_level_three_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.2: a round fills one jar whatever the level",
+  "file": "scripts/centrifuge.gd",
+  "find": "_round_jars = mini(jars_at_once(), _bottle_count - jars_bottled)",
+  "replace": "_round_jars = mini(1, _bottle_count - jars_bottled)",
+  "expect": ["t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.2: a round takes longer the more jars it fills",
+  "file": "scripts/centrifuge.gd",
+  "find": "var per_round: float = maxf(bottling_seconds(), 0.001)",
+  "replace": "var per_round: float = maxf(bottling_seconds() * float(maxi(_round_jars, 1)), 0.001)",
+  "expect": ["t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.2/T6.3 twice: a new batch keeps the last batch's bottled count",
+  "file": "scripts/centrifuge.gd",
+  "find": "\tjars_bottled = 0\n\tjars_total = jars",
+  "replace": "\tjars_total = jars",
+  "expect": ["t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice", "t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.3: outlets fill from the outside in",
+  "file": "scripts/centrifuge.gd",
+  "find": "else da < db)",
+  "replace": "else da > db)",
+  "expect": ["t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.3: the jar spot is off its nozzle",
+  "file": "scripts/centrifuge.gd",
+  "find": "Vector3(x, -config.spigot_jar_drop, 0.0)",
+  "replace": "Vector3(x * 0.5, -config.spigot_jar_drop, 0.0)",
+  "expect": ["t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 6 T6.3: the stream radius doubles",
+  "file": "scripts/jar_flight.gd",
+  "find": "var radius: float = config.pour_stream_radius",
+  "replace": "var radius: float = config.pour_stream_radius * 2.0",
+  "expect": ["t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice"],
+  "suite": "unit"
  }
 ]

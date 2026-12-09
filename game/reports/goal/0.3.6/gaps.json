@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-08T18:29:41-05:00",
+ "at": "2026-12-09T14:35:53-05:00",
  "unit_log": "game/reports/_runs/20261208-122755/unit.log",
  "goals": {
   "C2": {
@@ -153,16 +153,21 @@
     {
      "kind": "node",
      "name": "SpigotLevel1",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "SpigotLevel3",
-     "ok": false
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "1a97443",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -180,8 +185,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C7 and the checks were already green, so it is not built. Their replies on the board (step C7, 2026-12-09T14:35:49-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C8": {
    "kind": "change",
@@ -292,7 +299,7 @@
     11
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -302,12 +309,12 @@
     {
      "kind": "node",
      "name": "SpigotLevel1",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "SpigotLevel3",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "test",
@@ -328,7 +335,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -812,28 +819,6 @@
  },
  "order": [
   {
-   "id": "C6",
-   "score": 18.57,
-   "factors": {
-    "unblocks": 5,
-    "value": 2,
-    "cost": 0.43,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "C7",
-   "score": 6.8,
-   "factors": {
-    "unblocks": 1,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T6.1",
    "score": 3.84,
    "factors": {
@@ -902,5 +887,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C7"
+ ]
 }

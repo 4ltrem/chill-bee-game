@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: stopped
+result: running
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -2125,3 +2125,225 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Patricia, T3.1 fix 2 | 65,387 | 18,134 | 4 | 10 s |
 | Quinn, T.1, T3.1 | 364,476 | 44,885 | 17 | 29 s |
 | **Total** | **7,909,014** | | | |
+
+## Resumed 2026-12-09
+
+Command: `goal_agent.py game/specs/0.3.6-after-final-polish.md --note Baseline red by design until 0.3.7 items 3-4: t_crate_shows_empties, t_layout_no_jar_outside_crate, t_jar_lands_in_crate_when_truck_away, t_truck_and_crate_jars_full_with_lids, t_crate_fulls_fly_to_truck_on_return, t_jar_flights_to_spigot_and_truck. Do not spend fix rounds on these six; any other failure is real.` (the run had stopped: `stopped`).
+
+Designer's answer: Baseline red by design until 0.3.7 items 3-4: t_crate_shows_empties, t_layout_no_jar_outside_crate, t_jar_lands_in_crate_when_truck_away, t_truck_and_crate_jars_full_with_lids, t_crate_fulls_fly_to_truck_on_return, t_jar_flights_to_spigot_and_truck. Do not spend fix rounds on these six; any other failure is real.
+Branch `main`: stays on it.
+
+## Pass 24: scan (2026-12-09T14:33:50-05:00)
+
+Unit results from `game/reports/_runs/20261208-122755/unit.log`. 17 of 25 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (2 of 25)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 Spigot Flow fills more jars at once, and the centrifuge show | change | Patricia, Bob | partial (built, waits on its tests) | ✓ node PatchNumber, ✓ node SpigotJar, ✓ node SpigotLevel1, ✓ node SpigotLevel3, ✓ ledger 1a97443 |
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | done | ✓ node PatchNumber, ✓ node SpigotLevel1, ✓ node SpigotLevel3, ✓ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice, ✓ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice, ✓ ledger 0.3.6 |
+
+No score changed.
+
+Next: **C7** (score 6.8: 1 goal(s) wait on it; designer feature; cost 0.2 (Patricia)).
+
+### Step: C7 (2026-12-09T14:33:51-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/C7-patricia.md` (2834 chars)
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/C7-quinn.md` (4339 chars)
+- Budget guard for Patricia: allow (reading 6 min old)
+- Budget guard for Quinn: allow (reading 6 min old)
+
+**Quinn** (61,763 tokens, 4 turns, 9 s):
+
+No files changed. None of the listed tests expects anything that item 7 replaces.
+
+- **Icon path:** `_rc_icon` in `test_helpers_11.gd` builds `spigot_flow_<clamp(level+1, 1, max)>.png` from the config max, which is 3 after item 6. That is already "`spigot_flow_<n>` for the level Buy gives (1-3)".
+- **`test_reach.gd`:** the checks at lines 61, 63 and 64 expect `spigot_flow_1..max`, `spigot_flow_3.png` at level 2 and the max icon at max. These hold for max 3, so I left them.
+- **Deleted icons:** no test names `spigot_flow_4.png` or `spigot_flow_5.png`. The only literal 5 is `spigot_flow_max_level` in the old fixture `recording_fill_and_back.json`, which is config data and not touched by this item.
+- **Other listed tests:** the `buy_gives`, `shop_row`, `quickbuy_bar`, `snap_recipes` and `upgrade_levels` readers only read names and stay as they are. The item doesn't change them.
+
+**Node names used:** none.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 4); end `success`
+
+
+**Patricia** (83,949 tokens, 6 turns, 12 s):
+
+Item 7 needs no code change. I ran no tests and did not run `contract_check.py`.
+
+- **Icon per level:** `PreviewTile.icon_path` in `game/scripts/preview_tile.gd` already returns `spigot_flow_<min(level+1, max)>.png`. `shop_ui.gd:726` and `quick_buy_ui.gd:156` pass `Economy.max_level("spigot_flow")`, which is 3 from item 6. The Shop row and QuickBuy bar therefore show `spigot_flow_1` to `spigot_flow_3`. Level 0 keeps `spigot_flow.png`.
+- **Nothing refers to the retired icons:** no script, scene or resource mentions `spigot_flow_4` or `spigot_flow_5`.
+- **Deletion not done:** I can't delete files. `game/assets/icons/upgrades/spigot_flow_4.png`, `spigot_flow_5.png` and their `.import` files are still there. Someone with delete rights (Bob or the main session) needs to remove them.
+- **Fixture:** `game/tests/fixtures/recording_fill_and_back.json` still lists `spigot_flow_max_level: 5`. It is old recorded data, not a code reference.
+
+Node names used: `PreviewTile` and `PreviewImage`, unchanged. No open questions.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 6); end `success`
+
+- Tests this round (18): own (18): `t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice`, `t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice`, `t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice`, `t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice`, `t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice`, `t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_twice`, `t_preview_every_shop_row_has_tile_at_left_in_build_style_twice`, `t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice`, `t_quickbuy_preview_shows_icon_of_level_buy_gives_twice`, `t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice`, `t_shop_row_tap_in_first_visible_frame_of_the_slide_buys_twice`, `t_spigot_bottling_time_by_level`, `t_spigot_cost_floor_levels`, `t_spigot_jar_flight_unchanged`, `t_spigot_widens_per_level_and_jar_lands_under_tip_twice`, `t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice`, `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`, `t_upgrade_rows_show_next_level_icon_plant_patch_single_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C7 and the checks were already green, so it is not built. Their replies on the board (step C7, 2026-12-09T14:35:49-05:00) say why; answer by editing the spec item.
+
+## Pass 25: scan (2026-12-09T14:35:53-05:00)
+
+Unit results from `game/reports/_runs/20261208-122755/unit.log`. 17 of 25 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 25)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C7 Spigot Flow icons for the three levels. | change | Patricia | missing AMBIGUOUS | none found |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C7: Spigot Flow icons for the three levels.
+  - Question: The agents changed no file for C7 and the checks were already green, so it is not built. Their replies on the board (step C7, 2026-12-09T14:35:49-05:00) say why; answer by editing the spec item.
+
+Next: **T6.1** (score 3.84: designer feature; cost 0.16 (Quinn)), with T6.2, T6.3.
+
+### Step: T6.1, T6.2, T6.3 (2026-12-09T14:35:53-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T6.1-quinn.md` (7725 chars)
+- Budget guard for Quinn: allow (reading 8 min old)
+
+**Quinn** (1,786,374 tokens, 42 turns, 225 s):
+
+Three tests are written and registered, but I did not parse-check them: `godot` is not on the PATH here. `test_registry.py` passes (426 registered, 426 functions). Nothing was run, as instructed.
+
+**Files changed**
+- New: `tests/test_helpers_21.gd` (shared `_sl_*` helpers) and `tests/test_spigot_levels.gd` (the three tests).
+- Edited: `tests/run_tests.gd` (`extends` now points at `test_spigot_levels.gd`, plus the 0.3.6 item 6 group) and `tests/mutations.json` (9 entries).
+
+**Tests (T6.1, T6.2, T6.3)**
+- `t_spigot_group_shown_by_level_max_level_three_twice`
+- `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
+- `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`
+
+**Node names used:** `Spigot`, `SpigotLevel1`..`3`, `Nozzles` (its children are the nozzles), `SpigotJar`, `PourStream`, `JarGlass`.
+
+**Assumptions**
+- Level 0's nozzle is taken as the `SpigotJar` x/z.
+- The "centre" is the mean nozzle x.
+- A 7.5-jar batch is loaded through `add_cells(bucket_cells, 7.5)`.
+
+**Open questions**
+- Item 6: what happens to a pour round mid-way on Back, zoom out or app pause? I wrote no leave test for it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 23 (cap 30; CLI num_turns 42); end `success`
+
+- Tests this round (4): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_helpers_21.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/run_tests.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/test_spigot_levels.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      no total line  (godot exit 1, 299 noise lines dropped)  game/reports/_runs/20261209-144011/unit.log
+    FAIL  t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice  level 0, run 1, 1 jar(s) step end: the batch ended and no stream is left | level 1, run 1, 2 jar(s) step fill: the streams show (1 seen) | level 1, run 1, 2 jar(s) 
+    FAIL  t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice  level 0, batch 1 (1.0 jars) step run: the batch bottled out to EMPTY | level 0, batch 1 (1.0 jars) step rounds: jars requested together per round: expected [1] got
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T6.1-fix1-quinn.md` (6357 chars)
+- Budget guard for Quinn: allow (reading 15 min old)
+
+**Quinn** (403,181 tokens, 19 turns, 37 s):
+
+Two changes, no tests run. The "Tween append" ERROR lines are game-side noise, not touched.
+
+**Cause (test bug):** `_sl_load_batch` in `test_helpers_21.gd` always loaded a full bucket. `add_cells` takes its jars from the cell count, and `jar_amount` is informational (`centrifuge.gd:143`). So every batch was 4 jars, and the 5, 6 and 7.5 batches could never exist. Spec line: "the whole jars of honey left in the bucket's batch".
+
+**Fix:** the helper now loads the cells that fit and puts the rest of the batch in `leftover_jars`. This also covers the 5 and 6-jar rounds in the outlets test.
+
+**Still unexplained:**
+- Level 0's first batch showed 3 requests for 1 jar.
+- At levels 2 and 3, `jar_requested` came back empty.
+- The outlets test saw 0 streams at levels 2 and 3, and 1 stream at level 1.
+
+These may follow from the same load bug, or from the game's request and stream code (`centrifuge.gd` round start). I added a `diag:` part to the `step run` FAIL message in `test_spigot_levels.gd`. It prints state, clock, `jars_total`, bottled count and `leftover_jars`. If the failures remain, the next round goes to the code owners.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 11 (cap 15; CLI num_turns 19); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (4): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_helpers_21.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/run_tests.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/test_spigot_levels.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; last failures (2): `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 2 failed  (godot exit 1, 305 noise lines dropped)  game/reports/_runs/20261209-144400/unit.log
+    FAIL  t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice  level 1, run 1, 2 jar(s) step fill: the streams show (0 seen) | level 1, run 1, 2 jar(s) step streams: one pour stream per filling jar, none at a shut outlet: expec
+    FAIL  t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice  level 0, batch 1 (1.0 jars) step rounds: jars requested together per round: expected [1] got [] | level 0, batch 2 (2.0 jars) step rounds: jars requested together 
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+```
+
+#### Fix round 2: to Bob
+
+- Brief for Bob: `game/reports/goal/0.3.6/briefs/T6.1-fix2-bob.md` (7064 chars)
+- Budget guard for Bob: allow (reading 18 min old)
+
+**Bob** (61,763 tokens, 4 turns, 12 s):
+
+Nothing changed: both failures sit in `scripts/`, not in `scenes/` or `materials/`. I didn't run the tests.
+
+- **Scene side looks complete.** `centrifuge.tscn` has `SpigotLevel1`..`SpigotLevel3`, each with `Pipe`, `Hub`, `Branches`, `Joints` and `Nozzles`. The first two have 2 and 4 nozzles; I didn't open `SpigotLevel3`. `Spigot` and `SpigotJar` are present. `centrifuge.gd` already looks them up by those names (`find_child` :639-644).
+- **"Rounds: expected [1] got []".** This is round logic, not a scene value. The round and `jar_requested` code in `_advance_bottling`/`jar_requested` is in `centrifuge.gd`, and the likely cause is there.
+- **"Streams show (0 seen)".** The streams are drawn by `jar_flight.gd` (around :96) and by `centrifuge.gd` (around :848-938). The test sees none, so the per-jar stream code or the visibility rule is the suspect.
+- **"Can't append to a Tween that has started".** No tween is created in `centrifuge.gd`, so it comes from another script, probably `jar_flight.gd` or `main.gd`. Someone needs to find which script appends to an already-started tween.
+
+The next round goes to Patricia. No placeholder values changed.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 4); end `success`
+
+- Bob changed nothing and named Patricia's folder: one more fix round goes there (L54)
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (4): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_helpers_21.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/run_tests.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/test_spigot_levels.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; last failures (2): `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      2 passed, 2 failed  (godot exit 1, 305 noise lines dropped)  game/reports/_runs/20261209-144727/unit.log
+    FAIL  t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice  level 1, run 1, 2 jar(s) step fill: the streams show (0 seen) | level 1, run 1, 2 jar(s) step streams: one pour stream per filling jar, none at a shut outlet: expec
+    FAIL  t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice  level 0, batch 1 (1.0 jars) step rounds: jars requested together per round: expected [1] got [] | level 0, batch 2 (2.0 jars) step rounds: jars requested together 
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+    ERROR: Can't append to a Tween that has started. Use stop() first.
+```
+
+#### Fix round 3: to Quinn (Bob put the fault in tests/)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T6.1-fix3-quinn.md` (7522 chars)
+- Budget guard for Quinn: allow (reading 22 min old)
+
+**Quinn** (275,187 tokens, 14 turns, 32 s):
+
+I fixed one failing test and added a diagnostic to the other. I did not run anything.
+
+- **`t_spigot_rounds_by_level_…`: test bug, fixed.** The first round's `jar_requested` fires as the crank ends, which is before `_sl_run` cleared the record. The first round was lost: batch 1 got `[]`, and batches 10 and 11 each came up one jar short. I added `_sl_reset(rec)` in `test_helpers_21.gd`, `_sl_run` no longer clears, and the test calls `_sl_reset` before `_sl_load_batch`. This matches the spec's "one `jar_requested` each".
+- **`t_spigot_outlets_centre_first_…`: cause unclear.** I changed nothing for it except the FAIL message. The "streams show" message now prints a `diag:` with the centrifuge state, `jars_total`, `leftover_jars`, the number of `PourStream` nodes and the number of visible jars. The next check will show whether the streams are missing or just hidden.
+- **Tween errors: not in `tests/`.** "Can't append to a Tween that has started" comes from a game script, not a test. Patricia should look at it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 14); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (4): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_helpers_21.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/run_tests.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/test_spigot_levels.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; last failures (2): `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
+- Check `contract`: PASS
