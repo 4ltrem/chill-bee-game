@@ -62,7 +62,7 @@ static func launch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: 
 ## One jar's whole trip at the spigot: it flies from `from` to `to` (empty), then fills over `fill_seconds` and gets its lid, and waits
 ## there until send() takes it onward. Returns the jar node (null if no jar scene or outside the tree: the caller then has no carrier).
 static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: float, delay: float, jar_scale: float,
-		fill_seconds: float) -> Node3D:
+		fill_seconds: float, nozzle: Vector3 = Vector3.INF) -> Node3D:
 	if not host.is_inside_tree():
 		return null
 	var jar: Node3D = make_jar()
@@ -85,7 +85,7 @@ static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: f
 		jar.global_position = from.lerp(to, t) + Vector3.UP * (arc * 4.0 * t * (1.0 - t)), 0.0, 1.0, maxf(seconds, 0.001))
 	tween.tween_callback(func() -> void:
 		SfxPlayer.pour_start(jar)   # 0.3.4: honey_pour starts with the fill; JarFill.set_full fades it
-		_pour_start(host, jar, to))
+		_pour_start(host, jar, to, nozzle))
 	tween.tween_method(func(f: float) -> void: JarFill.set_fraction(jar, f), 0.0, 0.999, maxf(fill_seconds, 0.001))
 	tween.tween_callback(func() -> void:
 		JarFill.set_full(jar)
@@ -93,19 +93,20 @@ static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: f
 	return jar
 
 
-## 0.3.5 item 5: the pour stream, a honey CylinderMesh "PourStream" from the Spigot's tip down to the jar. It stretches down at once
-## when the fill starts and snaps up when it ends (or is freed with the jar). Radius = pour_stream_radius x the Spigot's x scale, min 0.05.
-static func _pour_start(host: Node, jar: Node3D, to: Vector3) -> void:
+## 0.3.5 item 5, 0.3.6 item 6: the pour stream, a honey CylinderMesh "PourStream" from the jar's nozzle (`nozzle`, world; Vector3.INF = the
+## Spigot's tip) down to the jar. Each filling jar has its own. It stretches down at once when the fill starts and snaps up when it ends
+## (or is freed with the jar). Radius = pour_stream_radius at every level.
+static func _pour_start(host: Node, jar: Node3D, to: Vector3, nozzle: Vector3 = Vector3.INF) -> void:
 	if not is_instance_valid(host) or not is_instance_valid(jar) or not jar.is_inside_tree():
 		return
 	var config: GameConfig = GameConfig.live()
 	var spigot: Node3D = host.find_child("Spigot", true, false) as Node3D
 	var top: Vector3 = to + Vector3.UP * 0.5
 	var radius: float = config.pour_stream_radius
-	if spigot != null and spigot.is_inside_tree():
+	if nozzle != Vector3.INF:
+		top = nozzle
+	elif spigot != null and spigot.is_inside_tree():
 		top = spigot.global_position
-		radius = config.pour_stream_radius * spigot.scale.x
-	radius = maxf(radius, 0.05)
 	var length: float = top.y - to.y
 	if length <= 0.01:
 		return

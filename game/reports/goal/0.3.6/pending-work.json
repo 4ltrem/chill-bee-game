@@ -1,1 +1,17 @@
-{}
+{
+ "C6": {
+  "game/scenes/props/centrifuge.tscn": "75b04b35893d1cef9900e8e6509b31ea386c102f",
+  "game/scripts/centrifuge.gd": "9152d73d0ceb21b476fa2073e83e71fc527b4aa6",
+  "game/scripts/default_config.tres": "baa5f81ec4a6f353e3072658fa19bcb083b833d8",
+  "game/scripts/game_config.gd": "bd9256c725ea323fd667b4a63708902276040517",
+  "game/scripts/jar_flight.gd": "dd29143991dbbb709b457b52d02d4d5155198b18",
+  "game/scripts/main.gd": "e572b4e9d07902357750ce31fbb52e45f63420ad",
+  "game/scripts/shop_ui.gd": "881b3b45dd8f69ff0aebe0115ff7a20a93025c7d",
+  "game/tests/test_helpers_12.gd": "923b2aadedf7d64685100d607d88d923e6fe855e",
+  "game/tests/test_pour.gd": "7e92ccd2df43f6c8faa2b0ddb99b805d7f078f6e",
+  "game/tests/test_reach.gd": "a3b7ce822ebec2ae9091ad2b65d9b46e10f6970d",
+  "game/tests/test_spigot.gd": "d11c606bdfec9feec17d3700efcebe3d095ee1b4",
+  "game/translations/journal.csv": "544a8e99fbee123fa63872243ba80745ce3cfa02",
+  "game/tests/test_jars.gd": "dfd751cc163f67ddbd02bab9834fac4e14a2553d"
+ }
+}

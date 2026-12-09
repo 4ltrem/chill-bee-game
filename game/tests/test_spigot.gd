@@ -44,7 +44,7 @@ func t_spigot_cost_floor_levels() -> void:
 	var max_l: int = int(cv("spigot_flow_max_level"))
 	eq(base, 30.0, "config: Spigot Flow base cost is the spec's $30")
 	ck(absf(growth - 1.30) < 0.00001, "config: Spigot Flow growth is 1.30, upgrade-max-levels.md (%s)" % str(growth))
-	eq(max_l, 5, "config: Spigot Flow max level is the spec's 5")
+	eq(max_l, 3, "config: Spigot Flow max level is 3")   # spec 0.3.6 item 6: "`spigot_flow_max_level` is 3 ... Cost is unchanged"
 	for n in range(0, max_l + 1):
 		_spigot_level(n)
 		eq(int(_eco().call("cost", "spigot_flow")), int(floor(base * pow(growth, float(n)) + 0.000001)), "Spigot Flow level %d: cost is floor(30 x 1.30^level)" % n)
@@ -52,25 +52,29 @@ func t_spigot_cost_floor_levels() -> void:
 	_fin()
 
 
-## Bottling one jar takes bottling_seconds_per_jar x (1 - cut x level): 3.0 s at level 0, 0.9 s (+-0.05) at level 5; jars come at k x that.
+## Spec 0.3.6 item 6: "A round fills as many jars as the smaller of the level's outlets and the whole jars of honey left ... The round time is today's
+## per-jar cycle ..., the same at every level." So round r (r = 1, 2, ...) bottles its jars together at r x bottling_seconds_per_jar, at every level.
 # goal T12.1
 func t_spigot_bottling_time_by_level() -> void:
 	var spj: float = float(cv("bottling_seconds_per_jar"))
-	var cut: float = float(cv("spigot_flow_cut_per_level"))
+	var outlets: Array = cv("spigot_jars_at_once")
 	var max_l: int = int(cv("spigot_flow_max_level"))
 	near(spj, 3.0, "config: base bottling time is the spec's 3.0 s", 0.0001)
-	near(spj * (1.0 - cut * float(max_l)), 0.9, "config: level 5 leaves 0.9 s (upgrade-max-levels.md)", 0.05)
+	eq(outlets, [1, 2, 4, 6], "config: spigot_jars_at_once is [1, 2, 4, 6] (levels 0-3)")
 	var dt: float = 0.02
 	for n in range(0, max_l + 1):
-		var per: float = spj * (1.0 - cut * float(n))
 		var times: Array = await _spigot_times(n)
 		ck(times.size() >= 2, "Spigot Flow %d: at least two jars bottled (%d)" % [n, times.size()])
-		for k in times.size():
-			near(float(times[k]), float(k + 1) * per, "Spigot Flow %d: jar %d bottled at k x %.2f s" % [n, k + 1, per], dt * 2.0 + 0.01)
-		if n == 0 and times.size() > 0:
-			near(float(times[0]), 3.0, "level 0: one jar takes 3.0 s", 0.05)
-		if n == max_l and times.size() > 0:
-			near(float(times[0]), 0.9, "level 5: one jar takes 0.9 s", 0.05)
+		var left: int = times.size()
+		var idx: int = 0
+		var round_no: int = 0
+		while left > 0:
+			round_no += 1
+			var k: int = mini(int(outlets[n]), left)
+			for j in range(idx, idx + k):
+				near(float(times[j]), float(round_no) * spj, "Spigot Flow %d: jar %d is bottled with round %d at %.2f s" % [n, j + 1, round_no, float(round_no) * spj], dt * 2.0 + 0.01)
+			idx += k
+			left -= k
 	_eco().call("reset")
 	_fin()
 

@@ -342,20 +342,23 @@ func _on_centrifuge_state(state_now: int) -> void:
 	_refresh_icons()
 
 
-## An empty jar flies from the crate to the spigot, fills and gets its lid there (visual; the centrifuge's own timer waits for it).
-func _on_jar_requested(delay: float) -> void:
+## An empty jar flies from the crate to its outlet (0 = nearest the centre), fills and gets its lid there, with its own stream
+## (visual; the centrifuge's own timer waits for it). A round calls this once per jar.
+func _on_jar_requested(delay: float, outlet: int = 0) -> void:
 	var config: GameConfig = Economy.config
-	var jar: Node3D = JarFlight.fetch(self, _truck.empties_position(), _centrifuge.spigot_position(), config.jar_fly_seconds,
-			config.cell_fly_arc, delay, _centrifuge.spigot_jar_scale(), maxf(_centrifuge.bottling_seconds() - config.jar_fly_seconds, 0.001))
+	var jar: Node3D = JarFlight.fetch(self, _truck.empties_position(), _centrifuge.outlet_position(outlet), config.jar_fly_seconds,
+			config.cell_fly_arc, delay, _centrifuge.spigot_jar_scale(), maxf(_centrifuge.bottling_seconds() - config.jar_fly_seconds, 0.001),
+			_centrifuge.outlet_nozzle_position(outlet))
 	if jar != null:
 		_trips.append(jar)
 
 
-## A jar is bottled: the jar at the spigot flies on to the truck or the crate (the truck counts it at once).
+## A jar is bottled: its jar flies on from its outlet to the truck or the crate (the truck counts it at once).
 func _on_jar_bottled(_n: int) -> void:
 	var carrier: Node3D = _trips.pop_front() if not _trips.is_empty() else null
 	JarFlight.lid_pop(carrier)   # 0.3.5 item 5: the lid pops on as the jar is bottled (null-safe)
-	_truck.receive_jar(_centrifuge.spigot_position(), 0.0, carrier)
+	var from: Vector3 = carrier.global_position if is_instance_valid(carrier) and carrier.is_inside_tree() else _centrifuge.spigot_position()
+	_truck.receive_jar(from, 0.0, carrier)
 
 
 ## Sell (icon): credits the money, sends the truck off, and the summary shows jars sold, price per jar and the total. Returns the total.

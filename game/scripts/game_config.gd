@@ -101,9 +101,9 @@ extends Resource
 @export var heated_fork_post_auto_yield_bonus_per_level: float = 0.04   # spec 0.2: yield bonus per level, only with the auto-scraper owned (no effect in 0.2)
 @export var fork_pulse_seconds: float = 1.0            # PLACEHOLDER (spec 0.2): one steel -> crank orange -> steel head pulse
 @export var fork_return_seconds: float = 0.35          # PLACEHOLDER (spec 0.2 item 10): the fork shrinks into the Harvest icon over this long when the zoom ends
-@export var spigot_flow_max_level: int = 5              # provisional (proposals/balance/upgrade-max-levels.md, accepted 2026-12-05: tool rows max 5): Spigot Flow's highest level
-@export var spigot_flow_cut_per_level: float = 0.14    # provisional (upgrade-max-levels.md, 2026-12-05): bottling time x (1 - this x level): 3.0 -> 0.9 s at level 5
-@export var spigot_widen_per_level: float = 0.1        # PLACEHOLDER (spec 0.3.3 item 19; designer confirms at play-test): the Spigot's radius x (1 + this x level): 1.5x at level 5
+@export var spigot_flow_max_level: int = 3              # spec 0.3.6 item 6 (GDD 3 Spigot Flow): Spigot Flow's highest level
+## Spec 0.3.6 item 6: jars filled at once per Spigot Flow level (levels 0-3). Not exported on purpose (the Dev panel's rows only handle bool/int/float).
+var spigot_jars_at_once: Array[int] = [1, 2, 4, 6]
 @export var faster_delivery_max_level: int = 5       # PLACEHOLDER (spec 0.2 item 5): Faster Delivery's highest level
 @export var faster_delivery_trip_cut_per_level: float = 0.15   # PLACEHOLDER (spec 0.2 item 5): trip time x (1 - this x level): 30 -> 25.5 -> 21 -> 16.5 -> 12 s
 @export var dev_own_auto_scraper: bool = false        # Dev toggle "own auto-scraper": acts as if the auto-scraper were owned (it arrives after 0.2)
