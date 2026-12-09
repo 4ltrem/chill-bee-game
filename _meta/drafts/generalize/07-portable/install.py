@@ -197,7 +197,9 @@ def install_floor(dest, written, notes):
     if hook.exists() and "_tools/precommit.py" not in hook.read_text(encoding="utf-8", errors="replace"):
         hook.rename(hooks / "pre-commit.before-install")
         notes.append("an existing pre-commit hook was kept as .git/hooks/pre-commit.before-install; merge it by hand")
-    shutil.copy2(PKG / "floor" / "git-hooks" / "pre-commit", hook)
+    # written with LF endings: a checkout with autocrlf would give the shell script CRLF, which breaks sh
+    text = (PKG / "floor" / "git-hooks" / "pre-commit").read_text(encoding="utf-8")
+    hook.write_text(text.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
     hook.chmod(hook.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     written.append(".git/hooks/pre-commit")
 
