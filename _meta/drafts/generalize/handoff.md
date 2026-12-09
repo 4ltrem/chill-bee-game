@@ -26,7 +26,11 @@ Steps 1-8 above: [02-principles.md](02-principles.md) (36 rules), [03-patterns.m
 
 ## Session 3 (machinery): parked
 
-[extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**.
+[extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**. Designer 12/9: run it now, tested in sandboxes only (steps 1-4 as written).
+
+## Session 4 (after session 3): install into AI Infra
+
+A separate job, started in a session opened in `C:\Users\mtrem\Desktop\AI Infra` (MAIGD's repo-only guard blocks writes there). Work on a branch. First compare AI Infra's existing `AGENTS.md`, `.claude/agents/` (architect, critic, maker, verifier, math-auditor, test-runner), `.claude/rules/`, `.kilo/`, `_tools/` and `.env*` files with `07-portable/`, and write a merge plan for the designer to approve. Then install with both the `claude-code` and `kilo` targets and record each gap in `CAPABILITIES.md`. Designer 12/9.
 
 ## Still open
 
