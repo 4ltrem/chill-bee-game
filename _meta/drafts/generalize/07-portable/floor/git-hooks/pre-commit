@@ -1,0 +1,14 @@
+#!/bin/sh
+# Enforcement floor: the same guard rules as the agent hooks, for any agent tool (and humans).
+# Runs every command in _tools/project.json "checks.pre_commit" through _tools/precommit.py.
+# A real whole-file rewrite: ALLOW_REWRITE=1 git commit ...   Skipping the floor (git commit --no-verify)
+# is the owner's call, never an agent's.
+top=$(git rev-parse --show-toplevel) || exit 1
+cd "$top" || exit 1
+for py in python3 python py; do
+  if command -v "$py" >/dev/null 2>&1 && "$py" -I -V >/dev/null 2>&1; then
+    exec "$py" -I _tools/precommit.py
+  fi
+done
+echo "pre-commit: no Python found; floor checks skipped" >&2
+exit 0

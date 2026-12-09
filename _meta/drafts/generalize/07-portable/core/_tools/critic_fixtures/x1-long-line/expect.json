@@ -1,0 +1,1 @@
+{"rules": ["X1"], "blocking": true, "settings": {"x1": {"files": ["*.md"], "max": 120}}}

@@ -1,0 +1,32 @@
+{
+  "//": "This project's names. Fill with the owner on day one (SETUP.md). Any key left out keeps its default; every key and default is in project.reference.json, explained in PROJECT_KEYS.md.",
+  "project": {
+    "name": "",
+    "summary": "",
+    "source_of_truth": "SPEC.md",
+    "owner": "the owner",
+    "main_branch": "main",
+    "timezone": "UTC"
+  },
+  "guard": {
+    "run_lock": {"path": "_meta/usage/run.lock", "protects": []},
+    "restricted_scripts": {"scripts": [], "allowed_roles": ["script-runner"]},
+    "no_publish": [],
+    "secrets": {"enabled": false}
+  },
+  "context": {"window": 200000, "warn_at": [50, 75]},
+  "models": {
+    "cheap": {"claude-code": "haiku", "kilo": ""},
+    "standard": {"claude-code": "sonnet", "kilo": ""},
+    "strong": {"claude-code": "opus", "kilo": ""}
+  },
+  "checks": {
+    "pre_commit": [["python", "-I", "_tools/check.py", "--staged"],
+                   ["python", "-I", "_tools/links.py"],
+                   ["python", "-I", "_tools/consistency.py"]],
+    "ci": [["python", "-I", "_tools/py_tests.py"]]
+  },
+  "tests": {"run": null},
+  "agent_runner": {"preset": "claude-code"},
+  "commit": {"attribution": ""}
+}

@@ -1,0 +1,12 @@
+{
+  "//": "Per machine, gitignored. install.py writes .claude/settings.local.json from this with the real path.",
+  "autoMemoryDirectory": "{REPO}/_meta/memory",
+  "permissions": {
+    "allow": [
+      "Bash(ls *)", "Bash(grep *)", "Bash(cat *)", "Bash(head *)", "Bash(tail *)", "Bash(wc *)",
+      "Bash(git status*)", "Bash(git log*)", "Bash(git diff*)", "Bash(git show*)",
+      "Bash(python -I _tools/*)",
+      "Read", "Grep", "Glob"
+    ]
+  }
+}
