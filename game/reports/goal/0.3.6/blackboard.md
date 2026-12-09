@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: running
+result: stopped
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -2072,60 +2072,6 @@ Command: `goal_agent.py game/specs/0.3.6-after-final-polish.md --accept C6 --not
 - Change (orchestrator, Process 9): C6 edits from the killed 12/8 run (cd4dc03) accepted: Rex _runs/20261209-142750, 95 own+changed tests at x6: 89 pass, 6 fail = exactly the 6 crate tests red by design until 0.3.7 items 3-4 (t_crate_shows_empties, t_layout_no_jar_outside_crate, t_jar_lands_in_crate_when_truck_away, t_truck_and_crate_jars_full_with_lids, t_crate_fulls_fly_to_truck_on_return, t_jar_flights_to_spigot_and_truck); start 0 errors (_runs/20261209-142237). Designer 12/9 picked option (a).
 - Accepted: checkpoint `1a97443` on `main`
 
-## Result
-
-C6 accepted with a manual fix (checkpoint `1a97443` on `main`). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
-
-Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
-
-| Call | Total processed | Final context | Turns | Duration |
-|---|---|---|---|---|
-| Quinn, C6 | 202,412 | 34,790 | 12 | 31 s |
-| Patricia, C6 | 199,695 | 27,808 | 11 | 38 s |
-| Bob, C6 | 235,058 | 38,174 | 12 | 59 s |
-| Patricia, C6 fix 1 | 73,502 | 20,199 | 6 | 11 s |
-| Quinn, C6 fix 2 | 197,742 | 29,602 | 12 | 26 s |
-| Quinn, C2 | 55,479 | 19,883 | 3 | 8 s |
-| Patricia, C2 | 101,000 | 23,364 | 6 | 37 s |
-| Quinn, C11 | 60,090 | 22,154 | 4 | 11 s |
-| Bob, C11 | 124,533 | 26,908 | 9 | 30 s |
-| Patricia, C11 | 124,007 | 27,005 | 10 | 33 s |
-| Bob, C11 fix 1 | 71,284 | 19,964 | 8 | 14 s |
-| Quinn, C11 fix 2 | 195,997 | 26,009 | 11 | 21 s |
-| Bob, C11 fix 2 | 227,536 | 32,058 | 12 | 31 s |
-| Quinn, C11 | 40,675 | 23,296 | 3 | 9 s |
-| Bob, C11 | 66,565 | 23,236 | 3 | 22 s |
-| Patricia, C11 | 96,008 | 25,597 | 6 | 26 s |
-| Quinn, C3 | 94,946 | 23,606 | 7 | 16 s |
-| Quinn, C4 | 437,551 | 41,964 | 20 | 38 s |
-| Quinn, C4 fix 1 | 81,486 | 23,491 | 7 | 12 s |
-| Quinn, C4 fix 2 | 79,196 | 21,556 | 5 | 9 s |
-| Quinn, C8 | 118,886 | 23,122 | 7 | 16 s |
-| Quinn, C10 | 105,926 | 23,755 | 9 | 15 s |
-| Patricia, C10 | 139,838 | 31,345 | 9 | 28 s |
-| Quinn, C5 | 16,383 | 16,383 | 1 | 6 s |
-| Patricia, C5 | 156,149 | 21,505 | 11 | 38 s |
-| Quinn, T11.1 | 585,409 | 58,758 | 35 | 87 s |
-| Quinn, T11.1 fix 1 | 104,964 | 25,076 | 8 | 16 s |
-| Bob, T11.1 fix 2 | 129,452 | 20,878 | 9 | 16 s |
-| Quinn, T11.1 fix 3 | 35,181 | 18,926 | 2 | 5 s |
-| Quinn, T2.1 | 666,726 | 59,692 | 23 | 87 s |
-| Quinn, T2.1 fix 1 | 211,131 | 28,347 | 14 | 27 s |
-| Patricia, T2.1 fix 2 | 196,608 | 28,672 | 11 | 21 s |
-| Quinn, T10.1 | 258,020 | 35,764 | 15 | 43 s |
-| Quinn, T4.1 | 103,299 | 33,017 | 9 | 15 s |
-| Quinn, T5.1 | 458,797 | 39,848 | 23 | 55 s |
-| Quinn, T5.1 fix 1 | 99,900 | 22,191 | 6 | 11 s |
-| Quinn, T5.1 fix 2 | 95,732 | 21,249 | 6 | 14 s |
-| Quinn, T8.1 | 283,355 | 43,496 | 21 | 37 s |
-| Quinn, T8.1 fix 1 | 302,679 | 25,132 | 17 | 31 s |
-| Quinn, T9.1 | 194,016 | 32,082 | 14 | 27 s |
-| Quinn, T3.1 | 245,266 | 30,579 | 18 | 56 s |
-| Quinn, T3.1 fix 1 | 206,672 | 28,377 | 12 | 28 s |
-| Patricia, T3.1 fix 2 | 65,387 | 18,134 | 4 | 10 s |
-| Quinn, T.1, T3.1 | 364,476 | 44,885 | 17 | 29 s |
-| **Total** | **7,909,014** | | | |
-
 ## Resumed 2026-12-09
 
 Command: `goal_agent.py game/specs/0.3.6-after-final-polish.md --note Baseline red by design until 0.3.7 items 3-4: t_crate_shows_empties, t_layout_no_jar_outside_crate, t_jar_lands_in_crate_when_truck_away, t_truck_and_crate_jars_full_with_lids, t_crate_fulls_fly_to_truck_on_return, t_jar_flights_to_spigot_and_truck. Do not spend fix rounds on these six; any other failure is real.` (the run had stopped: `stopped`).
@@ -2347,3 +2293,66 @@ I fixed one failing test and added a diagnostic to the other. I did not run anyt
 - Check `visual numbers`: PASS
 - Tests this round (4): calls a helper changed in `tests/mutations.json` (1): `t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice`; calls a helper changed in `tests/test_helpers_21.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/run_tests.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; changed in `tests/test_spigot_levels.gd` (3): `t_spigot_group_shown_by_level_max_level_three_twice`, `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`; last failures (2): `t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice`, `t_spigot_rounds_by_level_each_round_one_time_done_once_leftover_twice`
 - Check `contract`: PASS
+
+## Resumed 2026-12-09
+
+Command: `goal_agent.py game/specs/0.3.6-after-final-polish.md --run 0.3.6 --accept C7 --note Main session deleted spigot_flow_4/5.png + .import (nothing referred to them); icons 1-3 already resolve from max level 3, no code change. Rex: start 0 errors (_runs/20261209-153456), t_upgrade_rows_show_next_level_icon_plant_patch_single_twice pass (_runs/20261209-153506). Designer chose --accept 12/9.` (the run had stopped: `running`).
+
+### Manual fix: C7 (2026-12-09T16:16:14-05:00)
+
+- Change (orchestrator, Process 9): Main session deleted spigot_flow_4/5.png + .import (nothing referred to them); icons 1-3 already resolve from max level 3, no code change. Rex: start 0 errors (_runs/20261209-153456), t_upgrade_rows_show_next_level_icon_plant_patch_single_twice pass (_runs/20261209-153506). Designer chose --accept 12/9.
+- Accepted: checkpoint `0acdc12` on `main`
+
+## Result
+
+C7 accepted with a manual fix (checkpoint `0acdc12` on `main`). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
+
+Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
+
+| Call | Total processed | Final context | Turns | Duration |
+|---|---|---|---|---|
+| Quinn, C6 | 202,412 | 34,790 | 12 | 31 s |
+| Patricia, C6 | 199,695 | 27,808 | 11 | 38 s |
+| Bob, C6 | 235,058 | 38,174 | 12 | 59 s |
+| Patricia, C6 fix 1 | 73,502 | 20,199 | 6 | 11 s |
+| Quinn, C6 fix 2 | 197,742 | 29,602 | 12 | 26 s |
+| Quinn, C2 | 55,479 | 19,883 | 3 | 8 s |
+| Patricia, C2 | 101,000 | 23,364 | 6 | 37 s |
+| Quinn, C11 | 60,090 | 22,154 | 4 | 11 s |
+| Bob, C11 | 124,533 | 26,908 | 9 | 30 s |
+| Patricia, C11 | 124,007 | 27,005 | 10 | 33 s |
+| Bob, C11 fix 1 | 71,284 | 19,964 | 8 | 14 s |
+| Quinn, C11 fix 2 | 195,997 | 26,009 | 11 | 21 s |
+| Bob, C11 fix 2 | 227,536 | 32,058 | 12 | 31 s |
+| Quinn, C11 | 40,675 | 23,296 | 3 | 9 s |
+| Bob, C11 | 66,565 | 23,236 | 3 | 22 s |
+| Patricia, C11 | 96,008 | 25,597 | 6 | 26 s |
+| Quinn, C3 | 94,946 | 23,606 | 7 | 16 s |
+| Quinn, C4 | 437,551 | 41,964 | 20 | 38 s |
+| Quinn, C4 fix 1 | 81,486 | 23,491 | 7 | 12 s |
+| Quinn, C4 fix 2 | 79,196 | 21,556 | 5 | 9 s |
+| Quinn, C8 | 118,886 | 23,122 | 7 | 16 s |
+| Quinn, C10 | 105,926 | 23,755 | 9 | 15 s |
+| Patricia, C10 | 139,838 | 31,345 | 9 | 28 s |
+| Quinn, C5 | 16,383 | 16,383 | 1 | 6 s |
+| Patricia, C5 | 156,149 | 21,505 | 11 | 38 s |
+| Quinn, T11.1 | 585,409 | 58,758 | 35 | 87 s |
+| Quinn, T11.1 fix 1 | 104,964 | 25,076 | 8 | 16 s |
+| Bob, T11.1 fix 2 | 129,452 | 20,878 | 9 | 16 s |
+| Quinn, T11.1 fix 3 | 35,181 | 18,926 | 2 | 5 s |
+| Quinn, T2.1 | 666,726 | 59,692 | 23 | 87 s |
+| Quinn, T2.1 fix 1 | 211,131 | 28,347 | 14 | 27 s |
+| Patricia, T2.1 fix 2 | 196,608 | 28,672 | 11 | 21 s |
+| Quinn, T10.1 | 258,020 | 35,764 | 15 | 43 s |
+| Quinn, T4.1 | 103,299 | 33,017 | 9 | 15 s |
+| Quinn, T5.1 | 458,797 | 39,848 | 23 | 55 s |
+| Quinn, T5.1 fix 1 | 99,900 | 22,191 | 6 | 11 s |
+| Quinn, T5.1 fix 2 | 95,732 | 21,249 | 6 | 14 s |
+| Quinn, T8.1 | 283,355 | 43,496 | 21 | 37 s |
+| Quinn, T8.1 fix 1 | 302,679 | 25,132 | 17 | 31 s |
+| Quinn, T9.1 | 194,016 | 32,082 | 14 | 27 s |
+| Quinn, T3.1 | 245,266 | 30,579 | 18 | 56 s |
+| Quinn, T3.1 fix 1 | 206,672 | 28,377 | 12 | 28 s |
+| Patricia, T3.1 fix 2 | 65,387 | 18,134 | 4 | 10 s |
+| Quinn, T.1, T3.1 | 364,476 | 44,885 | 17 | 29 s |
+| **Total** | **7,909,014** | | | |
