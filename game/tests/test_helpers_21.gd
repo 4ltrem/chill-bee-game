@@ -130,7 +130,7 @@ func _sl_nozzles(c: Object, level: int) -> Array:
 ## The pour streams the player can see now (visible in the tree).
 func _sl_streams(c: Object) -> Array:
 	var out: Array = []
-	for s in _sl_scene(c).find_children("PourStream", "MeshInstance3D", true, false):
+	for s in _sl_scene(c).find_children("PourStream*","MeshInstance3D", true, false):
 		if (s as Node3D).is_visible_in_tree():
 			out.append(s)
 	return out

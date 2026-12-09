@@ -106,12 +106,22 @@ func t_spigot_outlets_centre_first_jar_under_nozzle_one_stream_each_twice() -> v
 				var last: Array = [_gus()]
 				var t0: int = _gus()
 				var seen: bool = false
+				var pk_vis: int = 0
+				var pk_all: int = 0
+				var pk_jars: int = 0
+				var pk_state: int = -1
 				while float(_gus() - t0) < (per + 2.0) * 1.0e6:
 					await _sl_frame(c, last)
+					var n_all: int = _sl_scene(c).find_children("PourStream*","MeshInstance3D", true, false).size()
+					if n_all > pk_all:
+						pk_all = n_all
+						pk_state = int(c.get("state"))
+					pk_vis = maxi(pk_vis, _sl_streams(c).size())
+					pk_jars = maxi(pk_jars, _vis_jars(_sl_scene(c)).size())
 					if _sl_streams(c).size() >= k:
 						seen = true
 						break
-				ck(seen, "%s step fill: the streams show (%d seen; diag: state %d, jars_total %.2f, leftover %.2f, all PourStream nodes %d, visible jars %d)" % [L, _sl_streams(c).size(), int(c.get("state")), float(c.get("jars_total")), float(c.get("leftover_jars")), _sl_scene(c).find_children("PourStream", "MeshInstance3D", true, false).size(), _vis_jars(_sl_scene(c)).size()])
+				ck(seen, "%s step fill: the streams show (%d seen; diag: state %d, jars_total %.2f, leftover %.2f, all PourStream nodes %d, visible jars %d; peak visible streams %d, peak PourStream nodes %d, peak visible jars %d, state at peak %d)" % [L, _sl_streams(c).size(), int(c.get("state")), float(c.get("jars_total")), float(c.get("leftover_jars")), _sl_scene(c).find_children("PourStream*", "MeshInstance3D", true, false).size(), _vis_jars(_sl_scene(c)).size(), pk_vis, pk_all, pk_jars, pk_state])
 				var streams: Array = _sl_streams(c)
 				eq(streams.size(), k, "%s step streams: one pour stream per filling jar, none at a shut outlet" % L)
 				var jars: Array = []

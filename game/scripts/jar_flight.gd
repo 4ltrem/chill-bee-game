@@ -95,7 +95,7 @@ static func fetch(host: Node, from: Vector3, to: Vector3, seconds: float, arc: f
 
 ## 0.3.5 item 5, 0.3.6 item 6: the pour stream, a honey CylinderMesh "PourStream" from the jar's nozzle (`nozzle`, world; Vector3.INF = the
 ## Spigot's tip) down to the jar. Each filling jar has its own. It stretches down at once when the fill starts and snaps up when it ends
-## (or is freed with the jar). Radius = pour_stream_radius at every level.
+## (or is freed with the jar). Extra streams get readable names PourStream2, PourStream3... (add_child force_readable_name). Radius = pour_stream_radius at every level.
 static func _pour_start(host: Node, jar: Node3D, to: Vector3, nozzle: Vector3 = Vector3.INF) -> void:
 	if not is_instance_valid(host) or not is_instance_valid(jar) or not jar.is_inside_tree():
 		return
@@ -121,7 +121,7 @@ static func _pour_start(host: Node, jar: Node3D, to: Vector3, nozzle: Vector3 = 
 	var stream := MeshInstance3D.new()
 	stream.name = "PourStream"
 	stream.mesh = mesh
-	jar.get_parent().add_child(stream)
+	jar.get_parent().add_child(stream, true)
 	stream.global_position = Vector3(to.x, top.y - length * 0.5, to.z)   # over the visible jar, from the spigot mouth's height
 	stream.scale = Vector3(1.0, length, 1.0)
 	jar.set_meta("pour_stream", stream)
