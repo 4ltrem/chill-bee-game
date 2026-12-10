@@ -5,12 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-09T22:13:08.608Z
+  modified: 2026-12-10T08:37:38.653Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
-**NEXT (12/9 17:15, job DONE): T6 streams FIXED in 4b01b2a.** Probe (`_runs/20261209-170741`): peak PourStream nodes 1 for every 2-6 jar round; cause = `jar_flight.gd:124` added same-named siblings, Godot renamed clashes. Fix: `add_child(stream, true)` + tests match `PourStream*` (`test_helpers_21.gd:133`, `test_spigot_levels.gd:115,124`; peak probe kept in the diag). Rex: start 0 errors (`-171032`), the 3 T6 tests pass at x6 (`-171039`). Next: rerun the 0.3.6 goal run with a `--note` naming 4b01b2a so T6/T7 resume (after the 12/12 reset; weekly 89%), or `--accept` the T6 goals; brief step 4 (Tween "Can't append" error, 5 per run, Patricia with `--verbose`) still open.
+**NEXT (12/10 03:40, job DONE): Tween "Can't append" error FIXED** (t6-diagnosis brief step 4). Cause: `lid_motion.gd` `close_after_open` appended to the running open tween, so the close was dropped; the 0.3.3 "fixed" note was never committed. Patricia: close now waits for the open tween's `finished` (one-shot, guarded), never kills it. Rex: start 0 errors (`_runs/20261210-033503`), 7 lid tests pass x6 (`-033511`), 3 T6 tests pass x6 (`-033602`), Tween error count 22 -> 0. Next: the 0.3.6 goal rerun with a `--note` naming 4b01b2a and this commit, so T6/T7 resume (after the 12/12 9:00 reset; weekly ~90%).
+
+**Earlier (12/9 17:15, job DONE): T6 streams FIXED in 4b01b2a.** Probe (`_runs/20261209-170741`): peak PourStream nodes 1 for every 2-6 jar round; cause = `jar_flight.gd:124` added same-named siblings, Godot renamed clashes. Fix: `add_child(stream, true)` + tests match `PourStream*` (`test_helpers_21.gd:133`, `test_spigot_levels.gd:115,124`; peak probe kept in the diag). Rex: start 0 errors (`-171032`), the 3 T6 tests pass at x6 (`-171039`). Next: rerun the 0.3.6 goal run with a `--note` naming 4b01b2a so T6/T7 resume (after the 12/12 reset; weekly 89%), or `--accept` the T6 goals; brief step 4 (Tween "Can't append" error, 5 per run, Patricia with `--verbose`) still open.
 
 **Earlier (12/9 17:05, job DONE): nozzle pick b COMMITTED in e946998** (Design Votes `nozzler1`, `game/reports/variants/centrifuge-nozzle/round-1/decisions.json`; `props/centrifuge.tscn` SpigotJar z 1.9, SpigotLevel1..3 z 0.9). Run read 12/9: `_runs/20261209-163603` unit 176/180, the 4 fails = 3 crate tests red by design (`unit.log:2512,4976,4978`) + T6 streams (`unit.log:8578`, 0 streams for 2+ jar rounds), no new red. Stale goal-run lock removed (designer "overwrite"); note at the end of the 0.3.6 blackboard; pass a `--note` naming the change on the next rerun. T6 fix still waits for the 12/12 reset (below).
 
