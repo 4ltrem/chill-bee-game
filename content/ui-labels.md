@@ -72,7 +72,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_desc_auto_scraper | row description (placeholder) | A gantry uncaps full frames by itself |
 | shop_note_auto_scraper | row note (placeholder) | Uncaps by itself |
 | quick_note_auto_scraper | QuickBuy note (placeholder) | Uncaps by itself |
-| shop_needs_long_fork | auto-scraper lock line | Needs Long Fork |
+| shop_needs_longfork | auto-scraper lock line | Needs Long Fork |
 | summary_artisanal | bottling summary, artisanal line (0.4 item 8) | Artisanal quality: +$%.2f per jar |
 | welcome_back_title | Welcome back sheet title (0.4 item 12) | Welcome back! |
 | welcome_back_away | time away line (%s = "1 h 20 min") | You were away %s |
@@ -190,7 +190,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_desc_auto_scraper | description de ligne (placeholder) | Un portique désopercule les cadres seul |
 | shop_note_auto_scraper | note de ligne (placeholder) | Désopercule seul |
 | quick_note_auto_scraper | note QuickBuy (placeholder) | Désopercule seul |
-| shop_needs_long_fork | verrou du désoperculateur | Requiert Longue fourchette |
+| shop_needs_longfork | verrou du désoperculateur | Requiert Longue fourchette |
 | summary_artisanal | résumé, ligne artisanale (0.4 item 8) | Qualité artisanale : +%.2f $ par pot |
 | welcome_back_title | titre de la feuille Bon retour (0.4 item 12) | Bon retour! |
 | welcome_back_away | ligne d'absence | Vous étiez absent %s |
@@ -334,7 +334,7 @@ shop_row_autoscraper,"Auto-Scraper","Désoperculateur auto"
 shop_desc_auto_scraper,"A gantry uncaps full frames by itself","Un portique désopercule les cadres seul"
 shop_note_auto_scraper,"Uncaps by itself","Désopercule seul"
 quick_note_auto_scraper,"Uncaps by itself","Désopercule seul"
-shop_needs_long_fork,"Needs Long Fork","Requiert Longue fourchette"
+shop_needs_longfork,"Needs Long Fork","Requiert Longue fourchette"
 summary_artisanal,"Artisanal quality: +$%.2f per jar","Qualité artisanale : +%.2f $ par pot"
 welcome_back_title,"Welcome back!","Bon retour!"
 welcome_back_away,"You were away %s","Vous étiez absent %s"
