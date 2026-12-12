@@ -1,0 +1,17 @@
+Goal agent run `0.4`, fix round 2 for goal C9 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      36 passed, 2 failed  (godot exit 1, 1340 noise lines dropped)  game/reports/_runs/20261212-120206/unit.log
+    FAIL  t_journal_csv_equals_script_output  journal_csv.py output equals the committed journal.csv byte for byte (7264 vs 7581 bytes)  (65 ms)
+    FAIL  t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr  en overflow_storage: the bar [P: (-4, 1069), S: (592, 195)] stays whole on screen  (1956 ms)
+    ERROR: Parameter "m" is nulTIME  t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice  73208 ms wall
+    ERROR: Parameter "m" is nuTIME  t_fork_shows_while_cranking_and_state_table  2690 ms wall
+    ERROR: Parameter "m" is nTIME  t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors  809 ms wall
+    ERROR: Parameter "m" is TIME  t_shop_compact_layout_lists_all_eight_rows_no_tabs  790 ms wall
+
+Spec text:
+9. **Overflow Storage** (roadmap row 8; GDD §3 Tree B: "Enlarges the free overflow buffer, so returning players have extra frames waiting to harvest", capacity and costs left open there and set below as placeholders; §2: "The free buffer holds one extra full hive (10 jars at base, growing with Deep Frame)"). Today the buffer holds `overflow_hives` 1 full hive (`game_config.gd`:11; `hive.gd` `overflow_capacity`, :52) and nothing enlarges it. After this change an `overflow_storage` row (placeholders erring slow: `overflow_storage_base_cost` $120, `overflow_storage_cost_growth` 1.40, `overflow_storage_max_level` 3) sits in the Hive tab (Shop only). The buffer holds `capacity × (overflow_hives + overflow_storage_hives_per_level × level)` jars (`overflow_storage_hives_per_level` 0.5: 1, 1.5, 2, 2.5 hives), so it grows with Deep Frame too. Honey already in the buffer is kept on a purchase.
+
+Reply in at most 150 words.
