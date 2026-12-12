@@ -3,9 +3,11 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: waiting-designer
+result: closed-by-designer
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
+
+> **Closed by the designer, 2026-12-12:** all 17 goals built or accepted (scan pass 22). The full suite's two reds at x6 (`t_crate_fulls_fly_to_truck_on_return` 0 then 2 of 3, `_runs/20261212-002122`/`-003156`; touch 6 taps = 8 turns once) passed at x1 (Rex: crate twice `_runs/20261212-004250`/`-004258`, touch 4/4 `-004307`): x6 jar-count flakes. T3.1 built to option B (designer 12/12): the other stale mutation finds are listed in Quinn's report, unfixed. Do not rerun this spec.
 
 The shared record of this run. The script writes every section and hands each agent only the slice it needs; no agent reads this file. Inputs (briefs, drafts, shots) are linked; what agents and checks return (verdicts, replies, scores) is written here.
 
