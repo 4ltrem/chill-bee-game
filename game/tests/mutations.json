@@ -4299,5 +4299,21 @@
   "replace": "var level: int = clampi(delivery_level(), 0, 4)",
   "expect": ["t_delivery5_trip_seconds_at_max_level_follows_the_rule"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 5 T5.1: the sound player leaves its loops playing at tree exit",
+  "file": "scripts/sfx_player.gd",
+  "find": "\t\t\tp.stop()\n\t\t\tp.stream = null",
+  "replace": "\t\t\tpass",
+  "expect": ["t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 5 T5.1: the sound player releases its loops on the first exit only (second run leaks)",
+  "file": "scripts/sfx_player.gd",
+  "find": "func _exit_tree() -> void:\n\tif instance == self:",
+  "replace": "static var _ax_once: bool = false\n\n\nfunc _exit_tree() -> void:\n\tif _ax_once:\n\t\treturn\n\t_ax_once = true\n\tif instance == self:",
+  "expect": ["t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice"],
+  "suite": "unit"
  }
 ]
