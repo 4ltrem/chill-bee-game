@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -1366,9 +1366,18 @@ mutate 6/6: 0.3.6 item 2 T2.1: the icon ring is centred 8 px to the left of the 
 
 2 fix rounds failed on T2.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept T2.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T2.1, T.1 fix-round edits"`.
 
+## Resumed 2026-12-11
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md --accept T2.1 --note Main session 12/11: Patricia's fix 7a5bf7d (uncap_fork.gd _ready no longer breaks after the first Head mesh: all 5 tines counted); fork test green _runs/20261211-235054; the 2 old item-2 mutations were equivalent (farm/icon cameras orthographic, main.tscn:358), Quinn replaced them with the restored-break mutation, CAUGHT by Rex's mutate run 12/11. T.1 covered by test_base.gd (Quinn)` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T2.1 (2026-12-11T23:53:55-05:00)
+
+- Change (orchestrator, Process 9): Main session 12/11: Patricia's fix 7a5bf7d (uncap_fork.gd _ready no longer breaks after the first Head mesh: all 5 tines counted); fork test green _runs/20261211-235054; the 2 old item-2 mutations were equivalent (farm/icon cameras orthographic, main.tscn:358), Quinn replaced them with the restored-break mutation, CAUGHT by Rex's mutate run 12/11. T.1 covered by test_base.gd (Quinn)
+- Accepted: checkpoint `ef66b4e` on `main`
+
 ## Result
 
-Last invocation (2026-12-11T23:50:09-05:00): waiting-designer.
+T2.1 accepted with a manual fix (checkpoint `ef66b4e` on `main`). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`, `_meta/sessions/runs/2026-12-11-goal-0.3.6/`
 
