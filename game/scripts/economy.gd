@@ -205,6 +205,47 @@ func reset_habitat() -> void:
 	habitat_changed.emit(habitat_health)
 
 
+## 0.4 item 10 (save_game.gd): true only while load_state runs, so listeners (the phase toast) can tell a loaded farm from a new event.
+var loading: bool = false
+
+
+## The Economy's part of the save file: money, every upgrade level, the phase, Habitat Health and whether `thriving` has fired.
+func save_state() -> Dictionary:
+	var levels: Dictionary = {}
+	for id in UPGRADE_IDS:
+		levels[id] = level(id)
+	return {"money": money, "levels": levels, "phase": phase, "habitat": habitat_health, "thriving": _thriving_fired}
+
+
+## Takes a saved state (already checked by save_game.gd). Sets the values directly (no Buy, so no sound, and `thriving` never fires),
+## then emits the signals so every listener redraws.
+func load_state(d: Dictionary) -> void:
+	loading = true
+	money = maxi(int(d.get("money", 0)), 0)
+	var levels: Dictionary = d.get("levels", {}) if d.get("levels") is Dictionary else {}
+	_levels.clear()
+	for id in UPGRADE_IDS:
+		var raw: Variant = levels.get(id, 0)
+		var lv: int = clampi(int(raw) if raw is float or raw is int else 0, 0, max_level(id))
+		match id:
+			"swarm": swarm_level = lv
+			"flight": flight_level = lv
+			_: _levels[id] = lv
+	phase = maxi(int(d.get("phase", 1)), 1)
+	if level("auto_sell") >= 1:
+		phase = maxi(phase, 2)
+	habitat_health = clampi(int(d.get("habitat", config.habitat_health_start)), 0, config.habitat_health_max)
+	_thriving_fired = bool(d.get("thriving", false))
+	for id in UPGRADE_IDS:
+		upgrade_changed.emit(id, level(id))
+	swarm_level_changed.emit(swarm_level)
+	flight_level_changed.emit(flight_level)
+	habitat_changed.emit(habitat_health)
+	phase_changed.emit(phase)
+	money_changed.emit(money)
+	loading = false
+
+
 func reset() -> void:
 	habitat_health = config.habitat_health_start
 	_thriving_fired = false

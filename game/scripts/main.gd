@@ -155,11 +155,24 @@ func _ready() -> void:
 		_centrifuge_icon.pressed.connect(spin_tapped)
 	if _sell_icon != null:
 		_sell_icon.pressed.connect(sell)
+	_start_save()
 	_sync_cell_size()
 	_refresh_icons()
 	sfx.wire()   # idempotent: connects whatever the player's own _ready could not find yet
 	_hold_for_welcome()
 	_start_warmup()
+
+
+## 0.4 item 10: the save node (a child "SaveGame", like Juice) loads the saved farm now, before the welcome screen holds the world.
+## `save_game` is public so tests can point `save_path` at a scratch file.
+var save_game: SaveGame
+
+func _start_save() -> void:
+	save_game = SaveGame.new()
+	save_game.name = "SaveGame"
+	add_child(save_game)
+	save_game.setup(_hive, _centrifuge, _truck, _pile, get_tree().root.find_child("HintBubble", true, false))
+	save_game.load_game()
 
 
 ## C17: draws each material once behind the cover (the web loader, or the WelcomeOverlay) so the first swipe and crank don't compile shaders.

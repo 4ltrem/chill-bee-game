@@ -154,6 +154,16 @@ func replay() -> void:
 	_hide()
 
 
+## 0.4 item 10 (save_game.gd): whether the first-time hint has ended.
+func save_state() -> Dictionary:
+	return {"done": state == State.DONE}
+
+
+func load_state(d: Dictionary) -> void:
+	if bool(d.get("done", false)):
+		_set_state(State.DONE)
+
+
 ## Another panel (the Tools sheet) hides the bubble while `on`.
 func set_blocked(source: StringName, on: bool) -> void:
 	if on:

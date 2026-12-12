@@ -37,6 +37,17 @@ func _ready() -> void:
 	_refresh()
 
 
+## 0.4 item 10 (save_game.gd): the pile's cell count; a loaded pile is drawn at once.
+func save_state() -> Dictionary:
+	return {"cells": cells}
+
+
+func load_state(d: Dictionary) -> void:
+	cells = maxi(int(d.get("cells", 0)), 0)
+	_landed = cells
+	_refresh()
+
+
 ## n cells (worth `jar_amount` jars in all) join the pile. Their drawing waits for `land`.
 func add(n: int, jar_amount: float) -> void:
 	if n <= 0:

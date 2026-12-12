@@ -58,6 +58,28 @@ var _coin_meshes: Array[MeshInstance3D] = []   # row 3: the coin stack on the be
 var _departure_pending: bool = false   # item 13: sold, waiting for the bed jars in flight to land
 
 
+## 0.4 item 10 (save_game.gd): bed and crate jars and the money held for a trip. A sold load is gone from the bed (its money is the held money).
+func save_state() -> Dictionary:
+	return {"loaded": 0 if _departure_pending else loaded_jars, "crate": crate_jars, "held": held_money}
+
+
+## Takes a saved state: the truck comes back home with its jars, and any money held for a trip is credited now.
+func load_state(d: Dictionary) -> void:
+	loaded_jars = clampi(int(d.get("loaded", 0)), 0, capacity)
+	crate_jars = maxi(int(d.get("crate", 0)), 0)
+	held_money = maxi(int(d.get("held", 0)), 0)
+	away = false
+	_departure_pending = false
+	_return_leg_sent = false
+	trip_elapsed = 0.0
+	trip_jars = 0
+	_flying_to_bed = 0
+	_flying_to_crate = 0
+	position = _home
+	_pay_held()
+	_changed()
+
+
 ## Where the truck stands at home, in world space (for framing the camera while it is away).
 func home_global_position() -> Vector3:
 	var parent: Node3D = get_parent() as Node3D

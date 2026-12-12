@@ -135,7 +135,7 @@ func _notification(what: int) -> void:
 
 ## 0.2 item 7: one-line toast the first time the phase becomes 2 (0.3.1 item 2: through the toast queue).
 func _on_phase_changed(new_phase: int) -> void:
-	if new_phase < 2 or _phase_toast_shown or _phase_toast == null:
+	if new_phase < 2 or _phase_toast_shown or _phase_toast == null or Economy.loading:   # 0.4 item 10: a loaded farm is no news
 		return
 	_phase_toast_shown = true
 	enqueue_toast(PHASE_KEY)

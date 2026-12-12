@@ -149,6 +149,45 @@ func add_cells(n: int, jar_amount: float, close_delay: float = -1.0) -> int:
 	return taken
 
 
+## 0.4 item 10 (save_game.gd): the bucket's cells and carried honey. A batch in progress (cranking, done, bottling) is saved as
+## `batch` with the jars already bottled, so it loads as a FULL bucket holding the same unbottled jars.
+func save_state() -> Dictionary:
+	var batch: bool = state == State.CRANKING or state == State.DONE or state == State.BOTTLING
+	return {"cells": cells, "leftover": leftover_jars, "batch": batch, "bottled": jars_bottled if batch else 0}
+
+
+## Takes a saved state: EMPTY, LOADING or FULL as it was; a batch in progress becomes FULL (lid on) minus the jars it had bottled.
+func load_state(d: Dictionary) -> void:
+	var per_cell: float = float(config.frame_jars) / float(maxi(config.cells_per_frame(), 1))
+	var count: int = clampi(int(d.get("cells", 0)), 0, capacity_cells())
+	var rest: float = maxf(float(d.get("leftover", 0.0)), 0.0)
+	var bottled: int = maxi(int(d.get("bottled", 0)), 0)
+	if bottled > 0:
+		var honey: float = maxf(float(count) * per_cell + rest - float(bottled), 0.0)
+		count = mini(floori(honey / maxf(per_cell, EPS) + EPS), capacity_cells())
+		rest = maxf(honey - float(count) * per_cell, 0.0)
+	cells = count
+	leftover_jars = rest
+	_landed = count
+	jars_total = 0.0
+	jars_extracted = 0.0
+	jars_bottled = 0
+	_bottle_count = 0
+	turns_counted = 0
+	_bottle_timer = 0.0
+	_fetch_remaining = 0.0
+	_crank_queued = false
+	_stop_left = 0.0
+	_lid_on_left = 0.0
+	spin_speed = 0.0
+	_reset_crank()
+	var closed: bool = count > 0 and (bool(d.get("batch", false)) or count >= capacity_cells())
+	lid_open = not closed
+	if _lid_motion != null:
+		_lid_motion.apply(0.0 if closed else 1.0)   # 0 = on the bucket, 1 = on the ground beside it
+	_set_state(State.FULL if closed else (State.LOADING if count > 0 else State.EMPTY))
+
+
 ## A flying cell arrived: draw it in the heap.
 func land_cells(n: int = 1) -> void:
 	_landed = mini(_landed + n, cells)

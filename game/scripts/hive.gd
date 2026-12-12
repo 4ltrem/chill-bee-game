@@ -90,6 +90,44 @@ func _ready() -> void:
 	storage_changed.connect(_refresh_comb_view)
 
 
+## 0.4 item 10 (save_game.gd): the cell states (one digit per cell, a string per frame), the overflow and the honey waiting to become a cell.
+func save_state() -> Dictionary:
+	var rows: Array = []
+	for cells: PackedByteArray in frames:
+		var text: String = ""
+		for state in cells:
+			text += str(state)
+		rows.append(text)
+	return {"frames": rows, "overflow": overflow, "pending": _pending}
+
+
+## Takes a saved state: frames, counts and the buffer come back as saved (every frame down, the lid as it is).
+func load_state(d: Dictionary) -> void:
+	_alloc()
+	var rows: Array = d.get("frames", []) if d.get("frames") is Array else []
+	for f in mini(rows.size(), frames.size()):
+		var text: String = str(rows[f])
+		var cells: PackedByteArray = frames[f]
+		for c in mini(text.length(), cells.size()):
+			var state: int = text.unicode_at(c) - 48
+			cells[c] = state if state == CAPPED or state == UNCAPPED else EXTRACTED
+		frames[f] = cells
+	_capped = 0
+	_empty = 0
+	for cells: PackedByteArray in frames:
+		for state in cells:
+			if state == CAPPED:
+				_capped += 1
+			elif state == EXTRACTED:
+				_empty += 1
+	risen = -1
+	overflow = clampf(float(d.get("overflow", 0.0)), 0.0, overflow_capacity)
+	_pending = maxf(float(d.get("pending", 0.0)), 0.0)
+	_pour_credit = 0.0
+	_full_announced = is_full()   # a full hive that loads full is not news
+	storage_changed.emit(storage, overflow)
+
+
 func _refresh_comb_view(_storage: float = 0.0, _overflow: float = 0.0) -> void:
 	if _comb_view != null:
 		_comb_view.refresh(_view_hidden)

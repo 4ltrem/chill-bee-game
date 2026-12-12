@@ -415,6 +415,10 @@ func _mk_main(quiet: bool = false) -> Node:
 	# 0.3.5 item 10: "every test run sets `juice_enabled = false` the way it sets `show_hint = false`, except the juice tests". A juice test sets it true itself, before _mk_main.
 	if _cfg() != null and _cfg().get("juice_enabled") != null and not _cfg_saved.has("juice_enabled"):
 		_set_cfg("juice_enabled", false)
+	# 0.4 item 10: "With `save_enabled` false nothing is read or written." Every test run sets it false so a stale user://save.json never loads into a
+	# new farm; a save test sets it true itself (with save_path on a scratch file), before _mk_main.
+	if _cfg() != null and _cfg().get("save_enabled") != null and not _cfg_saved.has("save_enabled"):
+		_set_cfg("save_enabled", false)
 	if quiet:
 		m.process_mode = Node.PROCESS_MODE_DISABLED   # nothing ticks: the hive does not fill behind the test's back
 	root.add_child(m)

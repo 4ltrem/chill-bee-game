@@ -356,7 +356,7 @@ func t_crate_fulls_fly_to_truck_on_return() -> void:
 		var fl: Array = _cut_flight(traces[k], in_fulls, on_truck)
 		if fl.size() > 0:
 			flights.append(fl)
-	eq(flights.size(), cap, "exactly truck_capacity_jars (%d) full jars flew from the crate onto the truck" % cap)
+	eq(flights.size(), cap, "exactly truck_capacity_jars (%d) full jars flew from the crate onto the truck; diag: traces=%d loaded=%d crate=%d away=%s" % [cap, traces.size(), int(tk.get("loaded_jars")), int(tk.get("crate_jars")), str(tk.get("away"))])
 	for fl in flights:
 		var bad: Array = _flight_problems(fl, fly, in_fulls, on_truck)
 		ck(bad.is_empty(), "crate-to-truck flight: %s" % "; ".join(bad))

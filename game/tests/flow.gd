@@ -14,6 +14,9 @@ static func no_welcome(tree: SceneTree) -> void:
 	# 0.3.5 item 10: "every test run sets `juice_enabled = false` the way it sets `show_hint = false`, except the juice tests".
 	if eco != null and eco.get("config") != null and eco.get("config").get("juice_enabled") != null:
 		eco.get("config").set("juice_enabled", false)
+	# 0.4 item 10: "With `save_enabled` false nothing is read or written." Windowed runs never load a stale user://save.json.
+	if eco != null and eco.get("config") != null and eco.get("config").get("save_enabled") != null:
+		eco.get("config").set("save_enabled", false)
 
 
 ## Opens the shop sheet when the layout has one and it is closed. real = a real tap on the ShopButton (fi: the FarmInput helper), else set_sheet_open(true).
