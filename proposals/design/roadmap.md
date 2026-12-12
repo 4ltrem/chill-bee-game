@@ -1,7 +1,9 @@
 ---
 author: gerard
 type: design
-status: proposed
+status: accepted
+decided: 2026-12-12
+decision: "accepted as is for now (designer, 12/12); not yet applied to MILESTONES.md or GDD.md"
 description: Roadmap - every GDD feature not yet in a milestone placed into dependency-layered milestones (0.4-0.9 vertical slice, 0.10+ alpha, post-launch), with blocking TBDs, compliance flags and rough cost
 ---
 # Roadmap: placing the rest of the GDD
