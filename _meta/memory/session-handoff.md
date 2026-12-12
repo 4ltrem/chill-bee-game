@@ -1,14 +1,16 @@
 ---
 name: session-handoff
-description: "Where work stands (2026-12-06 18:30): final 0.3.5 = dcfd301 with music + settings, tagged locally, builds rebuilt; next: designer play-check, then push + itch when told; read first"
+description: "Where work stands (2026-12-11 21:45): 0.3.5 shipped (f66bcaf); two post-final bugs logged (iOS no sound, centrifuge stuck at 5x), diagnosed not fixed; team plan ends 12/11 midnight; read first"
 metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-07T07:52:49.776Z
+  modified: 2026-12-12T02:44:01.278Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**12/11 21:45 (team plan ends at midnight 12/11):** pulled to a10f85f; the 11/26 orchestrator final tally was merged into `_meta/agent-runs.csv`/`.md` (staged, not committed). Rebuilt 0.3.5 from code = f66bcaf (exe 75,361,456 B, web zip 12,099,536 B); the build left only line-ending churn on ~85 `.import` files + `game/project.godot` (no content change; restore with `git checkout -- game/` if unwanted). Post-final play-test (designer, itch web): row 19 iOS Safari no sound (likely Godot 4.2.1 web audio; fix = Godot upgrade or JS unlock); row 20 at 5x the Spin icon disappears and pile combs stop loading (stuck centrifuge, NOT pile height; not reproduced). Both diagnosed in `_meta/drafts/0.3.5/playtest-notes.md` rows 19-20. NEXT: Quinn writes a 5x repro test for row 20 (log state, lid_open, pile.cells over several spins), then Patricia fixes; iOS after the Godot upgrade.
 
 **12/6 23:30 SHIPPED: tag 0.3.5 = f66bcaf (selected-tab hover fix; unit 413/413 `_runs/20261206-231116`), main + tag pushed; builds from f66bcaf (exe 75.4 MB, web zip 12.1 MB). Itch: web zip UPLOADED by the designer (12/6 night). End of day done b46e00c (pushed). NEXT: designer resubmits the demo link if not done; then the after-final list (decisions.md Still open in `_meta/sessions/2026-12-06-2e720123/`).**
 **12/6 23:25 236026d: resize centring (Tools circle re-placed on size_changed, second stop centred; full unit 413/413 `_runs/20261206-230019`, ui 13, touch 4). Then the selected-tab hover (row 18; designer picked it for the last hour): shop_ui.gd hover_pressed = pressed, UNCOMMITTED until Rex's tests + windows/web rebuild pass. NEXT: commit it, ask the designer to move tag 0.3.5 (now dcfd301) to the latest commit, push + itch + demo link on their word. 54 transcripts still unexported (end of day).**
