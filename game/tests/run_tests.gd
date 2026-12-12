@@ -335,6 +335,9 @@ func _run() -> void:
 		"t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
 		# 0.3.6 item 2 (written from game/specs/0.3.6-after-final-polish.md before the code; test_fork_icon.gd, helpers in test_helpers_20.gd): the Heated Fork icon's ellipse sits on the tines (T2.1)
 		"t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice",
+		# 0.3.6 item 10 (written from game/specs/0.3.6-after-final-polish.md before the code; test_delivery.gd): Faster Delivery level 5, spoiler and ram bar (T10.1)
+		"t_delivery5_economy_max_level_is_config_and_five", "t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged",
+		"t_delivery5_trip_seconds_at_max_level_follows_the_rule",
 		# post-final play-test row 20 (0.3.5; test_loadloop.gd): the pile reloads the bucket after every spin at 5x
 		"t_row20_pile_reloads_bucket_after_every_spin_at_speed", "t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns",
 	]

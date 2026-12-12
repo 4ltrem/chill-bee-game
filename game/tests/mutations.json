@@ -4275,5 +4275,29 @@
   "replace": "\t\t\t\t_head_material = m as StandardMaterial3D   # no break: every Head mesh must be collected (the footprint needs all the tines)\n\t\t\t\tbreak",
   "expect": ["t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 10 T10.1: Economy.max_level(faster_delivery) stays at 4",
+  "file": "scripts/economy.gd",
+  "find": "\"faster_delivery\": return config.faster_delivery_max_level",
+  "replace": "\"faster_delivery\": return 4",
+  "expect": ["t_delivery5_economy_max_level_is_config_and_five"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 10 T10.1: groups_shown shows Level5 already at level 4",
+  "file": "scripts/truck.gd",
+  "find": "\"Level5\": level >= 5,",
+  "replace": "\"Level5\": level >= 4,",
+  "expect": ["t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 10 T10.1: the trip time clamps at level 4, so level 5 is no faster",
+  "file": "scripts/truck.gd",
+  "find": "var level: int = clampi(delivery_level(), 0, config.faster_delivery_max_level)",
+  "replace": "var level: int = clampi(delivery_level(), 0, 4)",
+  "expect": ["t_delivery5_trip_seconds_at_max_level_follows_the_rule"],
+  "suite": "unit"
  }
 ]
