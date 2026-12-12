@@ -1,0 +1,936 @@
+{
+ "spec": "0.4-full-automation.md",
+ "version": "0.4",
+ "at": "2026-12-12T01:52:54-05:00",
+ "unit_log": "game/reports/_runs/20261212-014155/unit.log",
+ "goals": {
+  "C1": {
+   "kind": "change",
+   "title": "Long Fork: one sweep uncaps the whole frame",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    1
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "LongHead",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C2": {
+   "kind": "change",
+   "title": "The centrifuge motor",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C3": {
+   "kind": "change",
+   "title": "The auto-scraper",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "ScraperHead",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C4": {
+   "kind": "change",
+   "title": "The capacity pause ends; the after-automation tool bonuses go live",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C5": {
+   "kind": "change",
+   "title": "Deep Frame: more jars per frame",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C6": {
+   "kind": "change",
+   "title": "Deep Frame: deeper frames and the zoom framing",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "FrameBar",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "FrameBar1",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "FrameBarDeep1",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "FrameBarDeep5",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C7": {
+   "kind": "change",
+   "title": "Artisanal Branding: a higher jar price",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C8": {
+   "kind": "change",
+   "title": "The \"artisanal quality\" line in the sale summary",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "SummaryArtisanalLabel",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "SummaryColumn",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SummaryJarsLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SummaryTotalLabel",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SummaryValueLabel",
+     "ok": true
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C9": {
+   "kind": "change",
+   "title": "Overflow Storage",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": true
+  },
+  "C10": {
+   "kind": "change",
+   "title": "Save and load",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C11": {
+   "kind": "change",
+   "title": "Offline earnings at the free 4 h cap",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C12": {
+   "kind": "change",
+   "title": "The Welcome back sheet",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    12
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "AwayLabel",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "CapLabel",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "EarnedLabel",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "PopupLayer",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "WelcomeBackOkButton",
+     "ok": false
+    },
+    {
+     "kind": "node",
+     "name": "WelcomeBackSheet",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "CFG": {
+   "kind": "change",
+   "title": "Config and Dev mode",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [],
+   "depends": [],
+   "status": "missing",
+   "evidence": [
+    {
+     "kind": "dev button",
+     "name": "+1 Deep Frame (free)",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "+1 Artisanal (free)",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "+1 Overflow (free)",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "Save now",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "Delete save",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": "Away 1 h",
+     "ok": false
+    },
+    {
+     "kind": "dev button",
+     "name": " buttons follow ",
+     "ok": false
+    }
+   ],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T.1": {
+   "kind": "test",
+   "title": "every run sets `show_hint = false`, `juice_enabled = false` and `save_",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12
+   ],
+   "depends": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T1.1": {
+   "kind": "test",
+   "title": "item 1: Long Fork's cost is 200 and its row is locked below Heated For",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    1
+   ],
+   "depends": [
+    "C1"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T2.1": {
+   "kind": "test",
+   "title": "item 2: the motor is locked below Gearing 2; with it owned, a FULL buc",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [
+    "C2"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T3.1": {
+   "kind": "test",
+   "title": "item 3: the auto-scraper is locked until the Long Fork is owned; with ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [
+    "C3"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T4.1": {
+   "kind": "test",
+   "title": "item 4: at Gearing 5 with the motor bought (toggle off), the motor's s",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [
+    "C4"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T5.1": {
+   "kind": "test",
+   "title": "item 5: Deep Frame's cost equals `floor(150 × 1.45^level)` for levels ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [
+    "C5"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.1": {
+   "kind": "test",
+   "title": "item 6: at Deep Frame 1 a frame has 4 rows and at 0 it has 2; at level",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T7.1": {
+   "kind": "test",
+   "title": "item 7: Artisanal's cost equals `floor(60 × 1.25^level)` for levels 0.",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [
+    "C7"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T8.1": {
+   "kind": "test",
+   "title": "item 8: after a Sell press of 10 jars at Artisanal 2, `SummaryArtisana",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [
+    "C8"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T9.1": {
+   "kind": "test",
+   "title": "item 9: at Overflow Storage 0..3 with Deep Frame 0, `overflow_capacity",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [
+    "C9"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T10.1": {
+   "kind": "test",
+   "title": "item 10: a farm with money, levels, phase 2, Habitat Health, a part-ha",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [
+    "C10"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T11.1": {
+   "kind": "test",
+   "title": "item 11: with a stamp 2 h old and no automation, the hive gains what `",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [
+    "C11"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T12.1": {
+   "kind": "test",
+   "title": "item 12: after Play with 1 h counted, `WelcomeBackSheet` is visible an",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    12
+   ],
+   "depends": [
+    "C12"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  }
+ },
+ "order": [
+  {
+   "id": "C10",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C11",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C4",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C5",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C7",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C1",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C12",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C2",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C3",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C6",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C8",
+   "score": 9.57,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.43,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "CFG",
+   "score": 3.8,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T12.1",
+   "score": 1.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.1",
+   "score": 1.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T8.1",
+   "score": 1.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C1",
+     "C2",
+     "C3",
+     "C4",
+     "C5",
+     "C7",
+     "C9",
+     "C10",
+     "C11"
+    ]
+   }
+  },
+  {
+   "id": "T1.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C1"
+    ]
+   }
+  },
+  {
+   "id": "T10.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C10"
+    ]
+   }
+  },
+  {
+   "id": "T11.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C11"
+    ]
+   }
+  },
+  {
+   "id": "T2.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C2"
+    ]
+   }
+  },
+  {
+   "id": "T3.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C3"
+    ]
+   }
+  },
+  {
+   "id": "T4.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C4"
+    ]
+   }
+  },
+  {
+   "id": "T5.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C5"
+    ]
+   }
+  },
+  {
+   "id": "T7.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C7"
+    ]
+   }
+  },
+  {
+   "id": "T9.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 0,
+    "blocked_by": [
+     "C9"
+    ]
+   }
+  }
+ ],
+ "ambiguous": [
+  "C9"
+ ]
+}
