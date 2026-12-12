@@ -166,6 +166,7 @@ extends Resource
 @export var offline_cap_seconds: float = 14400.0       # 0.4 item 11, GDD 6: free players earn offline up to 4 h
 @export var offline_efficiency: float = 0.5             # 0.4 item 11: PLACEHOLDER (TBD balance), share of the online sale rate earned away; errs slow
 @export var save_interval_seconds: float = 30.0
+@export var welcome_back_min_seconds: float = 60.0      # 0.4 item 12: PLACEHOLDER (spec), least time away that shows the Welcome back sheet
 
 ## C17 (0.3.3 item 17): draw every material once behind the cover at launch (shader_warmup.gd) so the first scrape and crank don't freeze. Dev: off to compare.
 @export var shader_warmup: bool = true

@@ -197,6 +197,7 @@ func _hold_for_welcome() -> void:
 	if not Economy.config.show_welcome:
 		if found != null:
 			found.queue_free()
+		_show_welcome_back.call_deferred()   # no welcome screen: the launch itself is "Play"
 		return
 	_welcome = found as WelcomeOverlay
 	if _welcome == null:
@@ -246,6 +247,16 @@ func _on_play_pressed() -> void:
 	_welcome = null
 	_farm_ui.visible = true
 	_refresh_icons()
+	_show_welcome_back()
+
+
+## 0.4 item 12: after Play, a farm that counted at least welcome_back_min_seconds away shows the sheet (the money is already credited).
+func _show_welcome_back() -> void:
+	if save_game == null or not WelcomeBackSheet.should_show(save_game.offline_result):
+		return
+	var sheet: WelcomeBackSheet = find_child("WelcomeBackSheet", true, false) as WelcomeBackSheet
+	if sheet != null:
+		sheet.show_away(save_game.offline_result)
 
 
 ## 0.1.4 item 5: pile and bucket cells are drawn at the frame cell size (re-read at each zoom, so a Dev panel edit shows).
