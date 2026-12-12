@@ -15,7 +15,7 @@ var _rows: Dictionary = {}   # id -> {"buy": Button, "level": Label, "gate": Lab
 const NAME_KEYS: Dictionary = {   # 0.3.1 item 7: row name keys (content/ui-labels.md)
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
-	"deep_frame": "shop_row_deepframe",
+	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal",
 }
 
 
@@ -95,7 +95,7 @@ const TAB_OF: Dictionary = {
 	"swarm": "bees", "flight": "bees",
 	"heated_fork": "hive", "long_fork": "hive", "deep_frame": "hive", "overflow_storage": "hive", "gearing": "hive",
 	"motor": "machines", "auto_scraper": "machines", "spigot_flow": "machines",
-	"faster_delivery": "sales", "auto_sell": "sales", "artisanal_branding": "sales",
+	"faster_delivery": "sales", "auto_sell": "sales", "artisanal": "sales",
 	"plant_patch": "habitat",
 }
 const TAB_NODES: Dictionary = {"bees": "TabBees", "hive": "TabHive", "machines": "TabMachines", "sales": "TabSales", "habitat": "TabHabitat", "research": "TabResearch", "refinery": "TabRefinery"}
@@ -527,7 +527,7 @@ func _size_tabs_to_words() -> void:
 const ROW_NAME_KEYS: Dictionary = {
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
-	"deep_frame": "shop_row_deepframe",
+	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal",
 }
 
 
@@ -699,6 +699,7 @@ static func _effect_text(id: String, key_prefix: String) -> String:
 		"faster_delivery": return fmt % roundi(cfg.faster_delivery_trip_cut_per_level * 100.0)
 		"deep_frame": return fmt % cfg.deep_frame_jars_per_level
 		"auto_sell": return fmt
+		"artisanal": return fmt % cfg.artisanal_value_per_level
 		"plant_patch": return fmt % cfg.habitat_health_per_patch
 	return ""
 

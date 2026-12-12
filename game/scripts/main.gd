@@ -376,7 +376,7 @@ func sell() -> int:
 	var jars: int = _truck.loaded_jars
 	var total: int = _truck.sell()
 	if total > 0:
-		_farm_ui.show_summary(jars, Economy.jar_value(), total)
+		_farm_ui.show_summary(jars, roundi(Economy.jar_value()), total)   # item 8 widens show_summary to a float value
 	return total
 
 

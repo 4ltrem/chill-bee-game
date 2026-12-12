@@ -103,7 +103,8 @@ func can_sell() -> bool:
 
 ## What the load is worth at the current jar value.
 func load_value() -> int:
-	return loaded_jars * config.sale_value_per_jar
+	var per_jar: float = float(config.sale_value_per_jar) + config.artisanal_value_per_level * float(UpgradeLevel.of("artisanal"))   # 0.4 item 7: same value as Economy.jar_value()
+	return floori(float(loaded_jars) * per_jar)
 
 
 ## A bottled jar: onto the truck if it is home and not full, else into the crate. With `from` (world space, the spigot) the jar

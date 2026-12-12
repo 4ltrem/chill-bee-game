@@ -6,7 +6,7 @@ extends "res://tests/test_hint.gd"
 
 const TOOLS_MIN_PX: float = 120.0   # spec: "A ToolsButton (120 x 120, V11)"
 const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabMachines", "TabSales", "TabHabitat", "TabResearch", "TabRefinery"]   # spec 0.4 item 13: seven tabs in this order
-const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]
+const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]   # spec 0.4 item 7: artisanal is "Shop only, not a Tools row", so it is not listed
 
 
 func _tl_btn() -> Control:

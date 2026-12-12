@@ -58,7 +58,7 @@ func buy_swarm() -> bool:
 
 
 # --- 0.2 item 1: one table of upgrades (id, name, config keys, gate); shop_ui.gd builds one row per entry, in this order ---
-const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell", "plant_patch"]   # 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
+const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
 
 signal upgrade_changed(id: String, level: int)
 
@@ -77,6 +77,7 @@ func upgrade_name(id: String) -> String:
 		"faster_delivery": return "Faster Delivery"
 		"deep_frame": return "Deep Frame"
 		"auto_sell": return "Auto-Sell"
+		"artisanal": return "Artisanal Branding"
 		"plant_patch": return "Plant wildflower patch"
 	return id
 
@@ -108,6 +109,7 @@ func max_level(id: String) -> int:
 		"faster_delivery": return config.faster_delivery_max_level
 		"deep_frame": return config.deep_frame_max_level
 		"auto_sell": return 1
+		"artisanal": return config.artisanal_max_level
 		"plant_patch": return config.patch_slots
 	return 0
 
@@ -133,6 +135,7 @@ func cost(id: String) -> int:
 		"faster_delivery": return floori(config.faster_delivery_base_cost * pow(config.faster_delivery_cost_growth, lv))
 		"deep_frame": return floori(config.deep_frame_base_cost * pow(config.deep_frame_cost_growth, lv))
 		"auto_sell": return floori(config.auto_sell_cost)
+		"artisanal": return floori(config.artisanal_base_cost * pow(config.artisanal_cost_growth, lv))
 		"plant_patch": return floori(config.patch_base_cost * pow(config.patch_cost_growth, lv))
 	return 0
 
@@ -181,8 +184,9 @@ func set_level(id: String, lv: int) -> void:
 		phase_changed.emit(phase)
 
 
-func jar_value() -> int:
-	return config.sale_value_per_jar
+## 0.4 item 7: one jar's value = sale_value_per_jar + artisanal_value_per_level x Artisanal level (a float: $3, $5.50, ...).
+func jar_value() -> float:
+	return float(config.sale_value_per_jar) + config.artisanal_value_per_level * float(level("artisanal"))
 
 
 ## Credits money (the truck's sale, Dev mode's +$100).
