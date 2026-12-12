@@ -1,8 +1,8 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T12:12:14-05:00",
- "unit_log": "game/reports/_runs/20261212-014155/unit.log",
+ "at": "2026-12-12T12:56:01-05:00",
+ "unit_log": "game/reports/_runs/20261212-124459/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -15,16 +15,21 @@
     1
    ],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "node",
      "name": "LongHead",
-     "ok": false
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "bcb48a8",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -723,17 +728,6 @@
  },
  "order": [
   {
-   "id": "C1",
-   "score": 9.58,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.42,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C12",
    "score": 9.58,
    "factors": {
@@ -795,6 +789,17 @@
     "unblocks": 0,
     "value": 2,
     "cost": 0.19,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T1.1",
+   "score": 1.86,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.14,
     "ready": 1,
     "blocked_by": []
    }
@@ -918,22 +923,8 @@
     "cost": 0.14,
     "ready": 0,
     "blocked_by": [
-     "C1",
      "C2",
      "C3"
-    ]
-   }
-  },
-  {
-   "id": "T1.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 0,
-    "blocked_by": [
-     "C1"
     ]
    }
   },
