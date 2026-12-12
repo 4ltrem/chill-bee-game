@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -2165,9 +2165,18 @@ FAIL    unit      60 passed, 2 failed  (godot exit 1, 3840 noise lines dropped) 
 
 2 fix rounds failed on C2: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C2 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C2 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C2 --note Main session: shop_ui NAME_KEYS gains motor/auto_scraper (9 script errors), _effect_text treats motor/auto_scraper as one-off notes, the motor gate line uses tr(shop_needs_gearing); Economy.UPGRADE_IDS puts motor after gearing (item 13: motor first on Machines); tests: rows found by name in t_shop_buttons_disabled..., QB_IDS and RD_CFG gain the machines; label shop_row_motor 'Motor'. Rex: 46/46 PASS (_runs/20261212-162004).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C2 (2026-12-12T16:23:38-05:00)
+
+- Change (orchestrator, Process 9): Main session: shop_ui NAME_KEYS gains motor/auto_scraper (9 script errors), _effect_text treats motor/auto_scraper as one-off notes, the motor gate line uses tr(shop_needs_gearing); Economy.UPGRADE_IDS puts motor after gearing (item 13: motor first on Machines); tests: rows found by name in t_shop_buttons_disabled..., QB_IDS and RD_CFG gain the machines; label shop_row_motor 'Motor'. Rex: 46/46 PASS (_runs/20261212-162004).
+- Accepted: checkpoint `ae93e91` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T13:53:10-05:00): waiting-designer.
+C2 accepted with a manual fix (checkpoint `ae93e91` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
