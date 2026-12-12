@@ -102,7 +102,7 @@ shop_desc_long_fork,One sweep uncaps the whole frame,Un seul geste désopercule 
 shop_note_long_fork,Uncaps a frame in one sweep,Désopercule un cadre d'un geste
 quick_note_long_fork,One sweep,D'un geste
 shop_needs_heated,Needs Heated Fork %d,Requiert Fourchette chauffante %d
-shop_row_motor,Centrifuge Motor,Moteur de centrifugeuse
+shop_row_motor,Motor,Moteur
 shop_desc_motor,The centrifuge spins by itself,La centrifugeuse tourne seule
 shop_note_motor,Spins by itself,Tourne seule
 quick_note_motor,Spins by itself,Tourne seule

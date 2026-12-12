@@ -63,7 +63,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_note_long_fork | row note (placeholder) | Uncaps a frame in one sweep |
 | quick_note_long_fork | QuickBuy note (placeholder; short so the bar stays on screen) | One sweep |
 | shop_needs_heated | Long Fork lock line | Needs Heated Fork %d |
-| shop_row_motor | Machines tab row (0.4 item 2) | Centrifuge Motor |
+| shop_row_motor | Machines tab row (0.4 item 2) | Motor |
 | shop_desc_motor | row description (placeholder) | The centrifuge spins by itself |
 | shop_note_motor | row note (placeholder) | Spins by itself |
 | quick_note_motor | QuickBuy note (placeholder) | Spins by itself |
@@ -181,7 +181,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_note_long_fork | note de ligne (placeholder) | Désopercule un cadre d'un geste |
 | quick_note_long_fork | note QuickBuy (placeholder) | D'un geste |
 | shop_needs_heated | verrou de la Longue fourchette | Requiert Fourchette chauffante %d |
-| shop_row_motor | ligne, onglet Machines (0.4 item 2) | Moteur de centrifugeuse |
+| shop_row_motor | ligne, onglet Machines (0.4 item 2) | Moteur |
 | shop_desc_motor | description de ligne (placeholder) | La centrifugeuse tourne seule |
 | shop_note_motor | note de ligne (placeholder) | Tourne seule |
 | quick_note_motor | note QuickBuy (placeholder) | Tourne seule |
@@ -325,7 +325,7 @@ shop_desc_long_fork,"One sweep uncaps the whole frame","Un seul geste désopercu
 shop_note_long_fork,"Uncaps a frame in one sweep","Désopercule un cadre d'un geste"
 quick_note_long_fork,"One sweep","D'un geste"
 shop_needs_heated,"Needs Heated Fork %d","Requiert Fourchette chauffante %d"
-shop_row_motor,"Centrifuge Motor","Moteur de centrifugeuse"
+shop_row_motor,"Motor","Moteur"
 shop_desc_motor,"The centrifuge spins by itself","La centrifugeuse tourne seule"
 shop_note_motor,"Spins by itself","Tourne seule"
 quick_note_motor,"Spins by itself","Tourne seule"
