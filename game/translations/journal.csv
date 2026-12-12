@@ -89,6 +89,10 @@ shop_row_deepframe,Deep Frame,Cadre profond
 shop_desc_deep_frame,Each frame holds more honey,Chaque cadre contient plus de miel
 shop_note_deep_frame,+%d jar per frame,+%d pot par cadre
 quick_note_deep_frame,+%d Jar per frame,+%d Pot par cadre
+shop_row_artisanal,Artisanal Branding,Marque artisanale
+shop_desc_artisanal,Each jar sells for more,Chaque pot se vend plus cher
+shop_note_artisanal,+$%.2f per jar,+%.2f $ par pot
+quick_note_artisanal,+$%.2f per Jar,+%.2f $ par Pot
 journal_bumble_bees,Bumble Bees,Bourdons
 welcome_play,Play,Jouer
 settings_title,Settings,Paramètres

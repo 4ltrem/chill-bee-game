@@ -44,6 +44,16 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_tab_habitat | tab | Habitat |
 | shop_tab_research | tab | Research |
 | shop_tab_refinery | tab | Refinery |
+| shop_tab_machines | tab (0.4 item 13, placeholder) | Machines |
+| shop_tab_sales | tab (0.4 item 13, placeholder) | Sales |
+| shop_row_deepframe | Hive tab row (0.4 item 5) | Deep Frame |
+| shop_desc_deep_frame | row description (placeholder) | Each frame holds more honey |
+| shop_note_deep_frame | row note (placeholder) | +%d jar per frame |
+| quick_note_deep_frame | QuickBuy note (placeholder) | +%d Jar per frame |
+| shop_row_artisanal | Sales tab row (0.4 item 7) | Artisanal Branding |
+| shop_desc_artisanal | row description (placeholder) | Each jar sells for more |
+| shop_note_artisanal | row note (placeholder) | +$%.2f per jar |
+| quick_note_artisanal | QuickBuy note (placeholder) | +$%.2f per Jar |
 | shop_coming_soon | greyed line on an empty tab | Coming soon |
 | shop_row_swarm | Bees tab row | Worker Swarm Count |
 | shop_row_endurance | Bees tab row | Flight Endurance |
@@ -126,6 +136,16 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_tab_habitat | onglet | Habitat |
 | shop_tab_research | onglet | Recherche |
 | shop_tab_refinery | onglet | Raffinerie |
+| shop_tab_machines | onglet (0.4 item 13, placeholder) | Machines |
+| shop_tab_sales | onglet (0.4 item 13, placeholder) | Ventes |
+| shop_row_deepframe | ligne, onglet Ruche (0.4 item 5) | Cadre profond |
+| shop_desc_deep_frame | description de ligne (placeholder) | Chaque cadre contient plus de miel |
+| shop_note_deep_frame | note de ligne (placeholder) | +%d pot par cadre |
+| quick_note_deep_frame | note QuickBuy (placeholder) | +%d Pot par cadre |
+| shop_row_artisanal | ligne, onglet Ventes (0.4 item 7) | Marque artisanale |
+| shop_desc_artisanal | description de ligne (placeholder) | Chaque pot se vend plus cher |
+| shop_note_artisanal | note de ligne (placeholder) | +%.2f $ par pot |
+| quick_note_artisanal | note QuickBuy (placeholder) | +%.2f $ par Pot |
 | shop_coming_soon | ligne grisée d'un onglet vide | À venir |
 | shop_row_swarm | ligne, onglet Abeilles | Essaim d'ouvrières |
 | shop_row_endurance | ligne, onglet Abeilles | Endurance de vol |
@@ -234,6 +254,16 @@ quick_note_spigot,"−%d%% Bottling","−%d %% Mise en pot"
 quick_note_faster_delivery,"−%d%% Trip","−%d %% Trajet"
 quick_note_auto_sell,"Sells by itself","Vend seul"
 quick_note_plant_patch,"+%d Health","+%d Santé"
+shop_tab_machines,"Machines","Machines"
+shop_tab_sales,"Sales","Ventes"
+shop_row_deepframe,"Deep Frame","Cadre profond"
+shop_desc_deep_frame,"Each frame holds more honey","Chaque cadre contient plus de miel"
+shop_note_deep_frame,"+%d jar per frame","+%d pot par cadre"
+quick_note_deep_frame,"+%d Jar per frame","+%d Pot par cadre"
+shop_row_artisanal,"Artisanal Branding","Marque artisanale"
+shop_desc_artisanal,"Each jar sells for more","Chaque pot se vend plus cher"
+shop_note_artisanal,"+$%.2f per jar","+%.2f $ par pot"
+quick_note_artisanal,"+$%.2f per Jar","+%.2f $ par Pot"
 journal_bumble_bees,"Bumble Bees","Bourdons"
 welcome_play,"Play","Jouer"
 settings_title,"Settings","Paramètres"
