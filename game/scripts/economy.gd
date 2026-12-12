@@ -58,7 +58,7 @@ func buy_swarm() -> bool:
 
 
 # --- 0.2 item 1: one table of upgrades (id, name, config keys, gate); shop_ui.gd builds one row per entry, in this order ---
-const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
+const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "motor", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 13: motor first on the Machines tab (before spigot_flow);   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
 
 signal upgrade_changed(id: String, level: int)
 
@@ -79,6 +79,7 @@ func upgrade_name(id: String) -> String:
 		"deep_frame": return "Deep Frame"
 		"overflow_storage": return "Overflow Storage"
 		"auto_sell": return "Auto-Sell"
+		"motor": return "Motor"
 		"artisanal": return "Artisanal Branding"
 		"plant_patch": return "Plant wildflower patch"
 	return id
@@ -114,6 +115,7 @@ func max_level(id: String) -> int:
 		"auto_sell": return 1
 		"long_fork": return 1
 		"artisanal": return config.artisanal_max_level
+		"motor": return 1
 		"plant_patch": return config.patch_slots
 	return 0
 
@@ -142,6 +144,7 @@ func cost(id: String) -> int:
 		"auto_sell": return floori(config.auto_sell_cost)
 		"long_fork": return floori(config.long_fork_cost)
 		"artisanal": return floori(config.artisanal_base_cost * pow(config.artisanal_cost_growth, lv))
+		"motor": return floori(config.motor_cost)
 		"plant_patch": return floori(config.patch_base_cost * pow(config.patch_cost_growth, lv))
 	return 0
 
@@ -150,6 +153,8 @@ func cost(id: String) -> int:
 func gate_text(id: String) -> String:
 	if id == "auto_sell" and level("faster_delivery") < config.auto_sell_unlock_delivery_level:
 		return "Needs Faster Delivery %d" % config.auto_sell_unlock_delivery_level
+	if id == "motor" and level("gearing") < config.motor_unlock_gearing_level:
+		return "Needs Centrifuge Gearing %d" % config.motor_unlock_gearing_level
 	if id == "long_fork" and level("heated_fork") < config.long_fork_unlock_heated_level:
 		return "Needs Heated Fork %d" % config.long_fork_unlock_heated_level
 	return ""
@@ -187,7 +192,7 @@ func set_level(id: String, lv: int) -> void:
 		_:
 			_levels[id] = lv
 	upgrade_changed.emit(id, lv)
-	if id == "auto_sell" and lv >= 1 and phase < 2:
+	if (id == "auto_sell" or id == "motor") and lv >= 1 and phase < 2:   # 0.4 item 2: the motor is an automation upgrade too
 		phase = 2
 		phase_changed.emit(phase)
 

@@ -56,6 +56,14 @@ top_radius = 0.7
 bottom_radius = 0.75
 height = 0.5
 
+[sub_resource type="BoxMesh" id="Mesh_motor"]
+material = ExtResource("m_dark")
+size = Vector3(0.5, 0.4, 0.4)
+
+[sub_resource type="BoxMesh" id="Mesh_motor_cap"]
+material = ExtResource("m_arm")
+size = Vector3(0.3, 0.05, 0.3)
+
 [node name="Centrifuge" type="Node3D"]
 script = ExtResource("1_c")
 
@@ -100,6 +108,18 @@ mesh = SubResource("Mesh_arm")
 [node name="CrankHandle" type="MeshInstance3D" parent="Lid/Crank"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0, 0.32, 0)
 mesh = SubResource("Mesh_handle")
+
+[node name="Motor" type="Node3D" parent="Lid"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.095, 0.35)
+visible = false
+
+[node name="MotorBox" type="MeshInstance3D" parent="Lid/Motor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+mesh = SubResource("Mesh_motor")
+
+[node name="MotorCap" type="MeshInstance3D" parent="Lid/Motor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, 0)
+mesh = SubResource("Mesh_motor_cap")
 
 [node name="Gears" parent="Lid" instance=ExtResource("3_gears")]
 

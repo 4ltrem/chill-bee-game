@@ -90,7 +90,10 @@ extends Resource
 @export var gearing_max_level: int = 5                 # PLACEHOLDER (spec 0.2): Gearing's highest level
 @export var gearing_post_auto_time_cut_per_level: float = 0.08   # PLACEHOLDER (spec 0.2): extra time cut per level, only with the motor owned (no effect in 0.2)
 @export var gearing_post_auto_cut_includes_bottling: bool = false # PLACEHOLDER (spec 0.2): the after-automation cut also shortens bottling
-@export var dev_own_motor: bool = false                # Dev toggle "own motor": acts as if the motor were owned (the motor arrives after 0.2)
+@export var motor_cost: float = 150.0                  # GDD §3 Automation: motor $150 (0.4 item 2)
+@export var motor_unlock_gearing_level: int = 2        # GDD §3: unlocks at Centrifuge Gearing level 2
+@export var motor_spin_seconds: float = 3.0            # GDD §3: 3 s per spin (cut by the after-automation bonus)
+@export var dev_own_motor: bool = false               # Dev toggle "own motor": acts as if the motor were owned (the motor arrives after 0.2)
 
 # --- 0.2 (game/specs/0.2-first-automation.md, item 3): Heated Uncapping Fork ---
 @export var uncap_radius: float = 0.5                  # PLACEHOLDER (spec 0.2): fork reach at level 0, in cell pitches around the hit cell (below the 0.866 neighbour spacing = the hit cell only)

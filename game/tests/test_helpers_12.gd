@@ -14,6 +14,7 @@ const RD_CFG: Dictionary = {
 	"overflow_storage": "overflow_storage_hives_per_level",   # spec 0.4 item 9: 0.5 hive per level (shown as a percent here: the note's wording is not in the spec)
 	"artisanal": "artisanal_value_per_level",   # spec 0.4 item 7: dollars per jar per level (note "+$2.50 per jar")
 	"auto_sell": "", "plant_patch": "habitat_health_per_patch",
+	"long_fork": "", "motor": "", "auto_scraper": "",   # spec 0.4 items 1-3: one-off machines, the note has no number
 }
 
 

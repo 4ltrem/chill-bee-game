@@ -313,10 +313,24 @@ func gearing_multiplier() -> float:
 
 ## The after-automation time cut multiplier: only with the motor owned (Dev toggle "own motor" in 0.2), else 1.
 func post_auto_multiplier() -> float:
-	var economy: Node = get_node_or_null("/root/Economy")   # by path so the script also compiles in --script test runs
-	if not (config.dev_own_motor or (economy != null and economy.owns_motor())):
+	if not motor_owned():
 		return 1.0
 	return maxf(1.0 - config.gearing_post_auto_time_cut_per_level * float(gearing_level()), 0.0)
+
+
+## 0.4 item 2: the motor is owned (bought, or the Dev toggle).
+func motor_owned() -> bool:
+	var economy: Node = get_node_or_null("/root/Economy")   # by path so the script also compiles in --script test runs
+	return config.dev_own_motor or (economy != null and economy.owns_motor())
+
+
+## 0.4 item 2: seconds one motor spin takes: motor_spin_seconds x the after-automation cut.
+func motor_spin_time() -> float:
+	return maxf(config.motor_spin_seconds * post_auto_multiplier(), 0.001)
+
+
+var _motor_clock: float = 0.0
+var _motor_node: Node3D
 
 
 ## Hold-to-crank ramp time: hold_ramp_seconds x gearing multiplier (x the after-automation cut with the motor owned).
@@ -385,6 +399,7 @@ func begin_crank() -> void:
 	jars_extracted = leftover_jars
 	jars_bottled = 0
 	jars_total = jars
+	_motor_clock = 0.0
 	_bottle_count = floori(jars + EPS)
 	_set_state(State.CRANKING)
 	extraction_progress.emit(jars_extracted, jars_total)
@@ -460,6 +475,12 @@ func advance(delta: float) -> void:
 			_crank_queued = false
 		elif lid_is_on():
 			begin_crank()
+	if _motor_node != null:
+		_motor_node.visible = motor_owned()
+	if state == State.FULL and motor_owned():
+		begin_crank()   # 0.4 item 2: a full bucket spins by itself (waits for the lid if it is not on yet)
+	if state == State.CRANKING and motor_owned() and lid_is_on():
+		_advance_motor(delta)
 	var held: bool = holding and state == State.CRANKING and crank_enabled
 	if held:
 		_hold_time += delta
@@ -476,6 +497,21 @@ func advance(delta: float) -> void:
 		return
 	if state == State.BOTTLING:
 		_advance_bottling(delta)
+
+
+## 0.4 item 2: the motor turns the crank by itself; the counted turns follow the spin's progress, so extraction reaches DONE
+## after motor_spin_time() whatever turns_needed() is.
+func _advance_motor(delta: float) -> void:
+	_motor_clock += delta
+	var spin_time: float = motor_spin_time()
+	var frac: float = clampf(_motor_clock / spin_time, 0.0, 1.0)
+	var target: int = ceili(frac * float(turns_needed()) - EPS)
+	if _motor_clock >= spin_time:
+		target = turns_needed()
+	while turns_counted < target and state == State.CRANKING:
+		_count_turn()
+	if state == State.CRANKING:
+		spin_speed = maxf(spin_speed, config.spin_max)   # the crank and gears turn with no input
 
 
 func _advance_bottling(delta: float) -> void:
@@ -612,6 +648,7 @@ func _ready() -> void:
 	_spinner = find_child("Spinner", true, false) as Node3D
 	_lid = find_child("Lid", true, false) as Node3D
 	_crank = find_child("Crank", true, false) as Node3D
+	_motor_node = find_child("Motor", true, false) as Node3D   # 0.4 item 2: Bob's motor box, shown only while the motor is owned
 	_lid_spot = find_child("LidLeanSpot", true, false) as Node3D   # 0.1.3c: the lid leans against the bucket like the hive's (shared LidMotion)
 	if _lid_spot == null:
 		_lid_spot = find_child("CentrifugeLidSpot", true, false) as Node3D

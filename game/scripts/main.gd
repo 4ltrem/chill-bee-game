@@ -53,7 +53,7 @@ var _at_second_stop: bool = false:
 			_at_second_stop = value
 			view_changed.emit()
 var _shop_cache: ShopUI   # C17: ShopPanel, found once for any_panel_open (called every frame by several nodes)
-var motor_owned: bool = false         # 0.1.4 item 12: the electric centrifuge (GDD Automation) is owned; never true in Phase 1, no upgrade sets it yet
+var motor_owned: bool = false         # 0.1.4 item 12 / 0.4 item 2: the electric centrifuge (GDD Automation) is owned; synced from Economy.owns_motor() on every upgrade_changed
 var _spin_mode: bool = false         # 0.1.4 item 7: the crank was started and the pile has not run out
 var _auto_spin: bool = false          # the pile is reloading after a pour in spin mode: crank again when the bucket is full
 var _spin_pending: bool = false       # Spin was tapped in the first zoom: the crank starts when the camera reaches the second stop
@@ -142,6 +142,8 @@ func _ready() -> void:
 	_hive.storage_changed.connect(func(_s: float, _o: float) -> void: _refresh_icons())
 	_hive.became_full.connect(_refresh_icons)
 	_centrifuge.state_changed.connect(_on_centrifuge_state)
+	Economy.upgrade_changed.connect(func(_id: String, _lv: int) -> void: motor_owned = Economy.owns_motor(); _refresh_icons())   # 0.4 item 2
+	motor_owned = Economy.owns_motor()
 	_centrifuge.external_jars = true
 	_centrifuge.jar_bottled.connect(_on_jar_bottled)
 	_centrifuge.jar_requested.connect(_on_jar_requested)
@@ -345,7 +347,7 @@ func _refresh_icons() -> void:
 		_fork_icon.mouse_filter = Control.MOUSE_FILTER_STOP if on_farm else Control.MOUSE_FILTER_IGNORE
 	if _centrifuge_icon != null:
 		# 0.1.3 play-test (c): also shown during the first zoom (not while it closes: the second stop shows it itself)
-		var spin_ok: bool = _centrifuge.state == Centrifuge.State.FULL or (_crank_paused and _centrifuge.state == Centrifuge.State.CRANKING)
+		var spin_ok: bool = _centrifuge.state == Centrifuge.State.FULL or ((_crank_paused or _centrifuge.motor_owned()) and _centrifuge.state == Centrifuge.State.CRANKING)   # 0.4 item 2: the icon stays while the motor spins
 		_centrifuge_icon.set_wanted((on_farm or zoom != Zoom.CLOSING) and spin_ok and not (_crank_paused and _at_second_stop))
 	if _sell_icon != null:
 		var can_sell: bool = on_farm and _truck.can_sell()
@@ -487,6 +489,12 @@ func spin_tapped() -> void:
 			_spin_pan_timer = Economy.config.camera_pan_seconds   # pan back, then the crank resumes (advance)
 			_move_camera_to(second_stop_pose(), Economy.config.camera_pan_seconds)
 			_enter_second_stop_hud()
+			return
+		if _centrifuge.state == Centrifuge.State.CRANKING and _centrifuge.motor_owned():
+			# 0.4 item 2: the motor is spinning; a tap pans to the second stop to watch (no crank to start)
+			if not _at_second_stop and _farm_camera != null and is_inside_tree():
+				_move_camera_to(second_stop_pose(), Economy.config.camera_pan_seconds)
+				_enter_second_stop_hud()
 			return
 		if _centrifuge.state != Centrifuge.State.FULL:
 			return

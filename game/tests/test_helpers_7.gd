@@ -11,7 +11,7 @@ const CB_TAB_ROWS: Dictionary = {   # 0.3.1 item 3, Tree map: tab suffix -> its 
 	# spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab (Shop only)"
 	# spec 0.4 item 1: the `long_fork` row sits in the Hive tab after Heated Fork
 	"Hive": ["Row_heated_fork", "Row_long_fork", "Row_gearing", "Row_deep_frame", "Row_overflow_storage"],
-	"Machines": ["Row_spigot_flow"],
+	"Machines": ["Row_motor", "Row_spigot_flow"],   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"
 	"Sales": ["Row_faster_delivery", "Row_auto_sell", "Row_artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["Row_plant_patch"],
 }
