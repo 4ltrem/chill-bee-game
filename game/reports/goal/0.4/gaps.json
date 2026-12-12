@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T12:56:01-05:00",
+ "at": "2026-12-12T13:11:11-05:00",
  "unit_log": "game/reports/_runs/20261212-124459/unit.log",
  "goals": {
   "C1": {
@@ -312,17 +312,17 @@
     {
      "kind": "node",
      "name": "AwayLabel",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "CapLabel",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
      "name": "EarnedLabel",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
@@ -332,16 +332,16 @@
     {
      "kind": "node",
      "name": "WelcomeBackOkButton",
-     "ok": false
+     "ok": true
     },
     {
-     "kind": "node",
-     "name": "WelcomeBackSheet",
-     "ok": false
+     "kind": "ledger",
+     "name": "d9c496c",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -728,67 +728,56 @@
  },
  "order": [
   {
-   "id": "C12",
-   "score": 9.58,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.42,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C2",
-   "score": 9.58,
+   "score": 9.59,
    "factors": {
     "unblocks": 2,
     "value": 2,
-    "cost": 0.42,
+    "cost": 0.41,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C3",
-   "score": 9.58,
+   "score": 9.59,
    "factors": {
     "unblocks": 2,
     "value": 2,
-    "cost": 0.42,
+    "cost": 0.41,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C6",
-   "score": 9.58,
+   "score": 9.59,
    "factors": {
     "unblocks": 2,
     "value": 2,
-    "cost": 0.42,
+    "cost": 0.41,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "C8",
-   "score": 9.58,
+   "score": 9.59,
    "factors": {
     "unblocks": 2,
     "value": 2,
-    "cost": 0.42,
+    "cost": 0.41,
     "ready": 1,
     "blocked_by": []
    }
   },
   {
    "id": "CFG",
-   "score": 3.81,
+   "score": 3.82,
    "factors": {
     "unblocks": 0,
     "value": 2,
-    "cost": 0.19,
+    "cost": 0.18,
     "ready": 1,
     "blocked_by": []
    }

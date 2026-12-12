@@ -1,0 +1,26 @@
+Goal agent run `0.4`, fix round 2 for goal C2 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. You alone work this round: Patricia put the fault in tests/. Check each failing test against the spec text: if it expects what the spec does not say (a wrong expectation, or state left over from an earlier run in the same scene), fix the test and quote the spec line beside it; if the game breaks the spec, change nothing and say which file and line: the next round goes to the code owners. Where the spec does not say what the game should do, change nothing for it and write one line ending `(designer)`: the question, with options A: and B:. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      59 passed, 1 failed  (godot exit 1, 3806 noise lines dropped)  game/reports/_runs/20261212-132629/unit.log
+    FAIL  t_shop_auto_sell_locked_until_delivery_1  eight rows expected, got 13  (903 ms)
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+
+Patricia (last round):
+I fixed one of the failing rows; the other two causes aren't in `scripts/`.
+
+- **Fixed:** `shop_ui.gd` `_tools_ids()` listed only gearing and spigot_flow at the second stop. It now returns `["gearing", "motor", "spigot_flow"]`. This should clear the three `second_stop` rows tests: `t_preview_tools_second_stop_rows_have_tiles_twice`, `t_rowdesc_tools_rows_have_desc_and_note_en_fr_twice` and `t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice`.
+- **Not mine, for Quinn:** `t_shop_auto_sell_locked_until_delivery_1` fails in `test_shop.gd:284`. It expects `_SHOP_IDS.size() + 1` rows, so 13 rows after the 5/3/3 split plus the new ids is a stale count in the test.
+- **diag needed:** the `Parameter "m" is null` errors come from `mesh_get_surface_count` in the headless dummy renderer. I can't tie them to anything in `scripts/`. The suspect is the new `Motor` group in `game/scenes/props/centrifuge.tscn` (`Lid/Motor`, `visible = false`, toggled in `centrifuge.gd:478`). Quinn should print which node's mesh is null when the errors appear.
+
+No placeholders changed and no touch targets or fonts adjusted. I did not run the tests.
+
+Spec text:
+2. **The centrifuge motor** (roadmap row 2; GDD §3 Automation: "the **motor** (the electric centrifuge spins by itself)"; "motor $150 (unlocks at Centrifuge Gearing level 2; 3 s per spin)"). Today `main.gd` `motor_owned` (:56) is never set by an upgrade, so a reloaded full bucket spins by itself only at the second stop in spin mode (:338, :375), and extraction counts crank turns up to `turns_needed()` (`centrifuge.gd`:250, :474). After this change a one-time `motor` row (cost `motor_cost` $150, locked until Gearing reaches `motor_unlock_gearing_level` 2, gate line "Needs Centrifuge Gearing 2") sits in the Shop's Machines tab (item 13) and among the second stop's Tools rows. With the motor owned (bought, or the Dev toggle `dev_own_motor`), `motor_owned` is true and a FULL bucket starts spinning by itself with no Spin tap, in every view: it reaches DONE after `motor_spin_seconds` 3.0 (cut by item 4's after-automation bonus), the crank and gears turning with no input, and bottling follows as today. The Spin icon still shows while the motor spins, and a tap still pans to the second stop to watch. Buying the motor sets `Economy.phase` to 2 if it is 1 (GDD §1: "Begins when the player buys their first automation upgrade"), with the Phase 2 toast once, as Auto-Sell does today (`economy.gd`:166). The look: Bob's `Motor` group on `centrifuge.tscn` (a colorbox motor box beside the crank), shown only while the motor is owned.
+
+Reply in at most 150 words.

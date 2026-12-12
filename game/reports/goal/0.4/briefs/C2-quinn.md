@@ -1,0 +1,29 @@
+Goal agent run `0.4`, spec `game/specs/0.4-full-automation.md`, goal C2. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Patricia and Bob are building this change in parallel (Patricia, Bob). These existing tests read names it touches:
+- `tests/play_loop.gd` [play]: `_run` (second_stop)
+- `tests/test_adversarial.gd` [unit]: `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice` (second_stop), `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice` (full_bucket, second_stop), `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice` (second_stop), `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice` (second_stop)
+- `tests/test_camera.gd` [unit]: `_go_second_stop` (second_stop), `t_camera_second_stop_in_frame` (second_stop), `t_camera_second_stop_hive_share` (second_stop), `t_camera_second_stop_hud_clear` (second_stop), `t_camera_back_from_second_stop` (second_stop), `t_camera_pan_seconds` (second_stop), `t_camera_pan_follows_time_scale` (second_stop)
+- `tests/test_carried_a.gd` [unit]: `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice` (second_stop), `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice` (second_stop), `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors` (full_bucket)
+- `tests/test_carried_c.gd` [unit]: `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text` (full_bucket), `t_back_button_leaves_first_zoom_and_second_stop_twice` (second_stop)
+- `tests/test_centrifuge.gd` [unit]: `t_melt_fill_tracks_held_spin_time_at_every_gearing_level_twice` (turns_needed), `t_heap_volume_falls_in_step_with_melt_fraction_twice` (turns_needed)
+- `tests/test_crank_pause.gd` [unit]: `_cranking_at_second_stop` (second_stop), `t_crank_pauses_on_back_and_resumes_on_spin` (second_stop), `t_paused_crank_never_finishes_in_farm_view` (second_stop)
+- `tests/test_dev.gd` [unit]: `t_dev_button_clear_of_hud` (second_stop)
+- `tests/test_fork_return.gd` [unit]: `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice` (second_stop)
+- `tests/test_gearing.gd` [unit]: `t_gearing_turns_by_level` (turns_needed), `t_gearing_own_motor_cut` (dev_own_motor, turns_needed)
+- `tests/test_habitat.gd` [unit]: `t_bumble_visitor_toast_journal_unlock_twice` (phase_toast), `t_skip_icon_farm_view_only` (second_stop)
+- `tests/test_helpers_1.gd` [unit]: `_open_zoom` (second_stop), `_scrape_back_in_pop` (second_stop)
+- `tests/test_helpers_10.gd` [unit]: `_adv_pose_problems` (second_stop), `_adv_back_to_farm` (second_stop)
+- `tests/test_helpers_13.gd` [unit]: `_jc_harvest_to_sale` (second_stop)
+- `tests/test_helpers_4.gd` [unit]: `_hi_problems` (phase_toast), `_hi_walk` (second_stop)
+- `tests/test_helpers_5.gd` [unit]: `_tl_to_farm` (second_stop)
+- `tests/test_helpers_6.gd` [unit]: `_pt_full_bucket` (full_bucket)
+- `tests/test_helpers_7.gd` [unit]: `_cb_toast_text` (phase_toast), `_cb_toast_unseen` (phase_toast), `_check_panel` (phase_toast)
+- and 50 more functions
+
+For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+Spec text:
+2. **The centrifuge motor** (roadmap row 2; GDD §3 Automation: "the **motor** (the electric centrifuge spins by itself)"; "motor $150 (unlocks at Centrifuge Gearing level 2; 3 s per spin)"). Today `main.gd` `motor_owned` (:56) is never set by an upgrade, so a reloaded full bucket spins by itself only at the second stop in spin mode (:338, :375), and extraction counts crank turns up to `turns_needed()` (`centrifuge.gd`:250, :474). After this change a one-time `motor` row (cost `motor_cost` $150, locked until Gearing reaches `motor_unlock_gearing_level` 2, gate line "Needs Centrifuge Gearing 2") sits in the Shop's Machines tab (item 13) and among the second stop's Tools rows. With the motor owned (bought, or the Dev toggle `dev_own_motor`), `motor_owned` is true and a FULL bucket starts spinning by itself with no Spin tap, in every view: it reaches DONE after `motor_spin_seconds` 3.0 (cut by item 4's after-automation bonus), the crank and gears turning with no input, and bottling follows as today. The Spin icon still shows while the motor spins, and a tap still pans to the second stop to watch. Buying the motor sets `Economy.phase` to 2 if it is 1 (GDD §1: "Begins when the player buys their first automation upgrade"), with the Phase 2 toast once, as Auto-Sell does today (`economy.gd`:166). The look: Bob's `Motor` group on `centrifuge.tscn` (a colorbox motor box beside the crank), shown only while the motor is owned.
+
+Reply in at most 150 words: files changed, node names used, open questions.
