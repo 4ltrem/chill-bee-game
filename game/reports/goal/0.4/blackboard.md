@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -1262,9 +1262,18 @@ FAIL    unit      19 passed, 1 failed  (godot exit 1, 311 noise lines dropped)  
 
 2 fix rounds failed on C7: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C7 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C7 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C7 --note Main session: C7's 4 label rows moved from a hand-edited journal.csv into content/ui-labels.md (EN, FR, CSV block) and regenerated (0b51369); t_journal_csv_equals_script_output matches.` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C7 (2026-12-12T11:47:37-05:00)
+
+- Change (orchestrator, Process 9): Main session: C7's 4 label rows moved from a hand-edited journal.csv into content/ui-labels.md (EN, FR, CSV block) and regenerated (0b51369); t_journal_csv_equals_script_output matches.
+- Accepted: checkpoint `68dbad3` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T11:46:45-05:00): waiting-designer.
+C7 accepted with a manual fix (checkpoint `68dbad3` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
