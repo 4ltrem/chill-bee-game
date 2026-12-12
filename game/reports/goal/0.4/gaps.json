@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T01:52:54-05:00",
+ "at": "2026-12-12T03:21:22-05:00",
  "unit_log": "game/reports/_runs/20261212-014155/unit.log",
  "goals": {
   "C1": {
@@ -219,7 +219,7 @@
    "built": false,
    "waits_on_tests": false,
    "questions": [],
-   "ambiguous": true
+   "ambiguous": false
   },
   "C10": {
    "kind": "change",
@@ -231,10 +231,16 @@
     10
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "10078ab",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -627,17 +633,6 @@
  },
  "order": [
   {
-   "id": "C10",
-   "score": 9.8,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C11",
    "score": 9.8,
    "factors": {
@@ -672,6 +667,17 @@
   },
   {
    "id": "C7",
+   "score": 9.8,
+   "factors": {
+    "unblocks": 2,
+    "value": 2,
+    "cost": 0.2,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "C9",
    "score": 9.8,
    "factors": {
     "unblocks": 2,
@@ -759,6 +765,17 @@
    }
   },
   {
+   "id": "T10.1",
+   "score": 1.85,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.15,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T12.1",
    "score": 1.85,
    "factors": {
@@ -807,7 +824,6 @@
      "C5",
      "C7",
      "C9",
-     "C10",
      "C11"
     ]
    }
@@ -822,19 +838,6 @@
     "ready": 0,
     "blocked_by": [
      "C1"
-    ]
-   }
-  },
-  {
-   "id": "T10.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.15,
-    "ready": 0,
-    "blocked_by": [
-     "C10"
     ]
    }
   },
@@ -930,7 +933,5 @@
    }
   }
  ],
- "ambiguous": [
-  "C9"
- ]
+ "ambiguous": []
 }

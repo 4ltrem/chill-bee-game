@@ -1,0 +1,30 @@
+Goal agent run `0.4`, spec `game/specs/0.4-full-automation.md`, goal C10. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Patricia and Bob are building this change in parallel (Patricia). These existing tests read names it touches:
+- `tests/play_loop.gd` [play]: `_bottle` (crate_jars), `_run` (crate_jars, held_money)
+- `tests/r4_measure.gd` [measure]: `_run` (dev_config)
+- `tests/test_adversarial.gd` [unit]: `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice` (habitat_health), `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice` (full_bucket)
+- `tests/test_audio.gd` [unit]: `t_settings_audio_choice_survives_reload_of_settings_json_twice` (settings_ui)
+- `tests/test_autosell.gd` [unit]: `t_autosell_full_bed_leaves_by_itself` (held_money)
+- `tests/test_carried_a.gd` [unit]: `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice` (habitat_health), `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors` (full_bucket), `t_last_patch_shows_only_bumble_toast_after_close_victory_after_it` (habitat_health)
+- `tests/test_carried_c.gd` [unit]: `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice` (habitat_health), `t_dev_reset_habitat_and_unlock_journal_buttons_twice` (habitat_health), `t_centrifuge_icon_has_honey_drop_shape_and_no_spin_text` (full_bucket)
+- `tests/test_dev.gd` [unit]: `t_dev_no_panel_when_off` (dev_panel), `t_dev_panel_when_on` (dev_panel), `t_dev_save_reset_roundtrip` (dev_config, game_config), `t_dev_save_only_edited_values` (dev_config, game_config), `t_dev_user_file_ignored_when_off` (dev_config, game_config)
+- `tests/test_economy.gd` [unit]: `t_config_values` (dev_config), `t_config_placeholders_marked` (game_config), `t_config_011` (game_config), `t_config_012` (game_config)
+- `tests/test_flower_sway.gd` [unit]: `t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice` (settings_ui)
+- `tests/test_habitat.gd` [unit]: `t_habitat_start_cap_thriving_once` (habitat_health), `t_habitat_pill_order_plus_opens_shop_twice` (habitat_health), `t_bumble_visitor_toast_journal_unlock_twice` (habitat_health), `t_patch_plant_steps_group_health_twice` (habitat_health), `t_skip_icon_reaches_thriving_free_twice` (habitat_health)
+- `tests/test_habitat_bar.gd` [unit]: `_hb_settle` (habitat_health), `_hb_check` (habitat_health), `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice` (habitat_health)
+- `tests/test_helpers_1.gd` [unit]: `_find_dev_panel` (dev_panel), `_mk_panel` (dev_panel)
+- `tests/test_helpers_13.gd` [unit]: `_jc_ui` (settings_ui)
+- `tests/test_helpers_16.gd` [unit]: `_pj_pass` (habitat_health), `_pj_assert` (habitat_health)
+- `tests/test_helpers_3.gd` [unit]: `_crate_root` (crate_jars)
+- `tests/test_helpers_6.gd` [unit]: `_pt_full_bucket` (full_bucket)
+- `tests/test_helpers_7.gd` [unit]: `_cb_victory_waits` (habitat_health)
+- `tests/test_helpers_8.gd` [unit]: `_qb_all_anchors` (full_bucket)
+- and 27 more functions
+
+For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+Spec text:
+10. **Save and load** (roadmap row 9, implied row; GDD §7: "Until a save system exists, every launch is a new farm, so Welcome back and Offline Earnings wait for saving."). Today nothing saves the farm: the only files the game writes are the Dev overrides `user://dev_config.json` (`game_config.gd`:287; `dev_panel.gd`:126), the Settings choice `user://settings.json` (`settings_ui.gd`:22, :286) and input recordings under `user://recordings` (`input_recorder.gd`:9); money and levels live only in the `Economy` autoload (`economy.gd`:11-13, :66). After this change a new `save_game.gd` writes `user://save.json` (`save_path`, which tests point at a scratch file as `settings_ui.gd`:22 does): a `version` number, the device-clock time stamp (`Time.get_unix_time_from_system()`), money, every upgrade level, the phase, Habitat Health and whether `thriving` has fired, the hive's cell states, overflow and pending honey, the pile, the centrifuge's unbottled jars, the truck's bed and crate jars, and whether the first-time hint has ended. It saves every `save_interval_seconds` (placeholder 30), after each purchase and sale, and when the app is paused or closed. At launch, before the welcome screen, it loads the file if one exists: the farm comes back as saved, in the farm view. A batch in progress loads as a FULL bucket holding the same unbottled jars; a truck that was away loads home with its held money credited. A missing, unreadable or newer-version file starts a new farm, as today, with no crash. With `save_enabled` false nothing is read or written.
+
+Reply in at most 150 words: files changed, node names used, open questions.
