@@ -140,6 +140,7 @@ MUTATE_TRIES = 3
 # L39 only added suites. A round now runs the goal's own tests plus last round's failures (`--only`); L42 added the
 # tests the step's changes impact and dropped the step's full unit gate (the run's end runs every suite: final_suite()).
 ONLY_FLAGS = ["--time-scale", "6", "--skip-x1"]
+REST_SHARD_MIN = 60   # L72: a rest run this large is sharded over 4 processes, as the full suite is
 TRANSIENT = re.compile(r"ENOTFOUND|ECONNRESET|ECONNREFUSED|ETIMEDOUT|EAI_AGAIN|socket hang up|can't reach the API|"
                        r"API Error: (?:5\d\d|Connection error|Request timed out)|overloaded_error|network error", re.I)
 # item 12: a fix round shrank the shop rows 120 -> 64 px and the fonts 28 -> 24 to pass a test, with no vote. A changed
@@ -1639,6 +1640,8 @@ def run_tests_first_then_rest(cmd, first, suites, board, label, env=None):
         return code, out, stuck
     rest = [t for t in cmd[at + 1].split(",") if t not in first]
     full = [c for c in cmd[:at] if c != "--refresh"] + ["--only", ",".join(rest)] + cmd[at + 2:]
+    if len(rest) >= REST_SHARD_MIN and "--shards" not in full:   # L72: ~380 rest tests in one process passed UNIT_CAP_S (0.4 C11)
+        full += ["--shards", "4"]
     return run_tests_once_more(full, board, label, env)
 
 
