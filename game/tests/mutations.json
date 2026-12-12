@@ -4309,6 +4309,22 @@
   "suite": "unit"
  },
  {
+  "name": "0.3.6 item 8 T8.1: the icon shown is the one of the level owned, not the level Buy gives",
+  "file": "scripts/preview_tile.gd",
+  "find": "str(mini(level + 1, max_level))",
+  "replace": "str(maxi(mini(level, max_level), 1))",
+  "expect": ["t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 8 T8.1: swarm keeps the single swarm.png (no per-level icon)",
+  "file": "scripts/preview_tile.gd",
+  "find": "\tif max_level > 0:\n\t\tvar leveled",
+  "replace": "\tif max_level > 0 and upgrade_id != \"swarm\":\n\t\tvar leveled",
+  "expect": ["t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
+ },
+ {
   "name": "0.3.6 item 5 T5.1: the sound player releases its loops on the first exit only (second run leaks)",
   "file": "scripts/sfx_player.gd",
   "find": "func _exit_tree() -> void:\n\tif instance == self:",

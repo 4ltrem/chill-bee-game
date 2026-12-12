@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_audio_exit.gd"
+extends "res://tests/test_swarm_icon.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -340,6 +340,8 @@ func _run() -> void:
 		# 0.3.6 item 10 (written from game/specs/0.3.6-after-final-polish.md before the code; test_delivery.gd): Faster Delivery level 5, spoiler and ram bar (T10.1)
 		"t_delivery5_economy_max_level_is_config_and_five", "t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged",
 		"t_delivery5_trip_seconds_at_max_level_follows_the_rule",
+		# 0.3.6 item 8 (written from game/specs/0.3.6-after-final-polish.md before the code; test_swarm_icon.gd): per-level Swarm icons (T8.1)
+		"t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice",
 		# post-final play-test row 20 (0.3.5; test_loadloop.gd): the pile reloads the bucket after every spin at 5x
 		"t_row20_pile_reloads_bucket_after_every_spin_at_speed", "t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns",
 	]
