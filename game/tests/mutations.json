@@ -4339,5 +4339,24 @@
   "replace": "\tif max_level > 0 and upgrade_id != \"flight\":\n\t\tvar leveled",
   "expect": ["t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 3 T3.1: the Settings save mutation's find goes stale again (the old _audio_on line)",
+  "file": "tests/mutations.json",
+  "find": "\"find\": \"f.store_string(JSON.stringify(data))\"",
+  "replace": "\"find\": \"f.store_string(JSON.stringify(_audio_on))\"",
+  "expect": [
+   "t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught",
+   "t_every_mutation_find_occurs_exactly_once_in_its_file"
+  ],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 3 T3.1: the stale-find check counts a find that occurs twice as fine",
+  "file": "tests/test_mutation_finds.gd",
+  "find": "\t\tif n != 1:",
+  "replace": "\t\tif n < 1:",
+  "expect": ["t_every_mutation_find_occurs_exactly_once_in_its_file"],
+  "suite": "unit"
  }
 ]
