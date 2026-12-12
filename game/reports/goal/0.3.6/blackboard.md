@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -1206,9 +1206,28 @@ FAIL    unit      0 passed, 2 failed  (godot exit 1, 64 noise lines dropped)  ga
 
 2 fix rounds failed on T11.1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept T11.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T11.1 fix-round edits"`.
 
+## Resumed 2026-12-11
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md --accept T11.1 --note Designer approved 12/8: hand fix 3483da0 (Patricia, preview_tile.gd sets PatchNumber visible, hides it on non-patch tiles; Quinn's bar test drops the 144 px width check); 5 patch/preview tests green _runs/20261208-053727; recorded 12/11` (the run had stopped: `waiting-designer`).
+
+### Manual fix: T11.1 (2026-12-11T23:43:50-05:00)
+
+- Change (orchestrator, Process 9): Designer approved 12/8: hand fix 3483da0 (Patricia, preview_tile.gd sets PatchNumber visible, hides it on non-patch tiles; Quinn's bar test drops the 144 px width check); 5 patch/preview tests green _runs/20261208-053727; recorded 12/11
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 146 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 419 registered tests match 419 functions
+
 ## Result
 
-Last invocation (2026-12-08T05:35:17-05:00): waiting-designer.
+T11.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 146 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 419 registered tests match 419 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 
