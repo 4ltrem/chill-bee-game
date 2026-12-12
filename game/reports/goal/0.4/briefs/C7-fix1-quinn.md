@@ -1,0 +1,22 @@
+Goal agent run `0.4`, fix round 1 for goal C7 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+    FAIL  t_quickbuy_preview_shows_icon_of_level_buy_gives_twice  run 1 buy 30 (plant_patch at level 2) step before: the bar shows plant_patch.png | run 1 buy 36 (faster_delivery at level 1) step before: the bar shows faster_delivery_2.png | ru
+    FAIL  t_shop_compact_layout_lists_all_eight_rows_no_tabs  shop_layout 0: the compact panel lists all its rows in the Economy's upgrade order (diag: got ["Row_swarm", "Row_flight", "Row_heated_fork", "Row_gearing", "Row_spigot_flow", "Row_fa
+    FAIL  t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice  run 1 step set owned 4: the bar's tile shows 5: expected [] got ["run 1 bar owned 4: the number is not visible (diag: label /root/Main/FarmUIRoot/FarmUI/QuickBu
+    FAIL  t_preview_every_shop_row_has_tile_at_left_in_build_style_twice  run 1 step tab Sales: the tab holds its rows: expected 2 got 3 | run 1 step end: every one of the eight rows was checked: expected 9 got 10 | run 2 step tab Sales: the ta
+    FAIL  t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left  en step 30 (next=plant_patch): the bar matches the spec: expected [] got ["no bar label shows the quick note \'+15 Health\' (en) for next=plant_patch; labels
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step open: the Shop shows every row over its tabs: expected 9 got 10 | run 1 fr step open: the Shop shows every row over its tabs: expected 9 got 10 | run 2 en step open
+    FAIL  t_shop_buttons_disabled_unaffordable_maxed_locked  one row per upgrade: expected 9 got 10  (501 ms)
+    ERROR: Parameter "m" is nulTIME  t_bottling_timing  913 ms wall
+    ERROR: Parameter "m" is nuTIME  t_crank_pauses_on_back_and_resumes_on_spin  3688 ms wall
+    ERROR: Parameter "m" is nTIME  t_dev_backquote_opens  415 ms wall
+    ERROR: Parameter "m" is TIME  t_dev_panel_when_on  382 ms wall
+    ERROR: Parameter "m" isTIME  t_fork_head_colour_by_level  6337 ms wall
+
+Spec text:
+7. **Artisanal Branding: a higher jar price** (roadmap row 6; GDD §3 Tree B: "Increases base sale value per jar by +$2.50 (base cost $60, 1.25x growth, max level 10)"). Today a jar sells for `sale_value_per_jar` $3 (`game_config.gd`:23), read by `Economy.jar_value()` (`economy.gd`:171) and by `truck.gd` `load_value` (:83), which a sale pays. After this change an `artisanal` row (`artisanal_base_cost` $60, `artisanal_cost_growth` 1.25, `artisanal_max_level` 10) sits in the Sales tab (item 13) after Auto-Sell (Shop only, not a Tools row). A jar's value is `sale_value_per_jar + artisanal_value_per_level × level` (`artisanal_value_per_level` 2.5), and a load pays `floor(jars × value)`; the Sell icon's price, Auto-Sell and the summary all use that value, and the truck's coin stack follows the paid amount.
+
+Reply in at most 150 words.

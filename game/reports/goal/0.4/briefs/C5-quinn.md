@@ -18,7 +18,7 @@ Patricia and Bob are building this change in parallel (Patricia). These existing
 - `tests/test_fork_return.gd` [unit]: `t_fork_returns_to_icon_twice` (full_hive)
 - `tests/test_gearing.gd` [unit]: `_base_turns` (frame_jars), `t_gearing_turns_by_level` (turns_needed), `t_gearing_own_motor_cut` (turns_needed)
 - `tests/test_helpers_1.gd` [unit]: `_full_hive_frozen` (full_hive), `_scrape_back_in_pop` (full_hive)
-- and 39 more functions
+- and 43 more functions
 
 For each, compare what it expects with the spec text below. Update only a test whose expectation this change replaces (a flow step it now takes differently, a node it renames or removes, a value it changes), and quote the spec line in a comment beside it; most names on the list are only read, so leave those tests as they are. Change no expectation the spec does not change, and write no new tests (the contract lines do that). Do not run the tests: the goal agent runs them, with the windowed suites this list names, after the build. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
 
