@@ -4269,18 +4269,10 @@
   "suite": "unit"
  },
  {
-  "name": "0.3.6 item 2 T2.1: the icon ring is centred on the orthographic extents, not the projected tines",
+  "name": "0.3.6 item 2 T2.1: the head loop stops after the first material mesh, so only one tine is counted",
   "file": "scripts/uncap_fork.gd",
-  "find": "if projected_ok and slo.x < INF:",
-  "replace": "if false and projected_ok and slo.x < INF:",
-  "expect": ["t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice"],
-  "suite": "unit"
- },
- {
-  "name": "0.3.6 item 2 T2.1: the icon ring is centred 8 px to the left of the projected tines",
-  "file": "scripts/uncap_fork.gd",
-  "find": "var ray_dir: Vector3 = cam.project_ray_normal((slo + shi) * 0.5)",
-  "replace": "var ray_dir: Vector3 = cam.project_ray_normal((slo + shi) * 0.5 - Vector2(8.0, 0.0))",
+  "find": "\t\t\t\t_head_material = m as StandardMaterial3D   # no break: every Head mesh must be collected (the footprint needs all the tines)",
+  "replace": "\t\t\t\t_head_material = m as StandardMaterial3D   # no break: every Head mesh must be collected (the footprint needs all the tines)\n\t\t\t\tbreak",
   "expect": ["t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice"],
   "suite": "unit"
  }
