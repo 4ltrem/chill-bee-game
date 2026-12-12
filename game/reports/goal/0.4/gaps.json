@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T04:28:50-05:00",
+ "at": "2026-12-12T09:07:59-05:00",
  "unit_log": "game/reports/_runs/20261212-014155/unit.log",
  "goals": {
   "C1": {
@@ -258,8 +258,10 @@
    "evidence": [],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-12T09:07:59-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "C12": {
    "kind": "change",
@@ -633,17 +635,6 @@
  },
  "order": [
   {
-   "id": "C11",
-   "score": 9.8,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.2,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C4",
    "score": 9.8,
    "factors": {
@@ -933,5 +924,7 @@
    }
   }
  ],
- "ambiguous": []
+ "ambiguous": [
+  "C11"
+ ]
 }
