@@ -56,6 +56,9 @@ func _run() -> void:
 	root.get_node("Economy").get("config").set("base_seconds_per_jar", 1.0e9)
 	await _frames(6)
 	await Flow.shop_open(main)   # item 14: UpgradeButton sits in the shop sheet, hidden on the farm; open before the off frame so both frames match
+	# 12/12: the sheet slides for sheet_slide_seconds (wall clock); 3 frames at --max-fps 0 caught it mid-slide (UpgradeButton y 679-700, not 404)
+	await create_timer(float(root.get_node("Economy").get("config").get("sheet_slide_seconds")) + 0.15).timeout
+	await _frames(3)
 	var panel: Node = null
 	for n in root.find_children("*", "", true, false):
 		var s: Variant = n.get_script()
