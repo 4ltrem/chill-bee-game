@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: paused
+result: waiting-designer
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -333,9 +333,80 @@ No scene nodes used. No open questions.
 
 **Paused:** `tests` timed out twice with no failing test: the suite outgrew godot_run's timeout (or a test hangs), which is not a code bug, so no fix round was started. Check the newest `game/reports/_runs/*/unit.log` for the last test it reached, raise the limit in `_tools/godot_run.py` (`UNIT_CAP_S`) if the suite only grew, then run the same command again to resume.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md` (the run had stopped: `paused`).
+Branch `main`: stays on it.
+
+## Pass 3: scan (2026-12-12T04:28:50-05:00)
+
+Unit results from `game/reports/_runs/20261212-014155/unit.log`. 0 of 26 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+Next: **C11** (score 9.8: 2 goal(s) wait on it; designer feature; cost 0.2 (Patricia)).
+
+### Step: C11 (2026-12-12T04:28:51-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/C11-patricia.md` (12922 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C11-quinn.md` (5159 chars)
+- Budget guard for Patricia: override
+- Budget guard for Quinn: override
+
+**Quinn** (55,250 tokens, 3 turns, 7 s):
+
+No existing test needs changing, so I edited no files.
+
+- **Truck test:** `t_truck_crate_while_away` is about the truck being away, not time away from the game. It never loads a save.
+- **Fill-rate names:** the `base_seconds_per_jar` and `fill_multiplier` tests only read those values. Item 11 doesn't change either.
+- **Windowed suites:** `play_loop`, `r4_measure`, `snapshot_pop` and `ui_bounds_pixels` only read `base_seconds_per_jar`.
+- **Saves with no stamp:** I did not trace how these tests load saves. Item 11 earns offline time only from `now − saved stamp`, so a save with no stamp should earn nothing.
+
+Node names used: none.
+
+Open questions:
+1. What stamp value do old saves have, and does a missing stamp count as 0 seconds away? Item 11 doesn't say.
+2. If any test loads a save and then expects the hive unchanged, it would break only if that save carries a stale stamp. Nothing I opened does this.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+
+**Patricia** (70,496 tokens, 3 turns, 11 s):
+
+Item 11 was already in `game/scripts/save_game.gd`, so I changed no files. `python -I _tools/contract_check.py` passes: 0 unresolved lookups, 0 unheard signals. I did not run the test suite or the playthrough.
+
+- **How it works:** `load_game()` calls `_apply_offline(data)`. Time away is `now − saved_at`, capped at `offline_cap_seconds` and 0 if the clock went backwards.
+- **Not all three owned:** `Hive.advance(away, Economy.fill_multiplier())` fills the frames, then the overflow, and no money is earned.
+- **All three owned:** `Economy.earn(floor(jars × jar_value × offline_efficiency))` and the hive stays as saved.
+- **Result:** `offline_result` holds `{seconds, jars, money, capped}` for item 12.
+- **Placeholder:** `offline_efficiency` is 0.5.
+- **Motor and auto-scraper:** they have no upgrade yet, so "owned" reads the `dev_own_motor` and `dev_own_auto_scraper` toggles plus `auto_sell` level ≥ 1.
+- **Test hook:** `now_override` fixes the clock for tests.
+
+Quinn should test the cap, a backwards clock, both branches and `capped`. I used no scene nodes and have no open questions.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 3); end `success`
+
+- Tests this round (26): own (26): `t_barrel_eases_to_stop`, `t_bottling_starts_by_itself`, `t_camera_lid_lean_matches_hive`, `t_centrifuge_lid_paths`, `t_centrifuge_lid_rests_clear`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_config_values`, `t_crate_shows_empties`, `t_fill_multiplier`, `t_fill_multiplier_is_bees_over_base`, `t_fill_time_with_levels`, `t_fork_rules`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_heap_shows_every_cell`, `t_hive_five_upright_frames_four_walls`, `t_hive_frames_cells_aligned`, `t_hive_rate_is_live`, `t_jar_fills_then_lid`, `t_layout_no_jar_outside_crate`, `t_lid_opens_fully_before_first_pile_cell_lands_then_closes_twice`, `t_pile_shows_every_cell`, `t_summary_after_sell`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_crate_while_away`, `t_zoom_fill_and_bottling_keep_running`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+    ERROR: Parameter "m" is nulTIME  t_fork_rules  692 ms wall
+    ERROR: Parameter "m" is nuTIME  t_pile_shows_every_cell  714 ms wall
+FAIL    ui        12 passed, 1 failed  (godot exit 1, 0 noise lines dropped)  game/reports/_runs/20261212-042910/ui.log
+    FAIL  toggled off: the outline is gone again (24 samples still differ)
+```
+
+## Waiting for the designer
+
+C11: the agents changed no file, so the failing tests above were already failing before this step and are not this goal's. No fix round. The designer decides: build the goal by hand and `--accept C11`, or leave it out with `--goal` (the other goals in order).
+
 ## Result
 
-Last invocation (2026-12-12T04:26:48-05:00): paused.
+Last invocation (2026-12-12T04:31:17-05:00): waiting-designer.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
@@ -349,4 +420,6 @@ Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 | Patricia, C10 fix 2 | 205,820 | 34,753 | 11 | 25 s |
 | Quinn, C11 | 55,620 | 19,591 | 4 | 7 s |
 | Patricia, C11 | 320,308 | 33,869 | 18 | 37 s |
-| **Total** | **2,909,214** | | | |
+| Quinn, C11 | 55,250 | 19,491 | 3 | 7 s |
+| Patricia, C11 | 70,496 | 25,633 | 3 | 11 s |
+| **Total** | **3,034,960** | | | |

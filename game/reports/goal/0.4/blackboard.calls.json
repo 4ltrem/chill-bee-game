@@ -62,5 +62,21 @@
   "turns": 18,
   "seconds": 37,
   "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Quinn, C11",
+  "tokens": 55250,
+  "final": 19491,
+  "turns": 3,
+  "seconds": 7,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Patricia, C11",
+  "tokens": 70496,
+  "final": 25633,
+  "turns": 3,
+  "seconds": 11,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
  }
 ]
