@@ -53,7 +53,9 @@ var capacity: int:
 
 var overflow_capacity: float:
 	get:
-		return float(capacity * config.overflow_hives)
+		# 0.4 item 9: the buffer grows with Overflow Storage (and with Deep Frame, through capacity)
+		var lv: int = clampi(UpgradeLevel.of("overflow_storage"), 0, config.overflow_storage_max_level)
+		return float(capacity) * (float(config.overflow_hives) + config.overflow_storage_hives_per_level * float(lv))
 
 
 func _init() -> void:

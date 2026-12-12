@@ -442,7 +442,7 @@ func t_quickbuy_every_quick_note_fits_one_line_in_the_bar_en_fr() -> void:
 			await _frames(3)
 			ck(nm.get_combined_minimum_size().x <= nm.size.x + 0.5, "%s %s: '%s' needs %s px, the label is %s px wide" % [lang, id, text, str(nm.get_combined_minimum_size().x), str(nm.size.x)])
 			eq(nm.get_line_count(), 1, "%s %s: '%s' is one line" % [lang, id, text])
-			ck(_cb_viewport().encloses(bar.get_global_rect()), "%s %s: the bar %s stays whole on screen" % [lang, id, str(bar.get_global_rect())])
+			ck(_cb_viewport().encloses(bar.get_global_rect()), "%s %s: the bar %s stays whole on screen (diag: viewport %s, bar local pos %s, bar min %s, label size %s min %s, text '%s')" % [lang, id, str(bar.get_global_rect()), str(_cb_viewport()), str(bar.position), str(bar.get_combined_minimum_size()), str(nm.size), str(nm.get_combined_minimum_size()), text])
 		_pt_drop(m)
 	_fin()
 

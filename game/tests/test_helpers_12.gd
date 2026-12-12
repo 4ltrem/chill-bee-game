@@ -11,6 +11,7 @@ const RD_CFG: Dictionary = {
 	"swarm": "swarm_fill_bonus_per_level", "flight": "flight_speed_bonus_per_level", "heated_fork": "heated_fork_radius_bonus_per_level",
 	"gearing": "gearing_cut_per_level", "spigot_flow": "spigot_flow_cut_per_level", "faster_delivery": "faster_delivery_trip_cut_per_level",
 	"deep_frame": "deep_frame_jars_per_level",   # spec 0.4 item 5: whole jars per level, not a fraction
+	"overflow_storage": "overflow_storage_hives_per_level",   # spec 0.4 item 9: 0.5 hive per level (shown as a percent here: the note's wording is not in the spec)
 	"artisanal": "artisanal_value_per_level",   # spec 0.4 item 7: dollars per jar per level (note "+$2.50 per jar")
 	"auto_sell": "", "plant_patch": "habitat_health_per_patch",
 }

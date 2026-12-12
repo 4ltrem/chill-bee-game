@@ -8,7 +8,8 @@ const CB_TAB_ROWS: Dictionary = {   # 0.3.1 item 3, Tree map: tab suffix -> its 
 	"Bees": ["Row_swarm", "Row_flight"],
 	# spec 0.4 item 13: "Hive holds Heated Fork, Long Fork, Deep Frame, Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow;
 	# Sales holds Faster Delivery, Auto-Sell and Artisanal Branding" (existing rows only; add the new ones with their purchase goals)
-	"Hive": ["Row_heated_fork", "Row_gearing", "Row_deep_frame"],
+	# spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab (Shop only)"
+	"Hive": ["Row_heated_fork", "Row_gearing", "Row_deep_frame", "Row_overflow_storage"],
 	"Machines": ["Row_spigot_flow"],
 	"Sales": ["Row_faster_delivery", "Row_auto_sell", "Row_artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["Row_plant_patch"],
@@ -259,6 +260,7 @@ const CB_ROW_KEYS: Dictionary = {   # 0.3.1 item 3 Tree map: Shop row node -> it
 	"Row_swarm": "shop_row_swarm", "Row_flight": "shop_row_endurance", "Row_heated_fork": "shop_row_fork", "Row_gearing": "shop_row_gearing",
 	"Row_spigot_flow": "shop_row_spigot", "Row_faster_delivery": "shop_row_delivery", "Row_auto_sell": "shop_row_autosell",
 	"Row_deep_frame": "shop_row_deepframe",   # spec 0.4 item 5; key as shop_ui.gd:18
+	"Row_overflow_storage": "shop_row_overflow",   # spec 0.4 item 9; key as shop_ui.gd:18
 	"Row_artisanal": "shop_row_artisanal",   # spec 0.4 item 7; key as shop_ui.gd:18 (journal.csv:92)
 	"Row_plant_patch": "shop_row_patch",
 }

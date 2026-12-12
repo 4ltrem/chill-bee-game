@@ -123,7 +123,11 @@ extends Resource
 @export var deep_frame_cost_growth: float = 1.45       # GDD 3 Tree B (spec 0.4 item 5)
 @export var deep_frame_max_level: int = 3              # GDD 3 Tree B (spec 0.4 item 5)
 @export var deep_frame_jars_per_level: int = 1         # spec 0.4 item 5: 2, 3, 4, 5 jars per frame
-@export var artisanal_base_cost: float = 60.0          # GDD 3 Tree B (spec 0.4 item 7)
+@export var overflow_storage_base_cost: float = 120.0  # PLACEHOLDER, errs slow (spec 0.4 item 9)
+@export var overflow_storage_cost_growth: float = 1.40 # PLACEHOLDER (spec 0.4 item 9)
+@export var overflow_storage_max_level: int = 3        # PLACEHOLDER (spec 0.4 item 9)
+@export var overflow_storage_hives_per_level: float = 0.5   # PLACEHOLDER: buffer 1, 1.5, 2, 2.5 hives (spec 0.4 item 9)
+@export var artisanal_base_cost: float = 60.0         # GDD 3 Tree B (spec 0.4 item 7)
 @export var artisanal_cost_growth: float = 1.25        # GDD 3 Tree B (spec 0.4 item 7)
 @export var artisanal_max_level: int = 10              # GDD 3 Tree B (spec 0.4 item 7)
 @export var artisanal_value_per_level: float = 2.5     # GDD 3 Tree B (spec 0.4 item 7): +$2.50 per jar per level

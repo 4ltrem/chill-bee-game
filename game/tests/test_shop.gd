@@ -3,7 +3,7 @@ extends "res://tests/test_lid_clip.gd"
 # Quinn: 0.2 item 1 (upgrade shop rows), written from game/specs/0.2-first-automation.md (item 1) and game/specs/0.2-node-handoff.md.
 # Every expected number is read from the config: floori(base * growth^level), the max level, the Auto-Sell gate level.
 
-const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Deep Frame", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
+const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Deep Frame", "Overflow Storage", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab" (name assumed "Overflow Storage"); spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
 # spec 0.2 item 12: "Spigot Flow ... A new shop row after Centrifuge Gearing: base $30, 1.20x growth, max level 5" (seven rows now)
 # id -> [base key, growth key, max key]; Auto-Sell is a one-time buy (max 1, price auto_sell_cost, no growth)
 const _SHOP_KEYS: Dictionary = {
@@ -14,10 +14,11 @@ const _SHOP_KEYS: Dictionary = {
 	"spigot_flow": ["spigot_flow_base_cost", "spigot_flow_cost_growth", "spigot_flow_max_level"],
 	"faster_delivery": ["faster_delivery_base_cost", "faster_delivery_cost_growth", "faster_delivery_max_level"],
 	"deep_frame": ["deep_frame_base_cost", "deep_frame_cost_growth", "deep_frame_max_level"],   # spec 0.4 item 5: $150, 1.45x, max 3
+	"overflow_storage": ["overflow_storage_base_cost", "overflow_storage_cost_growth", "overflow_storage_max_level"],   # spec 0.4 item 9: $120, 1.40x, max 3
 	"artisanal": ["artisanal_base_cost", "artisanal_cost_growth", "artisanal_max_level"],   # spec 0.4 item 7: $60, 1.25x, max 10
 }
-const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
-const _SHOP_AUTO_IDX: int = 7   # index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
+const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "overflow_storage", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 9: overflow_storage in the Hive tab after deep_frame; spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
+const _SHOP_AUTO_IDX: int = 8  # index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
 
 
 func _shop_expect_cost(id: String, lvl: int) -> int:
@@ -68,8 +69,8 @@ const _SHOP_TAB_IDS: Dictionary = {
 	# spec 0.4 item 5: "a `deep_frame` row ... sits in the Hive tab" (after Faster Delivery, before Auto-Sell)
 	# spec 0.4 item 13: "the tabs are, in order, Bees, Hive, Machines, Sales, Habitat, Research, Refinery. Hive holds Heated Fork, Long Fork, Deep Frame,
 	# Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow; Sales holds Faster Delivery, Auto-Sell and Artisanal Branding."
-	# Only rows that exist in Economy.UPGRADE_IDS are listed (long_fork, overflow_storage, motor, auto_scraper, artisanal_branding arrive with their purchase goals: add them here then).
-	"Hive": ["heated_fork", "gearing", "deep_frame"],
+	# Only rows that exist in Economy.UPGRADE_IDS are listed (long_fork, motor, auto_scraper, artisanal_branding arrive with their purchase goals: add them here then).
+	"Hive": ["heated_fork", "gearing", "deep_frame", "overflow_storage"],   # spec 0.4 item 9: the `overflow_storage` row sits in the Hive tab
 	"Machines": ["spigot_flow"],
 	"Sales": ["faster_delivery", "auto_sell", "artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["plant_patch"],

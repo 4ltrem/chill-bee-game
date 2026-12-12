@@ -58,7 +58,7 @@ func buy_swarm() -> bool:
 
 
 # --- 0.2 item 1: one table of upgrades (id, name, config keys, gate); shop_ui.gd builds one row per entry, in this order ---
-const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
+const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
 
 signal upgrade_changed(id: String, level: int)
 
@@ -76,6 +76,7 @@ func upgrade_name(id: String) -> String:
 		"spigot_flow": return "Spigot Flow"
 		"faster_delivery": return "Faster Delivery"
 		"deep_frame": return "Deep Frame"
+		"overflow_storage": return "Overflow Storage"
 		"auto_sell": return "Auto-Sell"
 		"artisanal": return "Artisanal Branding"
 		"plant_patch": return "Plant wildflower patch"
@@ -108,6 +109,7 @@ func max_level(id: String) -> int:
 		"spigot_flow": return config.spigot_flow_max_level
 		"faster_delivery": return config.faster_delivery_max_level
 		"deep_frame": return config.deep_frame_max_level
+		"overflow_storage": return config.overflow_storage_max_level
 		"auto_sell": return 1
 		"artisanal": return config.artisanal_max_level
 		"plant_patch": return config.patch_slots
@@ -134,6 +136,7 @@ func cost(id: String) -> int:
 		"spigot_flow": return floori(config.spigot_flow_base_cost * pow(config.spigot_flow_cost_growth, lv))
 		"faster_delivery": return floori(config.faster_delivery_base_cost * pow(config.faster_delivery_cost_growth, lv))
 		"deep_frame": return floori(config.deep_frame_base_cost * pow(config.deep_frame_cost_growth, lv))
+		"overflow_storage": return floori(config.overflow_storage_base_cost * pow(config.overflow_storage_cost_growth, lv))
 		"auto_sell": return floori(config.auto_sell_cost)
 		"artisanal": return floori(config.artisanal_base_cost * pow(config.artisanal_cost_growth, lv))
 		"plant_patch": return floori(config.patch_base_cost * pow(config.patch_cost_growth, lv))

@@ -4,7 +4,7 @@ extends "res://tests/test_carried_d.gd"
 # Node names from the spec: QuickBuy (the bar under FarmUI), QuickBuyButton; no QuickBuyPrice. The name label is not named by the spec: the first Label under QuickBuy.
 # Expected rows, prices and unlocks come from the config and the Shop's rows (the eight, in Shop order); taps are real mouse events.
 
-const QB_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell", "artisanal", "plant_patch"]   # spec 0.4 item 7: artisanal after Auto-Sell; Shop order (0.3.1 item 3 Tree map); spec 0.4 item 5: deep_frame sits in the Hive tab after faster_delivery
+const QB_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab (Shop only)", placed after deep_frame (UPGRADE_IDS order assumed); spec 0.4 item 7: artisanal after Auto-Sell; Shop order (0.3.1 item 3 Tree map); spec 0.4 item 5: deep_frame sits in the Hive tab after faster_delivery
 
 
 ## The farm view at 720 x 1280 in `lang` with shop_layout 1 and bottom_slot 1 (the config is set before the scene is made; _cleanup restores it).
