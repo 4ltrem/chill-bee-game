@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T13:11:11-05:00",
+ "at": "2026-12-12T16:24:03-05:00",
  "unit_log": "game/reports/_runs/20261212-124459/unit.log",
  "goals": {
   "C1": {
@@ -44,10 +44,16 @@
     2
    ],
    "depends": [],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
-   "waits_on_tests": false,
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "ledger",
+     "name": "ae93e91",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
    "questions": [],
    "ambiguous": false
   },
@@ -728,17 +734,6 @@
  },
  "order": [
   {
-   "id": "C2",
-   "score": 9.59,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.41,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "C3",
    "score": 9.59,
    "factors": {
@@ -838,6 +833,17 @@
    }
   },
   {
+   "id": "T2.1",
+   "score": 1.86,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.14,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
    "id": "T4.1",
    "score": 1.86,
    "factors": {
@@ -912,21 +918,7 @@
     "cost": 0.14,
     "ready": 0,
     "blocked_by": [
-     "C2",
      "C3"
-    ]
-   }
-  },
-  {
-   "id": "T2.1",
-   "score": 0.0,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 0,
-    "blocked_by": [
-     "C2"
     ]
    }
   },
