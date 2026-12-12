@@ -1,0 +1,16 @@
+Goal agent run `0.4`, fix round 1 for goal C6 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      38 passed, 1 failed  (godot exit 1, 1087 noise lines dropped)  game/reports/_runs/20261212-173236/unit.log
+    FAIL  t_hive_five_upright_frames_four_walls  FrameBars holds exactly 5 frame bars (10)  (935 ms)
+    ERROR: Parameter "m" is nulTIME  t_fill_time_level0  869 ms wall
+    ERROR: Condition "slot >= slot_max" is true. Returning: nullptr
+    ERROR: Parameter "m" is nTIME  t_node_contract  923 ms wall
+    ERROR: Parameter "m" is TIME  t_second_stop_fork_icon_tap  3721 ms wall
+
+Spec text:
+6. **Deep Frame: deeper frames and the zoom framing** (roadmap row 5; GDD §3 Tree B: "Deep frames are twice as long as standard frames, so they fill more of the screen while uncapping"). Today a frame is `grid_rows` 2 rows deep (`game_config.gd`:26), it rises `frame_rise` 0.92 (:60), and the first zoom's ortho size is `zoom_size` 9.0 (:66; `main.gd` `zoom_size`, :735). After this change, from Deep Frame level 1 a frame has `grid_rows × deep_frame_rows_factor` rows (`deep_frame_rows_factor` 2, so 4), rises `deep_frame_rise` and is framed at `deep_frame_zoom_size` (placeholders Patricia sets so the whole risen frame and the bucket show at 720 × 1280 and no cell is drawn under `min_cell_px` 20 px). Cell value follows item 5's jars over the new cell count. Bob's `FrameBar` slots in `hive.tscn` get a deep version (`FrameBarDeep1`..`5`, colorbox, twice as long), shown from level 1. Level 0 looks as today.
+
+Reply in at most 150 words.

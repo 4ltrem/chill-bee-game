@@ -136,3 +136,5 @@ Built one at a time: check, commit, write result and evidence into **Progress**,
 
 ## Progress
 
+- 12/12 ~02:00, CP0 (partial; plan run started by the designer): 0b and 0d done in 7acc6f2 (`.gitignore:22`, tag `pre-godot-4.7`). Review R1-R8 folded in (6486e01). Rex 0c on 4.2.1: `all --time-scale 6 --shards 4` unit 427/428 (`t_crate_fulls_fly_to_truck_on_return` "expected 3 got 0", the known x6 flake; `_runs/20261212-014155`), play 252, measure 19, snapshot 12, ui 13, touch 4 all PASS; x1 names 11/11 (`_runs/20261212-015219`). `mutate.py` full run stopped at 40/454 by the lead: its baseline unit run timed out at 15 min with 279 failing and every mutation printed BROKEN (mutate's full-run baseline needs a look before it is a usable parity number); ui_shots and build not taken. **Baseline is stale once 0.4 (`game/specs/0.4-full-automation.md`, designer /goal 12/12) is built: re-run 0c after the 0.4 run.** 0a waits on the designer's download.
+

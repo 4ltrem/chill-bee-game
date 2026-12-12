@@ -1,0 +1,15 @@
+Goal agent run `0.4`, spec `game/specs/0.4-full-automation.md`, goal C6. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Build your part (scripts/) of this change. Bob works on the scenes in parallel; the handoff is your contract. Run `python -I _tools/contract_check.py` before you finish. Where a panel sits, how it opens and what fits on screen come from the designer's Claude Design canvas: read `UI_DESIGN.md` and the matching board in `proposals/design/ui-screens-mockup/project/` for the look and placement of what the spec item asks for. Build only what the spec asks (a board part it does not name, like tabs, waits for a later revision); where the spec text differs, the spec wins. Before writing any `(designer)` row, look for the answer in `UI_DESIGN.md`, the canvas boards, `README.md` (Outstanding TBDs), `proposals/design/ui-screens.md` and `_meta/sessions/*/decisions.md`: if one answers it, apply that answer and cite the file. If the topic is already a listed TBD, build the placeholder, name the TBD and go on; it is not a question. Ask only when none of them covers it. STYLE_GUIDE minimums are approved values, not votes: raise a touch target below 120 px to 120 and a font below 28 px to 28 without asking, and say so in your reply. 
+
+Your contract lines:
+- Item 6: rows from level 1, `deep_frame_rise`, `deep_frame_zoom_size` in `main.gd` `zoom_size`, the deep frame bars shown.
+
+Spec text:
+6. **Deep Frame: deeper frames and the zoom framing** (roadmap row 5; GDD §3 Tree B: "Deep frames are twice as long as standard frames, so they fill more of the screen while uncapping"). Today a frame is `grid_rows` 2 rows deep (`game_config.gd`:26), it rises `frame_rise` 0.92 (:60), and the first zoom's ortho size is `zoom_size` 9.0 (:66; `main.gd` `zoom_size`, :735). After this change, from Deep Frame level 1 a frame has `grid_rows × deep_frame_rows_factor` rows (`deep_frame_rows_factor` 2, so 4), rises `deep_frame_rise` and is framed at `deep_frame_zoom_size` (placeholders Patricia sets so the whole risen frame and the bucket show at 720 × 1280 and no cell is drawn under `min_cell_px` 20 px). Cell value follows item 5's jars over the new cell count. Bob's `FrameBar` slots in `hive.tscn` get a deep version (`FrameBarDeep1`..`5`, colorbox, twice as long), shown from level 1. Level 0 looks as today.
+
+Recipes: `game/RECIPES.md` says how to add what the game already has (a panel, a corner icon, a translated label, a config value, a Dev button, a toast, their tests). Follow the one that fits instead of working it out again.
+
+Code map: run `python -I _tools/code_map.py --for FrameBar,FrameBar1,FrameBarDeep1,FrameBarDeep5,deep_frame_rise,deep_frame_rows_factor,deep_frame_zoom_size,frame_rise,game_config,grid_rows,min_cell_px,zoom_size` (too long to inline) and read it before opening any script.
+
+Reply in at most 150 words: files changed, node names used, open questions.

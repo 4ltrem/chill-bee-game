@@ -120,3 +120,5 @@ Built one at a time: check, commit, write result and evidence into **Progress**,
 
 ## Progress
 
+- 12/12 ~16:40, CP1 partial while the 0.4 run was live (designer: start the new scripts while away; nothing wired): `label_check.py` + test (6 OK), `gd_lint.py` + test (9 OK, `game/scripts/*.gd` exit 0), `upgrade_tables.py` + test, `approve_spec.py` + test (both "all passed", checked by the lead). Not yet committed (pre-commit `consistency.py` may want their `_tools/CONTEXT.md` rows: add them in CP2). `label_check.py` caught a live gap at once: C3's `shop_needs_longfork` was hand-added to journal.csv; the lead renamed the pre-added `shop_needs_long_fork` row in `content/ui-labels.md` to it and regenerated (label_check OK). Deferred until the run ends: T1's `build_csv()` extraction (R5; label_check copies `journal_csv.main()` logic for now), all of T2, the guard rule 8 and `checkpoint.py` path in T4, the runner locks in T5, the pre-commit line in T3.
+
