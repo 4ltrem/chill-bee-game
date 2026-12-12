@@ -327,6 +327,11 @@ func gears_shown() -> int:
 	return gearing_level() + 1
 
 
+## Back at the second stop: drop a crank that was waiting for the lid (the bucket stays FULL).
+func cancel_queued_crank() -> void:
+	_crank_queued = false
+
+
 ## The centrifuge icon was tapped: start cranking.
 func begin_crank() -> void:
 	if state != State.FULL:

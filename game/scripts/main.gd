@@ -785,6 +785,8 @@ func leave_second_stop() -> void:
 	if _centrifuge != null and _centrifuge.state == Centrifuge.State.CRANKING:
 		_crank_paused = true   # 0.1.4 item 15: no turn counts off the second stop; progress is kept
 		_centrifuge.crank_enabled = false
+	elif _centrifuge != null:
+		_centrifuge.cancel_queued_crank()   # row 20: a crank queued behind the landing lid must not start off the second stop
 	_leave_second_stop_hud()
 	if _harvest_ui != null:
 		_harvest_ui.hide_zoom()

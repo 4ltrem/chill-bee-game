@@ -153,26 +153,24 @@ func t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns
 	if int(cen.get("state")) == cranking and not bool(cen.get("crank_enabled")):
 		ck(icon.is_visible_in_tree(), "A: the crank is paused, so the Spin icon shows | log=%s" % str(log))
 	# B: crank it to done in the farm view (whatever the state allows), let bottling finish; the bucket FULL again shows Spin
+	var bottled: Array = [0]
+	cen.connect("bottling_done", func(_j: Variant) -> void: bottled[0] = int(bottled[0]) + 1)
+	if int(cen.get("state")) == full or (int(cen.get("state")) == cranking and not bool(cen.get("crank_enabled"))):
+		# after the fix Back cancels the queued crank: the bucket stays FULL on the farm view with Spin showing; start the crank the real way
+		log.append(_ll_row2("b-tap", m, cen, pile, icon))
+		ck(icon.is_visible_in_tree(), "B: the bucket is FULL on the farm view so the Spin icon shows before the tap | log=%s" % str(log))
+		await fi.tap_at(icon.get_global_rect().get_center())
+		ck(await _until(func() -> bool: return cen.get("state") == cranking and bool(cen.get("crank_enabled")), settle), "B: tapping Spin cranks at the second stop | log=%s" % str(log))
 	if int(cen.get("state")) == cranking and bool(cen.get("crank_enabled")):
 		_crank_done(cen)
 	_begin_bottling(cen)
-	var t1: int = _gms()
 	var budget: float = float(cv("bottling_seconds_per_jar")) * (float(cap) + 4.0) + settle * 2.0 + 10.0
-	var reached_full: bool = false
-	var seen_empty: bool = false
-	while float(_gms() - t1) < budget * 1000.0:
-		await process_frame
-		var s2: int = int(cen.get("state"))
-		if s2 != last:
-			last = s2
-			log.append(_ll_row2("b-s%d" % s2, m, cen, pile, icon))
-		if s2 == _st(cen, "DONE"):
+	# bottling_done fires once the jars are poured; then the pile refills the bucket (FULL). No need to catch EMPTY between frames.
+	var reached_full: bool = await _until(func() -> bool:
+		if cen.get("state") == _st(cen, "DONE"):
 			_begin_bottling(cen)
-		if s2 == _st(cen, "EMPTY"):
-			seen_empty = true
-		if seen_empty and s2 == full:
-			reached_full = true
-			break
+		return int(bottled[0]) > 0 and cen.get("state") == full, budget)
+	log.append(_ll_row2("b-refill", m, cen, pile, icon))
 	if reached_full:
 		await _wait(settle)   # the lid lands, any crank the game starts by itself settles
 	log.append(_ll_row2("b-end", m, cen, pile, icon))
