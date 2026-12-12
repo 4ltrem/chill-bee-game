@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -1731,9 +1731,18 @@ FAIL    unit      no total line  (godot exit 3221225477, 708 noise lines dropped
 
 2 fix rounds failed on C1: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C1 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C1 --note Main session (L73): uncap_fork.gd _collect_head/_select_head use plain arrays + assign() (Godot 4.2.1 crashed 0xC0000005 on typed arrays held in a Dictionary); test_speed.gd WALL_CLOCK_ALLOWLIST allows save_game.gd (0.1.3 spec item 1: offline earnings use wall-clock time on purpose); quick_note_long_fork 'One sweep'. Rex: full sharded unit 426/428 no crash (_runs/20261212-124459), the 2 reds PASS after (_runs/20261212-125445).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C1 (2026-12-12T12:55:37-05:00)
+
+- Change (orchestrator, Process 9): Main session (L73): uncap_fork.gd _collect_head/_select_head use plain arrays + assign() (Godot 4.2.1 crashed 0xC0000005 on typed arrays held in a Dictionary); test_speed.gd WALL_CLOCK_ALLOWLIST allows save_game.gd (0.1.3 spec item 1: offline earnings use wall-clock time on purpose); quick_note_long_fork 'One sweep'. Rex: full sharded unit 426/428 no crash (_runs/20261212-124459), the 2 reds PASS after (_runs/20261212-125445).
+- Accepted: checkpoint `bcb48a8` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T12:43:49-05:00): waiting-designer.
+C1 accepted with a manual fix (checkpoint `bcb48a8` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
