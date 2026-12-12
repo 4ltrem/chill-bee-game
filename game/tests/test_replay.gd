@@ -18,6 +18,7 @@ func _replay(path: String) -> Object:
 
 
 # 0.3.6 item 4: "re-record the replay drag fixture with the tines over the comb" (designer, 2026-12-01); both tests renamed back, listed in run_tests.gd.
+# goal T4.1
 func t_replay_fill_and_back() -> void:
 	Engine.time_scale = 1.0   # one drag motion per frame: 1/60 s frames (FIXED_FPS_TESTS in run_tests.gd); the runner restores the run's scale for the next test
 	var rec: Dictionary = InputRecorder.load_recording(FIXTURE)
@@ -48,6 +49,7 @@ func t_replay_fill_and_back() -> void:
 ## The test can fail for the right reason: the same recording without its last two events (Back's press and release) must not end at the
 ## second stop; the camera stays on the first zoom (the bucket filled, the frames were not all done).
 # 0.3.6 item 4: renamed back from t_probe_ (fixture re-recorded with the tines over the comb, the same drag_rows stroke).
+# goal T4.1
 func t_replay_without_back_stays_in_zoom() -> void:
 	Engine.time_scale = 1.0   # as t_replay_fill_and_back
 	var rec: Dictionary = InputRecorder.load_recording(FIXTURE)
