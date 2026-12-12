@@ -61,7 +61,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_row_longfork | Hive tab row (0.4 item 1) | Long Fork |
 | shop_desc_long_fork | row description (placeholder) | One sweep uncaps the whole frame |
 | shop_note_long_fork | row note (placeholder) | Uncaps a frame in one sweep |
-| quick_note_long_fork | QuickBuy note (placeholder) | One-sweep uncapping |
+| quick_note_long_fork | QuickBuy note (placeholder; short so the bar stays on screen) | One sweep |
 | shop_needs_heated | Long Fork lock line | Needs Heated Fork %d |
 | shop_row_motor | Machines tab row (0.4 item 2) | Centrifuge Motor |
 | shop_desc_motor | row description (placeholder) | The centrifuge spins by itself |
@@ -179,7 +179,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_row_longfork | ligne, onglet Ruche (0.4 item 1) | Longue fourchette |
 | shop_desc_long_fork | description de ligne (placeholder) | Un seul geste désopercule tout le cadre |
 | shop_note_long_fork | note de ligne (placeholder) | Désopercule un cadre d'un geste |
-| quick_note_long_fork | note QuickBuy (placeholder) | Désoperculation d'un geste |
+| quick_note_long_fork | note QuickBuy (placeholder) | D'un geste |
 | shop_needs_heated | verrou de la Longue fourchette | Requiert Fourchette chauffante %d |
 | shop_row_motor | ligne, onglet Machines (0.4 item 2) | Moteur de centrifugeuse |
 | shop_desc_motor | description de ligne (placeholder) | La centrifugeuse tourne seule |
@@ -323,7 +323,7 @@ quick_note_overflow_storage,"+%d%% Buffer","+%d %% Réserve"
 shop_row_longfork,"Long Fork","Longue fourchette"
 shop_desc_long_fork,"One sweep uncaps the whole frame","Un seul geste désopercule tout le cadre"
 shop_note_long_fork,"Uncaps a frame in one sweep","Désopercule un cadre d'un geste"
-quick_note_long_fork,"One-sweep uncapping","Désoperculation d'un geste"
+quick_note_long_fork,"One sweep","D'un geste"
 shop_needs_heated,"Needs Heated Fork %d","Requiert Fourchette chauffante %d"
 shop_row_motor,"Centrifuge Motor","Moteur de centrifugeuse"
 shop_desc_motor,"The centrifuge spins by itself","La centrifugeuse tourne seule"

@@ -100,7 +100,7 @@ quick_note_overflow_storage,+%d%% Buffer,+%d %% Réserve
 shop_row_longfork,Long Fork,Longue fourchette
 shop_desc_long_fork,One sweep uncaps the whole frame,Un seul geste désopercule tout le cadre
 shop_note_long_fork,Uncaps a frame in one sweep,Désopercule un cadre d'un geste
-quick_note_long_fork,One-sweep uncapping,Désoperculation d'un geste
+quick_note_long_fork,One sweep,D'un geste
 shop_needs_heated,Needs Heated Fork %d,Requiert Fourchette chauffante %d
 shop_row_motor,Centrifuge Motor,Moteur de centrifugeuse
 shop_desc_motor,The centrifuge spins by itself,La centrifugeuse tourne seule
