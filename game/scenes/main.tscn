@@ -20,6 +20,7 @@
 [ext_resource type="Script" path="res://scripts/floating_icon.gd" id="8_icon"]
 [ext_resource type="PackedScene" path="res://scenes/props/uncapping_fork.tscn" id="uncap_fork_scene"]
 [ext_resource type="Script" path="res://scripts/modal_panel.gd" id="modal_panel_script"]
+[ext_resource type="PackedScene" path="res://scenes/props/auto_scraper.tscn" id="auto_scraper_scene"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_wildflower"]
 bg_color = Color(0.97, 0.66, 0.78, 1)
@@ -366,6 +367,9 @@ mesh = SubResource("Mesh_ground")
 
 [node name="Hive" parent="FarmWorld" instance=ExtResource("2_hive")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
+
+[node name="AutoScraper" parent="FarmWorld/Hive" instance=ExtResource("auto_scraper_scene")]
+visible = false
 
 [node name="Flowers" type="Node3D" parent="FarmWorld"]
 

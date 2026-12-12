@@ -182,7 +182,7 @@ func _apply_offline(data: Dictionary) -> void:
 	var cap: float = maxf(cfg.offline_cap_seconds, 0.0)
 	var away: float = minf(raw, cap)
 	var mult: float = Economy.fill_multiplier()
-	var automated: bool = cfg.dev_own_motor and cfg.dev_own_auto_scraper and Economy.level("auto_sell") >= 1   # the motor and scraper have no upgrade yet: Dev toggles
+	var automated: bool = Economy.owns_motor() and Economy.owns_auto_scraper() and Economy.level("auto_sell") >= 1   # bought or Dev toggle
 	var jars: float = away * mult / cfg.base_seconds_per_jar
 	offline_result["seconds"] = away
 	offline_result["capped"] = raw > cap

@@ -3,7 +3,7 @@ extends "res://tests/test_lid_clip.gd"
 # Quinn: 0.2 item 1 (upgrade shop rows), written from game/specs/0.2-first-automation.md (item 1) and game/specs/0.2-node-handoff.md.
 # Every expected number is read from the config: floori(base * growth^level), the max level, the Auto-Sell gate level.
 
-const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Long Fork", "Centrifuge Gearing", "Deep Frame", "Overflow Storage", "Motor", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab" (name assumed "Overflow Storage"); spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
+const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Long Fork", "Centrifuge Gearing", "Deep Frame", "Overflow Storage", "Motor", "Auto-Scraper", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab" (name assumed "Overflow Storage"); spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
 # spec 0.2 item 12: "Spigot Flow ... A new shop row after Centrifuge Gearing: base $30, 1.20x growth, max level 5" (seven rows now)
 # id -> [base key, growth key, max key]; Auto-Sell is a one-time buy (max 1, price auto_sell_cost, no growth)
 const _SHOP_KEYS: Dictionary = {
@@ -17,8 +17,8 @@ const _SHOP_KEYS: Dictionary = {
 	"overflow_storage": ["overflow_storage_base_cost", "overflow_storage_cost_growth", "overflow_storage_max_level"],   # spec 0.4 item 9: $120, 1.40x, max 3
 	"artisanal": ["artisanal_base_cost", "artisanal_cost_growth", "artisanal_max_level"],   # spec 0.4 item 7: $60, 1.25x, max 10
 }
-const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "overflow_storage", "motor", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 2: motor leads the Machines tab (item 13); spec 0.4 item 9: overflow_storage in the Hive tab after deep_frame; spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
-const _SHOP_AUTO_IDX: int = 10  # spec 0.4 item 2: the motor row joins Machines before Spigot Flow, so auto_sell moves from 9 to 10; spec 0.4 item 1: the long_fork row sits after Heated Fork, so auto_sell moves from 8 to 9; index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
+const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "overflow_storage", "motor", "auto_scraper", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 3: "a one-time `auto_scraper` row ... sits in the Shop's Machines tab (item 13)", after motor (item 13: "the motor, the auto-scraper and Spigot Flow"); spec 0.4 item 2: motor leads the Machines tab (item 13); spec 0.4 item 9: overflow_storage in the Hive tab after deep_frame; spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
+const _SHOP_AUTO_IDX: int = 11  # spec 0.4 item 3: the auto_scraper row joins Machines between motor and Spigot Flow, so auto_sell moves from 10 to 11; spec 0.4 item 2: the motor row joins Machines before Spigot Flow, so auto_sell moves from 9 to 10; spec 0.4 item 1: the long_fork row sits after Heated Fork, so auto_sell moves from 8 to 9; index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
 
 
 func _shop_expect_cost(id: String, lvl: int) -> int:
@@ -28,6 +28,8 @@ func _shop_expect_cost(id: String, lvl: int) -> int:
 		return floori(float(cv("long_fork_cost")))
 	if id == "motor":   # spec 0.4 item 2: "a one-time `motor` row (cost `motor_cost` $150"
 		return floori(float(cv("motor_cost")))
+	if id == "auto_scraper":   # spec 0.4 item 3: "cost `auto_scraper_cost` $400"
+		return floori(float(cv("auto_scraper_cost")))
 	var k: Array = _SHOP_KEYS[id]
 	return floori(float(cv(k[0])) * pow(float(cv(k[1])), float(lvl)))
 
@@ -38,7 +40,7 @@ func _shop_max(id: String) -> int:
 
 ## One-time buys (spec 0.4 item 1: the Long Fork is "one-time"; Auto-Sell too): one price, "Owned" once bought.
 func _shop_one_time(id: String) -> bool:
-	return id == "auto_sell" or id == "long_fork" or id == "motor"
+	return id == "auto_sell" or id == "long_fork" or id == "motor" or id == "auto_scraper"   # spec 0.4 item 3: "a one-time `auto_scraper` row"
 
 
 ## spec 0.4 item 1: the Long Fork is "locked until Heated Fork reaches `long_fork_unlock_heated_level`"; opens it.
@@ -49,6 +51,11 @@ func _shop_open_long_fork() -> void:
 ## spec 0.4 item 2: the motor is "locked until Gearing reaches `motor_unlock_gearing_level` 2"; opens it.
 func _shop_open_motor() -> void:
 	_eco().call("set_level", "gearing", int(cv("motor_unlock_gearing_level")))
+
+
+## spec 0.4 item 3: the auto-scraper is "locked until the Long Fork is owned" (gate line "Needs Long Fork"); opens it.
+func _shop_open_auto_scraper() -> void:
+	_eco().call("set_level", "long_fork", 1)
 
 
 func _shop_unlock_level() -> int:
@@ -90,7 +97,7 @@ const _SHOP_TAB_IDS: Dictionary = {
 	# Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow; Sales holds Faster Delivery, Auto-Sell and Artisanal Branding."
 	# Only rows that exist in Economy.UPGRADE_IDS are listed (long_fork, motor, auto_scraper, artisanal_branding arrive with their purchase goals: add them here then).
 	"Hive": ["heated_fork", "long_fork", "gearing", "deep_frame", "overflow_storage"],   # spec 0.4 item 1: the `long_fork` row "sits in the Shop's Hive tab after Heated Fork"   # spec 0.4 item 9: the `overflow_storage` row sits in the Hive tab
-	"Machines": ["motor", "spigot_flow"],   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"
+	"Machines": ["motor", "auto_scraper", "spigot_flow"],   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"; spec 0.4 item 3: the `auto_scraper` row sits there too
 	"Sales": ["faster_delivery", "auto_sell", "artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["plant_patch"],
 }
@@ -179,6 +186,8 @@ func t_shop_buy_deducts_and_levels() -> void:
 			_shop_open_long_fork()   # the gate: buy refuses below Heated Fork 3
 		if id == "motor":
 			_shop_open_motor()
+		if id == "auto_scraper":
+			_shop_open_auto_scraper()   # spec 0.4 item 3: locked until the Long Fork is owned
 		var start: int = int(e.call("level", id))
 		for step in _shop_max(id) - start:
 			var cost: int = _shop_expect_cost(id, start + step)
@@ -212,6 +221,8 @@ func t_shop_buttons_disabled_unaffordable_maxed_locked() -> void:
 			_shop_open_long_fork()   # spec 0.4 item 1: locked until Heated Fork 3, so open the gate for the enabled/disabled checks
 		if id == "motor":
 			_shop_open_motor()   # spec 0.4 item 2: locked until Gearing 2
+		if id == "auto_scraper":
+			_shop_open_auto_scraper()   # spec 0.4 item 3: locked until the Long Fork is owned
 		var row: Node = rows[i]
 		for r in rows:   # 12/12: rows come tab by tab (0.4 item 13), so pick the row by its name, not its index
 			if String((r as Node).name) == "Row_" + id:
@@ -310,7 +321,7 @@ func t_shop_auto_sell_locked_until_delivery_1() -> void:
 	eq(int(e.get("money")), 100000000, "step locked: money untouched by the refused buy")
 	eq(int(e.call("level", "auto_sell")), 0, "step locked: Auto-Sell still not owned")
 	for i in _SHOP_AUTO_IDX:
-		if _SHOP_IDS[i] == "long_fork" or _SHOP_IDS[i] == "motor":
+		if _SHOP_IDS[i] == "long_fork" or _SHOP_IDS[i] == "motor" or _SHOP_IDS[i] == "auto_scraper":
 			continue   # spec 0.4 item 1: its gate line "Needs Heated Fork 3" shows while Heated Fork is below 3; spec 0.4 item 2: the motor's "Needs Centrifuge Gearing 2"
 		var g: Label = _row_text(rows[i], "GateLabel")
 		ck(g == null or not g.is_visible_in_tree(), "%s has no gate" % _SHOP_IDS[i])

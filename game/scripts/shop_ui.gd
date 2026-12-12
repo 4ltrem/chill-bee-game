@@ -234,7 +234,7 @@ func _tools_ids() -> Array[String]:
 	if n != null and n.at_second_stop() and int(n.get("zoom")) == 0:
 		var second: Array[String] = ["gearing", "motor", "spigot_flow"]   # 0.4 item 2: the motor row is among the second stop's Tools rows
 		return second
-	var first: Array[String] = ["heated_fork", "long_fork", "deep_frame"]   # 0.4 item 5: Deep Frame is among the first zoom's Tools rows
+	var first: Array[String] = ["heated_fork", "long_fork", "auto_scraper", "deep_frame"]   # 0.4 item 5: Deep Frame is among the first zoom's Tools rows
 	return first
 
 
@@ -746,7 +746,7 @@ func _refresh() -> void:
 		if level_label != null:
 			level_label.text = level_text(id)
 		if gate_label != null:
-			gate_label.text = "" if gate == "" else (tr("shop_needs_gearing") % Economy.config.motor_unlock_gearing_level if id == "motor" else tr("shop_needs_heated") % Economy.config.long_fork_unlock_heated_level if id == "long_fork" else tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level)
+			gate_label.text = "" if gate == "" else (tr("shop_needs_gearing") % Economy.config.motor_unlock_gearing_level if id == "motor" else tr("shop_needs_heated") % Economy.config.long_fork_unlock_heated_level if id == "long_fork" else tr("shop_needs_longfork") if id == "auto_scraper" else tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level)
 			gate_label.visible = gate != ""
 		if buy != null:
 			buy.disabled = not Economy.can_buy(id)

@@ -1,0 +1,93 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Material" path="res://materials/steel.tres" id="m_steel"]
+[ext_resource type="Material" path="res://materials/fork_head.tres" id="m_head"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="m_wood"]
+
+[sub_resource type="BoxMesh" id="Mesh_post"]
+material = ExtResource("m_wood")
+size = Vector3(0.08, 0.6, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_rail"]
+material = ExtResource("m_steel")
+size = Vector3(1.7, 0.07, 0.07)
+
+[sub_resource type="BoxMesh" id="Mesh_beam"]
+material = ExtResource("m_steel")
+size = Vector3(0.09, 0.09, 1.6)
+
+[sub_resource type="CylinderMesh" id="Mesh_tine"]
+material = ExtResource("m_head")
+top_radius = 0.025
+bottom_radius = 0.025
+height = 0.3
+
+[node name="AutoScraper" type="Node3D"]
+
+[node name="Gantry" type="Node3D" parent="."]
+
+[node name="PostNW" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.0, -0.78)
+mesh = SubResource("Mesh_post")
+
+[node name="PostNE" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.0, -0.78)
+mesh = SubResource("Mesh_post")
+
+[node name="PostSW" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.0, 0.78)
+mesh = SubResource("Mesh_post")
+
+[node name="PostSE" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.0, 0.78)
+mesh = SubResource("Mesh_post")
+
+[node name="RailBack" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, -0.78)
+mesh = SubResource("Mesh_rail")
+
+[node name="RailFront" type="MeshInstance3D" parent="Gantry"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0.78)
+mesh = SubResource("Mesh_rail")
+
+[node name="ScraperHead" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.33, 0)
+
+[node name="Beam" type="MeshInstance3D" parent="ScraperHead"]
+mesh = SubResource("Mesh_beam")
+
+[node name="Tine1" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, -0.6)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine2" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, -0.45)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine3" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, -0.3)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine4" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, -0.15)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine5" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine6" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0.15)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine7" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0.3)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine8" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0.45)
+mesh = SubResource("Mesh_tine")
+
+[node name="Tine9" type="MeshInstance3D" parent="ScraperHead"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.195, 0.6)
+mesh = SubResource("Mesh_tine")

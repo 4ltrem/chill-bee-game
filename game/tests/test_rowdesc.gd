@@ -92,6 +92,9 @@ func t_rownote_number_read_from_config_swarm_20_percent_and_every_row_twice() ->
 						ck(n.text.replace(" ", "").replace(" ", "").replace(" ", "").find(pct) >= 0, "%s step swarm: the note reads '%s' (got '%s')" % [L, pct, n.text])
 					elif id == "auto_sell":
 						ck(n.text != "" and _cb_digits(n.text) < 0 and n.text.find("%") < 0, "%s step auto_sell: a note with no number (got '%s')" % [L, n.text])
+					elif str(RD_CFG[id]) == "":
+						# spec 0.4 items 1-3: "one-off machines": long_fork, motor and auto_scraper notes carry no config number
+						ck(n.text != "", "%s step %s: a one-off machine's note is not empty" % [L, id])
 					else:
 						ck(n.text.find(str(_rd_number(id))) >= 0, "%s step %s: the note carries %d from %s (got '%s')" % [L, id, _rd_number(id), str(RD_CFG[id]), n.text])
 				await _rd_shop_rows(m, visit)

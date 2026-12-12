@@ -11,7 +11,7 @@ const CB_TAB_ROWS: Dictionary = {   # 0.3.1 item 3, Tree map: tab suffix -> its 
 	# spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab (Shop only)"
 	# spec 0.4 item 1: the `long_fork` row sits in the Hive tab after Heated Fork
 	"Hive": ["Row_heated_fork", "Row_long_fork", "Row_gearing", "Row_deep_frame", "Row_overflow_storage"],
-	"Machines": ["Row_motor", "Row_spigot_flow"],   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"
+	"Machines": ["Row_motor", "Row_auto_scraper", "Row_spigot_flow"],   # spec 0.4 item 3: the `auto_scraper` row sits in the Machines tab too;   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"
 	"Sales": ["Row_faster_delivery", "Row_auto_sell", "Row_artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["Row_plant_patch"],
 }
@@ -261,6 +261,8 @@ const CB_ROW_KEYS: Dictionary = {   # 0.3.1 item 3 Tree map: Shop row node -> it
 	"Row_swarm": "shop_row_swarm", "Row_flight": "shop_row_endurance", "Row_heated_fork": "shop_row_fork", "Row_gearing": "shop_row_gearing",
 	"Row_spigot_flow": "shop_row_spigot", "Row_faster_delivery": "shop_row_delivery", "Row_auto_sell": "shop_row_autosell",
 	"Row_long_fork": "shop_row_longfork",   # spec 0.4 item 1: a `long_fork` row in the Hive tab; key as shop_ui.gd:18
+	"Row_motor": "shop_row_motor",   # spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13)"; key as shop_ui.gd:18
+	"Row_auto_scraper": "shop_row_autoscraper",   # spec 0.4 item 3: an `auto_scraper` row in the Machines tab; key as shop_ui.gd:18
 	"Row_deep_frame": "shop_row_deepframe",   # spec 0.4 item 5; key as shop_ui.gd:18
 	"Row_overflow_storage": "shop_row_overflow",   # spec 0.4 item 9; key as shop_ui.gd:18
 	"Row_artisanal": "shop_row_artisanal",   # spec 0.4 item 7; key as shop_ui.gd:18 (journal.csv:92)

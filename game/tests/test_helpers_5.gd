@@ -6,7 +6,7 @@ extends "res://tests/test_hint.gd"
 
 const TOOLS_MIN_PX: float = 120.0   # spec: "A ToolsButton (120 x 120, V11)"
 const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabMachines", "TabSales", "TabHabitat", "TabResearch", "TabRefinery"]   # spec 0.4 item 13: seven tabs in this order
-const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "motor", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]   # spec 0.4 item 7: artisanal is "Shop only, not a Tools row", so it is not listed
+const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "motor", "auto_scraper", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]   # spec 0.4 item 7: artisanal is "Shop only, not a Tools row", so it is not listed
 
 
 func _tl_btn() -> Control:
@@ -51,7 +51,8 @@ func _tl_want_ids(second: bool) -> Array:
 	# spec 0.4 item 5: a `deep_frame` row "sits in the Hive tab and among the first zoom's Tools rows"
 	# spec 0.4 item 1: the `long_fork` row sits "among the first zoom's Tools rows" (shop_ui _tools_ids: heated_fork, long_fork, deep_frame)
 	# spec 0.4 item 2: the `motor` row "sits in the Shop's Machines tab (item 13) and among the second stop's Tools rows"
-	return ["gearing", "motor", "spigot_flow"] if second else ["heated_fork", "long_fork", "deep_frame"]
+	# spec 0.4 item 3: the `auto_scraper` row sits "among the first zoom's Tools rows" (after long_fork, the order of the Shop)
+	return ["gearing", "motor", "spigot_flow"] if second else ["heated_fork", "long_fork", "deep_frame", "auto_scraper"]
 
 
 ## What is wrong with the icon right now in the zoom (first zoom or second stop): size, side, clear of Back, the text, the comb or crank, the label under it.

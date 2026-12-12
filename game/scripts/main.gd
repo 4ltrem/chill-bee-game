@@ -24,6 +24,7 @@ var zoom: int = Zoom.NONE:
 var resume_pending: bool = false
 
 var _hive: Hive
+var _auto_scraper: AutoScraper
 var _farm_world: Node3D
 var _farm_ui: FarmUI
 var _farm_camera: Camera3D
@@ -139,10 +140,13 @@ func _ready() -> void:
 	if _harvest_ui != null:
 		_harvest_ui.back_pressed.connect(back)
 	_farm_ui.setup(_hive, _centrifuge, _truck)
+	_auto_scraper = find_child("AutoScraper", true, false) as AutoScraper   # 0.4 item 3: Bob's props/auto_scraper.tscn on the hive
+	if _auto_scraper != null:
+		_auto_scraper.setup(_hive, _centrifuge, _pile)
 	_hive.storage_changed.connect(func(_s: float, _o: float) -> void: _refresh_icons())
 	_hive.became_full.connect(_refresh_icons)
 	_centrifuge.state_changed.connect(_on_centrifuge_state)
-	Economy.upgrade_changed.connect(func(_id: String, _lv: int) -> void: motor_owned = Economy.owns_motor(); _refresh_icons())   # 0.4 item 2
+	Economy.upgrade_changed.connect(_on_upgrade_changed_motor)   # 0.4 item 2: bound method, no lambda (freed scenes leave no connection)
 	motor_owned = Economy.owns_motor()
 	_centrifuge.external_jars = true
 	_centrifuge.jar_bottled.connect(_on_jar_bottled)
@@ -322,6 +326,11 @@ func fork_available() -> bool:
 
 
 ## Cheap; called on every state change.
+func _on_upgrade_changed_motor(_id: String, _lv: int) -> void:
+	motor_owned = Economy.owns_motor()
+	_refresh_icons()
+
+
 func _refresh_icons() -> void:
 	if _centrifuge == null or _truck == null:
 		return
@@ -559,6 +568,8 @@ func _place_tools_button() -> void:
 
 ## Timers of the zoom sequence, separate from _process so a headless test can step them.
 func advance(delta: float) -> void:
+	if _auto_scraper != null:
+		_auto_scraper.advance(delta, zoom != Zoom.NONE)   # 0.4 item 3: opening the zoom pauses it
 	if _spin_pan_timer > 0.0:
 		_spin_pan_timer -= delta
 		if _spin_pan_timer <= 0.0:

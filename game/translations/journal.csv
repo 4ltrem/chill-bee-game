@@ -111,7 +111,7 @@ shop_row_autoscraper,Auto-Scraper,Désoperculateur auto
 shop_desc_auto_scraper,A gantry uncaps full frames by itself,Un portique désopercule les cadres seul
 shop_note_auto_scraper,Uncaps by itself,Désopercule seul
 quick_note_auto_scraper,Uncaps by itself,Désopercule seul
-shop_needs_long_fork,Needs Long Fork,Requiert Longue fourchette
+shop_needs_longfork,Needs Long Fork,Requiert Longue fourchette
 summary_artisanal,Artisanal quality: +$%.2f per jar,Qualité artisanale : +%.2f $ par pot
 welcome_back_title,Welcome back!,Bon retour!
 welcome_back_away,You were away %s,Vous étiez absent %s
