@@ -624,7 +624,7 @@ func _rack_box() -> AABB:
 			first = false
 	if first:
 		box = AABB(_hive.global_position - Vector3(1.0, 0.0, 1.0), Vector3(2.0, 1.0, 2.0))
-	var rise: float = Economy.config.frame_rise * _hive.global_transform.basis.get_scale().y
+	var rise: float = Economy.config.current_frame_rise() *_hive.global_transform.basis.get_scale().y
 	box = box.merge(AABB(box.position + Vector3.UP * rise, box.size))
 	return box
 
@@ -777,7 +777,7 @@ func _on_cell_scraped(cell: int, jar_value: float, _world_position: Vector3) -> 
 ## Ortho size at the zoom: the config override if above 0, else the ZoomFraming marker's metadata "zoom_size" (Bob sets it).
 func zoom_size() -> float:
 	if Economy.config.zoom_size > 0.0:
-		return Economy.config.zoom_size
+		return Economy.config.current_zoom_size()   # 0.4 item 6: deep_frame_zoom_size from Deep Frame level 1
 	if _zoom_framing != null and _zoom_framing.has_meta("zoom_size"):
 		return float(_zoom_framing.get_meta("zoom_size"))
 	CellFlight.warn_once("zoom_size", "main.gd: no zoom_size (config 0 and no metadata on ZoomFraming): zooming to half the farm size.")

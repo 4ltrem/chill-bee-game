@@ -79,7 +79,7 @@ func _init() -> void:
 
 
 func _alloc() -> void:
-	cells.resize(config.grid_cols * config.grid_rows)
+	cells.resize(config.grid_cols * config.frame_rows())
 	cells.fill(CAPPED)
 
 
@@ -123,7 +123,7 @@ func slide_out() -> void:
 
 func _set_rise(t: float) -> void:
 	_rise_t = t
-	var offset: Vector3 = _rise_dir * config.frame_rise * t
+	var offset: Vector3 = _rise_dir * config.current_frame_rise() * t
 	position = _home + offset
 	if _bar != null and is_instance_valid(_bar):
 		_bar.position = _bar_home + offset
@@ -168,6 +168,9 @@ func load_frame(hive_node: Hive, index: int) -> void:
 	frame_index = index
 	_done_emitted = false
 	var states: PackedByteArray = hive.frame_cells(index)
+	if states.size() != cells.size() and is_inside_tree():
+		cells.resize(states.size())   # 0.4 item 6: Deep Frame changed the row count; rebuild the cell nodes
+		_build_cells()
 	if states.size() == cells.size():
 		cells = states
 	_refresh_all()
@@ -290,7 +293,7 @@ func _build_materials() -> void:
 
 
 func _cell_position(index: int) -> Vector3:
-	return cell_position(index, config.grid_cols, config.grid_rows, cell_pitch)
+	return cell_position(index, config.grid_cols, config.frame_rows(), cell_pitch)
 
 
 ## A cell's frame-local position (shared with hive_comb_view.gd so the resting frames match the risen one).
@@ -526,13 +529,13 @@ func uncap_footprint() -> bool:
 		return false
 	if not _fork.has_arrived():
 		return true   # 0.3.3 item 13: the fork is still flying out of the circle; nothing uncaps until it arrives
-	var rows: int = maxi(config.grid_rows, 1)
+	var rows: int = maxi(config.frame_rows(), 1)
 	var long_cols: Dictionary = {}   # 0.4 item 1: columns the footprint covers (only filled with the Long Fork)
 	var has_long: bool = owns_long_fork()
 	for i in cells.size():
 		if cells[i] != CAPPED:
 			continue
-		var p: Vector3 = cell_position(i, config.grid_cols, config.grid_rows, cell_pitch)
+		var p: Vector3 = _cell_position(i)
 		var ex: float = (p.x - ell.x) / ell.z
 		var ez: float = (p.z - ell.y) / ell.w
 		if ex * ex + ez * ez <= 1.0:
@@ -573,7 +576,7 @@ func uncap_ellipse() -> Vector4:
 
 ## The y of the cells' plane in honeycomb-local space (where the ReachRing lies).
 func cell_plane_y() -> float:
-	return cell_position(0, config.grid_cols, config.grid_rows, cell_pitch).y if not cells.is_empty() else 0.0
+	return _cell_position(0).y if not cells.is_empty() else 0.0
 
 
 ## 0.2 item 3: fork reach in cell pitches: uncap_radius x (1 + heated_fork_radius_bonus_per_level x Heated Fork level).
@@ -594,11 +597,11 @@ func uncap_reach(hit_cell: int) -> int:
 	if hit_cell < 0 or hit_cell >= cells.size():
 		return 0
 	var radius: float = reach_radius()
-	var origin: Vector3 = cell_position(hit_cell, config.grid_cols, config.grid_rows, cell_pitch)
+	var origin: Vector3 = _cell_position(hit_cell)
 	for i in cells.size():
 		if cells[i] != CAPPED:
 			continue
-		var p: Vector3 = cell_position(i, config.grid_cols, config.grid_rows, cell_pitch)
+		var p: Vector3 = _cell_position(i)
 		if i == hit_cell or Vector2(p.x - origin.x, p.z - origin.z).length() <= radius * cell_pitch + 0.001:
 			if uncap_at(i):
 				count += 1

@@ -93,6 +93,7 @@ func _ready() -> void:
 	add_child(_comb_view)
 	_comb_view.setup(self)
 	storage_changed.connect(_refresh_comb_view)
+	_show_frame_bars()
 	var economy: Node = get_node_or_null("/root/Economy")
 	if economy != null and economy.has_signal("upgrade_changed"):
 		economy.connect("upgrade_changed", _on_upgrade_changed)   # 0.4 item 5: Deep Frame
@@ -286,7 +287,7 @@ func raise_frame(index: int) -> void:
 	risen = index
 	if _honeycomb != null:
 		var slot: Node3D = find_child("Slot" + str(index + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
-		var bar: Node3D = find_child("FrameBar" + str(index + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
+		var bar: Node3D = find_child(("FrameBarDeep" if config.is_deep() else "FrameBar") + str(index + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
 		if slot == null:
 			CellFlight.warn_once("Slot", "hive.gd: no Slot%d node (see game/specs/0.1-harvest.md, hive.tscn)." % (index + 1))
 		var xf: Transform3D = slot.transform if slot != null else Transform3D.IDENTITY
@@ -348,7 +349,22 @@ func rebuild_frames() -> void:
 			_empty -= 1
 		frames[f] = cells
 	_full_announced = is_full()
+	if _comb_view != null:
+		_comb_view.rebuild()   # 0.4 item 6: the row count may have changed
+	_show_frame_bars()
 	storage_changed.emit(storage, overflow)
+
+
+## 0.4 item 6: FrameBar1..N show at Deep Frame level 0, FrameBarDeep1..N from level 1 (Bob's nodes; either set may be absent).
+func _show_frame_bars() -> void:
+	var deep: bool = config.is_deep()
+	for i in frames.size():
+		var std: Node3D = find_child("FrameBar" + str(i + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
+		var dp: Node3D = find_child("FrameBarDeep" + str(i + 1), true, false) as Node3D  # contract: optional (Bob adds them in hive.tscn)
+		if std != null:
+			std.visible = not deep
+		if dp != null:
+			dp.visible = deep
 
 
 func _on_slid_out() -> void:

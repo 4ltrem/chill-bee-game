@@ -21,6 +21,20 @@ func setup(hive: Hive) -> void:
 			_materials.clear()
 			break
 		_materials.append(loaded)
+	_build()
+
+
+## 0.4 item 6: rebuilds the cell meshes after Deep Frame changed the row count (called by hive.gd's rebuild_frames).
+func rebuild() -> void:
+	for holder in _holders:
+		holder.queue_free()
+	_holders.clear()
+	_meshes.clear()
+	_slots.clear()
+	_build()
+
+
+func _build() -> void:
 	if not ResourceLoader.exists(CellFlight.CELL_SCENE_PATH):
 		CellFlight.warn_once(CellFlight.CELL_SCENE_PATH, "%s not found (Bob builds it): the hive frames show no cells." % CellFlight.CELL_SCENE_PATH)
 		return
@@ -31,15 +45,15 @@ func setup(hive: Hive) -> void:
 	sample.free()
 	if mesh == null:
 		return
-	var cols: int = hive.config.grid_cols
-	var rows: int = hive.config.grid_rows
-	var per_frame: int = hive.config.cells_per_frame()
-	for f in hive.frame_count():
+	var cols: int = _hive.config.grid_cols
+	var rows: int = _hive.config.frame_rows()
+	var per_frame: int = _hive.config.cells_per_frame()
+	for f in _hive.frame_count():
 		var holder := Node3D.new()
 		holder.name = "FrameCells%d" % (f + 1)
 		add_child(holder)
 		_holders.append(holder)
-		var slot: Node3D = hive.find_child("Slot" + str(f + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
+		var slot: Node3D = _hive.find_child("Slot" + str(f + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
 		_slots.append(slot)
 		var row: Array[MeshInstance3D] = []
 		for c in per_frame:
@@ -47,7 +61,7 @@ func setup(hive: Hive) -> void:
 			instance.mesh = mesh
 			instance.position = Honeycomb.cell_position(c, cols, rows, Honeycomb.DEFAULT_CELL_PITCH)
 			instance.rotation.y = Honeycomb.CELL_YAW
-			instance.scale = Vector3.ONE * hive.config.frame_scale
+			instance.scale = Vector3.ONE * _hive.config.frame_scale
 			holder.add_child(instance)
 			row.append(instance)
 		_meshes.append(row)

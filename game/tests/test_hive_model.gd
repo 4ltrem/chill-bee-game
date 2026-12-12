@@ -87,7 +87,13 @@ func t_hive_five_upright_frames_four_walls() -> void:
 	var want: int = _frames_n()
 	eq(int(hive.call("frame_count")), want, "the hive has %d frames (config)" % want)
 	var bars: Node = hive.find_child("FrameBars", true, false)
-	ck(bars != null and bars.get_child_count() == want, "FrameBars holds exactly %d frame bars (%d)" % [want, bars.get_child_count() if bars != null else -1])
+	# Spec 0.4 item 6: "FrameBarDeep1..5 ... shown from level 1" sit beside FrameBar1..5, so count the standard bars only.
+	var std_bars: int = 0
+	if bars != null:
+		for c in bars.get_children():
+			if not String(c.name).begins_with("FrameBarDeep"):
+				std_bars += 1
+	ck(bars != null and std_bars == want, "FrameBars holds exactly %d standard frame bars (%d)" % [want, std_bars])
 	ck(hive.find_child("Slot%d" % (want + 1), true, false) == null and hive.find_child("FrameBar%d" % (want + 1), true, false) == null, "there is no frame past %d" % want)
 	var frame_boxes: Array = []
 	var frame_screen: Array = []
