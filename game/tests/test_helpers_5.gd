@@ -6,7 +6,7 @@ extends "res://tests/test_hint.gd"
 
 const TOOLS_MIN_PX: float = 120.0   # spec: "A ToolsButton (120 x 120, V11)"
 const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabMachines", "TabSales", "TabHabitat", "TabResearch", "TabRefinery"]   # spec 0.4 item 13: seven tabs in this order
-const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]
+const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]
 
 
 func _tl_btn() -> Control:
@@ -48,7 +48,8 @@ func _tl_row_ids() -> Array:
 
 
 func _tl_want_ids(second: bool) -> Array:
-	return ["gearing", "spigot_flow"] if second else ["heated_fork"]
+	# spec 0.4 item 5: a `deep_frame` row "sits in the Hive tab and among the first zoom's Tools rows"
+	return ["gearing", "spigot_flow"] if second else ["heated_fork", "deep_frame"]
 
 
 ## What is wrong with the icon right now in the zoom (first zoom or second stop): size, side, clear of Back, the text, the comb or crank, the label under it.
