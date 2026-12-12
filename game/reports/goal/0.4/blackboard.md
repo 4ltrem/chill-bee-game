@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -1503,9 +1503,18 @@ FAIL    unit      34 passed, 2 failed  (godot exit 1, 1277 noise lines dropped) 
 
 2 fix rounds failed on C9: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C9 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C9 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C9 --note Main session: Overflow Storage labels moved into content/ui-labels.md and regenerated; quick note shortened to '+%d%% Buffer' / '+%d %% Réserve' (placeholder). Rex: both tests PASS, _runs/20261212-121027.` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C9 (2026-12-12T12:11:08-05:00)
+
+- Change (orchestrator, Process 9): Main session: Overflow Storage labels moved into content/ui-labels.md and regenerated; quick note shortened to '+%d%% Buffer' / '+%d %% Réserve' (placeholder). Rex: both tests PASS, _runs/20261212-121027.
+- Accepted: checkpoint `dd2fcb0` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T12:09:53-05:00): waiting-designer.
+C9 accepted with a manual fix (checkpoint `dd2fcb0` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
