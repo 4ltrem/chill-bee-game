@@ -15,6 +15,7 @@ var _rows: Dictionary = {}   # id -> {"buy": Button, "level": Label, "gate": Lab
 const NAME_KEYS: Dictionary = {   # 0.3.1 item 7: row name keys (content/ui-labels.md)
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
+	"deep_frame": "shop_row_deepframe",
 }
 
 
@@ -91,7 +92,7 @@ var _home_index: int = 0
 const TAB_IDS: Array[String] = ["bees", "hive", "habitat", "research", "refinery"]
 const TAB_OF: Dictionary = {
 	"swarm": "bees", "flight": "bees",
-	"heated_fork": "hive", "gearing": "hive", "spigot_flow": "hive", "faster_delivery": "hive", "auto_sell": "hive",
+	"heated_fork": "hive", "gearing": "hive", "spigot_flow": "hive", "faster_delivery": "hive", "deep_frame": "hive", "auto_sell": "hive",
 	"plant_patch": "habitat",
 }
 const TAB_NODES: Dictionary = {"bees": "TabBees", "hive": "TabHive", "habitat": "TabHabitat", "research": "TabResearch", "refinery": "TabRefinery"}
@@ -230,7 +231,7 @@ func _tools_ids() -> Array[String]:
 	if n != null and n.at_second_stop() and int(n.get("zoom")) == 0:
 		var second: Array[String] = ["gearing", "spigot_flow"]
 		return second
-	var first: Array[String] = ["heated_fork"]
+	var first: Array[String] = ["heated_fork", "deep_frame"]   # 0.4 item 5: Deep Frame is among the first zoom's Tools rows
 	return first
 
 
@@ -456,8 +457,10 @@ func _build_header_and_tabs(box: Node) -> void:
 	if _tabs_row is HBoxContainer:
 		_tabs_row.add_theme_constant_override("separation", 6)
 	_size_tabs_to_words()
+	_tabs_holder = _wrap_in_scroll(_tabs_row, true)   # test_ui_press / test_carried_b name ShopTabsScroll and ShopRowsScroll
 	var rows_holder: Node = find_child("ShopRows", true, false)
 	if rows_holder != null:
+		_rows_scroll = _wrap_in_scroll(rows_holder as Control, false)
 		_coming_soon = Label.new()
 		_coming_soon.name = "ComingSoonLabel"
 		_coming_soon.modulate = Color(1.0, 1.0, 1.0, 0.5)   # greyed
@@ -521,6 +524,7 @@ func _size_tabs_to_words() -> void:
 const ROW_NAME_KEYS: Dictionary = {
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
+	"deep_frame": "shop_row_deepframe",
 }
 
 
@@ -690,6 +694,7 @@ static func _effect_text(id: String, key_prefix: String) -> String:
 		"gearing": return fmt % roundi(cfg.gearing_cut_per_level * 100.0)
 		"spigot_flow": return fmt % roundi(cfg.spigot_flow_cut_per_level * 100.0)
 		"faster_delivery": return fmt % roundi(cfg.faster_delivery_trip_cut_per_level * 100.0)
+		"deep_frame": return fmt % cfg.deep_frame_jars_per_level
 		"auto_sell": return fmt
 		"plant_patch": return fmt % cfg.habitat_health_per_patch
 	return ""

@@ -10,6 +10,7 @@ const RD_DESC_PX: int = 24   # spec: description 24 px
 const RD_CFG: Dictionary = {
 	"swarm": "swarm_fill_bonus_per_level", "flight": "flight_speed_bonus_per_level", "heated_fork": "heated_fork_radius_bonus_per_level",
 	"gearing": "gearing_cut_per_level", "spigot_flow": "spigot_flow_cut_per_level", "faster_delivery": "faster_delivery_trip_cut_per_level",
+	"deep_frame": "deep_frame_jars_per_level",   # spec 0.4 item 5: whole jars per level, not a fraction
 	"auto_sell": "", "plant_patch": "habitat_health_per_patch",
 }
 
@@ -23,6 +24,8 @@ func _rd_distinct_cfg() -> void:
 			continue
 		if id == "plant_patch":
 			_set_cfg(k, 7)
+		elif id == "deep_frame":
+			_set_cfg(k, 2)   # int jars per level
 		else:
 			_set_cfg(k, v)
 			v += 0.03
@@ -33,7 +36,7 @@ func _rd_number(id: String) -> int:
 	var k: String = str(RD_CFG[id])
 	if k == "":
 		return -1
-	if id == "plant_patch":
+	if id == "plant_patch" or id == "deep_frame":
 		return int(cv(k))
 	return roundi(float(cv(k)) * 100.0)
 

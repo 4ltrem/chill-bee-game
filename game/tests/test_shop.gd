@@ -3,7 +3,7 @@ extends "res://tests/test_lid_clip.gd"
 # Quinn: 0.2 item 1 (upgrade shop rows), written from game/specs/0.2-first-automation.md (item 1) and game/specs/0.2-node-handoff.md.
 # Every expected number is read from the config: floori(base * growth^level), the max level, the Auto-Sell gate level.
 
-const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Spigot Flow", "Faster Delivery", "Auto-Sell"]
+const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Spigot Flow", "Faster Delivery", "Deep Frame", "Auto-Sell"]   # spec 0.4 item 5: a deep_frame row in the Hive tab
 # spec 0.2 item 12: "Spigot Flow ... A new shop row after Centrifuge Gearing: base $30, 1.20x growth, max level 5" (seven rows now)
 # id -> [base key, growth key, max key]; Auto-Sell is a one-time buy (max 1, price auto_sell_cost, no growth)
 const _SHOP_KEYS: Dictionary = {
@@ -13,8 +13,10 @@ const _SHOP_KEYS: Dictionary = {
 	"gearing": ["gearing_base_cost", "gearing_cost_growth", "gearing_max_level"],
 	"spigot_flow": ["spigot_flow_base_cost", "spigot_flow_cost_growth", "spigot_flow_max_level"],
 	"faster_delivery": ["faster_delivery_base_cost", "faster_delivery_cost_growth", "faster_delivery_max_level"],
+	"deep_frame": ["deep_frame_base_cost", "deep_frame_cost_growth", "deep_frame_max_level"],   # spec 0.4 item 5: $150, 1.45x, max 3
 }
-const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "auto_sell"]
+const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell"]
+const _SHOP_AUTO_IDX: int = 7   # index of auto_sell in _SHOP_IDS / the rows (Deep Frame sits before it)
 
 
 func _shop_expect_cost(id: String, lvl: int) -> int:
@@ -62,7 +64,8 @@ func _reach_thriving(m: Node) -> void:
 # spec 0.3.1 item 3: "Bees (Tree A): Swarm, Flight Endurance. Hive: Heated Fork, Centrifuge Gearing, Spigot Flow, Faster Delivery, Auto-Sell. Habitat: Plant wildflower patch."
 const _SHOP_TAB_IDS: Dictionary = {
 	"Bees": ["swarm", "flight"],
-	"Hive": ["heated_fork", "gearing", "spigot_flow", "faster_delivery", "auto_sell"],
+	# spec 0.4 item 5: "a `deep_frame` row ... sits in the Hive tab" (after Faster Delivery, before Auto-Sell)
+	"Hive": ["heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell"],
 	"Habitat": ["plant_patch"],
 }
 
@@ -205,7 +208,7 @@ func t_shop_buttons_disabled_unaffordable_maxed_locked() -> void:
 	e.set("money", 100000000)
 	e.emit_signal("money_changed", 100000000)
 	await _frames(2)
-	ck(_row_buy(rows[6]).disabled, "Auto-Sell: disabled while locked, even with a fortune")
+	ck(_row_buy(rows[_SHOP_AUTO_IDX]).disabled, "Auto-Sell: disabled while locked, even with a fortune")
 	_fin()
 
 
@@ -259,7 +262,7 @@ func t_shop_auto_sell_locked_until_delivery_1() -> void:
 		ck(false, "eight rows expected, got %d" % rows.size())
 		_fin()
 		return
-	var row: Node = rows[6]
+	var row: Node = rows[_SHOP_AUTO_IDX]
 	var gate: Label = _row_text(row, "GateLabel")
 	ck(gate != null and gate.is_visible_in_tree(), "step locked: the Auto-Sell gate label shows")
 	if gate != null:
@@ -268,7 +271,7 @@ func t_shop_auto_sell_locked_until_delivery_1() -> void:
 	ck(not bool(e.call("buy", "auto_sell")), "step locked: buy('auto_sell') refused")
 	eq(int(e.get("money")), 100000000, "step locked: money untouched by the refused buy")
 	eq(int(e.call("level", "auto_sell")), 0, "step locked: Auto-Sell still not owned")
-	for i in 6:
+	for i in _SHOP_AUTO_IDX:
 		var g: Label = _row_text(rows[i], "GateLabel")
 		ck(g == null or not g.is_visible_in_tree(), "%s has no gate" % _SHOP_IDS[i])
 	# one level short of the gate (when the gate is above 1), then the gate level

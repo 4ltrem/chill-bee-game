@@ -107,7 +107,7 @@ var _lid_hold: float = 0.0         # seconds the spigot jar still shows full wit
 ## Honey in the bucket in jars, from the integer cell count (never summed per cell): cells x frame_jars / cells_per_frame, plus the leftover.
 var jars: float:
 	get:
-		return float(cells * config.frame_jars) / float(maxi(config.cells_per_frame(), 1)) + leftover_jars
+		return float(cells) * config.cell_value() + leftover_jars
 
 ## Cells the bucket holds when full.
 func capacity_cells() -> int:
@@ -116,7 +116,7 @@ func capacity_cells() -> int:
 
 ## Jars the bucket holds when full (the honey level's maximum).
 func capacity_jars() -> float:
-	return float(config.centrifuge_capacity_frames * config.frame_jars)
+	return float(config.centrifuge_capacity_frames * config.jars_per_frame())
 
 
 ## True when scraped cells can go into the bucket: lid off, not yet full.
@@ -158,7 +158,7 @@ func save_state() -> Dictionary:
 
 ## Takes a saved state: EMPTY, LOADING or FULL as it was; a batch in progress becomes FULL (lid on) minus the jars it had bottled.
 func load_state(d: Dictionary) -> void:
-	var per_cell: float = float(config.frame_jars) / float(maxi(config.cells_per_frame(), 1))
+	var per_cell: float = config.cell_value()
 	var count: int = clampi(int(d.get("cells", 0)), 0, capacity_cells())
 	var rest: float = maxf(float(d.get("leftover", 0.0)), 0.0)
 	var bottled: int = maxi(int(d.get("bottled", 0)), 0)
@@ -287,7 +287,7 @@ func heap_cell_scale() -> float:
 ## Counted crank turns the bucket needs: ceil(jars x taps_per_jar) for the honey in its CELLS. The carried leftover was extracted
 ## in an earlier batch, so it needs no turns again (it still counts in `jars` and is bottled).
 func turns_needed() -> int:
-	var cell_jars: float = float(cells * config.frame_jars) / float(maxi(config.cells_per_frame(), 1))
+	var cell_jars: float = float(cells) * config.cell_value()
 	var base: float = cell_jars * float(config.taps_per_jar)
 	if base <= EPS:
 		return 0

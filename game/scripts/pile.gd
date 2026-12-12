@@ -19,7 +19,7 @@ var cells: int = 0
 ## Honey in the pile in jars, from the integer cell count: cells x frame_jars / cells_per_frame.
 var jars: float:
 	get:
-		return float(cells * config.frame_jars) / float(maxi(config.cells_per_frame(), 1))
+		return float(cells) * config.cell_value()
 
 var _landed: int = 0           # cells whose flight has finished (drawn)
 var _meshes: Array[Node3D] = []
@@ -66,7 +66,7 @@ func take(n: int) -> float:
 	n = mini(n, cells)
 	if n <= 0:
 		return 0.0
-	var taken: float = float(n * config.frame_jars) / float(maxi(config.cells_per_frame(), 1))
+	var taken: float = float(n) * config.cell_value()
 	cells -= n
 	_landed = mini(_landed, cells)
 	_refresh()

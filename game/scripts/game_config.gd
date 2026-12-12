@@ -119,6 +119,10 @@ extends Resource
 @export var spigot_flow_cost_growth: float = 1.30     # provisional (upgrade-max-levels.md, 2026-12-05)
 @export var faster_delivery_base_cost: float = 60.0   # PLACEHOLDER (spec 0.2 item 5)
 @export var faster_delivery_cost_growth: float = 1.30  # PLACEHOLDER (spec 0.2 item 5)
+@export var deep_frame_base_cost: float = 150.0        # GDD 3 Tree B (spec 0.4 item 5)
+@export var deep_frame_cost_growth: float = 1.45       # GDD 3 Tree B (spec 0.4 item 5)
+@export var deep_frame_max_level: int = 3              # GDD 3 Tree B (spec 0.4 item 5)
+@export var deep_frame_jars_per_level: int = 1         # spec 0.4 item 5: 2, 3, 4, 5 jars per frame
 @export var auto_sell_unlock_delivery_level: int = 1    # PLACEHOLDER (spec 0.2 item 6): Faster Delivery level that unlocks Auto-Sell
 @export var auto_sell_cost: float = 250.0             # PLACEHOLDER (spec 0.2 item 6): one-time price; unlocks at Faster Delivery 1
 
@@ -302,9 +306,15 @@ func cells_per_frame() -> int:
 	return grid_cols * grid_rows
 
 
-## Jars one cell is worth: frame_jars / cells_per_frame (2 / 35 at base).
+## 0.4 item 5: jars one frame holds = frame_jars + deep_frame_jars_per_level x Deep Frame level (2 to 5). Every reader uses this.
+func jars_per_frame() -> int:
+	var lv: int = clampi(UpgradeLevel.of("deep_frame"), 0, deep_frame_max_level)
+	return frame_jars + deep_frame_jars_per_level * lv
+
+
+## Jars one cell is worth: jars_per_frame / cells_per_frame (2 / 35 at base).
 func cell_value() -> float:
-	return float(frame_jars) / float(maxi(cells_per_frame(), 1))
+	return float(jars_per_frame()) / float(maxi(cells_per_frame(), 1))
 
 
 ## Seconds a lid takes to open or close: the lift plus the fall.

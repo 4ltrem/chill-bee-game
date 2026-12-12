@@ -86,7 +86,7 @@ func _run() -> void:
 		await process_frame
 		_touch(false, spot)
 		await create_timer(gap_s).timeout
-	ck(int(c.get("turns_counted")) == n, "%d touch taps spaced past the cap count exactly %d turns (got %d)" % [n, n, int(c.get("turns_counted"))])
+	ck(int(c.get("turns_counted")) == n, "%d touch taps spaced past the cap count exactly %d turns (got %d) diag: rate=%s gap_s=%s game_s=%s" % [n, n, int(c.get("turns_counted")), str(rate), str(gap_s), str(_g)])
 	_main.queue_free()
 	await process_frame
 	# --- a touch hold of T s counts 1 + T x max_tap_rate turns (+-1 frame), never more

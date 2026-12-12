@@ -29,6 +29,8 @@ var lid_open: bool = false
 
 var _pour_credit: float = 0.0      # honey the overflow may pour back this step (rate-limited, item 19)
 var _pending: float = 0.0         # honey waiting to become the next cell
+var _alloc_cell_value: float = 0.0   # cell value the frames were last allocated at (0.4 item 5: the rebuild converts stored jars from it)
+var _rebuild_waiting: bool = false   # a Deep Frame purchase waits for the risen frame to lower
 var _capped: int = 0
 var _empty: int = 0
 var _full_announced: bool = false
@@ -47,7 +49,7 @@ var storage: float:
 ## Jars the frames hold when full (the fill bar's maximum).
 var capacity: int:
 	get:
-		return frames.size() * config.frame_jars
+		return frames.size() * config.jars_per_frame()
 
 var overflow_capacity: float:
 	get:
@@ -68,6 +70,7 @@ func _alloc() -> void:
 		frames.append(cells)
 	_capped = 0
 	_empty = config.frames_per_hive * per_frame
+	_alloc_cell_value = config.cell_value()
 
 
 func _ready() -> void:
@@ -88,6 +91,9 @@ func _ready() -> void:
 	add_child(_comb_view)
 	_comb_view.setup(self)
 	storage_changed.connect(_refresh_comb_view)
+	var economy: Node = get_node_or_null("/root/Economy")
+	if economy != null and economy.has_signal("upgrade_changed"):
+		economy.connect("upgrade_changed", _on_upgrade_changed)   # 0.4 item 5: Deep Frame
 
 
 ## 0.4 item 10 (save_game.gd): the cell states (one digit per cell, a string per frame), the overflow and the honey waiting to become a cell.
@@ -302,6 +308,45 @@ func lower_frame() -> void:
 		_honeycomb.active = false
 		_honeycomb.slide_out()
 	frame_lowered.emit(index)   # 0.1.4 item 19: overflow no longer pours into it at once; it pours at the fill rate (see _pour)
+	if _rebuild_waiting:
+		rebuild_frames()
+
+
+## 0.4 item 5: Deep Frame bought. Rebuilds at once, or when the risen frame is lowered (the zoom ends).
+func _on_upgrade_changed(id: String, _level: int) -> void:
+	if id != "deep_frame":
+		return
+	if risen >= 0:
+		_rebuild_waiting = true
+	else:
+		rebuild_frames()
+
+
+## 0.4 item 5: reallocates the frames at the current jars per frame, keeping the stored jars (rounded to the nearest cell of the new value,
+## so within one cell's worth). The honey waiting to become a cell and the overflow stay as they are.
+func rebuild_frames() -> void:
+	if risen >= 0:
+		_rebuild_waiting = true
+		return
+	_rebuild_waiting = false
+	var stored: float = float(_capped) * _alloc_cell_value
+	var pending: float = _pending
+	_alloc()
+	var cells_total: int = frames.size() * config.cells_per_frame()
+	var keep: int = clampi(roundi(stored / maxf(config.cell_value(), EPS)), 0, cells_total)
+	_pending = pending
+	for f in frames.size():
+		var cells: PackedByteArray = frames[f]
+		for c in cells.size():
+			if keep <= 0:
+				break
+			cells[c] = CAPPED
+			keep -= 1
+			_capped += 1
+			_empty -= 1
+		frames[f] = cells
+	_full_announced = is_full()
+	storage_changed.emit(storage, overflow)
 
 
 func _on_slid_out() -> void:

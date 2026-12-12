@@ -25,7 +25,7 @@ func t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice() -> void:
 				var n: Label = _rd_lab(row, "RowNote")
 				texts[lang + id] = [d.text if d != null else "", n.text if n != null else ""]
 			var count: int = await _rd_shop_rows(m, visit)
-			eq(count, QB_IDS.size(), "%s step open: the Shop shows all eight rows over its tabs" % L)
+			eq(count, QB_IDS.size(), "%s step open: the Shop shows every row over its tabs" % L)
 			await _pt_close_shop(m)
 			_pt_drop(m)
 		for id in QB_IDS:
