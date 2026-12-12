@@ -93,6 +93,10 @@ shop_row_artisanal,Artisanal Branding,Marque artisanale
 shop_desc_artisanal,Each jar sells for more,Chaque pot se vend plus cher
 shop_note_artisanal,+$%.2f per jar,+%.2f $ par pot
 quick_note_artisanal,+$%.2f per Jar,+%.2f $ par Pot
+shop_row_overflow,Overflow Storage,Stockage de réserve
+shop_desc_overflow_storage,Extra frames wait while you are away,Des cadres supplémentaires attendent pendant votre absence
+shop_note_overflow_storage,+%d%% overflow buffer,+%d %% de réserve
+quick_note_overflow_storage,+%d%% Buffer,+%d %% Réserve
 journal_bumble_bees,Bumble Bees,Bourdons
 welcome_play,Play,Jouer
 settings_title,Settings,Paramètres

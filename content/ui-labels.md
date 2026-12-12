@@ -54,6 +54,10 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_desc_artisanal | row description (placeholder) | Each jar sells for more |
 | shop_note_artisanal | row note (placeholder) | +$%.2f per jar |
 | quick_note_artisanal | QuickBuy note (placeholder) | +$%.2f per Jar |
+| shop_row_overflow | Hive tab row (0.4 item 9) | Overflow Storage |
+| shop_desc_overflow_storage | row description (placeholder) | Extra frames wait while you are away |
+| shop_note_overflow_storage | row note (placeholder) | +%d%% overflow buffer |
+| quick_note_overflow_storage | QuickBuy note (placeholder; short so the bar stays on screen) | +%d%% Buffer |
 | shop_coming_soon | greyed line on an empty tab | Coming soon |
 | shop_row_swarm | Bees tab row | Worker Swarm Count |
 | shop_row_endurance | Bees tab row | Flight Endurance |
@@ -146,6 +150,10 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_desc_artisanal | description de ligne (placeholder) | Chaque pot se vend plus cher |
 | shop_note_artisanal | note de ligne (placeholder) | +%.2f $ par pot |
 | quick_note_artisanal | note QuickBuy (placeholder) | +%.2f $ par Pot |
+| shop_row_overflow | ligne, onglet Ruche (0.4 item 9) | Stockage de réserve |
+| shop_desc_overflow_storage | description de ligne (placeholder) | Des cadres supplémentaires attendent pendant votre absence |
+| shop_note_overflow_storage | note de ligne (placeholder) | +%d %% de réserve |
+| quick_note_overflow_storage | note QuickBuy (placeholder) | +%d %% Réserve |
 | shop_coming_soon | ligne grisée d'un onglet vide | À venir |
 | shop_row_swarm | ligne, onglet Abeilles | Essaim d'ouvrières |
 | shop_row_endurance | ligne, onglet Abeilles | Endurance de vol |
@@ -264,6 +272,10 @@ shop_row_artisanal,"Artisanal Branding","Marque artisanale"
 shop_desc_artisanal,"Each jar sells for more","Chaque pot se vend plus cher"
 shop_note_artisanal,"+$%.2f per jar","+%.2f $ par pot"
 quick_note_artisanal,"+$%.2f per Jar","+%.2f $ par Pot"
+shop_row_overflow,"Overflow Storage","Stockage de réserve"
+shop_desc_overflow_storage,"Extra frames wait while you are away","Des cadres supplémentaires attendent pendant votre absence"
+shop_note_overflow_storage,"+%d%% overflow buffer","+%d %% de réserve"
+quick_note_overflow_storage,"+%d%% Buffer","+%d %% Réserve"
 journal_bumble_bees,"Bumble Bees","Bourdons"
 welcome_play,"Play","Jouer"
 settings_title,"Settings","Paramètres"
