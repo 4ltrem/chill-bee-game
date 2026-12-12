@@ -230,5 +230,29 @@
   "turns": 2,
   "seconds": 5,
   "transcripts": "_meta/sessions/runs/2026-12-08-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, T2.1, T.1",
+  "tokens": 722903,
+  "final": 56400,
+  "turns": 30,
+  "seconds": 81,
+  "transcripts": "_meta/sessions/runs/2026-12-11-goal-0.3.6"
+ },
+ {
+  "call": "Quinn, T2.1, T.1 fix 1",
+  "tokens": 183578,
+  "final": 27699,
+  "turns": 12,
+  "seconds": 26,
+  "transcripts": "_meta/sessions/runs/2026-12-11-goal-0.3.6"
+ },
+ {
+  "call": "Patricia, T2.1, T.1 fix 2",
+  "tokens": 152091,
+  "final": 29836,
+  "turns": 8,
+  "seconds": 16,
+  "transcripts": "_meta/sessions/runs/2026-12-11-goal-0.3.6"
  }
 ]

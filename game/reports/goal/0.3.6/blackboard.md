@@ -3,7 +3,7 @@ spec: 0.3.6-after-final-polish.md
 version: 0.3.6
 run: 0.3.6
 started: 2026-12-08
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.3.6-after-final-polish.md (run 0.3.6)
 
@@ -1220,16 +1220,157 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 419 registered tests match 419 functions
 
+## Resumed 2026-12-11
+
+Command: `goal_agent.py 0.3.6-after-final-polish.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 14: scan (2026-12-11T23:44:47-05:00)
+
+Unit results from `game/reports/_runs/20261123-224854/unit.log`. 0 of 17 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (5 of 17)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C4 The replay drag fixture re-recorded, and its two tests resto | change | - | partial (built, waits on its tests) | ✗ test t_replay_fill_and_back (not run), ✗ test t_replay_without_back_stays_in_zoom (not run), ✓ ledger 0.3.6 |
+| C11 The Plant patch tile shows the patch number | change | Patricia, Bob | partial (built, waits on its tests) | ✓ node PatchNumber, ✗ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice (not run), ✗ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice (not run), ✓ ledger 0.3.6 |
+| T.1 every run sets `show_hint = false` and `juice_enabled = fals | test | Quinn | partial | ✗ test t_replay_fill_and_back (not run), ✗ test t_replay_without_back_stays_in_zoom (not run), ✗ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice (not run), ✗ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice (not run) |
+| T4.1 item 4: the re-recorded fixture and the two restored tests,  | test | Quinn | missing | none found |
+| T11.1 item 11: the Plant patch tile's number is owned + 1 at 0, 1  | test | Quinn | partial (built, waits on its tests) | ✗ test t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice (not run), ✗ test t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice (not run), ✓ ledger 0.3.6 |
+
+### Order: new or rescored (8 of 8)
+
+| Rank | Goal | Score | unblocks | value | cost | ready | Why |
+|---|---|---|---|---|---|---|---|
+| 1 | T2.1 item 2: with no `Honeycomb` and the icon recipe's  | 5.84 | 0 | 3 | 0.16 | 1 | play-test fix; cost 0.16 (Quinn) |
+| 2 | T10.1 item 10: `Economy.max_level("faster_delivery")` is | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 3 | T4.1 item 4: the re-recorded fixture and the two restor | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 4 | T5.1 item 5: 10 headless starts through `godot_run.py s | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 5 | T8.1 item 8: `PreviewTile.icon_path` gives `swarm_<n>`  | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 6 | T9.1 item 9: `PreviewTile.icon_path` gives `flight_<n>` | 3.84 | 0 | 2 | 0.16 | 1 | designer feature; cost 0.16 (Quinn) |
+| 7 | T.1 every run sets `show_hint = false` and `juice_enab | 1.84 | 0 | 1 | 0.16 | 1 | housekeeping/handoff; cost 0.16 (Quinn) |
+| 8 | T3.1 item 3: the fixed mutation is CAUGHT, and every ot | 1.84 | 0 | 1 | 0.16 | 1 | housekeeping/handoff; cost 0.16 (Quinn) |
+
+Weights: unblocks +3.0, value +2.0, cost -1.0; score = ready × Σ weight × factor.
+
+Next: **T2.1** (score 5.84: play-test fix; cost 0.16 (Quinn)), with T.1.
+
+### Step: T2.1, T.1 (2026-12-11T23:44:47-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T2.1-quinn.md` (4811 chars)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (722,903 tokens, 30 turns, 81 s):
+
+Parse check is clean.
+
+**Files changed** (all in `game/tests/`):
+- New `test_helpers_20.gd`: stages the icon shot the way `model_snap.gd` does, and measures the ring-to-tines offset.
+- New `test_fork_icon.gd`: `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice` (`# goal T2.1`).
+- `run_tests.gd`: its `extends` now points at `test_fork_icon.gd`, and the test is registered under the `# 0.3.6 item 2 (written from …)` group comment.
+- `mutations.json`: two mutations on `uncap_fork.gd`.
+  - The first disables the projected centring.
+  - The second shifts the centre 8 px.
+
+The test fails if the ring centre is more than 2 px from the tines' footprint centre. It runs at levels 1, (1+max)/2 and `heated_fork_max_level`, twice each. T.1 is already covered by `test_base.gd`. The parse check passed; nothing was run.
+
+**Nodes used:** `UncapFork`, `Head`, `Tine*`, `ReachRing`. The icon size is read from `_tools/snap_recipes.json`.
+
+**Open questions:**
+- Item 2: should the ring also sit on the tines under an orthographic camera, or only under the perspective one `model_snap.py` builds?
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 16 (cap 30; CLI num_turns 30); end `success`
+
+- Tests this round (1): calls a helper changed in `tests/test_helpers_20.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/run_tests.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/test_fork_icon.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 12 noise lines dropped)  game/reports/_runs/20261211-234620/unit.log
+    FAIL  t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice  run 1 Heated 1 step measure: the ring's centre is 22.44 px from the tines' footprint centre (max 2.0 px at 288 px) | run 1 Heated 3 step measure: the ring's centre 
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.3.6/briefs/T2.1-fix1-quinn.md` (3180 chars)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (183,578 tokens, 12 turns, 26 s):
+
+The failure is still undiagnosed. I extended the failing test's message with a `diag:` part and changed nothing else. I did not run anything.
+
+**Why I didn't fix it:** the ring is 22.44 px off the tines' footprint centre. The test stages the icon like the recipe, and `uncap_fork.gd` `_process` (:349) re-places the ring every frame, so the camera move should not matter. The code's own centring (`_place_reach_box_alone`, :147–167) projects the tine corners the same way the test does. I can't tell from reading whether the test or the game is at fault. A likely cause is that the code's tine set differs from the test's `Tine*` meshes.
+
+**What I changed:**
+- `test_helpers_20.gd`: new `_ic_diag(s)` helper.
+- `test_fork_icon.gd:26`: the measure FAIL message now ends with `_ic_diag(s)`.
+
+The `diag:` part prints the tine count in the test, the tine and head mesh counts in the code, the ring's screen position, world position and scale, and the camera's position, size and projection.
+
+The next check will print these. If the mesh counts differ, the test's tine set is wrong. If they match, the ring placement in `uncap_fork.gd` is wrong, and that goes to Patricia.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 8 (cap 15; CLI num_turns 12); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (1): calls a helper changed in `tests/test_helpers_20.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/run_tests.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/test_fork_icon.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; last failures (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      0 passed, 1 failed  (godot exit 1, 12 noise lines dropped)  game/reports/_runs/20261211-234716/unit.log
+    FAIL  t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice  run 1 Heated 1 step measure: the ring's centre is 22.44 px from the tines' footprint centre (max 2.0 px at 288 px) diag: tines_in_test=5 code_tine_meshes=1 code_hea
+```
+
+#### Fix round 2: to Patricia
+
+- Brief for Patricia: `game/reports/goal/0.3.6/briefs/T2.1-fix2-patricia.md` (3466 chars)
+- Budget guard for Patricia: allow (reading 2 min old)
+
+**Patricia** (152,091 tokens, 8 turns, 16 s):
+
+I fixed the cause in `scripts/uncap_fork.gd`, but I haven't run any checks, so the fix is untested.
+
+`_ready` stopped collecting Head meshes after the first one that had a `StandardMaterial3D`. The failing test's diagnostics showed `code_tine_meshes=1` against `tines_in_test=5`. With only one tine counted, the ring was centred on that tine instead of on all five. That matches the 19–22 px offset.
+
+I removed the `break` and now take the shared head material from the first mesh that has one. The loop now collects every `MeshInstance3D` under Head, so all tines are included. The ellipse size, shape and growth are unchanged.
+
+Possible side effect: `_head_meshes` now holds every Head mesh, so `head_footprint` and the ring placement in play may shift. That is the intended footprint. Quinn's goal agent run should confirm the play-test placement.
+
+No placeholders changed. Nothing is left running, and I made no commit.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 6 (cap 15; CLI num_turns 8); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (10): calls a helper changed in `tests/test_helpers_20.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/run_tests.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; changed in `tests/test_fork_icon.gd` (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`; impacted by `scripts/uncap_fork.gd` (via `Fork`, `Head`, `UncapFork`) (10): `t_fork_head_colour_by_level`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`, `t_fork_prop_follows_drag_twice`, `t_fork_returns_to_icon_twice`, `t_icons_never_overlap`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_reach_ring_size_equals_uncap_footprint_and_grows_with_level_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice`; last failures (1): `t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice`
+- No test reads `tests/mutations.json`: covered only by the end-of-run full suite
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: FAIL (exit 1)
+
+```
+mutate: 0 of 6 caught, 0 SKIPPED (budget)
+mutate baseline: 3 expected tests, 2 already failing
+mutate 1/6: 0.3.6 item 11 T11.1: the patch number shows the owned count, not owned + 1 ... BROKEN in 4s
+mutate 2/6: 0.3.6 item 11 T11.1: the patch number is not capped at patch_slots ... BROKEN in 3s
+mutate 3/6: 0.3.6 item 11 T11.1: the number is written once and never updates after a buy - twice step ... BROKEN in 4s
+mutate 5/6: 0.3.6 item 2 T2.1: the icon ring is centred on the orthographic extents, not the projected tines ... MISSED in 2s
+mutate 6/6: 0.3.6 item 2 T2.1: the icon ring is centred 8 px to the left of the projected tines ... MISSED in 2s
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on T2.1, T.1: `mutations` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.3.6-after-final-polish.md --accept T2.1 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "T2.1, T.1 fix-round edits"`.
+
 ## Result
 
-T11.1 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 146 lookups in 180 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 419 registered tests match 419 functions). Rerun `goal_agent.py 0.3.6-after-final-polish.md` to build the rest.
+Last invocation (2026-12-11T23:50:09-05:00): waiting-designer.
 
-Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
+Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`, `_meta/sessions/runs/2026-12-11-goal-0.3.6/`
 
 | Call | Total processed | Final context | Turns | Duration |
 |---|---|---|---|---|
@@ -1262,4 +1403,7 @@ Transcripts: `_meta/sessions/runs/2026-12-08-goal-0.3.6/`
 | Quinn, T11.1 fix 1 | 104,964 | 25,076 | 8 | 16 s |
 | Bob, T11.1 fix 2 | 129,452 | 20,878 | 9 | 16 s |
 | Quinn, T11.1 fix 3 | 35,181 | 18,926 | 2 | 5 s |
-| **Total** | **4,156,950** | | | |
+| Quinn, T2.1, T.1 | 722,903 | 56,400 | 30 | 81 s |
+| Quinn, T2.1, T.1 fix 1 | 183,578 | 27,699 | 12 | 26 s |
+| Patricia, T2.1, T.1 fix 2 | 152,091 | 29,836 | 8 | 16 s |
+| **Total** | **5,215,522** | | | |
