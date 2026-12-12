@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -2460,9 +2460,18 @@ Transcripts: `_meta/sessions/runs/2026-12-12-style-0.4-goal-c3-run-1/`
 
 2 fix rounds failed on C3: `style` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C3 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C3 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C3 --note Main session: auto_scraper.tscn Mesh_tine radius 0.015 -> 0.025 (V6: 0.05 thick); style_check now lists only 4 rows that predate C3 (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12, set by the 0.3.3 spec item 12). shop_needs_longfork moved into content/ui-labels.md.` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C3 (2026-12-12T17:30:36-05:00)
+
+- Change (orchestrator, Process 9): Main session: auto_scraper.tscn Mesh_tine radius 0.015 -> 0.025 (V6: 0.05 thick); style_check now lists only 4 rows that predate C3 (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12, set by the 0.3.3 spec item 12). shop_needs_longfork moved into content/ui-labels.md.
+- Accepted: checkpoint `5425720` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T17:29:42-05:00): waiting-designer.
+C3 accepted with a manual fix (checkpoint `5425720` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
