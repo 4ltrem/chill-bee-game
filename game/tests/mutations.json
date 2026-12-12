@@ -4267,5 +4267,21 @@
   "replace": "\tvar path",
   "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 2 T2.1: the icon ring is centred on the orthographic extents, not the projected tines",
+  "file": "scripts/uncap_fork.gd",
+  "find": "if projected_ok and slo.x < INF:",
+  "replace": "if false and projected_ok and slo.x < INF:",
+  "expect": ["t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 2 T2.1: the icon ring is centred 8 px to the left of the projected tines",
+  "file": "scripts/uncap_fork.gd",
+  "find": "var ray_dir: Vector3 = cam.project_ray_normal((slo + shi) * 0.5)",
+  "replace": "var ray_dir: Vector3 = cam.project_ray_normal((slo + shi) * 0.5 - Vector2(8.0, 0.0))",
+  "expect": ["t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice"],
+  "suite": "unit"
  }
 ]
