@@ -4331,5 +4331,13 @@
   "replace": "static var _ax_once: bool = false\n\n\nfunc _exit_tree() -> void:\n\tif _ax_once:\n\t\treturn\n\t_ax_once = true\n\tif instance == self:",
   "expect": ["t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 9 T9.1: flight keeps the single flight.png (no per-level icon)",
+  "file": "scripts/preview_tile.gd",
+  "find": "\tif max_level > 0:\n\t\tvar leveled",
+  "replace": "\tif max_level > 0 and upgrade_id != \"flight\":\n\t\tvar leveled",
+  "expect": ["t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice"],
+  "suite": "unit"
  }
 ]
