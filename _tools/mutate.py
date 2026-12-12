@@ -140,6 +140,10 @@ def main(argv=None):
         src = os.path.join(os.path.dirname(os.path.abspath(args.root)), sibling)
         if os.path.isdir(src):
             shutil.copytree(src, os.path.join(tmp, sibling), ignore=shutil.ignore_patterns("__pycache__"))
+    # palette checks (test_economy.gd _fp_tokens) read ../STYLE_GUIDE.md: without it every colour check fails unmutated
+    guide = os.path.join(os.path.dirname(os.path.abspath(args.root)), "STYLE_GUIDE.md")
+    if os.path.isfile(guide):
+        shutil.copy2(guide, os.path.join(tmp, "STYLE_GUIDE.md"))
     os.makedirs(os.path.join(copy, "reports"), exist_ok=True)
     logdir = os.path.join(copy, "reports", "_runs", "mutate")
     os.makedirs(logdir, exist_ok=True)
@@ -154,6 +158,8 @@ def main(argv=None):
             red_before = failed_tests(base) if base["status"] != "TIMEOUT" else set(expected)
             print(f"mutate baseline: {len(expected)} expected tests, {len(red_before)} already failing",
                   file=sys.stderr, flush=True)
+            for line in base.get("fails") or []:   # the temp copy's logs are deleted, so show why each baseline test failed
+                print(f"  baseline {line[:600]}", file=sys.stderr, flush=True)
         run_start, ran = time.time(), 0   # the budget counts from here: after the copy and the baseline (L69)
         for i, m in enumerate(mutations, 1):
             if args.budget is not None and ran and time.time() - run_start >= args.budget:

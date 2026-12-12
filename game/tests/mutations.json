@@ -4263,8 +4263,8 @@
  {
   "name": "0.3.6 item 11 T11.1: no patch number is drawn at all",
   "file": "scripts/preview_tile.gd",
-  "find": "\t_set_patch_number(tile, upgrade_id, level, max_level)\n\tvar path",
-  "replace": "\tvar path",
+  "find": "\t_set_patch_number(tile, upgrade_id, level, max_level)   # after the image exists, so the number draws above it",
+  "replace": "\tpass",
   "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
   "suite": "unit"
  },
