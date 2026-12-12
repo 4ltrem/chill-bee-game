@@ -58,6 +58,28 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_desc_overflow_storage | row description (placeholder) | Extra frames wait while you are away |
 | shop_note_overflow_storage | row note (placeholder) | +%d%% overflow buffer |
 | quick_note_overflow_storage | QuickBuy note (placeholder; short so the bar stays on screen) | +%d%% Buffer |
+| shop_row_longfork | Hive tab row (0.4 item 1) | Long Fork |
+| shop_desc_long_fork | row description (placeholder) | One sweep uncaps the whole frame |
+| shop_note_long_fork | row note (placeholder) | Uncaps a frame in one sweep |
+| quick_note_long_fork | QuickBuy note (placeholder) | One-sweep uncapping |
+| shop_needs_heated | Long Fork lock line | Needs Heated Fork %d |
+| shop_row_motor | Machines tab row (0.4 item 2) | Centrifuge Motor |
+| shop_desc_motor | row description (placeholder) | The centrifuge spins by itself |
+| shop_note_motor | row note (placeholder) | Spins by itself |
+| quick_note_motor | QuickBuy note (placeholder) | Spins by itself |
+| shop_needs_gearing | motor lock line | Needs Centrifuge Gearing %d |
+| shop_row_autoscraper | Machines tab row (0.4 item 3) | Auto-Scraper |
+| shop_desc_auto_scraper | row description (placeholder) | A gantry uncaps full frames by itself |
+| shop_note_auto_scraper | row note (placeholder) | Uncaps by itself |
+| quick_note_auto_scraper | QuickBuy note (placeholder) | Uncaps by itself |
+| shop_needs_long_fork | auto-scraper lock line | Needs Long Fork |
+| summary_artisanal | bottling summary, artisanal line (0.4 item 8) | Artisanal quality: +$%.2f per jar |
+| welcome_back_title | Welcome back sheet title (0.4 item 12) | Welcome back! |
+| welcome_back_away | time away line (%s = "1 h 20 min") | You were away %s |
+| welcome_back_jars | earned line, no automation | +%d jars of honey |
+| welcome_back_money | earned line, automated | +$%d |
+| welcome_back_cap | cap line | Offline earnings stop after 4 h |
+| welcome_back_ok | sheet button | OK |
 | shop_coming_soon | greyed line on an empty tab | Coming soon |
 | shop_row_swarm | Bees tab row | Worker Swarm Count |
 | shop_row_endurance | Bees tab row | Flight Endurance |
@@ -154,6 +176,28 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_desc_overflow_storage | description de ligne (placeholder) | Des cadres supplémentaires attendent pendant votre absence |
 | shop_note_overflow_storage | note de ligne (placeholder) | +%d %% de réserve |
 | quick_note_overflow_storage | note QuickBuy (placeholder) | +%d %% Réserve |
+| shop_row_longfork | ligne, onglet Ruche (0.4 item 1) | Longue fourchette |
+| shop_desc_long_fork | description de ligne (placeholder) | Un seul geste désopercule tout le cadre |
+| shop_note_long_fork | note de ligne (placeholder) | Désopercule un cadre d'un geste |
+| quick_note_long_fork | note QuickBuy (placeholder) | Désoperculation d'un geste |
+| shop_needs_heated | verrou de la Longue fourchette | Requiert Fourchette chauffante %d |
+| shop_row_motor | ligne, onglet Machines (0.4 item 2) | Moteur de centrifugeuse |
+| shop_desc_motor | description de ligne (placeholder) | La centrifugeuse tourne seule |
+| shop_note_motor | note de ligne (placeholder) | Tourne seule |
+| quick_note_motor | note QuickBuy (placeholder) | Tourne seule |
+| shop_needs_gearing | verrou du moteur | Requiert Engrenage %d |
+| shop_row_autoscraper | ligne, onglet Machines (0.4 item 3) | Désoperculateur auto |
+| shop_desc_auto_scraper | description de ligne (placeholder) | Un portique désopercule les cadres seul |
+| shop_note_auto_scraper | note de ligne (placeholder) | Désopercule seul |
+| quick_note_auto_scraper | note QuickBuy (placeholder) | Désopercule seul |
+| shop_needs_long_fork | verrou du désoperculateur | Requiert Longue fourchette |
+| summary_artisanal | résumé, ligne artisanale (0.4 item 8) | Qualité artisanale : +%.2f $ par pot |
+| welcome_back_title | titre de la feuille Bon retour (0.4 item 12) | Bon retour! |
+| welcome_back_away | ligne d'absence | Vous étiez absent %s |
+| welcome_back_jars | ligne de gains, sans automatisation | +%d pots de miel |
+| welcome_back_money | ligne de gains, automatisé | +%d $ |
+| welcome_back_cap | ligne du plafond | Les gains hors ligne s'arrêtent après 4 h |
+| welcome_back_ok | bouton | OK |
 | shop_coming_soon | ligne grisée d'un onglet vide | À venir |
 | shop_row_swarm | ligne, onglet Abeilles | Essaim d'ouvrières |
 | shop_row_endurance | ligne, onglet Abeilles | Endurance de vol |
@@ -276,6 +320,28 @@ shop_row_overflow,"Overflow Storage","Stockage de réserve"
 shop_desc_overflow_storage,"Extra frames wait while you are away","Des cadres supplémentaires attendent pendant votre absence"
 shop_note_overflow_storage,"+%d%% overflow buffer","+%d %% de réserve"
 quick_note_overflow_storage,"+%d%% Buffer","+%d %% Réserve"
+shop_row_longfork,"Long Fork","Longue fourchette"
+shop_desc_long_fork,"One sweep uncaps the whole frame","Un seul geste désopercule tout le cadre"
+shop_note_long_fork,"Uncaps a frame in one sweep","Désopercule un cadre d'un geste"
+quick_note_long_fork,"One-sweep uncapping","Désoperculation d'un geste"
+shop_needs_heated,"Needs Heated Fork %d","Requiert Fourchette chauffante %d"
+shop_row_motor,"Centrifuge Motor","Moteur de centrifugeuse"
+shop_desc_motor,"The centrifuge spins by itself","La centrifugeuse tourne seule"
+shop_note_motor,"Spins by itself","Tourne seule"
+quick_note_motor,"Spins by itself","Tourne seule"
+shop_needs_gearing,"Needs Centrifuge Gearing %d","Requiert Engrenage %d"
+shop_row_autoscraper,"Auto-Scraper","Désoperculateur auto"
+shop_desc_auto_scraper,"A gantry uncaps full frames by itself","Un portique désopercule les cadres seul"
+shop_note_auto_scraper,"Uncaps by itself","Désopercule seul"
+quick_note_auto_scraper,"Uncaps by itself","Désopercule seul"
+shop_needs_long_fork,"Needs Long Fork","Requiert Longue fourchette"
+summary_artisanal,"Artisanal quality: +$%.2f per jar","Qualité artisanale : +%.2f $ par pot"
+welcome_back_title,"Welcome back!","Bon retour!"
+welcome_back_away,"You were away %s","Vous étiez absent %s"
+welcome_back_jars,"+%d jars of honey","+%d pots de miel"
+welcome_back_money,"+$%d","+%d $"
+welcome_back_cap,"Offline earnings stop after 4 h","Les gains hors ligne s'arrêtent après 4 h"
+welcome_back_ok,"OK","OK"
 journal_bumble_bees,"Bumble Bees","Bourdons"
 welcome_play,"Play","Jouer"
 settings_title,"Settings","Paramètres"

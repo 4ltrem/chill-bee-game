@@ -97,6 +97,28 @@ shop_row_overflow,Overflow Storage,Stockage de réserve
 shop_desc_overflow_storage,Extra frames wait while you are away,Des cadres supplémentaires attendent pendant votre absence
 shop_note_overflow_storage,+%d%% overflow buffer,+%d %% de réserve
 quick_note_overflow_storage,+%d%% Buffer,+%d %% Réserve
+shop_row_longfork,Long Fork,Longue fourchette
+shop_desc_long_fork,One sweep uncaps the whole frame,Un seul geste désopercule tout le cadre
+shop_note_long_fork,Uncaps a frame in one sweep,Désopercule un cadre d'un geste
+quick_note_long_fork,One-sweep uncapping,Désoperculation d'un geste
+shop_needs_heated,Needs Heated Fork %d,Requiert Fourchette chauffante %d
+shop_row_motor,Centrifuge Motor,Moteur de centrifugeuse
+shop_desc_motor,The centrifuge spins by itself,La centrifugeuse tourne seule
+shop_note_motor,Spins by itself,Tourne seule
+quick_note_motor,Spins by itself,Tourne seule
+shop_needs_gearing,Needs Centrifuge Gearing %d,Requiert Engrenage %d
+shop_row_autoscraper,Auto-Scraper,Désoperculateur auto
+shop_desc_auto_scraper,A gantry uncaps full frames by itself,Un portique désopercule les cadres seul
+shop_note_auto_scraper,Uncaps by itself,Désopercule seul
+quick_note_auto_scraper,Uncaps by itself,Désopercule seul
+shop_needs_long_fork,Needs Long Fork,Requiert Longue fourchette
+summary_artisanal,Artisanal quality: +$%.2f per jar,Qualité artisanale : +%.2f $ par pot
+welcome_back_title,Welcome back!,Bon retour!
+welcome_back_away,You were away %s,Vous étiez absent %s
+welcome_back_jars,+%d jars of honey,+%d pots de miel
+welcome_back_money,+$%d,+%d $
+welcome_back_cap,Offline earnings stop after 4 h,Les gains hors ligne s'arrêtent après 4 h
+welcome_back_ok,OK,OK
 journal_bumble_bees,Bumble Bees,Bourdons
 welcome_play,Play,Jouer
 settings_title,Settings,Paramètres
