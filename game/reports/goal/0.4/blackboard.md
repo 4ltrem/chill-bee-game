@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -1947,9 +1947,18 @@ FAIL    unit      3 passed, 1 failed  (godot exit 1, 128 noise lines dropped)  g
 
 2 fix rounds failed on C12: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C12 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C12 fix-round edits"`.
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C12 --note Main session: WelcomeBackSheet's AwayLabel/EarnedLabel start empty and CapLabel holds the key welcome_back_cap (the English placeholder texts failed the French-label test); 6 unused away_* keys removed. Rex: 5/5 PASS (_runs/20261212-130957).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C12 (2026-12-12T13:10:49-05:00)
+
+- Change (orchestrator, Process 9): Main session: WelcomeBackSheet's AwayLabel/EarnedLabel start empty and CapLabel holds the key welcome_back_cap (the English placeholder texts failed the French-label test); 6 unused away_* keys removed. Rex: 5/5 PASS (_runs/20261212-130957).
+- Accepted: checkpoint `d9c496c` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T13:09:02-05:00): waiting-designer.
+C12 accepted with a manual fix (checkpoint `d9c496c` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
