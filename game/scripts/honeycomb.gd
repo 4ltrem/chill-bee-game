@@ -17,6 +17,8 @@ signal drag_point(world_position: Vector3)
 signal drag_ended
 ## Test hook: a level >= 0 replaces the Economy's Heated Fork level.
 var heated_level_override: int = -1
+## Test hook: a value >= 0 replaces the Economy's Long Fork level (0.4 item 1).
+var long_fork_override: int = -1
 
 const CAPPED: int = 0
 const UNCAPPED: int = 1
@@ -524,6 +526,9 @@ func uncap_footprint() -> bool:
 		return false
 	if not _fork.has_arrived():
 		return true   # 0.3.3 item 13: the fork is still flying out of the circle; nothing uncaps until it arrives
+	var rows: int = maxi(config.grid_rows, 1)
+	var long_cols: Dictionary = {}   # 0.4 item 1: columns the footprint covers (only filled with the Long Fork)
+	var has_long: bool = owns_long_fork()
 	for i in cells.size():
 		if cells[i] != CAPPED:
 			continue
@@ -531,8 +536,19 @@ func uncap_footprint() -> bool:
 		var ex: float = (p.x - ell.x) / ell.z
 		var ez: float = (p.z - ell.y) / ell.w
 		if ex * ex + ez * ez <= 1.0:
+			if has_long:
+				long_cols[i / rows] = true
 			uncap_at(i)
+	if has_long and not long_cols.is_empty():
+		for j in cells.size():   # Long Fork: every Capped cell in a covered grid column uncaps too (index = col * rows + row)
+			if cells[j] == CAPPED and long_cols.has(j / rows):
+				uncap_at(j)
 	return true
+
+
+## 0.4 item 1: the Long Fork is owned (Economy level "long_fork" >= 1); long_fork_override >= 0 replaces it in tests.
+func owns_long_fork() -> bool:
+	return (UpgradeLevel.of("long_fork") if long_fork_override < 0 else long_fork_override) >= 1
 
 
 ## The ellipse (honeycomb-local) a cell's centre must lie in to uncap: Vector4(centre x, centre z, semi-axis a along x, semi-axis b along z).

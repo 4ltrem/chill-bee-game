@@ -133,6 +133,8 @@ extends Resource
 @export var artisanal_value_per_level: float = 2.5     # GDD 3 Tree B (spec 0.4 item 7): +$2.50 per jar per level
 @export var auto_sell_unlock_delivery_level: int = 1    # PLACEHOLDER (spec 0.2 item 6): Faster Delivery level that unlocks Auto-Sell
 @export var auto_sell_cost: float = 250.0             # PLACEHOLDER (spec 0.2 item 6): one-time price; unlocks at Faster Delivery 1
+@export var long_fork_cost: float = 200.0              # PROVISIONAL (GDD 3 Tree B, spec 0.4 item 1): one-time price
+@export var long_fork_unlock_heated_level: int = 3     # PROVISIONAL (GDD 3 Tree B, spec 0.4 item 1): Heated Fork level that unlocks the Long Fork
 
 # --- 0.3 item 2: Habitat Health (values from the spec) ---
 @export var habitat_health_start: int = 10

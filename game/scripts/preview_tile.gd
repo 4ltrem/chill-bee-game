@@ -12,7 +12,7 @@ const NUMBER_FONT_PX: int = 40   # placeholder size (designer confirms at play-t
 const PX: int = 144  # 144 x 144 at 720 x 1280 (placeholder; the designer confirms at play-test)
 const FILES: Dictionary = {   # Economy upgrade id -> preview file (spec item 7 ids)
 	"swarm": "swarm", "flight": "flight_endurance", "heated_fork": "heated_fork", "gearing": "centrifuge_gearing",
-	"spigot_flow": "spigot_flow", "faster_delivery": "faster_delivery", "deep_frame": "heated_fork", "auto_sell": "auto_sell", "plant_patch": "wildflower_patch",
+	"spigot_flow": "spigot_flow", "faster_delivery": "faster_delivery", "deep_frame": "heated_fork", "long_fork": "heated_fork", "auto_sell": "auto_sell", "plant_patch": "wildflower_patch",
 }
 
 

@@ -58,7 +58,7 @@ func buy_swarm() -> bool:
 
 
 # --- 0.2 item 1: one table of upgrades (id, name, config keys, gate); shop_ui.gd builds one row per entry, in this order ---
-const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
+const UPGRADE_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "overflow_storage", "auto_sell", "artisanal", "plant_patch"]   # 0.4 item 7: artisanal after auto_sell; 0.4 item 5: deep_frame sits after faster_delivery; 0.3 item 3: plant_patch is Tree C, last row
 
 signal upgrade_changed(id: String, level: int)
 
@@ -72,6 +72,7 @@ func upgrade_name(id: String) -> String:
 		"swarm": return "Worker Swarm Count"
 		"flight": return "Flight Endurance"
 		"heated_fork": return "Heated Uncapping Fork"
+		"long_fork": return "Long Fork"
 		"gearing": return "Centrifuge Gearing"
 		"spigot_flow": return "Spigot Flow"
 		"faster_delivery": return "Faster Delivery"
@@ -111,6 +112,7 @@ func max_level(id: String) -> int:
 		"deep_frame": return config.deep_frame_max_level
 		"overflow_storage": return config.overflow_storage_max_level
 		"auto_sell": return 1
+		"long_fork": return 1
 		"artisanal": return config.artisanal_max_level
 		"plant_patch": return config.patch_slots
 	return 0
@@ -138,6 +140,7 @@ func cost(id: String) -> int:
 		"deep_frame": return floori(config.deep_frame_base_cost * pow(config.deep_frame_cost_growth, lv))
 		"overflow_storage": return floori(config.overflow_storage_base_cost * pow(config.overflow_storage_cost_growth, lv))
 		"auto_sell": return floori(config.auto_sell_cost)
+		"long_fork": return floori(config.long_fork_cost)
 		"artisanal": return floori(config.artisanal_base_cost * pow(config.artisanal_cost_growth, lv))
 		"plant_patch": return floori(config.patch_base_cost * pow(config.patch_cost_growth, lv))
 	return 0
@@ -147,6 +150,8 @@ func cost(id: String) -> int:
 func gate_text(id: String) -> String:
 	if id == "auto_sell" and level("faster_delivery") < config.auto_sell_unlock_delivery_level:
 		return "Needs Faster Delivery %d" % config.auto_sell_unlock_delivery_level
+	if id == "long_fork" and level("heated_fork") < config.long_fork_unlock_heated_level:
+		return "Needs Heated Fork %d" % config.long_fork_unlock_heated_level
 	return ""
 
 

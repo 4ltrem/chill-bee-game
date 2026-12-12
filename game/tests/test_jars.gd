@@ -356,7 +356,17 @@ func t_crate_fulls_fly_to_truck_on_return() -> void:
 		var fl: Array = _cut_flight(traces[k], in_fulls, on_truck)
 		if fl.size() > 0:
 			flights.append(fl)
-	eq(flights.size(), cap, "exactly truck_capacity_jars (%d) full jars flew from the crate onto the truck; diag: traces=%d loaded=%d crate=%d away=%s" % [cap, traces.size(), int(tk.get("loaded_jars")), int(tk.get("crate_jars")), str(tk.get("away"))])
+	var seen_crate: int = 0
+	var seen_truck: int = 0
+	for k in traces:
+		var has_c: bool = false
+		var has_t: bool = false
+		for s in traces[k]:
+			has_c = has_c or bool(in_fulls.call(s))
+			has_t = has_t or bool(on_truck.call(s))
+		seen_crate += 1 if has_c else 0
+		seen_truck += 1 if has_t else 0
+	eq(flights.size(), cap, "exactly truck_capacity_jars (%d) full jars flew from the crate onto the truck; diag: traces=%d loaded=%d crate=%d away=%s shown0=%d extra=%d traces_seen_in_fulls=%d traces_seen_on_truck=%d" % [cap, traces.size(), int(tk.get("loaded_jars")), int(tk.get("crate_jars")), str(tk.get("away")), shown0, extra, seen_crate, seen_truck])
 	for fl in flights:
 		var bad: Array = _flight_problems(fl, fly, in_fulls, on_truck)
 		ck(bad.is_empty(), "crate-to-truck flight: %s" % "; ".join(bad))

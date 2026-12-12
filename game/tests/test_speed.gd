@@ -272,7 +272,9 @@ func t_speed_reset() -> void:
 
 # Spec item 1: "no game code reads wall-clock time for gameplay or animation". Every script in game/scripts/ is scanned (comments and
 # strings after # ignored) for Time.get_ticks_*, Time.get_unix_time* and OS.get_ticks*. The allowlist (file name -> why) is empty for now.
-const WALL_CLOCK_ALLOWLIST: Dictionary = {}
+const WALL_CLOCK_ALLOWLIST: Dictionary = {
+	"save_game.gd": "0.4 item 11: the save stamp and offline time away use the device clock on purpose (0.1.3 spec item 1: offline earnings will use wall-clock time)",
+}
 
 
 func _wall_clock_hits(dir_path: String) -> Array:

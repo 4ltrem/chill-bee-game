@@ -3,7 +3,7 @@ extends "res://tests/test_lid_clip.gd"
 # Quinn: 0.2 item 1 (upgrade shop rows), written from game/specs/0.2-first-automation.md (item 1) and game/specs/0.2-node-handoff.md.
 # Every expected number is read from the config: floori(base * growth^level), the max level, the Auto-Sell gate level.
 
-const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Deep Frame", "Overflow Storage", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab" (name assumed "Overflow Storage"); spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
+const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Long Fork", "Centrifuge Gearing", "Deep Frame", "Overflow Storage", "Spigot Flow", "Faster Delivery", "Auto-Sell", "Artisanal Branding"]   # spec 0.4 item 9: "an `overflow_storage` row ... sits in the Hive tab" (name assumed "Overflow Storage"); spec 0.4 item 7: "an `artisanal` row sits in the Sales tab (item 13) after Auto-Sell"; spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
 # spec 0.2 item 12: "Spigot Flow ... A new shop row after Centrifuge Gearing: base $30, 1.20x growth, max level 5" (seven rows now)
 # id -> [base key, growth key, max key]; Auto-Sell is a one-time buy (max 1, price auto_sell_cost, no growth)
 const _SHOP_KEYS: Dictionary = {
@@ -17,19 +17,31 @@ const _SHOP_KEYS: Dictionary = {
 	"overflow_storage": ["overflow_storage_base_cost", "overflow_storage_cost_growth", "overflow_storage_max_level"],   # spec 0.4 item 9: $120, 1.40x, max 3
 	"artisanal": ["artisanal_base_cost", "artisanal_cost_growth", "artisanal_max_level"],   # spec 0.4 item 7: $60, 1.25x, max 10
 }
-const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "overflow_storage", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 9: overflow_storage in the Hive tab after deep_frame; spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
-const _SHOP_AUTO_IDX: int = 8  # index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
+const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "overflow_storage", "spigot_flow", "faster_delivery", "auto_sell", "artisanal"]   # spec 0.4 item 9: overflow_storage in the Hive tab after deep_frame; spec 0.4 item 7: artisanal after Auto-Sell in Sales; spec 0.4 item 13: the order _shop_rows_all walks the tabs
+const _SHOP_AUTO_IDX: int = 9  # spec 0.4 item 1: the long_fork row sits after Heated Fork, so auto_sell moves from 8 to 9; index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
 
 
 func _shop_expect_cost(id: String, lvl: int) -> int:
 	if id == "auto_sell":
 		return floori(float(cv("auto_sell_cost")))
+	if id == "long_fork":   # spec 0.4 item 1: "a one-time `long_fork` row (cost `long_fork_cost` $200"
+		return floori(float(cv("long_fork_cost")))
 	var k: Array = _SHOP_KEYS[id]
 	return floori(float(cv(k[0])) * pow(float(cv(k[1])), float(lvl)))
 
 
 func _shop_max(id: String) -> int:
-	return 1 if id == "auto_sell" else int(cv(_SHOP_KEYS[id][2]))
+	return 1 if _shop_one_time(id) else int(cv(_SHOP_KEYS[id][2]))
+
+
+## One-time buys (spec 0.4 item 1: the Long Fork is "one-time"; Auto-Sell too): one price, "Owned" once bought.
+func _shop_one_time(id: String) -> bool:
+	return id == "auto_sell" or id == "long_fork"
+
+
+## spec 0.4 item 1: the Long Fork is "locked until Heated Fork reaches `long_fork_unlock_heated_level`"; opens it.
+func _shop_open_long_fork() -> void:
+	_eco().call("set_level", "heated_fork", int(cv("long_fork_unlock_heated_level")))
 
 
 func _shop_unlock_level() -> int:
@@ -70,7 +82,7 @@ const _SHOP_TAB_IDS: Dictionary = {
 	# spec 0.4 item 13: "the tabs are, in order, Bees, Hive, Machines, Sales, Habitat, Research, Refinery. Hive holds Heated Fork, Long Fork, Deep Frame,
 	# Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow; Sales holds Faster Delivery, Auto-Sell and Artisanal Branding."
 	# Only rows that exist in Economy.UPGRADE_IDS are listed (long_fork, motor, auto_scraper, artisanal_branding arrive with their purchase goals: add them here then).
-	"Hive": ["heated_fork", "gearing", "deep_frame", "overflow_storage"],   # spec 0.4 item 9: the `overflow_storage` row sits in the Hive tab
+	"Hive": ["heated_fork", "long_fork", "gearing", "deep_frame", "overflow_storage"],   # spec 0.4 item 1: the `long_fork` row "sits in the Shop's Hive tab after Heated Fork"   # spec 0.4 item 9: the `overflow_storage` row sits in the Hive tab
 	"Machines": ["spigot_flow"],
 	"Sales": ["faster_delivery", "auto_sell", "artisanal"],   # spec 0.4 item 7: artisanal after Auto-Sell
 	"Habitat": ["plant_patch"],
@@ -142,7 +154,7 @@ func t_shop_costs_floor_base_growth() -> void:
 	var e: Node = _eco()
 	for id in _SHOP_IDS:
 		for lvl in _shop_max(id) + 1:
-			if id == "auto_sell" and lvl > 0:
+			if _shop_one_time(id) and lvl > 0:
 				break
 			e.call("set_level", id, lvl)
 			eq(int(e.call("cost", id)), _shop_expect_cost(id, lvl), "%s: cost at level %d is floor(base x growth^level)" % [id, lvl])
@@ -156,6 +168,8 @@ func t_shop_buy_deducts_and_levels() -> void:
 	e.call("set_level", "faster_delivery", _shop_unlock_level())   # opens the Auto-Sell gate
 	for id in _SHOP_IDS:
 		e.call("set_level", id, 0 if id != "faster_delivery" else _shop_unlock_level())
+		if id == "long_fork":
+			_shop_open_long_fork()   # the gate: buy refuses below Heated Fork 3
 		var start: int = int(e.call("level", id))
 		for step in _shop_max(id) - start:
 			var cost: int = _shop_expect_cost(id, start + step)
@@ -185,6 +199,8 @@ func t_shop_buttons_disabled_unaffordable_maxed_locked() -> void:
 		return
 	for i in _SHOP_IDS.size():
 		var id: String = _SHOP_IDS[i]
+		if id == "long_fork":
+			_shop_open_long_fork()   # spec 0.4 item 1: locked until Heated Fork 3, so open the gate for the enabled/disabled checks
 		var btn: Button = _row_buy(rows[i])
 		ck(btn != null, "%s: the row has a buy button" % id)
 		if btn == null:
@@ -239,7 +255,7 @@ func t_shop_rows_order_and_level_text() -> void:
 		if lab == null:
 			continue
 		var id: String = _SHOP_IDS[i]
-		if id != "auto_sell":
+		if not _shop_one_time(id):   # spec 0.4 item 1: the Long Fork is one-time, so it reads "Owned" like Auto-Sell
 			e.call("set_level", id, 1)
 			await _frames(2)
 			var want_max: int = _shop_max(id)
@@ -247,7 +263,7 @@ func t_shop_rows_order_and_level_text() -> void:
 		else:
 			e.call("set_level", id, 1)
 			await _frames(2)
-			eq(lab.text, "Owned", "Auto-Sell: level text once bought")
+			eq(lab.text, "Owned", "%s: level text once bought" % id)
 	_fin()
 
 
@@ -279,6 +295,8 @@ func t_shop_auto_sell_locked_until_delivery_1() -> void:
 	eq(int(e.get("money")), 100000000, "step locked: money untouched by the refused buy")
 	eq(int(e.call("level", "auto_sell")), 0, "step locked: Auto-Sell still not owned")
 	for i in _SHOP_AUTO_IDX:
+		if _SHOP_IDS[i] == "long_fork":
+			continue   # spec 0.4 item 1: its gate line "Needs Heated Fork 3" shows while Heated Fork is below 3
 		var g: Label = _row_text(rows[i], "GateLabel")
 		ck(g == null or not g.is_visible_in_tree(), "%s has no gate" % _SHOP_IDS[i])
 	# one level short of the gate (when the gate is above 1), then the gate level

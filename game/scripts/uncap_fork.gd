@@ -13,6 +13,10 @@ extends Node3D
 var config: GameConfig = GameConfig.live()
 ## Test hook: a level >= 0 replaces the Economy's Heated Fork level.
 var heated_level_override: int = -1
+## Test hook: a value >= 0 replaces the Economy's Long Fork level (0.4 item 1).
+var long_fork_override: int = -1
+var _normal_head: Dictionary = {}
+var _long_head: Dictionary = {}
 
 ## 0.3.3 item 19: show the ReachRing (the icon recipe sets it; the Dev panel's "Show UI bounds" also shows it).
 @export var show_reach: bool = false:
@@ -40,21 +44,61 @@ var _has_rest_scale: bool = false
 func _ready() -> void:
 	visible = false
 	var head: Node = find_child("Head", true, false)
+	_normal_head = _collect_head(head)
+	if head == null:
+		CellFlight.warn_once("ForkHead", "uncap_fork.gd: no Head node (see game/specs/0.2-node-handoff.md).")
+	var long_head: Node = find_child("LongHead", true, false)   # 0.4 item 1: Bob's colorbox head whose tines span the frame's rows
+	if long_head != null:
+		_long_head = _collect_head(long_head)
+		(long_head as Node3D).visible = false
+	_select_head()
+	update_reach_ring()
+
+
+## One head group's meshes: {"node", "meshes", "tines", "material", "steel"}; the footprint is the tines only (the crossbar and
+## ferrule pulled its centre off the tines), and every mesh is collected (the footprint needs all the tines).
+func _collect_head(head: Node) -> Dictionary:
+	# 12/12 (L73): plain local arrays, no typed Array inside a Dictionary cast back and appended to (Godot 4.2.1 crashed, 0xC0000005)
+	var meshes: Array = []
+	var tines: Array = []
+	var mat: StandardMaterial3D = null
 	if head != null:
 		for child in head.find_children("*", "MeshInstance3D", true, false):
 			var mesh: MeshInstance3D = child as MeshInstance3D
-			_head_meshes.append(mesh)
+			meshes.append(mesh)
 			if String(mesh.name).begins_with("Tine"):
-				_tine_meshes.append(mesh)   # the footprint is the tines only: the crossbar and ferrule pulled its centre off the tines
+				tines.append(mesh)
 			var m: Material = mesh.material_override if mesh.material_override != null else mesh.get_active_material(0)
-			if _head_material == null and m is StandardMaterial3D:
-				_head_material = m as StandardMaterial3D   # no break: every Head mesh must be collected (the footprint needs all the tines)
-	else:
-		CellFlight.warn_once("ForkHead", "uncap_fork.gd: no Head node (see game/specs/0.2-node-handoff.md).")
+			if mat == null and m is StandardMaterial3D:
+				mat = m as StandardMaterial3D
+	var steel: Color = Color.WHITE
+	if mat != null:
+		steel = mat.albedo_color
+		mat.emission_enabled = false
+	return {"node": head, "meshes": meshes, "tines": tines, "material": mat, "steel": steel}
+
+
+## 0.4 item 1: with the Long Fork owned (and a LongHead in the scene) LongHead shows in place of Head; the pulse and the footprint follow it.
+func _select_head() -> void:
+	var use_long: bool = owns_long_fork() and _long_head.get("node") != null
+	var g: Dictionary = _long_head if use_long else _normal_head
 	if _head_material != null:
-		_steel = _head_material.albedo_color
-		_head_material.emission_enabled = false
-	update_reach_ring()
+		_apply(0.0)   # put the head we leave back to steel
+	var n: Node3D = _normal_head.get("node") as Node3D
+	if n != null:
+		n.visible = not use_long
+	var l: Node3D = _long_head.get("node") as Node3D
+	if l != null:
+		l.visible = use_long
+	_head_meshes.assign(g.get("meshes", []))
+	_tine_meshes.assign(g.get("tines", []))
+	_head_material = g["material"] as StandardMaterial3D
+	_steel = g["steel"]
+
+
+## True when the fork shows the Long Fork's head (Economy level "long_fork" >= 1, or the test hook).
+func owns_long_fork() -> bool:
+	return (UpgradeLevel.of("long_fork") if long_fork_override < 0 else long_fork_override) >= 1
 
 
 ## Dev panel's "Show UI bounds" on/off: shows the ring while the fork is out.
@@ -238,6 +282,7 @@ func follow(world_position: Vector3) -> void:
 		_cancel_return()
 		_dragging = true
 		_pulse_t = 0.0
+		_select_head()   # 0.4 item 1: the Long Fork may have been bought since the last drag
 		update_reach_ring()   # the level may have changed since the last drag
 		var seconds: float = float(config.fork_return_seconds)
 		var origin: Vector3 = icon_world.call() if icon_world.is_valid() else Vector3.INF

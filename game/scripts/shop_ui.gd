@@ -15,7 +15,7 @@ var _rows: Dictionary = {}   # id -> {"buy": Button, "level": Label, "gate": Lab
 const NAME_KEYS: Dictionary = {   # 0.3.1 item 7: row name keys (content/ui-labels.md)
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
-	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal", "overflow_storage": "shop_row_overflow",
+	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal", "overflow_storage": "shop_row_overflow", "long_fork": "shop_row_longfork",
 }
 
 
@@ -234,7 +234,7 @@ func _tools_ids() -> Array[String]:
 	if n != null and n.at_second_stop() and int(n.get("zoom")) == 0:
 		var second: Array[String] = ["gearing", "spigot_flow"]
 		return second
-	var first: Array[String] = ["heated_fork", "deep_frame"]   # 0.4 item 5: Deep Frame is among the first zoom's Tools rows
+	var first: Array[String] = ["heated_fork", "long_fork", "deep_frame"]   # 0.4 item 5: Deep Frame is among the first zoom's Tools rows
 	return first
 
 
@@ -527,7 +527,7 @@ func _size_tabs_to_words() -> void:
 const ROW_NAME_KEYS: Dictionary = {
 	"swarm": "shop_row_swarm", "flight": "shop_row_endurance", "heated_fork": "shop_row_fork", "gearing": "shop_row_gearing",
 	"spigot_flow": "shop_row_spigot", "faster_delivery": "shop_row_delivery", "auto_sell": "shop_row_autosell", "plant_patch": "shop_row_patch",
-	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal", "overflow_storage": "shop_row_overflow",
+	"deep_frame": "shop_row_deepframe", "artisanal": "shop_row_artisanal", "overflow_storage": "shop_row_overflow", "long_fork": "shop_row_longfork",
 }
 
 
@@ -699,7 +699,7 @@ static func _effect_text(id: String, key_prefix: String) -> String:
 		"faster_delivery": return fmt % roundi(cfg.faster_delivery_trip_cut_per_level * 100.0)
 		"deep_frame": return fmt % cfg.deep_frame_jars_per_level
 		"overflow_storage": return fmt % roundi(cfg.overflow_storage_hives_per_level * 100.0)
-		"auto_sell": return fmt
+		"auto_sell", "long_fork": return fmt
 		"artisanal": return fmt % cfg.artisanal_value_per_level
 		"plant_patch": return fmt % cfg.habitat_health_per_patch
 	return ""
@@ -746,7 +746,7 @@ func _refresh() -> void:
 		if level_label != null:
 			level_label.text = level_text(id)
 		if gate_label != null:
-			gate_label.text = (tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level) if gate != "" else ""
+			gate_label.text = "" if gate == "" else (tr("shop_needs_heated") % Economy.config.long_fork_unlock_heated_level if id == "long_fork" else tr("shop_needs_delivery") % Economy.config.auto_sell_unlock_delivery_level)
 			gate_label.visible = gate != ""
 		if buy != null:
 			buy.disabled = not Economy.can_buy(id)

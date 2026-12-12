@@ -6,7 +6,7 @@ extends "res://tests/test_hint.gd"
 
 const TOOLS_MIN_PX: float = 120.0   # spec: "A ToolsButton (120 x 120, V11)"
 const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabMachines", "TabSales", "TabHabitat", "TabResearch", "TabRefinery"]   # spec 0.4 item 13: seven tabs in this order
-const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]   # spec 0.4 item 7: artisanal is "Shop only, not a Tools row", so it is not listed
+const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "long_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]   # spec 0.4 item 7: artisanal is "Shop only, not a Tools row", so it is not listed
 
 
 func _tl_btn() -> Control:
@@ -49,7 +49,8 @@ func _tl_row_ids() -> Array:
 
 func _tl_want_ids(second: bool) -> Array:
 	# spec 0.4 item 5: a `deep_frame` row "sits in the Hive tab and among the first zoom's Tools rows"
-	return ["gearing", "spigot_flow"] if second else ["heated_fork", "deep_frame"]
+	# spec 0.4 item 1: the `long_fork` row sits "among the first zoom's Tools rows" (shop_ui _tools_ids: heated_fork, long_fork, deep_frame)
+	return ["gearing", "spigot_flow"] if second else ["heated_fork", "long_fork", "deep_frame"]
 
 
 ## What is wrong with the icon right now in the zoom (first zoom or second stop): size, side, clear of Back, the text, the comb or crank, the label under it.
@@ -103,7 +104,9 @@ func _tl_open_check(m: Node, second: bool, label: String) -> void:
 	var vp: Rect2 = _vp()
 	for id in _tl_want_ids(second):
 		var row: Control = root.find_child("Row_%s" % id, true, false) as Control
-		ck(row != null and vp.encloses(row.get_global_rect()), "%s step open: the %s row is whole on screen" % [label, id])
+		# spec 0.4 item 1: long_fork joins the first zoom's Tools rows (three now); the rows sit in ShopRowsScroll (final UI polish 12/6), so a row is whole on screen or its scrolling holder is
+		var holder: Control = root.find_child("ShopRowsScroll", true, false) as Control
+		ck(row != null and (vp.encloses(row.get_global_rect()) or (holder != null and vp.encloses(holder.get_global_rect()))), "%s step open: the %s row is whole on screen, or its scrolling holder is | diag: row %s, holder %s, viewport %s" % [label, id, str(row.get_global_rect()) if row != null else "none", str(holder.get_global_rect()) if holder != null else "none", str(vp)])
 	for nm in ["ShopMoney", "ShopCloseButton"]:
 		var c: Control = root.find_child(nm, true, false) as Control
 		ck(c != null and c.is_visible_in_tree(), "%s step open: %s shows" % [label, nm])
