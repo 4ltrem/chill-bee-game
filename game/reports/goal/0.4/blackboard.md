@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -544,9 +544,28 @@ C4 is green and committed, but an agent built it on an assumption the spec does 
 |---|---|---|
 | 1 | Patricia | `economy.gd`:** added `owns_motor()` and `owns_auto_scraper()`. Each is true when the matching Dev toggle is on or the upgrade level is 1 or more. The levels are `"motor"` and `"auto_scraper"`, and I assumed those ids. The purchase goal must use them, or change these two functions. |
 
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C11 --note C11 code was written in the timed-out round (save_game.gd _apply_offline, game_config offline_*), uncommitted; the resumed round found it green and changed nothing. Plus save_game.gd:51 treats -s as a scripted run (main session, ui fix 3890a27).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C11 (2026-12-12T09:19:39-05:00)
+
+- Change (orchestrator, Process 9): C11 code was written in the timed-out round (save_game.gd _apply_offline, game_config offline_*), uncommitted; the resumed round found it green and changed nothing. Plus save_game.gd:51 treats -s as a scripted run (main session, ui fix 3890a27).
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 147 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 428 registered tests match 428 functions
+
 ## Result
 
-Last invocation (2026-12-12T09:19:12-05:00): waiting-designer.
+C11 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 147 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 428 registered tests match 428 functions). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 

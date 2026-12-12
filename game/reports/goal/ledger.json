@@ -972,9 +972,7 @@
   },
   "C11": {
    "run": "0.4",
-   "at": "2026-12-12T09:07:59-05:00",
-   "held": "The agents changed no file for C11 and the checks were already green, so it is not built. Their replies on the board (step C11, 2026-12-12T09:07:59-05:00) say why; answer by editing the spec item.",
-   "text": "8a1f5c6afa91"
+   "at": "2026-12-12T09:19:39-05:00"
   },
   "C4": {
    "run": "0.4",
