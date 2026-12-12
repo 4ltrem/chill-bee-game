@@ -1,0 +1,22 @@
+Goal agent run `0.4`, fix round 1 for goal C5 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+    FAIL  t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab  tab Hive: Row_auto_sell [P: (24, 1232), S: (672, 153)] is whole on screen, or reachable by scrolling  (622 ms)
+    FAIL  t_shop_tabs_hold_their_rows_coming_soon_reopens_on_last_tab_twice  run 1 step tab Hive: it holds exactly its rows: expected [] got ["tab Hive rows [\"Row_heated_fork\", \"Row_gearing\", \"Row_spigot_flow\", \"Row_faster_delivery\", \"
+    FAIL  t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice  run 1 step tab Hive: rows apart and on screen: expected [] got ["run 1 tab Hive: Row_auto_sell is not whole on screen [P: (24, 1232), S: (672, 188)]"] | run 1 step ta
+    FAIL  t_shop_no_row_overlaps_other_controls  the selected tab's rows (all eight without tabs): expected 5 got 6 | row 'Auto-Sell' is whole on screen without scrolling (item 14)  (484 ms)
+    FAIL  t_rowdesc_rows_no_overlap_every_tab_on_screen_hive_five_at_720_twice  run 1 level 0 step tab Hive: the tab holds its rows: expected 5 got 6 | run 1 level 0 step tab Hive: rows apart and whole on screen: expected [] got ["run 1 level 0
+    FAIL  t_shop_auto_sell_locked_until_delivery_1  eight rows expected, got 9  (468 ms)
+    FAIL  t_shop_rows_order_and_level_text  rows: seven upgrades plus plant_patch: expected 8 got 9 | row 6 name: expected Auto-Sell got Deep Frame | Auto-Sell: level text once bought: expected Owned got Lv 0 / 3  (552 ms)
+    SCRIPT ERROR: Compile Error: Identifier not found: Economy
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+    SCRIPT ERROR: Compile Error:
+
+Spec text:
+5. **Deep Frame: more jars per frame** (roadmap row 5; GDD §3 Tree B: "Increases frame capacity from 2 jars to 5 jars per frame (10 to 25 jars per full hive) ... (base cost $150, 1.45x growth, max level 3)"). Today every frame holds `frame_jars` 2 jars (`game_config.gd`:10) over `grid_cols` × `grid_rows` cells (:25-26; `cells_per_frame`, :294), so a cell is worth `cell_value()` (:299), a full hive's `capacity` is 10 jars (`hive.gd`:48), and `centrifuge.gd` `turns_needed` (:250) reads `frame_jars` too. The hive allocates its frames once (`hive.gd` `_init` and `_alloc`, :57-70). After this change a `deep_frame` row (`deep_frame_base_cost` $150, `deep_frame_cost_growth` 1.45, `deep_frame_max_level` 3) sits in the Hive tab and among the first zoom's Tools rows. Jars per frame are `frame_jars + deep_frame_jars_per_level × level` (`deep_frame_jars_per_level` 1: 2, 3, 4, 5 jars, so 10 to 25 per full hive), and every reader of the per-frame jars (`cell_value`, `capacity`, `turns_needed`) uses that value. On a purchase the hive rebuilds its frames at the new size keeping its stored jars (within one cell's worth); while a frame is raised in the zoom the rebuild waits until the zoom ends.
+
+Reply in at most 150 words.

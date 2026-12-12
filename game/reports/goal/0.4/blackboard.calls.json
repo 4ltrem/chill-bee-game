@@ -110,5 +110,45 @@
   "turns": 15,
   "seconds": 28,
   "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Quinn, C5",
+  "tokens": 57745,
+  "final": 20519,
+  "turns": 4,
+  "seconds": 9,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Patricia, C5",
+  "tokens": 727973,
+  "final": 57743,
+  "turns": 55,
+  "seconds": 79,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Patricia, C5 fix 1",
+  "tokens": 333202,
+  "final": 39307,
+  "turns": 14,
+  "seconds": 30,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Quinn, C5 fix 1",
+  "tokens": 344695,
+  "final": 41940,
+  "turns": 21,
+  "seconds": 35,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Quinn, C5 fix 2",
+  "tokens": 489358,
+  "final": 44881,
+  "turns": 24,
+  "seconds": 57,
+  "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
  }
 ]
