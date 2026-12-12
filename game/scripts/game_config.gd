@@ -149,6 +149,8 @@ extends Resource
 ## 0.4 item 10 (save and load, save_game.gd): false = nothing is read or written (tests and Dev compare runs set it false).
 @export var save_enabled: bool = true
 ## 0.4 item 10: seconds between timed saves (PLACEHOLDER 30, per the spec; purchases, sales, pause and close save at once).
+@export var offline_cap_seconds: float = 14400.0       # 0.4 item 11, GDD 6: free players earn offline up to 4 h
+@export var offline_efficiency: float = 0.5             # 0.4 item 11: PLACEHOLDER (TBD balance), share of the online sale rate earned away; errs slow
 @export var save_interval_seconds: float = 30.0
 
 ## C17 (0.3.3 item 17): draw every material once behind the cover at launch (shader_warmup.gd) so the first scrape and crank don't freeze. Dev: off to compare.

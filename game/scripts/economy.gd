@@ -87,6 +87,16 @@ func level(id: String) -> int:
 	return int(_levels.get(id, 0))
 
 
+## 0.4 item 4: the electric motor is owned when bought (level "motor" >= 1, set by the purchase goal) or the Dev toggle is on.
+func owns_motor() -> bool:
+	return config.dev_own_motor or level("motor") >= 1
+
+
+## 0.4 item 4: the auto-scraper is owned when bought (level "auto_scraper" >= 1) or the Dev toggle is on.
+func owns_auto_scraper() -> bool:
+	return config.dev_own_auto_scraper or level("auto_scraper") >= 1
+
+
 func max_level(id: String) -> int:
 	match id:
 		"swarm": return config.swarm_max_level

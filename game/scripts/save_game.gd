@@ -46,9 +46,9 @@ func setup(hive: Hive, centrifuge: Centrifuge, truck: Truck, pile: Pile, hint: N
 		_truck.sold.connect(request_save)
 
 
-## A scripted run (`--script`, the test and shot runs) never touches the player's real user://save.json: a farm left by an earlier run
+## A scripted run (`--script` or `-s`: godot_run.py passes `-s`, :162; the test and shot runs) never touches the player's real user://save.json: a farm left by an earlier run
 ## would load into the next one. A test that points `save_path` at a scratch file still saves and loads.
-static var _scripted_run: bool = OS.get_cmdline_args().has("--script")
+static var _scripted_run: bool = OS.get_cmdline_args().has("--script") or OS.get_cmdline_args().has("-s")
 
 
 func enabled() -> bool:
@@ -154,10 +154,48 @@ func load_game() -> bool:
 		_truck.load_state(data["truck"])   # after Economy: the money held for a trip is credited on top of the saved money
 	if _hint != null and _hint.has_method("load_state") and data.get("hint") is Dictionary:
 		_hint.call("load_state", data["hint"])
+	_apply_offline(data)
 	_loading = false
 	_timer = 0.0
 	last_result = ""
 	return true
+
+
+## 0.4 item 11 (GDD 6, 2): time away = now - saved stamp, capped at offline_cap_seconds, 0 if the clock went back. Not all of motor,
+## auto-scraper and Auto-Sell owned: the hive advances at fill_multiplier() (frames, then overflow), no money. All owned: the farm sells,
+## money += floor(away x fill_multiplier / base_seconds_per_jar x jar value x offline_efficiency), the hive stays as saved.
+## The result is kept in `offline_result` for item 12: {seconds, jars, money, capped}.
+var offline_result: Dictionary = {"seconds": 0.0, "jars": 0, "money": 0, "capped": false}
+## Test hook: a fixed "now" (unix seconds); -1 reads the device clock.
+var now_override: float = -1.0
+
+
+func _apply_offline(data: Dictionary) -> void:
+	offline_result = {"seconds": 0.0, "jars": 0, "money": 0, "capped": false}
+	if not _is_num(data.get("saved_at")) or _hive == null:
+		return
+	var cfg: GameConfig = Economy.config
+	var now: float = Time.get_unix_time_from_system() if now_override < 0.0 else now_override
+	var raw: float = now - float(data["saved_at"])
+	if raw <= 0.0:
+		return
+	var cap: float = maxf(cfg.offline_cap_seconds, 0.0)
+	var away: float = minf(raw, cap)
+	var mult: float = Economy.fill_multiplier()
+	var automated: bool = cfg.dev_own_motor and cfg.dev_own_auto_scraper and Economy.level("auto_sell") >= 1   # the motor and scraper have no upgrade yet: Dev toggles
+	var jars: float = away * mult / cfg.base_seconds_per_jar
+	offline_result["seconds"] = away
+	offline_result["capped"] = raw > cap
+	if automated:
+		var money: int = floori(jars * float(Economy.jar_value()) * cfg.offline_efficiency)
+		offline_result["jars"] = floori(jars)
+		offline_result["money"] = money
+		if money > 0:
+			Economy.earn(money)
+	else:
+		var before: float = _hive.storage + _hive.overflow
+		_hive.advance(away, mult)
+		offline_result["jars"] = floori(maxf(_hive.storage + _hive.overflow - before, 0.0) + 0.0001)
 
 
 func _valid(data: Dictionary) -> bool:

@@ -313,7 +313,7 @@ func gearing_multiplier() -> float:
 
 ## The after-automation time cut multiplier: only with the motor owned (Dev toggle "own motor" in 0.2), else 1.
 func post_auto_multiplier() -> float:
-	if not config.dev_own_motor:
+	if not (config.dev_own_motor or Economy.owns_motor()):
 		return 1.0
 	return maxf(1.0 - config.gearing_post_auto_time_cut_per_level * float(gearing_level()), 0.0)
 
