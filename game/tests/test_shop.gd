@@ -3,7 +3,7 @@ extends "res://tests/test_lid_clip.gd"
 # Quinn: 0.2 item 1 (upgrade shop rows), written from game/specs/0.2-first-automation.md (item 1) and game/specs/0.2-node-handoff.md.
 # Every expected number is read from the config: floori(base * growth^level), the max level, the Auto-Sell gate level.
 
-const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Spigot Flow", "Faster Delivery", "Deep Frame", "Auto-Sell"]   # spec 0.4 item 5: a deep_frame row in the Hive tab
+const _SHOP_ORDER: Array[String] = ["Worker Swarm Count", "Flight Endurance", "Heated Uncapping Fork", "Centrifuge Gearing", "Deep Frame", "Spigot Flow", "Faster Delivery", "Auto-Sell"]   # spec 0.4 item 13: rows walk tab by tab (Bees, Hive, Machines, Sales): Spigot Flow leaves Hive for Machines, Faster Delivery and Auto-Sell go to Sales
 # spec 0.2 item 12: "Spigot Flow ... A new shop row after Centrifuge Gearing: base $30, 1.20x growth, max level 5" (seven rows now)
 # id -> [base key, growth key, max key]; Auto-Sell is a one-time buy (max 1, price auto_sell_cost, no growth)
 const _SHOP_KEYS: Dictionary = {
@@ -15,8 +15,8 @@ const _SHOP_KEYS: Dictionary = {
 	"faster_delivery": ["faster_delivery_base_cost", "faster_delivery_cost_growth", "faster_delivery_max_level"],
 	"deep_frame": ["deep_frame_base_cost", "deep_frame_cost_growth", "deep_frame_max_level"],   # spec 0.4 item 5: $150, 1.45x, max 3
 }
-const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell"]
-const _SHOP_AUTO_IDX: int = 7   # index of auto_sell in _SHOP_IDS / the rows (Deep Frame sits before it)
+const _SHOP_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "deep_frame", "spigot_flow", "faster_delivery", "auto_sell"]   # spec 0.4 item 13: the order _shop_rows_all walks the tabs
+const _SHOP_AUTO_IDX: int = 7   # index of auto_sell in _SHOP_IDS / the rows (it ends the Sales tab, before the Habitat row)
 
 
 func _shop_expect_cost(id: String, lvl: int) -> int:
@@ -65,7 +65,12 @@ func _reach_thriving(m: Node) -> void:
 const _SHOP_TAB_IDS: Dictionary = {
 	"Bees": ["swarm", "flight"],
 	# spec 0.4 item 5: "a `deep_frame` row ... sits in the Hive tab" (after Faster Delivery, before Auto-Sell)
-	"Hive": ["heated_fork", "gearing", "spigot_flow", "faster_delivery", "deep_frame", "auto_sell"],
+	# spec 0.4 item 13: "the tabs are, in order, Bees, Hive, Machines, Sales, Habitat, Research, Refinery. Hive holds Heated Fork, Long Fork, Deep Frame,
+	# Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow; Sales holds Faster Delivery, Auto-Sell and Artisanal Branding."
+	# Only rows that exist in Economy.UPGRADE_IDS are listed (long_fork, overflow_storage, motor, auto_scraper, artisanal_branding arrive with their purchase goals: add them here then).
+	"Hive": ["heated_fork", "gearing", "deep_frame"],
+	"Machines": ["spigot_flow"],
+	"Sales": ["faster_delivery", "auto_sell"],
 	"Habitat": ["plant_patch"],
 }
 
@@ -256,7 +261,7 @@ func t_shop_auto_sell_locked_until_delivery_1() -> void:
 	e.emit_signal("money_changed", 100000000)
 	await _frames(2)
 	var rows: Array = await _shop_rows_all(m)   # spec 0.3.1 item 3: rows are per tab; the Auto-Sell gate shows on the Hive tab
-	await _shop_tab(m, "Hive")
+	await _shop_tab(m, "Sales")   # spec 0.4 item 13: "Sales holds Faster Delivery, Auto-Sell and Artisanal Branding"
 	# spec 0.3 item 3: plant_patch is an eighth row after Auto-Sell (index 6 stays Auto-Sell)
 	if rows.size() != _SHOP_IDS.size() + 1:
 		ck(false, "eight rows expected, got %d" % rows.size())
@@ -410,7 +415,13 @@ func t_shop_seven_rows_on_screen_no_scroll() -> void:
 	var e: Node = _shop_zero()
 	e.call("set_level", "faster_delivery", _shop_unlock_level())   # Auto-Sell unlocked: its row and gate text are at their tallest
 	await _frames(3)
-	ck(panel.find_children("*", "ScrollContainer", true, false).is_empty(), "no ScrollContainer anywhere under ShopPanel (item 14)")
+	# spec 0.4 item 13: "The tab row keeps its ScrollContainer (12/6), so seven tab names may scroll sideways"; "No tab holds more than 5 rows, so every row ... is whole on screen
+	# at 720×1280 without scrolling": the only scroll container allowed is the tab row's; the rows' one (if any) must have nothing to scroll (checked below).
+	var bad_scrolls: Array = []
+	for sc in panel.find_children("*", "ScrollContainer", true, false):
+		if sc.name != &"ShopTabsScroll":
+			bad_scrolls.append(String(sc.name))
+	ck(bad_scrolls.is_empty() or bad_scrolls == ["ShopRowsScroll"], "no ScrollContainer under ShopPanel besides the tab row's (item 13), found %s" % str(bad_scrolls))
 	# spec 0.3.1 item 3: the Hive tab's five rows are the most on one tab; with shop_layout = 0 "one list of the eight rows, no tabs"
 	if _shop_has_tabs(m):
 		await _shop_tab(m, "Hive")

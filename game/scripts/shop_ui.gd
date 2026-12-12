@@ -89,13 +89,16 @@ var _home: Node
 var _home_index: int = 0
 
 # 0.3.1 item 3: the sheet as drawn on Shop.dc.html: header, five tabs, the selected tab's rows. Tree map from GDD 3.
-const TAB_IDS: Array[String] = ["bees", "hive", "habitat", "research", "refinery"]
+# 0.4 item 13: seven tabs, Tree B rows split 5/3/3 (Hive / Machines / Sales). Row ids long_fork, overflow_storage and artisanal_branding are the ids the purchase goals are expected to use.
+const TAB_IDS: Array[String] = ["bees", "hive", "machines", "sales", "habitat", "research", "refinery"]
 const TAB_OF: Dictionary = {
 	"swarm": "bees", "flight": "bees",
-	"heated_fork": "hive", "gearing": "hive", "spigot_flow": "hive", "faster_delivery": "hive", "deep_frame": "hive", "auto_sell": "hive",
+	"heated_fork": "hive", "long_fork": "hive", "deep_frame": "hive", "overflow_storage": "hive", "gearing": "hive",
+	"motor": "machines", "auto_scraper": "machines", "spigot_flow": "machines",
+	"faster_delivery": "sales", "auto_sell": "sales", "artisanal_branding": "sales",
 	"plant_patch": "habitat",
 }
-const TAB_NODES: Dictionary = {"bees": "TabBees", "hive": "TabHive", "habitat": "TabHabitat", "research": "TabResearch", "refinery": "TabRefinery"}
+const TAB_NODES: Dictionary = {"bees": "TabBees", "hive": "TabHive", "machines": "TabMachines", "sales": "TabSales", "habitat": "TabHabitat", "research": "TabResearch", "refinery": "TabRefinery"}
 var _slide_tween: Tween
 var _slide_offset: float = 0.0:   # 0.3.5 item 7: px below SHEET_TOP while the sheet slides up
 	set(value):

@@ -6,7 +6,11 @@ extends "res://tests/test_playtest_b.gd"
 
 const CB_TAB_ROWS: Dictionary = {   # 0.3.1 item 3, Tree map: tab suffix -> its rows (node names Row_<id>), in order
 	"Bees": ["Row_swarm", "Row_flight"],
-	"Hive": ["Row_heated_fork", "Row_gearing", "Row_spigot_flow", "Row_faster_delivery", "Row_deep_frame", "Row_auto_sell"],   # spec 0.4 item 5: a deep_frame row in the Hive tab
+	# spec 0.4 item 13: "Hive holds Heated Fork, Long Fork, Deep Frame, Overflow Storage and Centrifuge Gearing; Machines holds the motor, the auto-scraper and Spigot Flow;
+	# Sales holds Faster Delivery, Auto-Sell and Artisanal Branding" (existing rows only; add the new ones with their purchase goals)
+	"Hive": ["Row_heated_fork", "Row_gearing", "Row_deep_frame"],
+	"Machines": ["Row_spigot_flow"],
+	"Sales": ["Row_faster_delivery", "Row_auto_sell"],
 	"Habitat": ["Row_plant_patch"],
 }
 const CB_EMPTY_TABS: Array[String] = ["Research", "Refinery"]

@@ -5,7 +5,7 @@ extends "res://tests/test_hint.gd"
 # the rows by the config ids; the sizes from the spec's V11 (120 px) and the viewport from ProjectSettings.
 
 const TOOLS_MIN_PX: float = 120.0   # spec: "A ToolsButton (120 x 120, V11)"
-const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabHabitat", "TabResearch", "TabRefinery"]
+const _TL_TABS: Array[String] = ["TabBees", "TabHive", "TabMachines", "TabSales", "TabHabitat", "TabResearch", "TabRefinery"]   # spec 0.4 item 13: seven tabs in this order
 const _TL_ROW_IDS: Array[String] = ["swarm", "flight", "heated_fork", "gearing", "spigot_flow", "faster_delivery", "auto_sell", "plant_patch"]
 
 

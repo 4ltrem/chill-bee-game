@@ -714,6 +714,44 @@ toggle_mode = true
 button_group = SubResource("ButtonGroup_shoptabs")
 text = "Hive"
 
+[node name="TabMachines" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
+focus_mode = 0
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_hover_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBox_tab_off")
+theme_override_styles/hover = SubResource("StyleBox_tab_off")
+theme_override_styles/pressed = SubResource("StyleBox_tab_on")
+theme_override_styles/hover_pressed = SubResource("StyleBox_tab_on")
+theme_override_styles/focus = SubResource("StyleBox_empty")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_shoptabs")
+text = "Machines"
+
+[node name="TabSales" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
+focus_mode = 0
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_hover_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_pressed_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.2, 0.12, 0.02, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBox_tab_off")
+theme_override_styles/hover = SubResource("StyleBox_tab_off")
+theme_override_styles/pressed = SubResource("StyleBox_tab_on")
+theme_override_styles/hover_pressed = SubResource("StyleBox_tab_on")
+theme_override_styles/focus = SubResource("StyleBox_empty")
+toggle_mode = true
+button_group = SubResource("ButtonGroup_shoptabs")
+text = "Sales"
+
 [node name="TabHabitat" type="Button" parent="PopupLayer/ShopPanel/ShopBox/ShopTabs"]
 focus_mode = 0
 custom_minimum_size = Vector2(0, 120)

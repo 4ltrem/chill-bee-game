@@ -83,6 +83,12 @@ quick_note_spigot,−%d%% Bottling,−%d %% Mise en pot
 quick_note_faster_delivery,−%d%% Trip,−%d %% Trajet
 quick_note_auto_sell,Sells by itself,Vend seul
 quick_note_plant_patch,+%d Health,+%d Santé
+shop_tab_machines,Machines,Machines
+shop_tab_sales,Sales,Ventes
+shop_row_deepframe,Deep Frame,Cadre profond
+shop_desc_deep_frame,Each frame holds more honey,Chaque cadre contient plus de miel
+shop_note_deep_frame,+%d jar per frame,+%d pot par cadre
+quick_note_deep_frame,+%d Jar per frame,+%d Pot par cadre
 journal_bumble_bees,Bumble Bees,Bourdons
 welcome_play,Play,Jouer
 settings_title,Settings,Paramètres

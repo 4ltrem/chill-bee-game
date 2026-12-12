@@ -376,7 +376,7 @@ func t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280() -> 
 		ck(ti.x >= RS_PAD - 0.01 and ti.y >= RS_PAD - 0.01, "step tabs: '%s' keeps %d px inside its tab (is %s)" % [tab.text, int(RS_PAD), str(ti)])
 		ck(tab.get_theme_font_size("font_size") >= 28, "step tabs: Tab%s text is at least 28 px (the tab size kept since the 11/23 play-test; five tabs at 32 + 12 px pad do not fit 672 px)" % key)
 	var holder: Node = m.find_child("ShopRows", true, false)
-	for key in ["Bees", "Hive", "Habitat"]:
+	for key in ["Bees", "Hive", "Machines", "Sales", "Habitat"]:   # spec 0.4 item 13: Machines and Sales hold the rows that left Hive
 		(m.find_child("Tab" + key, true, false) as Button).pressed.emit()
 		await _frames(3)
 		var rows_seen: int = 0

@@ -591,7 +591,8 @@ func uncap_reach(hit_cell: int) -> int:
 
 ## After automation (auto-scraper owned, Dev toggle in 0.2): 1 + heated_fork_post_auto_yield_bonus_per_level x level, else 1.
 func post_auto_yield_multiplier() -> float:
-	if not (config.dev_own_auto_scraper or Economy.owns_auto_scraper()):
+	var economy: Node = get_node_or_null("/root/Economy")   # by path so the script also compiles in --script test runs
+	if not (config.dev_own_auto_scraper or (economy != null and economy.owns_auto_scraper())):
 		return 1.0
 	var level: int = clampi(UpgradeLevel.of("heated_fork") if heated_level_override < 0 else heated_level_override, 0, config.heated_fork_max_level)
 	return 1.0 + config.heated_fork_post_auto_yield_bonus_per_level * float(level)

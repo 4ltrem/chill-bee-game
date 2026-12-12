@@ -248,7 +248,7 @@ func t_phase2_toast_shows_and_reset_habitat_empties_queue() -> void:
 	var phase2: String = TranslationServer.translate("toast_phase2")
 	ck(await _pt_open_shop(m), "phase 2 step open: the Shop opens")
 	var w: Dictionary = _cb_watch(m)
-	await _pt_tab(m, "Hive")
+	await _pt_tab(m, "Sales")   # spec 0.4 item 13: "Sales holds Faster Delivery, Auto-Sell and Artisanal Branding"
 	var row: Control = m.find_child("Row_auto_sell", true, false) as Control
 	var buy: Button = _row_buy(row) if row != null else null
 	ck(buy != null and not buy.disabled, "phase 2 step buy: Auto-Sell can be bought")

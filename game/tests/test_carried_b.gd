@@ -114,7 +114,11 @@ func t_shop_sheet_rows_header_tabs_on_screen_no_overlap_every_tab() -> void:
 		ck(c != null and c.is_visible_in_tree(), "step open: %s shows" % nm)
 		if c != null:
 			fixed.append([nm, c.get_global_rect()])
-			ck(view.encloses(c.get_global_rect()), "step open: %s %s is whole on screen %s" % [nm, str(c.get_global_rect()), str(view)])
+			# spec 0.4 item 13: "The tab row keeps its ScrollContainer (12/6), so seven tab names may scroll sideways": ShopTabs may be wider than the screen if its scrolling row is whole
+			var holder: ScrollContainer = c.get_parent() as ScrollContainer if nm == "ShopTabs" else null
+			if holder == null and nm == "ShopTabs":
+				holder = c.get_parent().get_parent() as ScrollContainer
+			ck(view.encloses(c.get_global_rect()) or (holder != null and view.encloses(holder.get_global_rect())), "step open: %s %s is whole on screen %s, or its scrolling row is" % [nm, str(c.get_global_rect()), str(view)])
 	for key in PT_TAB_KEYS:
 		var t: Control = m.find_child("Tab" + key, true, false) as Control
 		var tabs_scroll: ScrollContainer = t.get_parent().get_parent() as ScrollContainer if t != null else null   # final UI polish 12/6: a tab row too wide scrolls sideways
@@ -192,10 +196,15 @@ func t_shop_compact_layout_lists_all_eight_rows_no_tabs() -> void:
 	_set_cfg("shop_layout", 0)
 	await _frames(4)
 	await _shop_open(m)
+	# The compact list is one list in the Economy's upgrade order (spec 0.3.1 item 3 Tree map; 0.4 item 5 puts deep_frame after faster_delivery), not the tab order,
+	# which spec 0.4 item 13 regrouped into Hive / Machines / Sales. Read the order from the economy's own constant.
+	var order: Array = _eco().get_script().get_script_constant_map()["UPGRADE_IDS"]
 	var want: Array = []
-	for key in CB_TAB_ROWS.keys():
-		want.append_array(CB_TAB_ROWS[key])
-	eq(_cb_row_names(m), want, "shop_layout 0: the compact panel lists all eight rows in order")
+	for id in order:
+		for key in CB_TAB_ROWS.keys():
+			if ("Row_" + String(id)) in (CB_TAB_ROWS[key] as Array):
+				want.append("Row_" + String(id))
+	eq(_cb_row_names(m), want, "shop_layout 0: the compact panel lists all its rows in the Economy's upgrade order (diag: got %s)" % str(_cb_row_names(m)))
 	for key in PT_TAB_KEYS:
 		var t: Control = m.find_child("Tab" + key, true, false) as Control
 		ck(t == null or not t.is_visible_in_tree(), "shop_layout 0: no Tab%s shows" % key)
