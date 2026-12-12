@@ -82,3 +82,102 @@ func t_row20_pile_reloads_bucket_after_every_spin_at_speed() -> void:
 	ck(not stuck, "step reload: pile has cells but the bucket stayed %s for over %.1f s, lid_open=%s, Spin visible=%s (row 20) | log=%s" % [str(cen.get("state")), settle, str(cen.get("lid_open")), str(icon.is_visible_in_tree()), str(log)])
 	eq(int(finished[0]), spins, "step end: %d spins finished with the pile never leaving the bucket idle | log=%s" % [spins, str(log)])
 	_fin()
+
+
+func _ll_row2(tag: String, m: Node, cen: Node, pile: Node, icon: Control) -> String:
+	var row: String = "LL2 %-9s state=%s lid_open=%s lid_on=%s crank_enabled=%s paused=%s bucket=%d pile=%d spin_visible=%s second_stop=%s" % [tag, str(cen.get("state")),
+			str(cen.get("lid_open")), str(cen.call("lid_is_on")), str(cen.get("crank_enabled")), str(m.get("_crank_paused")), int(cen.get("cells")),
+			int(pile.get("cells")), str(icon.is_visible_in_tree()), str(m.call("at_second_stop"))]
+	print(row)
+	return row
+
+
+## Row 20, designer's reading ("zoomed out but the centrifuge is still in extraction mode"): spin mode at the second stop, bottling_done reloads the bucket (FULL) while
+## the lid is still landing, and Back is pressed in that window. A: in the farm view no crank turn may count (a queued crank must not start unpaused). B: crank it to done there,
+## let bottling finish; the bucket FULL again must show the Spin icon.
+func t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns() -> void:
+	var m: Node = await _mk_main()
+	if m == null:
+		_fin()
+		return
+	var p: Dictionary = _parts(m)
+	if p.is_empty():
+		_fin()
+		return
+	var cen: Node = p["Centrifuge"]
+	var pile: Node = p["Pile"]
+	var icon: Control = p["CentrifugeIcon"] as Control
+	var back: Control = p["BackButton"] as Control
+	var cap: int = _bucket_cells()
+	var settle: float = float(cv("cell_fly_seconds")) + _lid_t() + float(cv("camera_pan_seconds")) + float(cv("pile_load_stagger_seconds")) * 10.0 + 3.0
+	var full: int = _st(cen, "FULL")
+	var cranking: int = _st(cen, "CRANKING")
+	var log: Array[String] = []
+	pile.call("add", cap * 6, float(cv("frame_jars")) * 6.0)
+	pile.call("land", cap * 6)
+	cen.emit_signal("bottling_done", 0)   # as after a pour: the pile loads the empty bucket
+	ck(await _until(func() -> bool: return cen.get("state") == full, settle), "step load: the bucket is FULL on the farm view")
+	await _wait(_lid_t() + float(cv("cell_fly_seconds")) + 1.0)
+	log.append(_ll_row2("full", m, cen, pile, icon))
+	ck(icon.is_visible_in_tree(), "step spin: the Spin icon shows on the farm view | log=%s" % str(log))
+	if not icon.is_visible_in_tree():
+		_fin()
+		return
+	await fi.tap_at(icon.get_global_rect().get_center())   # real tap: pans to the second stop, cranks there (spin mode)
+	ck(await _until(func() -> bool: return cen.get("state") == cranking and bool(cen.get("crank_enabled")), settle), "step spin: cranking at the second stop | log=%s" % str(log))
+	_crank_done(cen)
+	_begin_bottling(cen)
+	# the window: bottling is over, the pile reloaded the bucket (FULL), spin mode at the second stop, the lid not on yet
+	var window: bool = await _until(func() -> bool: return cen.get("state") == full and bool(m.call("at_second_stop")) and not bool(cen.call("lid_is_on")), float(cv("bottling_seconds_per_jar")) * (float(cap) + 4.0) + settle + 10.0)
+	log.append(_ll_row2("window", m, cen, pile, icon))
+	ck(window, "step window: the reloaded bucket is FULL at the second stop with the lid still landing | log=%s" % str(log))
+	if not window:
+		_fin()
+		return
+	await fi.tap_at(back.get_global_rect().get_center())   # real Back press in the window
+	log.append(_ll_row2("back", m, cen, pile, icon))
+	# A: follow every state change until the camera is on the farm view and the lid has landed
+	var last: int = -1
+	var t0: int = _gms()
+	var live: bool = false
+	while float(_gms() - t0) < settle * 1000.0:
+		await process_frame
+		var s: int = int(cen.get("state"))
+		if s != last:
+			last = s
+			log.append(_ll_row2("s%d" % s, m, cen, pile, icon))
+		if s == cranking and bool(cen.get("crank_enabled")) and not bool(m.call("at_second_stop")):
+			live = true   # a crank counting turns in the farm view
+			break
+	ck(not live, "A: a crank started unpaused in the farm view after Back (extraction mode off the second stop); a paused one must show Spin | log=%s" % str(log))
+	if int(cen.get("state")) == cranking and not bool(cen.get("crank_enabled")):
+		ck(icon.is_visible_in_tree(), "A: the crank is paused, so the Spin icon shows | log=%s" % str(log))
+	# B: crank it to done in the farm view (whatever the state allows), let bottling finish; the bucket FULL again shows Spin
+	if int(cen.get("state")) == cranking and bool(cen.get("crank_enabled")):
+		_crank_done(cen)
+	_begin_bottling(cen)
+	var t1: int = _gms()
+	var budget: float = float(cv("bottling_seconds_per_jar")) * (float(cap) + 4.0) + settle * 2.0 + 10.0
+	var reached_full: bool = false
+	var seen_empty: bool = false
+	while float(_gms() - t1) < budget * 1000.0:
+		await process_frame
+		var s2: int = int(cen.get("state"))
+		if s2 != last:
+			last = s2
+			log.append(_ll_row2("b-s%d" % s2, m, cen, pile, icon))
+		if s2 == _st(cen, "DONE"):
+			_begin_bottling(cen)
+		if s2 == _st(cen, "EMPTY"):
+			seen_empty = true
+		if seen_empty and s2 == full:
+			reached_full = true
+			break
+	if reached_full:
+		await _wait(settle)   # the lid lands, any crank the game starts by itself settles
+	log.append(_ll_row2("b-end", m, cen, pile, icon))
+	var sf: Variant = cen.get("state")
+	ck(reached_full, "B: bottling finished and the pile refilled the bucket | log=%s" % str(log))
+	ck(sf != full or icon.is_visible_in_tree(), "B: the bucket is FULL on the farm view but the Spin icon is hidden | log=%s" % str(log))
+	ck(not (sf == cranking and bool(cen.get("crank_enabled")) and not bool(m.call("at_second_stop"))), "B: still in extraction mode in the farm view, cranking unpaused with Spin hidden | log=%s" % str(log))
+	_fin()

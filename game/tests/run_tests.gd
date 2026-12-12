@@ -334,7 +334,7 @@ func _run() -> void:
 		# 0.3.6 item 11 (written from game/specs/0.3.6-after-final-polish.md before the code; test_patch_number.gd, helpers in test_helpers_19.gd): the patch number on the Plant patch tile (T11.1)
 		"t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
 		# post-final play-test row 20 (0.3.5; test_loadloop.gd): the pile reloads the bucket after every spin at 5x
-		"t_row20_pile_reloads_bucket_after_every_spin_at_speed",
+		"t_row20_pile_reloads_bucket_after_every_spin_at_speed", "t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":
