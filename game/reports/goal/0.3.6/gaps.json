@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-12T00:06:29-05:00",
+ "at": "2026-12-12T00:21:22-05:00",
  "unit_log": "game/reports/_runs/20261123-224854/unit.log",
  "goals": {
   "C2": {
@@ -46,8 +46,20 @@
     3
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_every_mutation_find_occurs_exactly_once_in_its_file",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "3a846e4",
@@ -55,7 +67,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -367,6 +379,18 @@
      "result": "PASS"
     },
     {
+     "kind": "test",
+     "name": "t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_every_mutation_find_occurs_exactly_once_in_its_file",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "5058434",
      "ok": true
@@ -410,7 +434,7 @@
   },
   "T3.1": {
    "kind": "test",
-   "title": "item 3: the fixed mutation is CAUGHT, and every other mutation's `find",
+   "title": "item 3: the fixed mutation is CAUGHT, and the Settings mutation's and ",
    "owners": [
     "Quinn"
    ],
@@ -420,9 +444,27 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_every_mutation_find_occurs_exactly_once_in_its_file",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "093c81a",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -638,18 +680,6 @@
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "T3.1",
-   "score": 1.85,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.15,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": []
 }
