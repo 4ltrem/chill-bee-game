@@ -2843,9 +2843,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN with scripts/quick_buy.gd): the bar picks the highest price, not the lowest",
-  "file": "scripts/quick_buy.gd",
-  "find": "< best_price",
-  "replace": "> best_price",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "c < best_cost",
+  "replace": "c > best_cost",
   "expect": [
    "t_quickbuy_shows_lowest_price_row_name_and_price_en_fr_hides_when_none_left",
    "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row"
@@ -2854,9 +2854,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): a tie goes to the later row (<= instead of <)",
-  "file": "scripts/quick_buy.gd",
-  "find": "< best_price",
-  "replace": "<= best_price",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "c < best_cost",
+  "replace": "c <= best_cost",
   "expect": [
    "t_quickbuy_cheaper_later_row_wins_tie_goes_to_earlier_row"
   ],
@@ -2864,9 +2864,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): Buy does not go through the Shop's buy (no money, no level)",
-  "file": "scripts/quick_buy.gd",
-  "find": "economy.buy(",
-  "replace": "economy.can_buy(",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "Economy.buy(_next)",
+  "replace": "Economy.can_buy(_next)",
   "expect": [
    "t_quickbuy_buy_pays_levels_up_and_shows_next_twice"
   ],
@@ -2874,9 +2874,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): Buy is never greyed",
-  "file": "scripts/quick_buy.gd",
-  "find": "disabled = not ",
-  "replace": "disabled = false and ",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "_button.text = price   # the Shop row's buy text is its price\n\t\t_button.disabled = not Economy.can_buy(_next)",
+  "replace": "_button.text = price   # the Shop row's buy text is its price\n\t\t_button.disabled = false",
   "expect": [
    "t_quickbuy_buy_greyed_below_price_twice"
   ],
@@ -2884,9 +2884,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): the bar waits for no toast (patch toast not queued from the bar)",
-  "file": "scripts/quick_buy.gd",
-  "find": "any_panel_open()",
-  "replace": "false",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "return not bool(_main.call(\"farm_view_idle\"))",
+  "replace": "return false",
   "expect": [
    "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice"
   ],
@@ -2905,9 +2905,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): the bar stays under the welcome and victory overlays",
-  "file": "scripts/quick_buy.gd",
-  "find": "overlay_up()",
-  "replace": "false",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "if _victory != null and _victory.has_method(\"is_showing\") and bool(_victory.call(\"is_showing\")):",
+  "replace": "if false:",
   "expect": [
    "t_quickbuy_hidden_under_welcome_and_victory_overlays_twice"
   ],
@@ -2915,9 +2915,9 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): the bar is shown in a zoom",
-  "file": "scripts/quick_buy.gd",
-  "find": "zoom == 0",
-  "replace": "true",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "if _main.has_method(\"farm_view_idle\"):",
+  "replace": "if false:",
   "expect": [
    "t_quickbuy_hidden_in_zooms_panels_and_overlays_twice"
   ],
@@ -2935,8 +2935,8 @@
  },
  {
   "name": "0.3.2 item 6 (FIND TO ALIGN): the bar shows with shop_layout 0 (the layout test is skipped)",
-  "file": "scripts/quick_buy.gd",
-  "find": "shop_layout == 1",
+  "file": "scripts/quick_buy_ui.gd",
+  "find": "cfg.shop_layout == 1",
   "replace": "true",
   "expect": [
    "t_quickbuy_never_shows_with_bottom_slot_zero_or_shop_layout_zero"
@@ -2989,7 +2989,7 @@
  {
   "name": "0.3.2 item 7 (FIND TO ALIGN): the quick-buy bar's tile is never filled",
   "file": "scripts/quick_buy_ui.gd",
-  "find": "PreviewTile.fill(_bar.find_child(\"PreviewTile\", true, false) as Control, _next)",
+  "find": "PreviewTile.fill(_bar.find_child(\"PreviewTile\", true, false) as Control, _next, Economy.level(_next), Economy.max_level(_next))",
   "replace": "pass",
   "expect": [
    "t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice"
@@ -4352,10 +4352,18 @@
   "suite": "unit"
  },
  {
-  "name": "0.3.6 item 3 T3.1: the stale-find check counts a find that occurs twice as fine",
-  "file": "tests/test_mutation_finds.gd",
-  "find": "\t\tif n != 1:",
-  "replace": "\t\tif n < 1:",
+  "name": "0.3.6 item 3 T3.1: a quick_buy_ui.gd mutation's find occurs twice (the stale-find check flags it)",
+  "file": "tests/mutations.json",
+  "find": "\"find\": \"Economy.buy(_next)\"",
+  "replace": "\"find\": \"Economy.\"",
+  "expect": ["t_every_mutation_find_occurs_exactly_once_in_its_file"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 3 T3.1: a quick_buy_ui.gd mutation's find goes stale (Buy line renamed)",
+  "file": "tests/mutations.json",
+  "find": "\"find\": \"Economy.buy(_next)\"",
+  "replace": "\"find\": \"Economy.buy(_nxt)\"",
   "expect": ["t_every_mutation_find_occurs_exactly_once_in_its_file"],
   "suite": "unit"
  }

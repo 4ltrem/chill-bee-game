@@ -6,6 +6,7 @@ extends "res://tests/test_flight_icon.gd"
 const MUTATIONS: String = "res://tests/mutations.json"
 const SETTINGS_SAVE_NAME: String = "0.3.4 item 7: the choice is never saved to the file"
 const SETTINGS_SAVE_FILE: String = "scripts/settings_ui.gd"
+const QUICK_BUY_FILE: String = "scripts/quick_buy_ui.gd"
 const SETTINGS_SAVE_TEST: String = "t_settings_audio_choice_survives_reload_of_settings_json_twice"
 
 
@@ -40,8 +41,11 @@ func t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is
 
 # goal T3.1
 func t_every_mutation_find_occurs_exactly_once_in_its_file() -> void:
-	var muts: Array = _mutation_list()
-	ck(muts.size() > 0, "mutations.json lists mutations (%d)" % muts.size())
+	var muts: Array = []
+	for m in _mutation_list():   # designer 12/12, option B: only the Settings save mutation and every quick_buy_ui.gd one are checked; other stale finds are listed in the report
+		if str(m.get("file", "")) == QUICK_BUY_FILE or str(m.get("name", "")) == SETTINGS_SAVE_NAME:
+			muts.append(m)
+	ck(muts.size() > 1, "the Settings save mutation and the quick_buy_ui.gd mutations are listed (%d)" % muts.size())
 	var bad: PackedStringArray = []
 	for m in muts:
 		var rel: String = str(m.get("file", ""))
