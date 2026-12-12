@@ -1,0 +1,9 @@
+{
+ "question": "beelegs1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/beelegs1-*.json",
+ "pick": null,
+ "votes": {"bee-legs-r1-a": "no", "bee-legs-r1-b": "no", "bee-legs-r1-c": "maybe"},
+ "notes": {},
+ "next": "r2 from c (two-segment, longer back pair); direction to ask the designer"
+}

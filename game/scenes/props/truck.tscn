@@ -1,4 +1,4 @@
-[gd_scene load_steps=32 format=3]
+[gd_scene load_steps=36 format=3]
 
 [ext_resource type="Script" path="res://scripts/truck.gd" id="1_truck"]
 [ext_resource type="Material" path="res://materials/truck_chassis.tres" id="m_chassis"]
@@ -90,6 +90,26 @@ size = Vector3(0.14, 0.6, 0.06)
 [sub_resource type="PrismMesh" id="Mesh_RoofOuter"]
 material = ExtResource("m_flame")
 size = Vector3(0.1, 0.3, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_Wing"]
+material = ExtResource("m_steel")
+size = Vector3(0.22, 0.06, 1.5)
+
+[sub_resource type="CylinderMesh" id="Mesh_Strut"]
+material = ExtResource("m_steel")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.58
+
+[sub_resource type="BoxMesh" id="Mesh_GrilleBar"]
+material = ExtResource("m_steel")
+size = Vector3(0.1, 0.12, 1.0)
+
+[sub_resource type="CylinderMesh" id="Mesh_GrilleUpright"]
+material = ExtResource("m_steel_dark")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.6
 
 [node name="Truck" type="Node3D"]
 script = ExtResource("1_truck")
@@ -258,3 +278,34 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 1.5, 0.45)
 
 [node name="SellAnchor" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Level5" type="Node3D" parent="."]
+visible = false
+
+[node name="Spoiler" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 1.22, 0)
+mesh = SubResource("Mesh_Wing")
+
+[node name="StrutL" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.91, 0.6)
+mesh = SubResource("Mesh_Strut")
+
+[node name="StrutR" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 0.91, -0.6)
+mesh = SubResource("Mesh_Strut")
+
+[node name="GrilleBarTop" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.9, 0)
+mesh = SubResource("Mesh_GrilleBar")
+
+[node name="GrilleBarLow" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.6, 0)
+mesh = SubResource("Mesh_GrilleBar")
+
+[node name="GrilleUprightL" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.75, 0.5)
+mesh = SubResource("Mesh_GrilleUpright")
+
+[node name="GrilleUprightR" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0.75, -0.5)
+mesh = SubResource("Mesh_GrilleUpright")

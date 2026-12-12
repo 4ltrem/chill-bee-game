@@ -1,0 +1,128 @@
+{
+  "_about": "Every domain name the tools need, in one place. Fill it with the owner on day one (SETUP.md). Keys starting with _ are notes.",
+  "project": {
+    "name": "",
+    "owner": "the owner",
+    "source_of_truth": "SPEC.md"
+  },
+  "agent_tool": "generic",
+  "session": {
+    "_note": "owner preferences, not rules; AGENTS.md reads them from here",
+    "reply_words": 150,
+    "main_model_tier": "heavy",
+    "handoff": "_meta/memory/session-handoff.md",
+    "memory_index": "_meta/memory/MEMORY.md"
+  },
+  "models": {
+    "_note": "role tier -> model per agent tool; install.py writes these into the generated agent files",
+    "claude-code": {"heavy": "opus", "standard": "sonnet", "light": "haiku"},
+    "kilo": {"heavy": "", "standard": "", "light": ""},
+    "codex": {"heavy": "", "standard": "", "light": ""}
+  },
+  "roles": {
+    "_note": "role file -> persona name shown in logs and replies; empty = the role name",
+    "script-runner": "",
+    "doc-auditor": "",
+    "critic": "",
+    "maker": "",
+    "researcher": "",
+    "hiring-manager": ""
+  },
+  "paths": {
+    "roles": "roles",
+    "skills": ".agents/skills",
+    "memory": "_meta/memory",
+    "drafts": "_meta/drafts",
+    "sessions": "_meta/sessions",
+    "runs": "_meta/sessions/runs",
+    "usage": "_meta/usage",
+    "learnings": "_meta/learnings",
+    "templates": "_templates",
+    "content": "content",
+    "research": "research",
+    "specs": "specs",
+    "reports": "reports",
+    "votes_page": "reports/votes/votes.html",
+    "throwaway": "reports/_runs"
+  },
+  "guard": {
+    "_note": "check.py rules; reasons cite the learnings in 04-learnings.md",
+    "headless_env": "AGENT_HEADLESS",
+    "whole_write_ok": ["_meta/memory/"],
+    "outside_write_ok": ["/.claude/plans/"],
+    "run_owned": [],
+    "run_lock": "_meta/usage/goal-run.lock",
+    "lock_stale_hours": 12,
+    "runner_role": "script-runner",
+    "runner_scripts": [],
+    "votes_paths": ["reports/votes/", "reports/variants/"],
+    "commit_rewrite_min_lines": 20,
+    "commit_rewrite_share": 0.9,
+    "commit_inline_code_files": [".sh", ".bash", ".ps1", ".cmd", ".bat", ".yml", ".yaml", "Makefile", "pre-commit"]
+  },
+  "context": {
+    "window": 200000,
+    "warn_at": [50, 75]
+  },
+  "checks": {
+    "_note": "what the floor runs on every commit, in order; each is a command list run from the repo root",
+    "pre_commit": [
+      ["_tools/check.py", "--staged"],
+      ["_tools/links.py"],
+      ["_tools/consistency.py"]
+    ],
+    "ci": [
+      ["_tools/py_tests.py"]
+    ]
+  },
+  "docs": {
+    "maps": [["README.md", "## Repository Contents"], ["AGENTS.md", "## Where things live"]],
+    "map_exempt": ["README.md", "CLAUDE.md", "AGENTS.md", "kilo.jsonc"],
+    "generated": [],
+    "index_folders": [],
+    "links_skip": ["node_modules", "_archive", "_templates", "raw", "adapters"],
+    "doc_audit_history": ["_meta/sessions", "_tools/fixtures"]
+  },
+  "commit": {
+    "trailer": "",
+    "checkpoint_paths": ["_tools"],
+    "version_file": "",
+    "version_regex": ""
+  },
+  "tests": {
+    "_note": "the project's own test runner (the kit's test_run.py slot); empty = none yet",
+    "command": [],
+    "log_glob": "",
+    "pass_line": "^PASS (\\S+)",
+    "fail_line": "^FAIL (\\S+)"
+  },
+  "loops": {
+    "generate": {
+      "maker": "maker",
+      "critic": "critic",
+      "researcher": "researcher",
+      "types": ["draft"],
+      "research_types": [],
+      "prose_check": ""
+    },
+    "goal": {
+      "_note": "goal_agent.py: owners are personas named in spec lines; folders are what each may edit",
+      "product": ".",
+      "roles": {"code": "maker", "assets": "maker", "tests": "maker"},
+      "owners": {},
+      "critic": "critic",
+      "folders": {},
+      "code_paths": [],
+      "build_tools": "shell,read,search,write,edit"
+    },
+    "style": {
+      "_note": "style_loop.py: render and gate are project commands; empty = the loop refuses to start",
+      "maker": "maker",
+      "critic": "critic",
+      "ui_fixer": "maker",
+      "watched": [],
+      "render_command": [],
+      "gate_command": []
+    }
+  }
+}

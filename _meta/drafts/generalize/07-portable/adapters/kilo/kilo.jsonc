@@ -1,0 +1,17 @@
+// Kilo Code project config, written by install.py --target kilo. Kilo reads AGENTS.md and .agents/skills/ natively;
+// this file only adds deny rules for the shell patterns check.py refuses, as a second line where the plugin is off.
+{
+  "permission": {
+    "bash": {
+      "*": "ask",
+      "python -I _tools/*": "allow",
+      "git status*": "allow",
+      "git log*": "allow",
+      "git diff*": "allow",
+      "python -c*": "deny",
+      "python3 -c*": "deny",
+      "node -e*": "deny",
+      "sed -i*": "deny"
+    }
+  }
+}

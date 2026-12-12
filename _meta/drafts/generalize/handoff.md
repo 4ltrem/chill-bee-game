@@ -28,6 +28,25 @@ Steps 1-8 above: [02-principles.md](02-principles.md) (36 rules), [03-patterns.m
 
 [extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**.
 
+## Session 3 (machinery), run 2026-12-08: step 1 done, stopped at the checkpoint
+
+- Step 1 inventory: [07-inventory.md](07-inventory.md) (verdict counts, capability matrix, 9 uncertain rows), rows in `raw/8-machinery-*.md`. 80 files: port 9, port + config 34, template 24, drop 13; memories: behaviour 14, behaviour + guard 5, guard-backed 2, project fact 24.
+- Ran as a subagent with no question tool, so the checkpoint questions were handed to the main session. Nothing ported; `07-portable/` not started.
+- NEXT: ask the 9 uncertain rows in AskUserQuestion, then step 2 (build `07-portable/`) in a fresh session.
+
+## Session 3, run 2: steps 2-4 done (2026-12-08)
+
+- Owner answers 12/8 (rows 1-5, 8): Kilo = plugin shim + git hook; Codex adapter now; usage logging = Claude-only extras; port all three loops behind one runner; engine checks = empty templates; Pillow tools optional.
+- Built [07-portable/](07-portable/SETUP.md): `core/` (AGENTS.md, CAPABILITIES.md, 6 skills, 6 roles, 16 seed memories + handoff, `_tools/` with `check.py`, `hook_shim.py`, `runner.py`, `floor.py`, `project.json`), `floor/` (pre-commit, CI example), `adapters/` (claude-code + extras, kilo, codex, generic), `install.py`, `verify.py`.
+- Proof: `verify.py` PASS for all four targets in throwaway sandboxes (three-way table agrees: check.py, shim, git floor); tool tests 3/3 files per target (26 tests) plus the votes page's own tests (6/6, 13/13); live guard vs sandbox shims identical on 7 calls. Sandbox deleted.
+- Not done: step 3.3 behaviour probes (need the owner's go; estimate in [06-gaps.md](06-gaps.md) Machinery). One unplanned headless critic call ran in the Claude Code sandbox (~33k tokens) when `critic_check.py --help` started a real run; the script is now an emptied template.
+
+## Still open (generalize)
+
+- Rows 6-7 unanswered; conservative defaults applied: borderline memories stay out of the seed set; "150 words" and the main-session tier are `project.json` `session` settings. Confirm or change.
+- Run the step 3.3 probes once the owner approves the cost.
+- Port `test_generate.py` / `test_goal_agent.py`, and replace the goal and style loops' engine-shaped template sections.
+
 ## Still open
 
 - Session 1 files are committed (e9cd608). Ask the designer before committing session 2's.

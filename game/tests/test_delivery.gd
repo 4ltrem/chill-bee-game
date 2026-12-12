@@ -11,7 +11,8 @@ func _delivery_level(n: int) -> void:
 
 ## Which of the four groups the item 5 table shows at level n.
 func _expected_groups(n: int) -> Dictionary:
-	return {"Stacks": n >= 1, "DecalsSmall": n == 2, "DecalsBold": n >= 3, "FlamesTop": n == 4}
+	# 0.3.6 item 10: "groups_shown(5) shows everything level 4 shows plus Level5. Levels 0-4 look as today (Level5 hidden)."
+	return {"Stacks": n >= 1, "DecalsSmall": n == 2, "DecalsBold": n >= 3, "FlamesTop": n >= 4, "Level5": n == 5}
 
 
 ## All MeshInstance3D under a node (recursive).
@@ -28,7 +29,7 @@ func _meshes_under(n: Node) -> Array:
 # goal T5.1
 func t_delivery_look_groups_by_level() -> void:
 	var max_l: int = int(cv("faster_delivery_max_level"))
-	eq(max_l, 4, "the spec's Faster Delivery max level (config faster_delivery_max_level)")
+	eq(max_l, 5, "the spec's Faster Delivery max level (config faster_delivery_max_level)")
 	for n in range(0, max_l + 1):
 		_delivery_level(n)
 		var t: Object = await _mk_truck()
@@ -81,7 +82,7 @@ func t_delivery_stacks_not_flame_material() -> void:
 	_fin()
 
 
-## Trip time at Faster Delivery 0..max is truck_trip_seconds x (1 - cut x level) (30, 25.5, 21, 16.5, 12 s), +- 0.1 s.
+## Trip time at Faster Delivery 0..max is truck_trip_seconds x (1 - cut x level) (30, 25.5, 21, 16.5, 12, 7.5 s; 0.3.6 item 10: "30 x (1 - 0.15 x 5) = 7.5 s at level 5"), +- 0.1 s.
 # goal T5.2
 func t_delivery_trip_time_by_level() -> void:
 	var base: float = float(cv("truck_trip_seconds"))

@@ -3,7 +3,7 @@
 - [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (after the 12/6 final), UI agent, test helpers (L39)
 - [Guide playtest](guide-playtest.md) — later: playtest the six guides in content/guides.md (approved); briefs drafted, not sent
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
-- [Session handoff](session-handoff.md) — read first: 12/5 checkpoint green except 4 stale Spigot max-10 tests (icons 6-10 missing); then commit, final itch build; final 12/6
+- [Session handoff](session-handoff.md) — read first: 12/8 desktop branch merged 12/11 (0.3.6 run waiting-designer, generalize done); row 20 centrifuge repro next
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
 - [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one local Design Votes page (`compare_page.py add`, served by `votes_server.py`); votes read from the mirror files; never a new artifact
@@ -40,4 +40,5 @@
 - [No hand-marked done](no-hand-marked-done.md) — never add test-only marks or hand accepts to make a check pass; expect the FAIL (old shipped boards may get --close)
 - [Music credit](music-credit.md) — music by Jemmy Lafontaine: credit stays in Settings next to the music controls + README Special Thanks
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters
+- [Source before spec item](source-before-spec-item.md) — trace each spec goal to the designer's own words; agent notes become play-test checks, not fixes
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)

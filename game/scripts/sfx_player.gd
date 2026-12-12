@@ -72,6 +72,15 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if instance == self:
 		instance = null
+	# 0.3.6 item 5: stop() only queues the playback's release; the audio thread may still hold the .ogg when the tree frees.
+	# Drop the stream refs and make one audio-thread round trip (lock/unlock) so the mixer lets go before exit.
+	for child: Node in get_children():
+		var p: AudioStreamPlayer = child as AudioStreamPlayer
+		if p != null:
+			p.stop()
+			p.stream = null
+	AudioServer.lock()
+	AudioServer.unlock()
 
 
 func _cfg() -> GameConfig:

@@ -33,5 +33,14 @@ func _process(_delta: float) -> void:
 	if _player != null:
 		_player.volume_db = GameConfig.live().music_db   # stays live in Dev
 
+## 0.3.6 item 5: release the looping track before the tree frees (see SfxPlayer._exit_tree).
+func _exit_tree() -> void:
+	if _player != null:
+		_player.stop()
+		_player.stream = null
+		AudioServer.lock()
+		AudioServer.unlock()
+
+
 func is_playing() -> bool:
 	return _player != null and _player.playing

@@ -1,0 +1,170 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Material" path="res://materials/spigot.tres" id="m_spigot"]
+[ext_resource type="Material" path="res://materials/steel.tres" id="m_steel"]
+
+[sub_resource type="CylinderMesh" id="Mesh_L1_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="Mesh_L1_Nozzle1"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L2_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.55
+
+[sub_resource type="CylinderMesh" id="Mesh_L2_Nozzle1"]
+material = ExtResource("m_spigot")
+top_radius = 0.14
+bottom_radius = 0.14
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L3_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_L3_Nozzle1"]
+material = ExtResource("m_spigot")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L4_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.16
+bottom_radius = 0.16
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_L4_Manifold"]
+material = ExtResource("m_steel")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.44
+
+[sub_resource type="CylinderMesh" id="Mesh_L4_Nozzle1"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L4_Nozzle2"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L5_Pipe"]
+material = ExtResource("m_spigot")
+top_radius = 0.17
+bottom_radius = 0.17
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_L5_Manifold"]
+material = ExtResource("m_steel")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.66
+
+[sub_resource type="CylinderMesh" id="Mesh_L5_Nozzle1"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L5_Nozzle2"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[sub_resource type="CylinderMesh" id="Mesh_L5_Nozzle3"]
+material = ExtResource("m_spigot")
+top_radius = 0.12
+bottom_radius = 0.12
+height = 0.3
+
+[node name="SpigotLevels" type="Node3D"]
+
+[node name="Level1" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Level1"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.25)
+mesh = SubResource("Mesh_L1_Pipe")
+
+[node name="Nozzle1" type="MeshInstance3D" parent="Level1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.5)
+mesh = SubResource("Mesh_L1_Nozzle1")
+
+[node name="Level2" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Level2"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.275)
+mesh = SubResource("Mesh_L2_Pipe")
+
+[node name="Nozzle1" type="MeshInstance3D" parent="Level2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.55)
+mesh = SubResource("Mesh_L2_Nozzle1")
+
+[node name="Level3" type="Node3D" parent="."]
+
+[node name="Pipe" type="MeshInstance3D" parent="Level3"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.3)
+mesh = SubResource("Mesh_L3_Pipe")
+
+[node name="Nozzle1" type="MeshInstance3D" parent="Level3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.6)
+mesh = SubResource("Mesh_L3_Nozzle1")
+
+[node name="Level4" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Level4"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.3)
+mesh = SubResource("Mesh_L4_Pipe")
+
+[node name="Manifold" type="MeshInstance3D" parent="Level4"]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.6, 0.6)
+mesh = SubResource("Mesh_L4_Manifold")
+
+[node name="Nozzle1" type="MeshInstance3D" parent="Level4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.45, 0.6)
+mesh = SubResource("Mesh_L4_Nozzle1")
+
+[node name="Nozzle2" type="MeshInstance3D" parent="Level4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.45, 0.6)
+mesh = SubResource("Mesh_L4_Nozzle2")
+
+[node name="Level5" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0)
+
+[node name="Pipe" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0, 0.6, 0.3)
+mesh = SubResource("Mesh_L5_Pipe")
+
+[node name="Manifold" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.6, 0.6)
+mesh = SubResource("Mesh_L5_Manifold")
+
+[node name="Nozzle1" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3, 0.45, 0.6)
+mesh = SubResource("Mesh_L5_Nozzle1")
+
+[node name="Nozzle2" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.6)
+mesh = SubResource("Mesh_L5_Nozzle2")
+
+[node name="Nozzle3" type="MeshInstance3D" parent="Level5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0.45, 0.6)
+mesh = SubResource("Mesh_L5_Nozzle3")

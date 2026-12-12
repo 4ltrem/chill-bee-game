@@ -1,0 +1,9 @@
+{
+ "question": "swarmlv1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/swarmlv1-*.json",
+ "pick": "preview-swarm-levels-r1-b",
+ "votes": {"preview-swarm-levels-r1-a": "no", "preview-swarm-levels-r1-b": "yes", "preview-swarm-levels-r1-c": "no"},
+ "notes": {"preview-swarm-levels-r1-b": "I find it funny they are flying in a circle"},
+ "next": "Tightening ring picked; spec: per-level swarm icons (swarm_1..10)"
+}

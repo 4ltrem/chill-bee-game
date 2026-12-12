@@ -1,0 +1,385 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Material" path="res://materials/leaf.tres" id="m_leaf"]
+[ext_resource type="Material" path="res://materials/flower_default.tres" id="m_blossom"]
+[ext_resource type="Material" path="res://materials/steel.tres" id="m_steel"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="m_wood"]
+
+[sub_resource type="CylinderMesh" id="Mesh_base"]
+material = ExtResource("m_leaf")
+top_radius = 0.9
+bottom_radius = 0.9
+height = 0.06
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_a"]
+material = ExtResource("m_leaf")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.6
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_b"]
+material = ExtResource("m_leaf")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_c"]
+material = ExtResource("m_leaf")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.42
+
+[sub_resource type="CylinderMesh" id="Mesh_stem_d"]
+material = ExtResource("m_leaf")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.36
+
+[sub_resource type="SphereMesh" id="Mesh_head"]
+material = ExtResource("m_blossom")
+radius = 0.12
+height = 0.24
+
+[sub_resource type="BoxMesh" id="Mesh_blade"]
+material = ExtResource("m_steel")
+size = Vector3(0.24, 0.05, 0.14)
+
+[sub_resource type="CylinderMesh" id="Mesh_handle"]
+material = ExtResource("m_wood")
+top_radius = 0.05
+bottom_radius = 0.05
+height = 0.3
+
+[node name="PlantPatch" type="Node3D"]
+
+[node name="Patch1" type="Node3D" parent="."]
+position = Vector3(-1.5, 0, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Base" type="MeshInstance3D" parent="Patch1"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Stems" type="Node3D" parent="Patch1"]
+
+[node name="Stem1" type="MeshInstance3D" parent="Patch1/Stems"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("Mesh_stem_a")
+
+[node name="Stem2" type="MeshInstance3D" parent="Patch1/Stems"]
+position = Vector3(0.25, 0.31, 0)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem3" type="MeshInstance3D" parent="Patch1/Stems"]
+position = Vector3(-0.13, 0.31, 0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem4" type="MeshInstance3D" parent="Patch1/Stems"]
+position = Vector3(-0.13, 0.31, -0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Blossoms" type="Node3D" parent="Patch1"]
+
+[node name="Head1" type="MeshInstance3D" parent="Patch1/Blossoms"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head2" type="MeshInstance3D" parent="Patch1/Blossoms"]
+position = Vector3(0.25, 0.62, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head3" type="MeshInstance3D" parent="Patch1/Blossoms"]
+position = Vector3(-0.13, 0.62, 0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head4" type="MeshInstance3D" parent="Patch1/Blossoms"]
+position = Vector3(-0.13, 0.62, -0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Trowel" type="Node3D" parent="Patch1"]
+
+[node name="Blade" type="MeshInstance3D" parent="Patch1/Trowel"]
+position = Vector3(0.27, 0.085, 0.7)
+mesh = SubResource("Mesh_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Patch1/Trowel"]
+position = Vector3(0.54, 0.11, 0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_handle")
+
+[node name="Patch2" type="Node3D" parent="."]
+position = Vector3(-0.5, 0, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Base" type="MeshInstance3D" parent="Patch2"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Stems" type="Node3D" parent="Patch2"]
+
+[node name="Stem1" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("Mesh_stem_a")
+
+[node name="Stem2" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(0.25, 0.31, 0)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem3" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(-0.13, 0.31, 0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem4" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(-0.13, 0.31, -0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem5" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(0.43, 0.27, 0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem6" type="MeshInstance3D" parent="Patch2/Stems"]
+position = Vector3(0, 0.27, 0.5)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Blossoms" type="Node3D" parent="Patch2"]
+
+[node name="Head1" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head2" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(0.25, 0.62, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head3" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(-0.13, 0.62, 0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head4" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(-0.13, 0.62, -0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head5" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(0.43, 0.54, 0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head6" type="MeshInstance3D" parent="Patch2/Blossoms"]
+position = Vector3(0, 0.54, 0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Trowel" type="Node3D" parent="Patch2"]
+
+[node name="Blade" type="MeshInstance3D" parent="Patch2/Trowel"]
+position = Vector3(0.27, 0.085, 0.7)
+mesh = SubResource("Mesh_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Patch2/Trowel"]
+position = Vector3(0.54, 0.11, 0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_handle")
+
+[node name="Patch3" type="Node3D" parent="."]
+position = Vector3(0.5, 0, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Base" type="MeshInstance3D" parent="Patch3"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Stems" type="Node3D" parent="Patch3"]
+
+[node name="Stem1" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("Mesh_stem_a")
+
+[node name="Stem2" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(0.25, 0.31, 0)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem3" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(-0.13, 0.31, 0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem4" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(-0.13, 0.31, -0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem5" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(0.43, 0.27, 0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem6" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(0, 0.27, 0.5)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem7" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(-0.43, 0.27, 0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem8" type="MeshInstance3D" parent="Patch3/Stems"]
+position = Vector3(-0.43, 0.27, -0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Blossoms" type="Node3D" parent="Patch3"]
+
+[node name="Head1" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head2" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(0.25, 0.62, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head3" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(-0.13, 0.62, 0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head4" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(-0.13, 0.62, -0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head5" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(0.43, 0.54, 0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head6" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(0, 0.54, 0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Head7" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(-0.43, 0.54, 0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head8" type="MeshInstance3D" parent="Patch3/Blossoms"]
+position = Vector3(-0.43, 0.54, -0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Trowel" type="Node3D" parent="Patch3"]
+
+[node name="Blade" type="MeshInstance3D" parent="Patch3/Trowel"]
+position = Vector3(0.27, 0.085, 0.7)
+mesh = SubResource("Mesh_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Patch3/Trowel"]
+position = Vector3(0.54, 0.11, 0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_handle")
+
+[node name="Patch6" type="Node3D" parent="."]
+position = Vector3(1.5, 0, 0)
+scale = Vector3(0.45, 0.45, 0.45)
+
+[node name="Base" type="MeshInstance3D" parent="Patch6"]
+position = Vector3(0, 0.03, 0)
+mesh = SubResource("Mesh_base")
+
+[node name="Stems" type="Node3D" parent="Patch6"]
+
+[node name="Stem1" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0, 0.36, 0)
+mesh = SubResource("Mesh_stem_a")
+
+[node name="Stem2" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0.25, 0.31, 0)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem3" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(-0.13, 0.31, 0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem4" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(-0.13, 0.31, -0.22)
+mesh = SubResource("Mesh_stem_b")
+
+[node name="Stem5" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0.43, 0.27, 0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem6" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0, 0.27, 0.5)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem7" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(-0.43, 0.27, 0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem8" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(-0.43, 0.27, -0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem9" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0, 0.27, -0.5)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem10" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0.43, 0.27, -0.25)
+mesh = SubResource("Mesh_stem_c")
+
+[node name="Stem11" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(0.5, 0.24, 0.5)
+mesh = SubResource("Mesh_stem_d")
+
+[node name="Stem12" type="MeshInstance3D" parent="Patch6/Stems"]
+position = Vector3(-0.5, 0.24, -0.5)
+mesh = SubResource("Mesh_stem_d")
+
+[node name="Blossoms" type="Node3D" parent="Patch6"]
+
+[node name="Head1" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0, 0.72, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head2" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0.25, 0.62, 0)
+mesh = SubResource("Mesh_head")
+
+[node name="Head3" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(-0.13, 0.62, 0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head4" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(-0.13, 0.62, -0.22)
+mesh = SubResource("Mesh_head")
+
+[node name="Head5" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0.43, 0.54, 0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head6" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0, 0.54, 0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Head7" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(-0.43, 0.54, 0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head8" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(-0.43, 0.54, -0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head9" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0, 0.54, -0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Head10" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0.43, 0.54, -0.25)
+mesh = SubResource("Mesh_head")
+
+[node name="Head11" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(0.5, 0.48, 0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Head12" type="MeshInstance3D" parent="Patch6/Blossoms"]
+position = Vector3(-0.5, 0.48, -0.5)
+mesh = SubResource("Mesh_head")
+
+[node name="Trowel" type="Node3D" parent="Patch6"]
+
+[node name="Blade" type="MeshInstance3D" parent="Patch6/Trowel"]
+position = Vector3(0.27, 0.085, 0.7)
+mesh = SubResource("Mesh_blade")
+
+[node name="Handle" type="MeshInstance3D" parent="Patch6/Trowel"]
+position = Vector3(0.54, 0.11, 0.7)
+rotation = Vector3(0, 0, 1.5708)
+mesh = SubResource("Mesh_handle")

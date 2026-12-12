@@ -1,0 +1,23 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python -I _tools/hook_shim.py --tool codex --event pre", "timeout": 10}
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {"type": "command", "command": "python -I _tools/hook_shim.py --tool codex --event post", "timeout": 10}
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {"hooks": [{"type": "command", "command": "python -I _tools/hook_shim.py --tool codex --event prompt", "timeout": 10}]}
+    ]
+  }
+}

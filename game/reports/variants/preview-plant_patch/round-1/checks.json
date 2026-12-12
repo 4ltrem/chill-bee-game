@@ -1,0 +1,44 @@
+{
+ "preview-plant_patch-r1-a.png": {
+  "pass": false,
+  "summary": "V1 `flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+  "rows": [
+   {
+    "rule": "V1",
+    "where": "materials/flower_default.tres:5",
+    "finding": "`flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+    "fix": "A: recolour to lilac (0.78, 0.7, 0.93) (ΔE 40.2); B: allow the UI role for `flower_default` (it is ΔE 0.0 from icon white) (designer)",
+    "minor": false,
+    "designer": true
+   }
+  ]
+ },
+ "preview-plant_patch-r1-b.png": {
+  "pass": false,
+  "summary": "V1 `flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+  "rows": [
+   {
+    "rule": "V1",
+    "where": "materials/flower_default.tres:5",
+    "finding": "`flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+    "fix": "A: recolour to lilac (0.78, 0.7, 0.93) (ΔE 40.2); B: allow the UI role for `flower_default` (it is ΔE 0.0 from icon white) (designer)",
+    "minor": false,
+    "designer": true
+   }
+  ]
+ },
+ "preview-plant_patch-r1-c.png": {
+  "pass": false,
+  "summary": "V1 `flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+  "rows": [
+   {
+    "rule": "V1",
+    "where": "materials/flower_default.tres:5",
+    "finding": "`flower_default` albedo (1, 1, 1) is ΔE 40.2 from the nearest token in Blossom role (lilac); limit 12.0",
+    "fix": "A: recolour to lilac (0.78, 0.7, 0.93) (ΔE 40.2); B: allow the UI role for `flower_default` (it is ΔE 0.0 from icon white) (designer)",
+    "minor": false,
+    "designer": true
+   }
+  ]
+ }
+}

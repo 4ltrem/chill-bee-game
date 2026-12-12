@@ -1,0 +1,17 @@
+- [Session handoff](session-handoff.md) — read first: NEXT and Still open; rewritten when each job ends
+- [Ask with the question tool](ask-with-question-tool.md) — open questions go in the structured question tool (else numbered options), never a loose text list
+- [Look up before asking](look-up-before-asking.md) — never ask what the spec, decisions or open-questions list already answer; apply it and cite the file
+- [Edit lines only](edit-lines-only.md) — change only the needed lines; no whole-file rewrites (check.py rule 2)
+- [No inline code](no-inline-code.md) — no `python -c` or heredoc code; put it in a script and run it by path (check.py rule 1)
+- [Repo only](repo-only.md) — write only inside the repo; no `cd` prefix or absolute repo paths (check.py rules 3, 4)
+- [Drafts folder](drafts-folder.md) — unfinished work for a later session goes in `_meta/drafts/<version>/`, never temp; the handoff links it
+- [One votes page](one-votes-page.md) — every choice with 2+ acceptable answers is a section of the one votes page; apply nothing until picked (check.py rule 5)
+- [Fix needs commit](fix-needs-commit.md) — never say "fixed" without the commit that changed the bug's code; a green test isn't a fix
+- [Look before done](look-before-done.md) — never call a visual change done on tests alone; compare a fresh render with the approved reference
+- [No hand-marked done](no-hand-marked-done.md) — never hand-mark done or add test-only marks to pass a check
+- [Link evidence lines](link-evidence-lines.md) — any "I checked/did X" cites file:line and the commit
+- [Diagnose before a third round](diagnose-before-third-round.md) — after two failed fix rounds on one goal, read the code and brief one cause
+- [Source before task](source-before-task.md) — trace each task to the owner's own words; agent suggestions become checks
+- [Spec consistency](spec-consistency.md) — before adding a spec item, search the spec for the same subject and fix contradictions in the same edit
+- [Cost rules](cost-rules.md) — scripts for mechanical work, sliced briefs, short replies, a fresh session per milestone
+- [Model routing](model-routing.md) — small admin goes to a cheap-tier subagent, never a model switch

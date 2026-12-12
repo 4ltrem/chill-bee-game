@@ -58,6 +58,8 @@ Every material colour must sit near one of these tokens (script: distance in Lab
   - iron (0.33, 0.33, 0.37)
 - **Glass**: bucket, jars
   - glass (0.75, 0.85, 0.90), alpha ≤ 0.35
+- **Trail** (upgrade previews only; never emits): motion streaks and speed marks in the Shop preview icons (designer, 2026-12-08)
+  - trail sky (0.78, 0.90, 0.98) *provisional*
 - **Shadow** (small parts only): chassis, tyres
   - charcoal (0.25, 0.25, 0.28)
   - tyre (0.10, 0.10, 0.10)

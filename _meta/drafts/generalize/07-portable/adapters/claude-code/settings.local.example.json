@@ -1,0 +1,4 @@
+{
+  "_about": "install.py writes .claude/settings.local.json (gitignored) with this machine's absolute path; this file shows the shape.",
+  "autoMemoryDirectory": "<absolute path to this repo>/_meta/memory"
+}

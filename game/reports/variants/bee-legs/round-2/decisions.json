@@ -1,0 +1,9 @@
+{
+ "question": "beelegs2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/beelegs2-*.json",
+ "pick": null,
+ "votes": {"bee-legs-r2-a": "no", "bee-legs-r2-b": "no", "bee-legs-r2-c": "no"},
+ "notes": {"bee-legs-r2-a": "only has 4 legs"},
+ "next": "All no. The file has 6 legs (LegL1-3/LegR1-3); the shortened middle pair is hidden under the body in the shot. r3: all six legs clearly visible past the body outline. Correction (designer 12/8, 'what about the basket?'): the r1 note 'I couldn't see a basket' meant make it visible, not drop it; r2 wrongly dropped it, r3 puts a visible pollen basket back on the back legs"
+}

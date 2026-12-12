@@ -3427,7 +3427,7 @@
  {
   "name": "0.3.4 item 7: the choice is never saved to the file",
   "file": "scripts/settings_ui.gd",
-  "find": "f.store_string(JSON.stringify(_audio_on))",
+  "find": "f.store_string(JSON.stringify(data))",
   "replace": "f.store_string(\"{}\")",
   "expect": [
    "t_settings_audio_choice_survives_reload_of_settings_json_twice"
@@ -3770,6 +3770,22 @@
   "find": "\tplayed.append(id)\n\treturn true\n\n\n## Starts or stops the stream",
   "replace": "\tplayed.append(id)\n\tget_node(\"/root/Economy\").money += 1\n\treturn true\n\n\n## Starts or stops the stream",
   "expect": ["t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 4: the replay drops every recorded drag motion, so the tines never cross the comb and the bucket stays empty",
+  "file": "tests/replay_core.gd",
+  "find": "\t\t\t\tif e != null:\n\t\t\t\t\troot.push_input(e)",
+  "replace": "\t\t\t\tif e != null and not (e is InputEventMouseMotion or e is InputEventScreenDrag):\n\t\t\t\t\troot.push_input(e)",
+  "expect": ["t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 4: the replay never feeds the last events (Back's press), so the zoom never closes (leave step)",
+  "file": "tests/replay_core.gd",
+  "find": "\t\t\t\tif e != null:\n\t\t\t\t\troot.push_input(e)",
+  "replace": "\t\t\t\tif e != null and i < evs.size() - 2:\n\t\t\t\t\troot.push_input(e)",
+  "expect": ["t_replay_fill_and_back"],
   "suite": "unit"
  },
  {
@@ -4218,6 +4234,38 @@
   "find": "if _centrifuge.accepts_cells():",
   "replace": "if _centrifuge != null:",
   "expect": ["t_scrape_overflow_fills_bucket_then_pile_gets_the_rest_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the patch number shows the owned count, not owned + 1",
+  "file": "scripts/preview_tile.gd",
+  "find": "var shown: int = level + 1",
+  "replace": "var shown: int = level",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the patch number is not capped at patch_slots",
+  "file": "scripts/preview_tile.gd",
+  "find": "shown = mini(shown, max_level)",
+  "replace": "shown = shown",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: the number is written once and never updates after a buy - twice step",
+  "file": "scripts/preview_tile.gd",
+  "find": "label.text = str(shown)",
+  "replace": "if label.text == \"\":\n\t\tlabel.text = str(shown)",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.3.6 item 11 T11.1: no patch number is drawn at all",
+  "file": "scripts/preview_tile.gd",
+  "find": "\t_set_patch_number(tile, upgrade_id, level, max_level)\n\tvar path",
+  "replace": "\tvar path",
+  "expect": ["t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice"],
   "suite": "unit"
  }
 ]

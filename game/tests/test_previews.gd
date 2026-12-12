@@ -107,7 +107,7 @@ func t_preview_quickbuy_bar_shows_next_rows_preview_at_bar_height_twice() -> voi
 		await _frames(3)
 		_qb_money(1000000000)
 		var png_steps: int = 0
-		# Swarm and flight have several levels and no PNG yet (spec item 14: no tile), so run until 3 rows with a picture were checked, capped
+		# Flight still has no PNG (spec item 14: no tile); Swarm has swarm_1..10.png since 0.3.6 item 8 ("The Shop row and the QuickBuy bar then show the icon of the level Buy gives"). Run until 3 rows with a picture were checked, capped
 		var max_taps: int = QB_IDS.size() * 50
 		for i in max_taps:
 			var L: String = "run %d buy %d" % [run, i + 1]

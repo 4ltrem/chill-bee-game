@@ -36,7 +36,28 @@
       {"id": "faster_delivery", "file": "faster_delivery_1", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 1]], "call": [[".", "_apply_delivery_look", [true]]]},
       {"id": "faster_delivery", "file": "faster_delivery_2", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 2]], "call": [[".", "_apply_delivery_look", [true]]]},
       {"id": "faster_delivery", "file": "faster_delivery_3", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 3]], "call": [[".", "_apply_delivery_look", [true]]]},
-      {"id": "faster_delivery", "file": "faster_delivery_4", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 4]], "call": [[".", "_apply_delivery_look", [true]]]}
+      {"id": "faster_delivery", "file": "faster_delivery_4", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 4]], "call": [[".", "_apply_delivery_look", [true]]]},
+      {"id": "faster_delivery", "file": "faster_delivery_5", "scene": "res://scenes/props/truck.tscn", "set": [[".", "delivery_level_override", 4], ["Level5", "visible", true]], "call": [[".", "_apply_delivery_look", [true]]]},
+      {"id": "swarm", "file": "swarm_1", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_2", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_3", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_4", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_5", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_6", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "swarm", "file": "swarm_7", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "swarm", "file": "swarm_8", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "swarm", "file": "swarm_9", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "swarm", "file": "swarm_10", "scene": "res://scenes/props/previews/swarm_levels.tscn", "hide": ["Level1", "Level4", "Level7"]},
+      {"id": "flight", "file": "flight_1", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_2", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_3", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level4", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_4", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_5", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_6", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level7", "Level10"]},
+      {"id": "flight", "file": "flight_7", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "flight", "file": "flight_8", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "flight", "file": "flight_9", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level4", "Level10"]},
+      {"id": "flight", "file": "flight_10", "scene": "res://scenes/props/previews/flight_endurance_levels.tscn", "hide": ["Level1", "Level4", "Level7"]}
     ]
   }
 }

@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_confetti.gd"
+extends "res://tests/test_patch_number.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -16,6 +16,7 @@ const FIXED_FPS_TESTS: Array[String] = [
 	"t_lid_close_never_clips_hive",       # T14.5: the real Back press, sampled at every rendered frame
 	"t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice",   # T13.1: per-frame fork samples against +-0.05 s
 	"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",   # 0.3.5 T1.2: replays one drag motion per frame, as the 0.1.3 fixture
+	"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",   # 0.3.6 item 4: replay one drag motion per frame (each sets x1 itself)
 ]
 
 
@@ -293,6 +294,8 @@ func _run() -> void:
 		"t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice", "t_juice_bursts_never_push_live_particles_past_the_cap_twice",
 		"t_juice_cull_offscreen_burst_adds_nothing_on_screen_plays_cull_off_plays_twice",
 		"t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice",
+		# 0.3.6 item 4 (game/specs/0.3.6-after-final-polish.md; test_replay.gd): the re-recorded drag fixture, tines over the comb
+		"t_replay_fill_and_back", "t_replay_without_back_stays_in_zoom",
 			# 0.3.5 item 11 (written from game/specs/0.3.5-juice-pass.md before the code; test_flower_sway.gd): flower sway off with Reduce motion / juice off (T11.1)
 			"t_flower_sway_amplitude_is_zero_with_reduce_motion_on_twice", "t_flower_sway_amplitude_is_zero_with_juice_disabled_twice",
 		# 0.3.5 item 5 (written from game/specs/0.3.5-juice-pass.md before the code; test_pour.gd): pour stream and landing squash (T5.1)
@@ -328,6 +331,8 @@ func _run() -> void:
 		"t_pour_stream_only_while_filling_and_bucket_drops_with_jar_twice", "t_centrifuge_raise_lifts_spigot_and_keeps_jar_on_ground_twice",
 		# final UI polish 12/6 (test_ui_press.gd): the HUD follows the window shape at four sizes; 12 px padding on tabs, rows and the quick-buy Buy button
 		"t_hud_stays_inside_16px_margin_without_overlap_and_sheets_fit_at_four_window_sizes", "t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280",
+		# 0.3.6 item 11 (written from game/specs/0.3.6-after-final-polish.md before the code; test_patch_number.gd, helpers in test_helpers_19.gd): the patch number on the Plant patch tile (T11.1)
+		"t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice", "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
 	]
 	var only: String = OS.get_environment("CB_ONLY")   # a comma list of test names: run just those (the broken-copy runs use it); empty = all
 	if only != "":

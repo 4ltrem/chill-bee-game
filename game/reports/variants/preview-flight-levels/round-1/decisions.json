@@ -1,0 +1,9 @@
+{
+ "question": "flightlv1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/flightlv1-*.json",
+ "pick": "preview-flight-levels-r1-a",
+ "votes": {"preview-flight-levels-r1-a": "yes", "preview-flight-levels-r1-b": "no", "preview-flight-levels-r1-c": "no"},
+ "notes": {},
+ "next": "Longer/more Trail streaks per level picked; spec: per-level flight icons (flight_1..10) from the level groups"
+}

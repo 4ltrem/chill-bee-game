@@ -1,0 +1,21 @@
+# The floor in CI: the same checks as the pre-commit hook, on every push and pull request.
+# Copy to .github/workflows/floor.yml (GitHub) or adapt to your CI. The run-lock rule (check.py rule 6)
+# cannot fire here: the lock file is local to the machine running a build loop.
+name: floor
+on: [push, pull_request]
+jobs:
+  floor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: pre-commit checks on the last commit
+        run: |
+          git reset --soft HEAD~1 || true
+          python -I _tools/floor.py pre-commit
+      - name: tool tests
+        run: python -I _tools/floor.py ci

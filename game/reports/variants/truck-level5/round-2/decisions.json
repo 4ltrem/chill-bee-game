@@ -1,0 +1,9 @@
+{
+ "question": "trucklv5r2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/trucklv5r2-*.json",
+ "pick": "truck-level5-r2-a",
+ "votes": {"truck-level5-r2-a": "yes", "truck-level5-r2-b": "no", "truck-level5-r2-c": "no"},
+ "notes": {},
+ "next": "Spoiler + ram bar picked; Bob adds its Level5 group to props/truck.tscn; spec: faster_delivery_max_level 5, truck.gd groups_shown Level5 at 5, icon faster_delivery_5"
+}

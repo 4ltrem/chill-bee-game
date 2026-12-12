@@ -1,0 +1,9 @@
+{
+ "question": "spigotlv1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/spigotlv1-*.json",
+ "pick": "spigot-levels-r1-b",
+ "votes": {"spigot-levels-r1-a": "no", "spigot-levels-r1-b": "yes", "spigot-levels-r1-c": "no"},
+ "notes": {},
+ "next": "Y-branches picked; per-level spigot groups go into centrifuge.tscn via a spec (levels from spigot_flow level), then per-level icons spigot_flow_1..5 reshot"
+}
