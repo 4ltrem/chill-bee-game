@@ -1,7 +1,7 @@
 {
  "spec": "0.3.6-after-final-polish.md",
  "version": "0.3.6",
- "at": "2026-12-11T23:44:47-05:00",
+ "at": "2026-12-12T00:06:29-05:00",
  "unit_log": "game/reports/_runs/20261123-224854/unit.log",
  "goals": {
   "C2": {
@@ -14,12 +14,18 @@
     2
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "ReachRing",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -28,7 +34,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -61,19 +67,19 @@
     4
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_replay_fill_and_back",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_replay_without_back_stays_in_zoom",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -82,7 +88,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -96,8 +102,14 @@
     5
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "c9195a8",
@@ -105,7 +117,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -117,8 +129,14 @@
     8
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "f7dee09",
@@ -126,7 +144,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -138,8 +156,14 @@
     9
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "0.3.6",
@@ -147,7 +171,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -161,7 +185,7 @@
     10
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -179,13 +203,31 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_delivery5_economy_max_level_is_config_and_five",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_trip_seconds_at_max_level_follows_the_rule",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "f006837",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -200,7 +242,7 @@
     11
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -210,14 +252,14 @@
     {
      "kind": "test",
      "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -226,7 +268,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -256,34 +298,81 @@
     "C10",
     "C11"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_replay_fill_and_back",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_replay_without_back_stays_in_zoom",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_economy_max_level_is_config_and_five",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_trip_seconds_at_max_level_follows_the_rule",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "5058434",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -300,9 +389,21 @@
    "depends": [
     "C2"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_at_levels_1_mid_max_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "ef66b4e",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -338,9 +439,27 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "45698e8",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -357,9 +476,21 @@
    "depends": [
     "C5"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "066e300",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -376,9 +507,21 @@
    "depends": [
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "656c1af",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -395,9 +538,21 @@
    "depends": [
     "C9"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "9b25ca9",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -414,9 +569,33 @@
    "depends": [
     "C10"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_delivery5_economy_max_level_is_config_and_five",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_groups_shown_level5_only_at_max_and_levels_below_unchanged",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery5_trip_seconds_at_max_level_follows_the_rule",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "5058434",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -433,19 +612,19 @@
    "depends": [
     "C11"
    ],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "test",
      "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "test",
      "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
-     "ok": false,
-     "result": "not run"
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -454,96 +633,19 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   }
  },
  "order": [
   {
-   "id": "T2.1",
-   "score": 5.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 3,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T10.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T5.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T8.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 3.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 1.84,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.16,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
    "id": "T3.1",
-   "score": 1.84,
+   "score": 1.85,
    "factors": {
     "unblocks": 0,
     "value": 1,
-    "cost": 0.16,
+    "cost": 0.15,
     "ready": 1,
     "blocked_by": []
    }
