@@ -3,7 +3,7 @@
 - [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (now unblocked; branch + planner), UI agent, test helpers (L39)
 - [Guide playtest](guide-playtest.md) — later: playtest the six guides in content/guides.md (approved); briefs drafted, not sent
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
-- [Session handoff](session-handoff.md) — read first: 12/9: T6 streams fixed (4b01b2a, PourStream name clash); next = 0.3.6 goal rerun for T6/T7 after the 12/12 reset
+- [Session handoff](session-handoff.md) — read first: 12/13 desktop + laptop merged; next = 0.3.6 goal rerun for T6/T7 (T6 streams 4b01b2a, Tween 4a62a41); row 20 centrifuge repro also open
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
 - [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6 shipped (tag 0.3.5 = f66bcaf); M6 0.4+ next
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one local Design Votes page (`compare_page.py add`, served by `votes_server.py`); votes read from the mirror files; never a new artifact

@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1786 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1789 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -66,11 +66,11 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Ruth | post-ICM | 2 | — | 266,270 | 116 s |
 | **All** | | **62** | **25,643** | **111,153** | 85 s |
 
-**Doc audits** (21 runs)
+**Doc audits** (22 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Doris | post-ICM | 21 | 51,832 | 300,809 | 37 s |
+| Doris | post-ICM | 22 | 50,301 | 288,490 | 36 s |
 
 **Probes** (2 runs)
 
@@ -80,7 +80,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (811 runs)
+**Subagent runs** (812 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
@@ -93,19 +93,19 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | general-purpose | post-ICM | 91 | 109,345 | 2,292,512 | 880 s |
 | Terry (progression-tree-expert) | post-ICM | 8 | 75,982 | 981,311 | 281 s |
 | Milo (modeler) | post-ICM | 42 | 88,976 | 600,383 | 236 s |
-| Rex (script-runner) | post-ICM | 447 | 19,291 | 162,835 | 296 s |
+| Rex (script-runner) | post-ICM | 448 | 19,292 | 162,665 | 301 s |
 | Gerard (gameplay-architect) | post-ICM | 7 | 80,781 | 630,360 | 242 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
 | Andrew (audiophile) | post-ICM | 8 | 107,888 | 2,583,897 | 357 s |
 | Clara (content-critic) | post-ICM | 1 | 47,514 | 131,722 | 53 s |
-| **All** | | **811** | **44,723** | **704,282** | 393 s |
+| **All** | | **812** | **44,692** | **703,521** | 396 s |
 
-**Orchestrator** (172 runs)
+**Orchestrator** (173 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 172 | — | 13,107,429 | 11,131 s |
+| Orchestrator (main session) | post-ICM | 173 | — | 13,063,193 | 11,099 s |
 
 **Style loop** (49 runs)
 
