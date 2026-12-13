@@ -30,6 +30,7 @@ const MOMENTS: Array = [
 	{"name": "7-bottling", "caption": "bottling: jars filling at the spigot (truck capacity set to 4 for shot 8)", "step": "_step_bottling"},
 	{"name": "8-sell", "caption": "crate and truck, Sell visible", "step": "_step_sell"},
 	{"name": "9-dev-speed-x5", "caption": "Dev mode open, speed x5 chosen, tag at the top-left", "step": "_step_dev_speed"},
+	{"name": "10-zoom-deep-frame", "caption": "0.4 item 6: first zoom with Deep Frame 1 owned, deep frame risen (deep_frame_rise, deep_frame_zoom_size)", "step": "_step_zoom_deep"},
 ]
 
 var fi: RefCounted
@@ -396,3 +397,17 @@ func _step_dev_speed() -> Dictionary:
 	await fi.click_ctl(x5)
 	await _frames(5)
 	return {"caption": "Dev mode open, speed x5 chosen, tag at the top-left (time_scale %s)" % str(Engine.time_scale), "expect": ["DevSpeedTag"]}
+
+
+## 0.4 item 6 (designer 12/13: deep frames rise too high, overlap the icon): Deep Frame 1 owned, then the hive-full and zoom steps.
+func _step_zoom_deep() -> Dictionary:
+	var dev: CanvasLayer = main.get_node_or_null("DevPanel") as CanvasLayer
+	if dev != null and dev.visible:
+		dev.call("toggle")   # shot 9 left the Dev panel open over the hive
+		await _frames(3)
+	root.get_node("Economy").call("set_level", "deep_frame", 1)
+	await _gwait(0.5)
+	var full: Dictionary = await _step_hive_full()
+	if full.has("missing"):
+		return full
+	return await _step_zoom_hive()

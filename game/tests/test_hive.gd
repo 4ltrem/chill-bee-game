@@ -127,6 +127,43 @@ func t_risen_frame_never_fills() -> void:
 	_fin()
 
 
+# 0.4 item 6 (designer 12/13): FrameBarDeep1..5 sit down in the ground; the rise must not snap them up to the slot's y, and after the lower they are home again.
+func t_deep_bar_keeps_scene_origin_after_raise_and_lower() -> void:
+	_eco().call("set_level", "deep_frame", 1)
+	var m: Node = await _mk_main()   # not quiet: the rise is a tween, and a disabled main never runs it
+	var h: Object = _nn(m, "Hive") if m != null else null
+	if h == null:
+		_fin()
+		return
+	var deep: Node3D = h.find_child("FrameBarDeep1", true, false) as Node3D
+	var std: Node3D = h.find_child("FrameBar1", true, false) as Node3D
+	ck(deep != null and std != null, "the hive has FrameBar1 and FrameBarDeep1")
+	if deep == null or std == null:
+		_fin()
+		return
+	var deep_home: Vector3 = deep.position
+	var std_home: Vector3 = std.position
+	var slot: Node3D = h.find_child("Slot1", true, false) as Node3D
+	ck(deep_home.y < slot.position.y - 0.1, "the deep bar sits lower than its Slot (scene y %.3f, slot y %.3f)" % [deep_home.y, slot.position.y])
+	h.call("raise_frame", 0)
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	ck(deep.position.y > deep_home.y + 0.05, "the deep bar rises with the frame")
+	h.call("lower_frame")
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	ck(deep.position.is_equal_approx(deep_home), "after lower the deep bar is back at its scene origin (%s vs %s)" % [str(deep.position), str(deep_home)])
+	_eco().call("set_level", "deep_frame", 0)
+	h.call("raise_frame", 1)
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	h.call("lower_frame")
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	h.call("raise_frame", 0)
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	h.call("lower_frame")
+	await _wait(float(cv("slide_seconds")) + 0.4)
+	ck(std.position.is_equal_approx(std_home), "a standard bar is unchanged: back at its scene origin after raise and lower (%s vs %s)" % [str(std.position), str(std_home)])
+	_fin()
+
+
 # Done when, fill: "overflow takes the next 10 jars, then the hive pauses". Overflow buffer = overflow_hives x capacity.
 func t_overflow_one_hive_then_pause() -> void:
 	var h: Object = await _mk_hive()

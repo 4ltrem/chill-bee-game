@@ -94,8 +94,8 @@ func place(slot_transform: Transform3D, bar_node: Node3D) -> void:
 	_rise_t = 0.0
 	_bar = bar_node
 	if _bar != null:
-		_bar.transform = slot_transform
-		_bar_home = slot_transform.origin
+		_bar_home = _bar.position  # the bar keeps its own scene home (FrameBarDeep sits lower than its Slot, down in the ground)
+		_bar.position = _bar_home
 
 
 ## Rises by frame_rise over slide_seconds. Drags may uncap as soon as it starts: the colliders move with the node.

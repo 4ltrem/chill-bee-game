@@ -36,7 +36,7 @@ func _run() -> void:
 		"t_node_contract", "t_flower_patch_b", "t_config_values", "t_config_placeholders_marked", "t_retired_api_gone",
 		# hive: fill by frames and slots, risen frame, overflow of one hive, scrape
 		"t_fill_time_level0", "t_fill_time_with_levels", "t_hive_rate_is_live", "t_fill_in_order_slot_by_slot",
-		"t_risen_frame_never_fills", "t_overflow_one_hive_then_pause", "t_became_full_once_while_filling",
+		"t_risen_frame_never_fills", "t_deep_bar_keeps_scene_origin_after_raise_and_lower", "t_overflow_one_hive_then_pause", "t_became_full_once_while_filling",
 		"t_became_full_count_full_overflow", "t_scrape_value", "t_scrape_rules", "t_next_frame_to_harvest",
 		"t_lowered_frame_comes_back_empty_then_fills", "t_harvest_holds_anchor_spin_below",
 		# centrifuge: bucket, lid, turns, floor bottling
