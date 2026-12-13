@@ -41,4 +41,5 @@
 - [Music credit](music-credit.md) — music by Jemmy Lafontaine: credit stays in Settings next to the music controls + README Special Thanks
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters
 - [Source before spec item](source-before-spec-item.md) — trace each spec goal to the designer's own words; agent notes become play-test checks, not fixes
+- [Spec approval is the designer's](spec-approval-designer-only.md) — a spec is approved only by the designer's own AskUserQuestion answer via approve_spec.py; a /goal is never approval (L75)
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)

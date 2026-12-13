@@ -5,8 +5,8 @@ description: "Dictionary default arg plus merged() silently crashed Godot 4.2.1"
 date: 2026-12-04
 cause: "Environment and platform"
 noticed: orchestrator
-prevention: rule
-status: "Rule: no Dictionary default arguments and no Dictionary.merged() in game scripts on Godot 4.2.1; a silent 0xC0000005 at start = bisect the uncommitted files with git stash"
+prevention: code
+status: "Code: gd_lint.py (goal_agent step check, pre-commit on staged game/scripts/*.gd) FAILs on Dictionary default arguments and Dictionary.merged() on Godot 4.2.1; a silent 0xC0000005 at start = bisect the uncommitted files with git stash"
 ---
 
 # L71 · 2026-12-04 · C3: a Dictionary default argument with merged() crashed Godot 4.2.1 at start with no log line

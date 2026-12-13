@@ -42,6 +42,13 @@ Do NOT load: the review folders, `_meta/agent-runs.md`, proposals still `propose
 9. **Fixes.** The owner of the folder fixes its bugs: Patricia `scripts/`, Bob `scenes/`, Quinn `tests/`. The orchestrator (the main session) may fix a bug itself only when the diagnosis is certain and the fix is a few lines; anything larger goes back to the owner with Quinn's report. Whoever fixes it, every fix is recorded: a **Fixes** section in the report names the bug, its owner and who fixed it, the bug is counted in the Rework tally in `../_meta/team.md`, and Quinn's tests are re-run before any build is exported.
 10. **One folder, worktrees only when needed** (designer, 2026-11-06: "it's difficult to navigate the workspace with this worktree stuff"). Before dispatching agents, the orchestrator decides where they work. The default is the main folder on `main`. A worktree (`git worktree add .claude/worktrees/<name> <branch>`) is used only when two sessions or agents must change the same files at the same time, or when a long run (tests, build) must keep going while other work changes the files it reads. While a goal run is live, the main session never edits its files (`scripts/`, `scenes/`, `materials/`, `tests/`, `specs/`) in the main folder: it edits in a worktree and merges after the run (designer, 2026-11-08; `_tools/guard_shell.py` rule 6 refuses it while `_meta/usage/goal-run.lock` exists). The brief names the folder. When the worktree's branch is merged into `main`, the orchestrator removes the worktree and deletes the branch the same day. A fresh worktree needs `godot_run.py ... --refresh`, and it takes `_tools/` fixes from `main`.
 
+### Spec checklist for a new upgrade
+- Tab and row budget: name the Shop tab; `python -I ../_tools/upgrade_tables.py` shows its rows against the 5-row budget (`scripts/shop_ui.gd`); over it is a designer question before the run.
+- Note budget: its quick note fits the longest EN and FR `quick_note_*` that passes today (same report).
+- Tables: the Quinn contract names every test table the report lists (`QB_IDS`, `RD_CFG`, `_SHOP_IDS` and the rest) that the new id must join.
+- Labels: its rows go into `../content/ui-labels.md` (EN table, FR table, CSV block) and `python -I ../_tools/journal_csv.py` runs before the run; nobody edits `translations/journal.csv` (L74).
+- Time: no wall-clock read in a script without its entry in `tests/test_speed.gd`'s allowlist.
+
 ## Outputs
 - scripts, scenes and tests -> their folders above
 - `report.md` -> `reports/builds/<version>/`
