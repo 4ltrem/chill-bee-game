@@ -43,4 +43,5 @@
 - [Source before spec item](source-before-spec-item.md) — trace each spec goal to the designer's own words; agent notes become play-test checks, not fixes
 - [Spec approval is the designer's](spec-approval-designer-only.md) — a spec is approved only by the designer's own AskUserQuestion answer via approve_spec.py; a /goal is never approval (L75)
 - [Taste profile](taste-profile.md) — overnight design calls follow TASTE.md: level 1 reversible only, logged + "taste pick" vote; promote at 20 calls/85%
+- [Designer substitute](designer-substitute.md) — the user may be the designer's substitute (designer asleep); their answers never count as designer-only approvals
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)

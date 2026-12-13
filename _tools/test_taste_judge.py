@@ -300,5 +300,21 @@ class Wiring(Base):
         self.assertEqual((t["ui"]["live"], t["ui"]["backtest"], t["ui"]["bt_hits"]), (0, 5, 4))
 
 
+class CliLogging(Base):
+    def test_default_call_logs_one_run(self):
+        import generate
+        logged = []
+        old = generate.run_agent, generate.log_runs
+        generate.run_agent = lambda agent, prompt, tools=None: (reply(["DECIDE", "A", "V1", "visual", "x"]), {"tokens": 1})
+        generate.log_runs = lambda slug, usage, table=None: logged.append((slug, usage, table))
+        try:
+            out = tj.judge([FRAMES], "ctx", "cli-run", path=self.csv)
+        finally:
+            generate.run_agent, generate.log_runs = old
+        self.assertEqual(len(out), 1)
+        self.assertEqual(len(logged), 1)
+        self.assertEqual(logged[0][1][0][0], tj.AGENT)
+
+
 if __name__ == "__main__":
     unittest.main()

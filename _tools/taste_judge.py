@@ -193,10 +193,14 @@ def guard(verdict, row, ids=None, levels=None):
     return v
 
 
-def default_call(prompt):
+def default_call(prompt, run="taste judge"):
+    """The CLI path: one Tess call, logged to _meta/agent-runs.csv (callers passing their own `call` log it themselves)."""
     import generate   # lazy: tests never load the CLI runner
     out = generate.run_agent(AGENT, prompt, tools=TOOLS)
-    return out[0] if isinstance(out, tuple) else out
+    if isinstance(out, tuple):
+        generate.log_runs(f"taste {run}", [(AGENT, 1, out[1])], table="Style loop")
+        return out[0]
+    return out
 
 
 def _next_n(path):
@@ -239,7 +243,7 @@ def log(rows, run, path=None, today=None):
 def judge(rows, context, run, call=None, path=None):
     """Ask Tess about `rows`, guard each verdict, log them all; return one dict per row
     (question, options, shot, n, verdict, pick, rules, domain, why, guard, id)."""
-    call = call or default_call
+    call = call or (lambda p: default_call(p, run))
     reply = call(prompt_for(rows, context))
     if isinstance(reply, tuple):
         reply = reply[0]
