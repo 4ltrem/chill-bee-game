@@ -448,7 +448,10 @@ def add_sections(page, sections, h1, brief, title=None):
     new = ['\n<section class="brief" style="max-width:none"><span class="eyebrow">Chill Bee Game &middot; comparisons</span>',
            f"<h1>{esc(h1)}</h1><p>{brief}</p>", '<p class="status" id="status">Loading saved votes…</p></section>']
     for sec in sections:
-        grid = '<div class="rgrid" style="grid-template-columns:minmax(0,1fr)">' if sec.get("wide") else '<div class="rgrid">'
+        if sec.get("cols"):  # phone shots side by side in one row, so every option fits on one screen (designer, 2026-12-13)
+            grid = f'<div class="rgrid" style="grid-template-columns:repeat({sec["cols"]},minmax(0,1fr))">'
+        else:
+            grid = '<div class="rgrid" style="grid-template-columns:minmax(0,1fr)">' if sec.get("wide") else '<div class="rgrid">'
         new.append(f'<section class="row"><span class="eyebrow">{sec["eyebrow"]}</span><h2>{esc(sec["h2"])}</h2>'
                    f'<p class="small">{sec["text"]}</p>{grid}' + "\n".join(sec["cards"]) + "</div></section>")
     new.append(f'<details><summary>Earlier questions</summary><div class="wrap">{old}</div></details>\n')
@@ -524,11 +527,24 @@ def variants_section(shots_dir, prefix, title, checks=None):
                     "Bob promotes the pick into <code>game/scenes/props/</code>.", "cards": cards}
 
 
+def png_ratio(path):
+    """Width / height from the PNG header (0 if unreadable)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+        w, h = int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+        return w / h if h else 0.0
+    except OSError:
+        return 0.0
+
+
 def versions_section(prefix, title, versions, text=""):
     """One card per build version, each a contact sheet of the same ui_shots.py moments. versions: [(label, png, caption)]."""
+    sheets = any(png_ratio(png) > 1.0 for _, png, _ in versions)  # contact sheets stack full width; single phone shots share one row
     cards = [vote_card(f"{prefix}-{label}", label, png, [esc(cap)] if cap else [], meta={"question": prefix, "version": label},
-                       wide=True) for label, png, cap in versions]
-    return {"eyebrow": "Versions side by side &middot; <code>_tools/ui_shots.py</code>", "h2": title, "wide": True,
+                       wide=sheets) for label, png, cap in versions]
+    return {"eyebrow": "Versions side by side &middot; <code>_tools/ui_shots.py</code>", "h2": title, "wide": sheets,
+            "cols": 0 if sheets else len(cards),
             "text": text or "Each sheet shows the same moments in one version. Click a sheet to see it full size. "
                             "Vote yes on the version that places things right, and say in the note which moment.", "cards": cards}
 

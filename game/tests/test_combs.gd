@@ -239,3 +239,89 @@ func _hive_xz(inv: Transform3D, boxes: Array) -> Rect2:
 					else:
 						r = r.expand(Vector2(v.x, v.z))
 	return r
+
+
+## Node audit row 1 (designer 12/13): the resting cells go with the bar shown. Deep Frame 1: every cell of every FrameCellsN holder lies inside
+## FrameBarDeepN's world y range; level 0: the holder sits exactly on SlotN.
+func t_combs_holders_follow_shown_bar() -> void:
+	_portrait()
+	for level in [1, 0]:
+		_eco().call("set_level", "deep_frame", level)
+		var m: Node = await _mk_main()
+		if m == null:
+			_eco().call("set_level", "deep_frame", 0)
+			_fin()
+			return
+		var hive: Node3D = m.find_child("Hive", true, false) as Node3D
+		await _frames(4)
+		var seen: int = 0
+		for f in int(hive.call("frame_count")):
+			var holder: Node3D = hive.find_child("FrameCells%d" % (f + 1), true, false) as Node3D
+			var slot: Node3D = hive.find_child("Slot%d" % (f + 1), true, false) as Node3D
+			if holder == null or slot == null:
+				ck(false, "level %d frame %d: holder and slot exist" % [level, f + 1])
+				continue
+			if level == 0:
+				ck(holder.transform.is_equal_approx(slot.transform), "level 0 frame %d: the holder equals Slot%d" % [f + 1, f + 1])
+				seen += 1
+				continue
+			var bar: Node3D = hive.find_child("FrameBarDeep%d" % (f + 1), true, false) as Node3D
+			ck(bar != null, "deep frame %d: FrameBarDeep exists" % (f + 1))
+			if bar == null:
+				continue
+			var box: AABB = hive.global_transform * (hive.call("frame_bar_aabb", f) as AABB)
+			ck(box.size.y > 0.0, "deep frame %d: the bar's AABB has height (%s)" % [f + 1, str(box)])
+			for node in holder.get_children():
+				var cell: Node3D = node as Node3D
+				if cell == null:
+					continue
+				var y: float = cell.global_position.y
+				if y < box.position.y - 0.02 or y > box.end.y + 0.02:
+					ck(false, "deep frame %d: a cell at y %.3f lies outside the bar's y range %.3f..%.3f" % [f + 1, y, box.position.y, box.end.y])
+					break
+				seen += 1
+		ck(seen > 0, "level %d: frames were checked (%d)" % [level, seen])
+		m.queue_free()
+		await _frames(2)
+	_eco().call("set_level", "deep_frame", 0)
+	_fin()
+
+
+## Node audit row 2 (designer 12/13): the ScraperHead moves while a frame is scraped and stays over that frame's bar in x/z.
+func t_combs_scraper_head_follows_frame() -> void:
+	_portrait()
+	_set_cfg("dev_own_auto_scraper", true)
+	_set_cfg("auto_scraper_seconds_per_frame", 1.0e6)   # CHEAT (Dev mode, marked): main's own tick barely moves the pass; the test steps it by hand
+	var m: Node = await _mk_main()
+	if m == null:
+		_fin()
+		return
+	var hive: Node3D = m.find_child("Hive", true, false) as Node3D
+	var sc: Node3D = m.find_child("AutoScraper", true, false) as Node3D   # untyped: naming the AutoScraper class compiles it before the autoloads exist
+	var head: Node3D = sc.find_child("ScraperHead", true, false) as Node3D if sc != null else null
+	ck(sc != null and head != null, "AutoScraper and its ScraperHead exist")
+	if sc == null or head == null:
+		_fin()
+		return
+	_set_cfg("base_seconds_per_jar", 1.0e9)
+	hive.call("fill_now")
+	await _frames(3)
+	var positions: Array[Vector3] = []
+	var over: int = 0
+	for step in 8:
+		sc.call("advance", 1.0e5)
+		var fr: int = int(sc.get("scraping_frame"))
+		if fr < 0:
+			break
+		positions.append(head.position)
+		var box: AABB = hive.global_transform * (hive.call("frame_bar_aabb", fr) as AABB)
+		var g: Vector3 = head.global_position
+		if g.x >= box.position.x - 0.02 and g.x <= box.end.x + 0.02 and g.z >= box.position.z - 0.02 and g.z <= box.end.z + 0.02:
+			over += 1
+		else:
+			ck(false, "step %d: the head %s is not over frame %d's bar %s in x/z" % [step, str(g), fr, str(box)])
+	ck(positions.size() >= 2, "the pass ran for several steps (%d)" % positions.size())
+	if positions.size() >= 2:
+		ck(not positions[0].is_equal_approx(positions[positions.size() - 1]), "the ScraperHead position changes while scraping (%s -> %s)" % [str(positions[0]), str(positions[positions.size() - 1])])
+	eq(over, positions.size(), "the head stays over the scraped frame's bar at every step")
+	_fin()

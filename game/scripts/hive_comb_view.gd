@@ -79,8 +79,17 @@ func refresh(hidden: int) -> void:
 		if f == _hidden:
 			continue
 		var slot: Node3D = _slots[f]
-		if slot != null and not holder.transform.is_equal_approx(slot.transform):
-			holder.transform = slot.transform
+		if slot != null:
+			var target: Transform3D = slot.transform
+			var bar: Node3D = _hive.frame_bar(f)   # the cells go with the bar shown (a deep bar sits lower than its Slot)
+			if bar != null:
+				target.origin = bar.position
+			if not holder.transform.is_equal_approx(target):
+				holder.transform = target
+		else:
+			var lone: Node3D = _hive.frame_bar(f)
+			if lone != null and not holder.transform.is_equal_approx(lone.transform):
+				holder.transform = lone.transform
 		var states: PackedByteArray = _hive.frames[f]
 		var row: Array = _meshes[f]
 		for c in row.size():

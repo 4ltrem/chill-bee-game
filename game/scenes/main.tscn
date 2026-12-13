@@ -5,6 +5,7 @@
 [ext_resource type="Script" path="res://scripts/victory_overlay.gd" id="victory_script"]
 [ext_resource type="Script" path="res://scripts/skip_icon.gd" id="skip_icon_script"]
 [ext_resource type="Script" path="res://scripts/hint.gd" id="hint_script"]
+[ext_resource type="Script" path="res://scripts/auto_scraper.gd" id="auto_scraper_script"]
 [ext_resource type="PackedScene" path="res://scenes/props/hive.tscn" id="2_hive"]
 [ext_resource type="Script" path="res://scripts/bees.gd" id="3_bees"]
 [ext_resource type="Script" path="res://scripts/farm_ui.gd" id="4_farmui"]
@@ -371,6 +372,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2)
 
 [node name="AutoScraper" parent="FarmWorld/Hive" instance=ExtResource("auto_scraper_scene")]
 visible = false
+script = ExtResource("auto_scraper_script")
 
 [node name="Flowers" type="Node3D" parent="FarmWorld"]
 

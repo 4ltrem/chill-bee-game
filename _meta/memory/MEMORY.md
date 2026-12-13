@@ -45,4 +45,5 @@
 - [Taste profile](taste-profile.md) — overnight design calls follow TASTE.md: level 1 reversible only, logged + "taste pick" vote; promote at 20 calls/85%
 - [Designer substitute](designer-substitute.md) — the user may be the designer's substitute (designer asleep); their answers never count as designer-only approvals
 - [Resume after limit](resume-after-limit.md) — near a 5-hour limit: one-shot CronCreate ~3 min after five_resets (statusline.py saves it) to continue the job from the handoff
+- [Move with children](move-with-children.md) — moving any object moves its hierarchy children and anything placed from it; brief them together
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)

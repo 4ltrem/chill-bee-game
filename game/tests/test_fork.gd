@@ -163,11 +163,12 @@ func t_fork_post_auto_yield_bonus() -> void:
 	for case in [[0, true], [max_l, true], [max_l, false]]:
 		var level: int = int(case[0])
 		var on: bool = bool(case[1])
-		_set_cfg("dev_own_auto_scraper", on)
+		_set_cfg("dev_own_auto_scraper", false)   # owned only once the zoom is open: a live pass uncaps a cell at once and the zoom then has no full frame (L76)
 		var s: Dictionary = await _fork_setup(level)
 		if s.is_empty():
 			_fin()
 			return
+		_set_cfg("dev_own_auto_scraper", on)   # the zoom pauses the pass; the bonus reads ownership at uncap time (honeycomb.gd post_auto_yield_multiplier)
 		await _fork_one_point(s, _fork_mid_cell(s))
 		var want: float = _cell_value() * ((1.0 + bonus * float(level)) if on else 1.0)
 		ck((s["scraped"] as Array).size() >= 1, "Heated %d, auto-scraper %s: the drag uncapped a cell" % [level, str(on)])

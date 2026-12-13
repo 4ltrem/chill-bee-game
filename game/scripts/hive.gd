@@ -368,6 +368,28 @@ func _show_frame_bars() -> void:
 			dp.visible = deep
 
 
+## The frame bar shown for frame `index` (FrameBarDeepN when deep, else FrameBarN); null if the scene lacks it.
+func frame_bar(index: int) -> Node3D:
+	return find_child(("FrameBarDeep" if config.is_deep() else "FrameBar") + str(index + 1), true, false) as Node3D  # contract: optional (inside a prop scene instanced at run time, or numbered)
+
+
+## Hive-local AABB of the bar shown for frame `index` (union of its meshes); an empty AABB if there is no bar or mesh.
+func frame_bar_aabb(index: int) -> AABB:
+	var bar: Node3D = frame_bar(index)
+	var box := AABB()
+	if bar == null:
+		return box
+	var first: bool = true
+	for node in bar.find_children("*", "MeshInstance3D", true, false):
+		var mi: MeshInstance3D = node as MeshInstance3D
+		if mi.mesh == null:
+			continue
+		var part: AABB = (bar.transform * (bar.global_transform.affine_inverse() * mi.global_transform)) * mi.mesh.get_aabb()
+		box = part if first else box.merge(part)
+		first = false
+	return box
+
+
 func _on_slid_out() -> void:
 	if risen < 0 and _honeycomb != null:
 		_honeycomb.visible = false

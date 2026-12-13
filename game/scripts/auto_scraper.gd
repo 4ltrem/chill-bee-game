@@ -4,8 +4,8 @@ extends Node3D
 ## Owned = Economy.owns_auto_scraper() (bought, or the Dev toggle). While no zoom is open and a frame is completely Capped, one pass
 ## uncaps that whole frame over `auto_scraper_seconds_per_frame`: each cell goes through Hive.scrape, then to the bucket while it
 ## accepts cells, else to the pile (as main.gd _on_cell_scraped does). main.gd calls advance(); the node shows only while owned.
-## Scene (Bob): root `AutoScraper` with this script, a child `Head` (Node3D, the Long Fork head) and optional markers
-## `HeadStart` / `HeadEnd` (Node3D) between which the head travels once per pass; without them it travels head_span either side on x.
+## Scene (Bob): root `AutoScraper` with this script, a child `ScraperHead` (Node3D, the Long Fork head). The head follows the frame being scraped: over that frame's bar, sweeping its
+## bar's AABB length (Hive.frame_bar_aabb). Fallback when no bar: optional markers `HeadStart` / `HeadEnd`, else head_span either side on x.
 
 @export var head_span: float = 1.0   # PLACEHOLDER: half-width (local x) the head travels when no HeadStart/HeadEnd markers exist
 
@@ -27,9 +27,9 @@ func setup(hive: Hive, centrifuge: Centrifuge, pile: Pile) -> void:
 	_hive = hive
 	_centrifuge = centrifuge
 	_pile = pile
-	_head = find_child("Head", true, false) as Node3D
-	_start = find_child("HeadStart", true, false) as Node3D
-	_end = find_child("HeadEnd", true, false) as Node3D
+	_head = find_child("ScraperHead", true, false) as Node3D
+	_start = find_child("HeadStart", true, false) as Node3D  # contract: optional (fallback when the scraped frame has no bar)
+	_end = find_child("HeadEnd", true, false) as Node3D  # contract: optional (fallback when the scraped frame has no bar)
 	if not Economy.upgrade_changed.is_connected(_on_upgrade_changed):
 		Economy.upgrade_changed.connect(_on_upgrade_changed)
 	_sync_owned()
@@ -107,7 +107,15 @@ func _abort() -> void:
 func _move_head(progress: float) -> void:
 	if _head == null:
 		return
-	if _start != null and _end != null:
+	var box: AABB = _hive.frame_bar_aabb(scraping_frame) if scraping_frame >= 0 else AABB()
+	if box.size.length_squared() > 0.0:
+		# follow the frame being scraped: over its bar's centre line, sweeping along its full length (a deep frame is longer)
+		var a: Vector3 = Vector3(box.get_center().x, 0.0, box.position.z)
+		var b: Vector3 = Vector3(box.get_center().x, 0.0, box.end.z)
+		var along: Vector3 = to_local(_hive.to_global(a.lerp(b, progress)))
+		_head.position.x = along.x
+		_head.position.z = along.z
+	elif _start != null and _end != null:
 		_head.position = _start.position.lerp(_end.position, progress)
 	else:
 		_head.position.x = lerpf(-head_span, head_span, progress)
