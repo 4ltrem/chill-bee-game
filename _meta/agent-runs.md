@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1789 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1790 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -101,11 +101,11 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara (content-critic) | post-ICM | 1 | 47,514 | 131,722 | 53 s |
 | **All** | | **812** | **44,692** | **703,521** | 396 s |
 
-**Orchestrator** (173 runs)
+**Orchestrator** (174 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 173 | — | 13,063,193 | 11,099 s |
+| Orchestrator (main session) | post-ICM | 174 | — | 13,018,450 | 11,042 s |
 
 **Style loop** (49 runs)
 

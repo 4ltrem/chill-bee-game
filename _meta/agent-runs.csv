@@ -1788,3 +1788,4 @@ start,end,table,run,agent,phase,model,final_context,total_processed,tool_calls,t
 2026-12-11T20:13:09Z,2026-12-11T21:00:24Z,Orchestrator,main session from 2026-12-11,Orchestrator (main session),post-ICM,claude-opus-5-5,,4223282,,48,2835,100,89937,4114333,18912,,4,86,90,3adca6ec-1e33-4f32-a050-cea4d44bdf01,
 2026-12-11T20:17:22.437Z,2026-12-11T20:58:47.359Z,Subagent runs,Build 0.3.5 Windows + Web,Rex (script-runner),post-ICM,claude-haiku-5-5,19743,86510,4,,2485,36,31368,1547973,7891,1,3,90,90,agent-af4aad792b0e73383,
 2026-12-12T02:44:58Z,2026-12-12T02:45:06Z,Doc audits,"doc audit since HEAD, round 1",Doris,post-ICM,claude-sonnet-5-5,18159,29796,,3,5,,,,,2,2,91,91,,
+2026-12-13T22:54:59Z,2026-12-13T23:13:50Z,Orchestrator,main session from 2026-12-13,Orchestrator (main session),post-ICM,claude-opus-5-5,,5277826,,48,1131,106,137098,5117817,22805,,28,90,37,40c84d45-02e1-42d5-a907-a04ecc1eda07,
