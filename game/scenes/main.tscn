@@ -1360,6 +1360,14 @@ theme_override_font_sizes/font_size = 34
 text = "Value per jar: $3"
 horizontal_alignment = 1
 
+[node name="SummaryArtisanalLabel" type="Label" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 34
+text = ""
+horizontal_alignment = 1
+
 [node name="SummaryTotalLabel" type="Label" parent="PopupLayer/SummaryModal/SummaryMargin/SummaryColumn"]
 layout_mode = 2
 mouse_filter = 2

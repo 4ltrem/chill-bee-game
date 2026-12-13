@@ -32,6 +32,9 @@ var _summary_jars: Label
 var _summary_value: Label
 var _summary_total: Label
 var _summary_ok: Button
+var _summary_artisanal_label: Label   # 0.4 item 8: Bob's SummaryArtisanalLabel (hidden at artisanal level 0)
+var _summary_per_jar: float = 0.0
+var _summary_artisanal: int = 0
 var keep_spin_text: bool = false:   # 0.1.4 item 7: set by main.gd while spin mode waits for the pile to reload after a pour
 	set(value):
 		keep_spin_text = value
@@ -82,6 +85,7 @@ func _ready() -> void:
 	_summary_jars = summary_root.find_child("SummaryJarsLabel", true, false) as Label
 	_summary_value = summary_root.find_child("SummaryValueLabel", true, false) as Label
 	_summary_total = summary_root.find_child("SummaryTotalLabel", true, false) as Label
+	_summary_artisanal_label = summary_root.find_child("SummaryArtisanalLabel", true, false) as Label
 	_summary_ok = summary_root.find_child("SummaryOkButton", true, false) as Button
 	if _summary_ok != null:
 		_summary_ok.pressed.connect(_on_summary_ok)
@@ -303,8 +307,11 @@ func restore_top_info() -> void:
 		_fill_bar.custom_minimum_size.x = _bar_min_x
 
 
-func show_summary(jars: int, per_jar: int, total: int) -> void:
-	_summary_last = Vector3i(jars, per_jar, total)
+## 0.4 item 8: per_jar is the full jar value (cents shown when it has them); artisanal is the artisanal part of the sale (0 = level 0, line hidden).
+func show_summary(jars: int, per_jar: float, total: int, artisanal: int = 0) -> void:
+	_summary_last = Vector3i(jars, 0, total)
+	_summary_per_jar = per_jar
+	_summary_artisanal = artisanal
 	_write_summary_texts()
 	if _summary != null:
 		if not _summary.visible:
@@ -315,12 +322,18 @@ func show_summary(jars: int, per_jar: int, total: int) -> void:
 ## C20: the summary's three lines in the current language (also while hidden, so no scene English is left in French).
 func _write_summary_texts() -> void:
 	var jars: int = _summary_last.x
-	var per_jar: int = _summary_last.y
 	var total: int = _summary_last.z
 	if _summary_jars != null:
 		_summary_jars.text = tr("summary_jars_sold") % jars
 	if _summary_value != null:
-		_summary_value.text = tr("summary_price") % per_jar
+		if is_equal_approx(_summary_per_jar, roundf(_summary_per_jar)):
+			_summary_value.text = tr("summary_price") % roundi(_summary_per_jar)
+		else:
+			_summary_value.text = tr("summary_price_cents") % _summary_per_jar
+	if _summary_artisanal_label != null:
+		_summary_artisanal_label.visible = _summary_artisanal > 0
+		if _summary_artisanal > 0:
+			_summary_artisanal_label.text = tr("summary_artisanal_total") % _summary_artisanal
 	if _summary_total != null:
 		_summary_total.text = tr("summary_total") % total
 

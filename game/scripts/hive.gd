@@ -134,6 +134,7 @@ func load_state(d: Dictionary) -> void:
 	_pending = maxf(float(d.get("pending", 0.0)), 0.0)
 	_pour_credit = 0.0
 	_full_announced = is_full()   # a full hive that loads full is not news
+	_show_frame_bars()   # 0.4 item 6: the saved Deep Frame level may differ from the one at _ready
 	storage_changed.emit(storage, overflow)
 
 
