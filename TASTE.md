@@ -86,5 +86,5 @@ The log is `_meta/taste-calibration.csv` with the columns `date, run, domain, qu
 
 ## Open
 
-- The judge agent and the goal_agent/style_loop wiring: plan in `_meta/drafts/0.4/plan-taste-judge.md` (to be written with the planner skill).
+- Built: the judge (`_tools/taste_judge.py`, Tess in `.claude/agents/taste-judge.md`) and `--taste` in goal_agent.py and style_loop.py. Plan: `_meta/drafts/0.4/plan-taste-judge.md`. Not yet run live.
 - Not yet covered: kid-mode and monetisation taste (that stays with Connie and the designer).

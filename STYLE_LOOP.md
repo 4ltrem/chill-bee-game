@@ -37,6 +37,8 @@ The rules are the approved [STYLE_GUIDE.md](STYLE_GUIDE.md): **V1–V15** for th
      only a row nothing in the guide can fix (a new token or rule) ─► held for the designer
 ```
 
+With `--taste`, Tess (`taste_judge.py`, TASTE.md) may pick any listed option letter on a designer row; an ESCALATE, V3 rows and accent, token or rule rows keep option A, and each judged row gets a `taste-<n>` calibration id.
+
 | Role | Visual loop | Voice loop |
 |---|---|---|
 | Generator | Bob (Sonnet) | William (Sonnet) |

@@ -67,6 +67,8 @@ The GDD reaches the game through approved specs (one per build). The agent reads
    - Resumed work: after each agent call the run saves the build files the step changed (with sha1) under the goal id in `<run folder>/pending-work.json`. A rerun that would hold a goal only because nothing moved commits it (`- Resumed:` on the board) when every saved file still has its hash and no other build file is uncommitted. The entry is cleared on green, hold, `--accept` and designer stops (L69).
 6. **The iteration loop.** Re-scan, re-score and build the top goal. It stops when nothing is left, when only ambiguous or blocked goals remain, after 2 failed fix rounds, or when the budget guard pauses it.
 
+**`--taste`** (opt-in, plan-taste-judge). With `--taste`, a fix round's visual-number and designer-question rows go to Tess (`.claude/agents/taste-judge.md`, TASTE.md) before the run stops. Each row comes back DECIDE or ESCALATE. If every row is DECIDE, the run goes on, and each pick is passed to later rounds as a `Taste pick (rules ...)` line. Those are Tess's picks, never the designer's answers. Any ESCALATE stops the run as it does without `--taste`. Assumption stops (item 4) are not judged and still stop. The final board lists the picks under `## Taste picks (confirm on Design Votes)`.
+
 The tests (`python -I _tools/test_goal_agent.py`, 34 cases, all passing on 2026-11-15) pin all of this on a fixture game with one done, one partial and one missing change. They cover the order (handoff before scenes, scenes before their tests), the fix rounds, the budget pause and ambiguity. The loop runs with fake agents and fake commands.
 
 ## What it built, and why
