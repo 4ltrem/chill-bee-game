@@ -1,14 +1,16 @@
 ---
 name: session-handoff
-description: "Where work stands (2026-12-11 22:10): 12/8 desktop branch merged (0.3.6 run waiting-designer, generalize session 3 done); two post-final 0.3.5 bugs diagnosed, not fixed; read first"
+description: "Where work stands (2026-12-13 02:40): 0.4 run done; workflow-fixes plan done (df514d1, b06c0cb); designer play-test of 0.4 next, then AFK items 3-4; read first"
 metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-13T06:41:30.304Z
+  modified: 2026-12-13T06:50:51.662Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**12/13 ~02:40 NEXT (top): WORKFLOW-FIXES PLAN DONE** (AFK item 2; `_meta/drafts/0.4/plan-workflow-fixes.md` status done, Progress has the evidence). CP1 df514d1 (label + gd_lint step checks, approval gate with 17 grandfathered specs, `run_lock.py` shared by guard_shell/checkpoint/4 runners, guard rule 9), CP2 b06c0cb (docs, L74, L75, memory [[spec-approval-designer-only]]). New rule: any new spec needs `python -I _tools/approve_spec.py <spec> --designer-said "<quote>"` from the designer's AskUserQuestion answer before goal_agent builds it. Not yet exercised live: pre-commit gd_lint on a staged `.gd`, approve_spec on a real spec, Rex `godot_run.py start` with no lock. NEXT: the designer plays 0.4 (still waiting), then AFK queue item 3 (Godot baseline re-run, Rex) or item 4 (proposals).
 
 **12/11 22:10 MERGED `origin/worktree-agent-addce1ff696c284d0` into main (designer):** the 12/8 desktop work, i.e. the 0.3.6 goal run (C4, C5, C8, C10 built, run state waiting-designer, `game/reports/goal/0.3.6/`) and generalize session 3 (cec5af0 inventory + 00b0fc7 `_meta/drafts/generalize/07-portable/`; open items in `_meta/drafts/generalize/handoff.md`: step 3.3 probes need a cost go, rows 6-7, test ports). Do not rerun `extract-tools-prompt.md`. Tests not rerun after the merge.
 
