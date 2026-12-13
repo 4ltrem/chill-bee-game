@@ -5,14 +5,14 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-12T22:55:06.085Z
+  modified: 2026-12-13T05:07:24.783Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
 **12/11 22:10 MERGED `origin/worktree-agent-addce1ff696c284d0` into main (designer):** the 12/8 desktop work, i.e. the 0.3.6 goal run (C4, C5, C8, C10 built, run state waiting-designer, `game/reports/goal/0.3.6/`) and generalize session 3 (cec5af0 inventory + 00b0fc7 `_meta/drafts/generalize/07-portable/`; open items in `_meta/drafts/generalize/handoff.md`: step 3.3 probes need a cost go, rows 6-7, test ports). Do not rerun `extract-tools-prompt.md`. Tests not rerun after the merge.
 
-**12/12 ~17:00 NEXT (top): 0.4 goal run PAUSED by the designer at C6 (Deep Frame look; WIP checkpoint 64dde9d, tests and ui shots were PASS, later checks not run). 11 of 13 build goals accepted (C1-C5, C7, C9-C13); left C6, C8, then Quinn's T goals and the full suite. Resume: `python -I _tools/goal_agent.py 0.4-full-automation.md`. Waiting on the designer: Terry's `proposals/balance/0.4-automation-recheck.md` (5 questions), the Dev panel spec draft `_meta/drafts/0.4/spec-dev-panel-revamp.md` (5 questions), the workflow-fixes plan `_meta/drafts/0.4/plan-workflow-fixes.md` (4 new tools built, uncommitted, wiring waits for the run's end), 4 pre-existing style_check rows. Learnings L72, L73 this session.**
+**12/13 00:10 NEXT (top): 0.4 goal run: all 13 build goals ACCEPTED (C6 9724412, C8 state 9516a87). Full suite x6 (`_runs/20261212-235215`): play 252, measure 19, snapshot 12, ui 13, touch 4 PASS, unit 426/428; both reds fixed and PASS twice (`_runs/20261213-000527`, `-000549`; gear test = run-2 flake). LEFT (designer 12/12: "skip all non-essential tests", team plan nearly out): Quinn's T goals T1.1-T12.1 + T.1 (new tests with CAUGHT mutations) and the end-of-run full suite: `python -I _tools/goal_agent.py 0.4-full-automation.md`. Then the designer plays 0.4 (spec Review line). Waiting on the designer: Terry's `proposals/balance/0.4-automation-recheck.md` (5 questions), the Dev panel spec draft `_meta/drafts/0.4/spec-dev-panel-revamp.md` (5 questions), the workflow-fixes plan `_meta/drafts/0.4/plan-workflow-fixes.md` (4 new tools built, uncommitted, wiring waits for the run's end), 4 pre-existing style_check rows. Learnings L72, L73 this session.**
 
 **12/12 01:50 (earlier): Godot 4.7.2 upgrade plan written, `_meta/drafts/0.3.6/plan-godot-4-7-upgrade.md` (status draft, 6 checkpoints; also the row 19 iOS-sound fix via Web Sample playback).** After the weekly reset (Sat 08:59): fresh session, "run the plan at <path>"; its step 0 is the plan review subagent (skipped tonight, week 96%). CP0 needs the designer: download 4.7.2 + export templates. Still waiting: the designer's play-test of 0.3.6 (below).
 
