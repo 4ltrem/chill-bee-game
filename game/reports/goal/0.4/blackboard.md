@@ -3250,9 +3250,26 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --note Full suite green (_runs/20261213-004614): unit 437/437, play 252, measure 19, snapshot 12, ui 13, touch 4. CFG's last 'missing' item ('dev button  buttons follow') is the spec sentence about the +1 buttons, not a button.` (the run had stopped: `waiting-tests`).
+
+Designer's answer: Full suite green (_runs/20261213-004614): unit 437/437, play 252, measure 19, snapshot 12, ui 13, touch 4. CFG's last 'missing' item ('dev button  buttons follow') is the spec sentence about the +1 buttons, not a button.
+Branch `main`: stays on it.
+
+## Pass 24: scan (2026-12-13T00:56:44-05:00)
+
+Unit results from `game/reports/_runs/20261213-004614/unit.log`. 26 of 28 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
+
 ## Result
 
-Last invocation (2026-12-13T00:45:48-05:00): waiting-tests.
+Last invocation (2026-12-13T00:56:44-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 
