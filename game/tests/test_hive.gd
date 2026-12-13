@@ -148,6 +148,20 @@ func t_deep_bar_keeps_scene_origin_after_raise_and_lower() -> void:
 	h.call("raise_frame", 0)
 	await _wait(float(cv("slide_seconds")) + 0.4)
 	ck(deep.position.y > deep_home.y + 0.05, "the deep bar rises with the frame")
+	var hc: Object = h.get("_honeycomb")
+	var lo: float = INF
+	var hi: float = -INF
+	for mi in deep.find_children("*", "MeshInstance3D", true, false):
+		var bb: AABB = (mi as MeshInstance3D).global_transform * (mi as MeshInstance3D).get_aabb()
+		lo = minf(lo, bb.position.y)
+		hi = maxf(hi, bb.end.y)
+	var cy_lo: float = INF
+	var cy_hi: float = -INF
+	for c in int(hc.call("cell_count")):
+		var cy: float = (hc.call("_cell_world_position", c) as Vector3).y
+		cy_lo = minf(cy_lo, cy)
+		cy_hi = maxf(cy_hi, cy)
+	ck(cy_hi <= hi and cy_lo >= lo, "the risen deep frame's cells (y %.3f..%.3f) sit inside the FrameBarDeep bar (y %.3f..%.3f)" % [cy_lo, cy_hi, lo, hi])
 	h.call("lower_frame")
 	await _wait(float(cv("slide_seconds")) + 0.4)
 	ck(deep.position.is_equal_approx(deep_home), "after lower the deep bar is back at its scene origin (%s vs %s)" % [str(deep.position), str(deep_home)])

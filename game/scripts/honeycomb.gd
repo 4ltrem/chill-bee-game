@@ -88,14 +88,15 @@ func _alloc() -> void:
 ## Sets where this frame's slot is (hive-local transform) and the wooden frame bar that moves with it. Called by hive.gd.
 func place(slot_transform: Transform3D, bar_node: Node3D) -> void:
 	_kill_slide()
-	transform = slot_transform
-	_home = slot_transform.origin
-	_rise_dir = (-slot_transform.basis.z).normalized()
-	_rise_t = 0.0
 	_bar = bar_node
 	if _bar != null:
 		_bar_home = _bar.position  # the bar keeps its own scene home (FrameBarDeep sits lower than its Slot, down in the ground)
 		_bar.position = _bar_home
+		slot_transform.origin = _bar_home  # the cells go with their bar, not the slot, or a deep frame's cells stick out above it
+	transform = slot_transform
+	_home = slot_transform.origin
+	_rise_dir = (-slot_transform.basis.z).normalized()
+	_rise_t = 0.0
 
 
 ## Rises by frame_rise over slide_seconds. Drags may uncap as soon as it starts: the colliders move with the node.

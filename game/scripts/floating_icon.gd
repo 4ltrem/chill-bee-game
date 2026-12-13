@@ -36,6 +36,8 @@ var view_visual_px: int = -1:
 			_shape.queue_redraw()
 		view_visual_px = value
 var view_offset_y: float = 0.0
+## 0.4 item 6: world-space shift of the anchor in one view (Harvest in the deep-frame zoom: the frame rises higher, so the circle rides up with it).
+var view_anchor_world_offset: Vector3 = Vector3.ZERO
 var _visual: Control
 var _text_label: Label
 var _press: float = 1.0   # press squash factor, tweened by button_down / button_up
@@ -226,9 +228,10 @@ func place() -> bool:
 		if _anchor == null:
 			return false
 	var camera: Camera3D = get_viewport().get_camera_3d()
-	if camera == null or camera.is_position_behind(_anchor.global_position):
+	var anchor_world: Vector3 = _anchor.global_position + view_anchor_world_offset
+	if camera == null or camera.is_position_behind(anchor_world):
 		return false
-	var screen: Vector2 = camera.unproject_position(_anchor.global_position)
+	var screen: Vector2 = camera.unproject_position(anchor_world)
 	_anchor_screen = screen
 	_anchor_ok = true
 	var want: Vector2 = screen - size * 0.5 + screen_offset + Vector2(view_offset_x, _config_offset() + view_offset_y)

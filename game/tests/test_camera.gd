@@ -332,6 +332,38 @@ func t_camera_harvest_zoom_offset_moves_fork() -> void:
 	_fin()
 
 
+# 0.4 item 6 (designer 12/13): with Deep Frame owned the risen frame is taller, and the Harvest circle sat on its top cells.
+func t_camera_deep_frame_fork_icon_clear_of_top_cell() -> void:
+	_eco().call("set_level", "deep_frame", 1)
+	_portrait()
+	var z: Dictionary = await _zoom_open_main()   # builds main NOT quiet (the rise is a tween) and waits for the risen frame (not _first_zoom_setup: it expects zoom_size, not deep_frame_zoom_size)
+	if z.is_empty():
+		_eco().call("set_level", "deep_frame", 0)
+		_fin()
+		return
+	await _wait(0.5)
+	var cam: Camera3D = _cam()
+	var ic: FloatingIcon = (z["p"] as Dictionary)["ForkIcon"] as FloatingIcon
+	var hc: Node = (z["m"] as Node).find_child("Honeycomb", true, false)
+	ck(ic != null and hc != null, "ForkIcon and Honeycomb exist")
+	if ic != null and hc != null:
+		var top: Rect2 = Rect2()
+		var found: bool = false
+		for mi in hc.find_children("*", "MeshInstance3D", true, false):
+			var r: Rect2 = _screen_of(_obbs(mi), cam)
+			if r.size == Vector2.ZERO:
+				continue
+			if not found or r.position.y < top.position.y:
+				top = r
+				found = true
+		ck(found, "the deep frame's cells were measured")
+		var circle: Rect2 = ic.visible_global_rect()
+		ck(not circle.intersects(top), "the ForkIcon's circle %s does not overlap the risen deep frame's top cell %s" % [str(circle), str(top)])
+		ck(circle.intersects(Rect2(circle.position, circle.size)) and not Rect2(circle.position + Vector2(0.0, circle.size.y * 2.0), circle.size).intersects(circle), "self-check: the rect test reports an overlap, and a rect two circles lower is clear")
+	_eco().call("set_level", "deep_frame", 0)
+	_fin()
+
+
 # Round 6, first zoom: every frame of the risen rack (cells and bar) and the centrifuge's BucketMouth are on screen; the hive's and the
 # centrifuge's outer edges may crop. Round 6 A: zoom_size is the ZoomFraming value. Every frame rises to the same place, so the risen one stands for all.
 func t_camera_first_zoom_in_frame() -> void:

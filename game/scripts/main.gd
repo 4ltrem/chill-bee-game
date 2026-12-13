@@ -298,6 +298,7 @@ func _process(delta: float) -> void:
 	if _fork_icon != null:
 		_fork_icon.disabled = not fork_available()   # the hive fills between state changes
 		_fork_icon.view_offset_y = Economy.config.harvest_zoom_offset if zoom != Zoom.NONE else 0.0   # goal 2a: fork circle height in the zoom only
+		_fork_icon.view_anchor_world_offset = _fork_zoom_lift()
 	if _centrifuge_icon != null:   # 0.1.4 item 22: Spin's per-view size (farm view) and offset (first zoom), live in Dev mode
 		var cfg: GameConfig = Economy.config
 		_centrifuge_icon.view_visual_px = cfg.spin_farm_visual_px if zoom == Zoom.NONE and not _at_second_stop else -1
@@ -739,11 +740,21 @@ func _return_fork_to_icon() -> void:
 		_fork_prop.return_to(target)
 
 
+## 0.4 item 6: in the zoom the Harvest circle's anchor rides up by how much higher a deep frame rises than a standard one (0 otherwise),
+## so the circle stays clear above the risen frame's top cells (the ForkAnchor is fixed at the standard frame's height).
+func _fork_zoom_lift() -> Vector3:
+	if zoom == Zoom.NONE or _hive == null:
+		return Vector3.ZERO
+	var cfg: GameConfig = Economy.config
+	return Vector3.UP * maxf(cfg.current_frame_rise() - cfg.frame_rise, 0.0) * _hive.global_transform.basis.get_scale().y
+
+
 ## 0.3.3 item 13: the Harvest circle's centre in world space at the fork's current depth (INF when there is no circle or camera).
 func _fork_icon_world() -> Vector3:
 	if _fork_prop == null or _farm_camera == null or _fork_icon == null:
 		return Vector3.INF
 	_fork_icon.view_offset_y = Economy.config.harvest_zoom_offset if zoom != Zoom.NONE else 0.0   # goal 2a: at zoom end the return target is the farm spot, not the zoom's (line 260 runs later)
+	_fork_icon.view_anchor_world_offset = _fork_zoom_lift()
 	_fork_icon.place()   # the icon is not placed while unwanted (zoom closing): its rect would be last zoom's, not the farm view's
 	var screen_pt: Vector2 = _fork_icon.get_global_rect().get_center()
 	var depth: float = maxf((_fork_prop.global_position - _farm_camera.global_position).dot(-_farm_camera.global_transform.basis.z), 0.1)
