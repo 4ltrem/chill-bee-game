@@ -1,0 +1,17 @@
+Goal agent run `0.4`, fix round 1 for goal C8 of `game/specs/0.4-full-automation.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      109 passed, 1 failed  (godot exit 1, 4717 noise lines dropped)  game/reports/_runs/20261212-234406/unit.log
+    FAIL  t_journal_csv_equals_script_output  journal_csv.py output equals the committed journal.csv byte for byte (8898 vs 9036 bytes)  (99 ms)
+    ERROR: Parameter "m" is nulTIME  t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice  917 ms wall
+    ERROR: Parameter "m" is nuTIME  t_jar_lands_in_crate_when_truck_away  1415 ms wall
+    ERROR: Parameter "m" is nTIME  t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice  2917 ms wall
+    ERROR: Parameter "m" is TIME  t_sfx_victory_plays_once_per_farm_twice  5648 ms wall
+    ERROR: Parameter "m" is nulDIAG show_hint true first zoom: HintBubble state=1 step=4 covered=false welcome_active=false | ForkIcon wanted=true disabled=false visible=true | main.zoom=3 resume_pending=false
+
+Spec text:
+8. **The "artisanal quality" line in the sale summary** (roadmap row 6; GDD §2 Stage 3: "a summary shows the jars sold, the price per jar and the total, plus tool precision and artisanal quality bonuses once those exist"). Today the sale summary (`farm_ui.gd` `show_summary`, :306) has three lines, jars sold, price per jar and total (`SummaryJarsLabel`, `SummaryValueLabel`, `SummaryTotalLabel` in `main.tscn`), and it shows only after a Sell press (`main.gd` `sell`, :362), not after an Auto-Sell departure. After this change, with Artisanal Branding at level 1 or more, a fourth line `SummaryArtisanalLabel` sits above the total: the artisanal part of the sale, `floor(jars × artisanal_value_per_level × level)`, as "Artisanal quality: +$%d" (French "Qualité artisanale : +%d $"; placeholder wording). The price line shows the full jar value with cents when it has them ("$5.50"). At level 0 the line is hidden. The summary still shows only after a Sell press.
+
+Reply in at most 150 words.

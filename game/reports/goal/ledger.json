@@ -1018,6 +1018,12 @@
    "run": "0.4",
    "at": "2026-12-12T17:30:36-05:00",
    "commit": "5425720"
+  },
+  "C6": {
+   "run": "0.4",
+   "at": "2026-12-12T23:42:02-05:00",
+   "held": "The agents changed no file for C6 and the checks were already green, so it is not built. Their replies on the board (step C6, 2026-12-12T23:42:02-05:00) say why; answer by editing the spec item. A stopped run left work for `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd`, but `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd` changed since it stopped; check it, then `--accept C6`.",
+   "text": "43fce0e4e656"
   }
  }
 }

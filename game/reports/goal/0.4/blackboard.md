@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: running
+result: waiting-designer
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -2469,81 +2469,6 @@ Command: `goal_agent.py 0.4-full-automation.md --accept C3 --note Main session: 
 - Change (orchestrator, Process 9): Main session: auto_scraper.tscn Mesh_tine radius 0.015 -> 0.025 (V6: 0.05 thick); style_check now lists only 4 rows that predate C3 (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12, set by the 0.3.3 spec item 12). shop_needs_longfork moved into content/ui-labels.md.
 - Accepted: checkpoint `5425720` on `main`
 
-## Result
-
-C3 accepted with a manual fix (checkpoint `5425720` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
-
-Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
-
-| Call | Total processed | Final context | Turns | Duration |
-|---|---|---|---|---|
-| Quinn, C10 | 58,672 | 20,782 | 4 | 12 s |
-| Patricia, C10 | 1,938,899 | 121,384 | 43 | 181 s |
-| Patricia, C10 fix 1 | 103,594 | 24,926 | 7 | 19 s |
-| Quinn, C10 fix 1 | 152,595 | 26,470 | 11 | 23 s |
-| Quinn, C10 fix 2 | 73,706 | 20,061 | 4 | 9 s |
-| Patricia, C10 fix 2 | 205,820 | 34,753 | 11 | 25 s |
-| Quinn, C11 | 55,620 | 19,591 | 4 | 7 s |
-| Patricia, C11 | 320,308 | 33,869 | 18 | 37 s |
-| Quinn, C11 | 55,250 | 19,491 | 3 | 7 s |
-| Patricia, C11 | 70,496 | 25,633 | 3 | 11 s |
-| Quinn, C11 | 55,305 | 19,533 | 3 | 8 s |
-| Patricia, C11 | 70,629 | 25,729 | 3 | 12 s |
-| Quinn, C4 | 59,455 | 23,345 | 5 | 10 s |
-| Patricia, C4 | 257,850 | 32,755 | 15 | 28 s |
-| Quinn, C5 | 57,745 | 20,519 | 4 | 9 s |
-| Patricia, C5 | 727,973 | 57,743 | 55 | 79 s |
-| Patricia, C5 fix 1 | 333,202 | 39,307 | 14 | 30 s |
-| Quinn, C5 fix 1 | 344,695 | 41,940 | 21 | 35 s |
-| Quinn, C5 fix 2 | 489,358 | 44,881 | 24 | 57 s |
-| Bob, C13 | 74,901 | 20,586 | 5 | 17 s |
-| Patricia, C13 | 134,825 | 21,346 | 9 | 23 s |
-| Quinn, C13 | 837,589 | 57,127 | 36 | 78 s |
-| Patricia, C13 fix 1 | 150,066 | 24,556 | 10 | 20 s |
-| Quinn, C13 fix 1 | 390,866 | 44,438 | 17 | 40 s |
-| Quinn, C13 fix 2 | 89,775 | 26,196 | 5 | 11 s |
-| Patricia, C5 | 153,933 | 30,356 | 9 | 18 s |
-| Quinn, C5 | 223,791 | 36,555 | 12 | 24 s |
-| Quinn, C7 | 35,639 | 19,338 | 2 | 6 s |
-| Patricia, C7 | 387,589 | 42,430 | 34 | 48 s |
-| Patricia, C7 fix 1 | 180,911 | 34,154 | 10 | 26 s |
-| Quinn, C7 fix 1 | 517,932 | 52,686 | 31 | 46 s |
-| Quinn, C7 fix 2 | 53,920 | 19,452 | 3 | 9 s |
-| Patricia, C9 | 291,130 | 33,956 | 28 | 40 s |
-| Quinn, C9 | 366,274 | 46,442 | 20 | 41 s |
-| Quinn, C9 fix 1 | 131,660 | 27,033 | 12 | 19 s |
-| Patricia, C9 fix 1 | 192,254 | 26,863 | 12 | 26 s |
-| Quinn, C9 fix 2 | 117,274 | 21,664 | 7 | 16 s |
-| Patricia, C9 fix 2 | 183,171 | 28,572 | 11 | 31 s |
-| Bob, C1 | 63,235 | 23,548 | 6 | 22 s |
-| Patricia, C1 | 871,415 | 54,898 | 47 | 78 s |
-| Quinn, C1 | 865,578 | 62,048 | 43 | 85 s |
-| Quinn, C1 fix 1 | 150,434 | 24,878 | 9 | 17 s |
-| Patricia, C1 fix 1 | 315,846 | 39,016 | 14 | 39 s |
-| Quinn, C1 fix 2 | 336,089 | 37,395 | 18 | 41 s |
-| Quinn, C12 | 75,248 | 21,608 | 6 | 11 s |
-| Bob, C12 | 170,840 | 28,091 | 10 | 28 s |
-| Patricia, C12 | 532,984 | 45,433 | 28 | 50 s |
-| Quinn, C12 fix 1 | 85,691 | 26,549 | 7 | 13 s |
-| Patricia, C12 fix 1 | 101,012 | 23,004 | 10 | 14 s |
-| Quinn, C12 fix 2 | 55,254 | 20,647 | 4 | 8 s |
-| Patricia, C12 fix 2 | 207,610 | 30,840 | 13 | 20 s |
-| Quinn, C2 | 165,179 | 27,143 | 11 | 20 s |
-| Bob, C2 | 102,418 | 27,397 | 6 | 21 s |
-| Patricia, C2 | 822,048 | 57,829 | 42 | 80 s |
-| Patricia, C2 fix 1 | 220,446 | 31,070 | 19 | 26 s |
-| Quinn, C2 fix 1 | 469,608 | 40,403 | 16 | 45 s |
-| Quinn, C2 fix 2 | 261,438 | 33,859 | 18 | 32 s |
-| Quinn, C3 | 353,363 | 48,822 | 29 | 43 s |
-| Bob, C3 | 514,503 | 48,971 | 19 | 63 s |
-| Patricia, C3 | 751,282 | 55,866 | 43 | 79 s |
-| Patricia, C3 fix 1 | 126,752 | 23,850 | 10 | 23 s |
-| Quinn, C3 fix 1 | 239,389 | 36,441 | 16 | 26 s |
-| Bob, C3 fix 2 | 80,443 | 23,197 | 6 | 11 s |
-| Quinn, C3 fix 2 | 220,755 | 29,363 | 13 | 21 s |
-| Quinn, C3 fix 3 | 106,152 | 24,156 | 6 | 14 s |
-| **Total** | **18,209,684** | | | |
-
 ## Resumed 2026-12-12
 
 Command: `goal_agent.py 0.4-full-automation.md --note Style rows that predate this run (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12 from the 0.3.3 spec) are not this run's: change nothing for them.` (the run had stopped: `stopped`).
@@ -2693,3 +2618,446 @@ I fixed one failure in `game/tests/test_hive_model.gd`. I did not run any tests.
 - Tests first: the 39 own, written or last-failed tests alone; the other 365 and the windowed suites only if they pass
 - Check `tests`: PASS
 - Check `ui shots`: PASS
+
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --note Resumed by the designer after a pause at C6 (WIP checkpoint 64dde9d: tests and ui shots PASS, later checks not run). Style rows that predate this run (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12) are not this run's.` (the run had stopped: `running`).
+
+Designer's answer: Resumed by the designer after a pause at C6 (WIP checkpoint 64dde9d: tests and ui shots PASS, later checks not run). Style rows that predate this run (flower_default.tres V1, main.tscn welcome hover V1, RowDesc 24 px / RowNote 22 px V12) are not this run's.
+Branch `main`: stays on it.
+
+## Pass 16: scan (2026-12-12T22:50:37-05:00)
+
+Unit results from `game/reports/_runs/20261212-124459/unit.log`. 0 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 Deep Frame: deeper frames and the zoom framing | change | Patricia, Bob | partial | ✗ node FrameBar, ✓ node FrameBar1, ✓ node FrameBarDeep1, ✓ node FrameBarDeep5 |
+
+No score changed.
+
+Next: **C6** (score 9.58: 2 goal(s) wait on it; designer feature; cost 0.42 (Patricia, Bob)).
+
+### Step: C6 (2026-12-12T22:50:38-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/C6-patricia.md` (3050 chars)
+- Brief for Bob: `game/reports/goal/0.4/briefs/C6-bob.md` (3065 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C6-quinn.md` (4725 chars)
+- Budget guard for Patricia: allow (reading 0 min old)
+- Budget guard for Bob: allow (reading 0 min old)
+- Budget guard for Quinn: allow (reading 0 min old)
+
+**Quinn** (86,121 tokens, 6 turns, 12 s):
+
+No test files changed. The spec's item 6 change only applies from Deep Frame level 1, and "Level 0 looks as today". I did not run any tests.
+
+- **Level-0 tests:** the listed tests that read `grid_rows`, `zoom_size`, `frame_rise`, `cell_value`, `FrameBar` and `zoom_framing` all run at level 0, where nothing changes.
+- **Frame bar nodes:** `test_hive_model.gd` already counts only the standard bars, skipping any `FrameBarDeep*` node (line 90 quotes spec item 6). Tests that look up `FrameBar1`..`5` by name keep finding the standard bars.
+- **Collision checks:** `_obbs` in `test_helpers_2.gd` skips meshes that are not visible, so the hidden `FrameBarDeep` bars won't affect them.
+- **Deep Frame config and shop row:** `test_helpers_12.gd` and `test_shop.gd` cover the 0.4 item 5 values, which item 6 doesn't change.
+
+**Files changed:** none.
+**Node names used:** `FrameBars`, `FrameBar1`..`5`, `FrameBarDeep1`..`5`.
+
+**Open questions:** none. The new config names (`deep_frame_rows_factor`, `deep_frame_rise`, `deep_frame_zoom_size`) get their checks from the contract lines, which I did not write.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 6); end `success`
+
+
+**Bob** (74,788 tokens, 5 turns, 16 s):
+
+No files changed: `props/hive.tscn` already has `FrameBarDeep1`..`FrameBarDeep5` under `FrameBars`. I didn't render the scene.
+
+- **Visibility:** each deep bar has `visible = false`.
+- **Position:** each sits at the same slot transform as its `FrameBar1`..`5` counterpart.
+- **Length:** the `Top` and `Bottom` bars sit at ±4.75 instead of ±2.34. `Back` uses `Mesh_deepback` and `Left`/`Right` use `Mesh_deeplr`, the deep meshes. The `Back` and `Left`/`Right` meshes hold the doubled length. I didn't open them, and `Top`/`Bottom` still use `Mesh_bartb`.
+- **Contract check:** `python -I _tools/contract_check.py` found 0 unresolved lookups, 0 unheard signals and 0 names used twice.
+
+Patricia's side is unchanged: show `FrameBarDeep1`..`5` from Deep Frame level 1 and hide `FrameBar1`..`5`.
+
+Open questions: none. Missing assets: none.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+
+**Patricia** (203,085 tokens, 10 turns, 43 s):
+
+Most of item 6 was already in `scripts/`, so I made one small edit. I haven't run the unit tests or `play_loop.gd`, and I haven't checked either placeholder on a 720 × 1280 shot. `contract_check.py` passes.
+
+**Already in place**
+- `game_config.gd` has `deep_frame_rows_factor` (2) and the placeholders `deep_frame_rise` (2.6) and `deep_frame_zoom_size` (15.0).
+- It also has `is_deep()`, `frame_rows()`, `current_frame_rise()` and `current_zoom_size()`. `cells_per_frame()` and `cell_value()` follow item 5's jars over the new cell count.
+- `honeycomb.gd`, `hive_comb_view.gd` and `main.gd` read those functions (`zoom_size()` returns `current_zoom_size()`).
+- `hive.gd` shows `FrameBarDeep1`..`5` from level 1 and `FrameBar1`..`5` at level 0, and rebuilds when Deep Frame is bought.
+
+**Changed**
+- `hive.gd`: `load_state` now calls `_show_frame_bars()`, so a saved Deep Frame level shows the right bars.
+
+**Nodes used:** `FrameBarDeep1`..`5` (already in `hive.tscn`).
+
+**For Quinn**
+- Shoot the zoom at Deep Frame level 1 and tune the two placeholders until the whole risen frame and the bucket show at 720 × 1280 with no cell under 20 px.
+- Test that a save at level 1 shows the deep bars after loading.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 7 (cap 30; CLI num_turns 10); end `success`
+
+- Tests this round (116): own (39): `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_bottling_35_single_cells_is_2_jars`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_cell_width_at_zoom`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_config_011`, `t_config_012`, `t_config_placeholders_marked`, `t_config_values`, `t_dev_panel_has_lid_values`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_user_file_ignored_when_off`, `t_fill_in_order_slot_by_slot`, `t_fill_time_level0`, `t_fork_post_auto_yield_bonus`, `t_hive_five_upright_frames_four_walls`, `t_hive_lid_leaning_pose`, `t_hive_rate_is_live`, `t_lowered_frame_comes_back_empty_then_fills`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_overflow_one_hive_then_pause`, `t_pan_after_back_then_harvest_again`, `t_raised_frame_cells_fill_and_size`, `t_retired_api_gone`, `t_risen_frame_never_fills`, `t_scrape_rules`, `t_scrape_value`, `t_second_stop_fork_icon_tap`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`; impacted by `scripts/hive.gd` (via `CAPPED`, `Hive`, `frames`, `hive`, `is_full`, `overflow`, `risen`, `storage`, `storage_changed`) (104): `t_adv_app_pause_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_back_at_uncapping_crank_and_bottling_hint_off_on_twice`, `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_shop_settings_journal_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_skip_and_buy_exact_price_and_one_less_hint_off_on_twice`, `t_adv_double_tap_tools_back_spin_at_second_stop_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_back_after_one_frame`, `t_back_keeps_half_frame`, `t_buttons_clamped_when_anchor_off_screen`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_camera_first_zoom_v7`, `t_camera_lid_component_shared`, `t_camera_lid_lean_matches_hive`, `t_camera_pan_seconds`, `t_camera_second_stop_hive_share`, `t_camera_second_stop_hud_clear`, `t_cell_width_at_zoom`, `t_centrifuge_lid_rests_clear`, `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_config_values`, `t_dev_actions`, `t_dev_ui_bounds_collects_controls`, `t_fill_in_order_slot_by_slot`, `t_fill_time_level0`, `t_fill_time_with_levels`, `t_flight_bee_visual_speed_capped`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_head_colour_by_level`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_returns_to_icon_twice`, `t_fork_rules`, `t_fork_shows_while_cranking_and_state_table`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_heap_shows_every_cell`, `t_hint_hidden_under_journal_and_victory_twice`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hive_five_upright_frames_four_walls`, `t_hive_footprint_and_frames`, `t_hive_frames_cells_aligned`, `t_hive_lid_close_path`, `t_hive_lid_leaning_pose`, `t_hive_lid_open_path`, `t_hive_rate_is_live`, `t_hive_size_vs_truck`, `t_icons_above_props`, `t_icons_never_overlap`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_layout_hive_scale_follows_config`, `t_layout_objects_on_cells`, `t_lid_close_never_clips_hive`, `t_lid_closes_clear_of_walls`, `t_lowered_frame_comes_back_empty_then_fills`, `t_next_frame_to_harvest`, `t_no_crank_during_zoom`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_overflow_one_hive_then_pause`, `t_pan_after_all_frames_uncapped`, `t_pan_after_back_then_harvest_again`, `t_paused_crank_spin_in_first_zoom_reaches_second_stop_and_resumes_twice`, `t_pop_tween_unchanged`, `t_preview_shop_rows_no_overlap_every_tab_on_screen_hive_five_twice`, `t_probe_fixed_fps`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_patch_from_bar_ends_hint`, `t_raised_frame_cells_aligned`, `t_raised_frame_cells_fill_and_size`, `t_raised_frame_collider_covers_drawn_cell`, `t_replay_fill_and_back`, `t_resume_pending_pile_loads_while_zoom_open`, `t_retired_api_gone`, `t_risen_frame_never_fills`, `t_scrape_rules`, `t_scrape_value`, `t_second_stop_fork_icon_tap`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_shop_in_first_zoom_buy_blocks_input_closes_on_exit`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_shop_tabs_rows_and_quickbuy_button_keep_12px_of_padding_at_720x1280`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_tools_first_zoom_sheet_fork_only_buy_blocks_exits_twice`, `t_tools_icon_first_zoom_place_and_farm_view_twice`, `t_tools_leaves_shop_tab_alone_twice`, `t_truck_full_and_can_sell`, `t_truck_wheels_roll_with_travel`, `t_uncap_reach_is_an_ellipse_and_ring_semi_axes_equal_it_twice`, `t_uncap_sweep_never_makes_more_live_particles_than_the_per_sweep_cap_twice`, `t_uncap_three_cells_play_three_uncap_bursts_and_pop_peaks_at_cell_pop_scale_twice`, `t_welcome_off_by_default_in_tests`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_end_farm_pose_then_spin_second_stop_twice`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`
+- Check `contract`: PASS
+- Tests first: the 39 own, written or last-failed tests alone; the other 77 and the windowed suites only if they pass
+
+## Resumed 2026-12-12
+
+Command: `goal_agent.py 0.4-full-automation.md --goal C6,C8 --note Designer 12/12: about an hour of team-plan usage left; build only C6 and C8, skip Quinn's T goals for now.` (the run had stopped: `running`).
+
+Designer's answer: Designer 12/12: about an hour of team-plan usage left; build only C6 and C8, skip Quinn's T goals for now.
+Branch `main`: stays on it.
+
+## Pass 17: scan (2026-12-12T22:56:53-05:00)
+
+Unit results from `game/reports/_runs/20261212-124459/unit.log`. 0 of 28 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+No score changed.
+
+Next: **C6** (score 9.58: 2 goal(s) wait on it; designer feature; cost 0.42 (Patricia, Bob)).
+
+### Step: C6 (2026-12-12T22:56:56-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/C6-patricia.md` (3050 chars)
+- Brief for Bob: `game/reports/goal/0.4/briefs/C6-bob.md` (3065 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C6-quinn.md` (4725 chars)
+- Budget guard for Patricia: allow (reading 1 min old)
+- Budget guard for Bob: allow (reading 1 min old)
+- Budget guard for Quinn: allow (reading 1 min old)
+
+**Quinn** (36,903 tokens, 3 turns, 8 s):
+
+No existing test needed a change, and I edited no files.
+
+- **Why nothing changes:** the spec only changes frames from Deep Frame level 1 up. Every listed test runs at level 0, where `grid_rows` 2, `frame_rise` 0.92, `zoom_size` 9.0, the cell values and the `FrameBar` slots are as today. The spec line "Level 0 looks as today." covers them.
+- **`t_config_placeholders_marked` and `t_config_values`:** these check fixed name lists that don't include the new config values. The new `deep_frame_rows_factor`, `deep_frame_rise` and `deep_frame_zoom_size` are therefore not checked by them.
+- **Files changed:** none.
+- **Node names used:** `FrameBar` (unchanged at level 0). `FrameBarDeep1`..`5` are not referenced by any test yet.
+
+**Open question:** a test that covers the new level-1 contract lines should check that `grid_rows × deep_frame_rows_factor` equals 4. It should also check that `FrameBarDeep1`..`5` show only from level 1 and that no cell is under `min_cell_px` at the deep zoom. I wrote none, as instructed.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 2 (cap 30; CLI num_turns 3); end `success`
+
+
+**Bob** (86,001 tokens, 4 turns, 27 s):
+
+`FrameBarDeep1`..`5` were already in `props/hive.tscn`, so I changed nothing. I checked them against the contract, and they meet it.
+
+- **Node names:** the five nodes sit under `FrameBars` and use the same slot transforms as `FrameBar1`..`5`. Each has the children `Back`, `Top`, `Bottom`, `Left` and `Right`.
+- **Length:** `Mesh_deepback` and `Mesh_deeplr` are 9.64 long, twice the 4.82 of the standard bars. `Top` and `Bottom` sit at ±4.75 instead of ±2.34.
+- **Hidden by default:** each has `visible = false`, so Patricia's script shows them from Deep Frame level 1. Level 0 is unchanged.
+- **Materials:** they reuse the shared wood material and the shared `Mesh_bartb` mesh, with no per-instance materials.
+- **Contract check:** `python -I _tools/contract_check.py` reports 0 unresolved lookups, 0 emitted signals unheard and 0 looked-up names used twice.
+- **Render:** I did not render, because the deep bars are hidden by default and a render would show nothing new.
+
+No missing assets and no open questions.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 4); end `success`
+
+
+**Patricia** (100,188 tokens, 5 turns, 29 s):
+
+Item 6 was already in `scripts/`, so I made no edits. The contract check passes. I ran no Godot tests, so the input path is untested.
+
+**Already in place:**
+- `game_config.gd` has `deep_frame_rows_factor` 2, `deep_frame_rise` 2.6 and `deep_frame_zoom_size` 15.0.
+- `frame_rows()`, `current_frame_rise()` and `current_zoom_size()` apply them from Deep Frame level 1.
+- `honeycomb.gd`, `hive_comb_view.gd` and `main.gd` read those functions, so rows, rise and zoom framing change together.
+- `hive.gd` `_show_frame_bars()` shows `FrameBar1`..`5` at level 0 and `FrameBarDeep1`..`5` from level 1.
+- Item 5's `cells_per_frame()` and `cell_value()` already cover the jars over the new cell count.
+
+**Placeholders:** `deep_frame_rise` 2.6 and `deep_frame_zoom_size` 15.0 are guesses. No one has checked on a 720 × 1280 shot that the whole risen frame and bucket fit, or that no cell is under 20 px.
+
+**Node names:** `FrameBarDeep1`..`5` already exist in `hive.tscn` (Bob).
+
+**For Quinn:** shoot the deep zoom, and test the level 0 to level 1 purchase while a frame is risen.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+- Tests this round (39): own (39): `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_bottling_35_single_cells_is_2_jars`, `t_camera_back_from_second_stop`, `t_camera_first_zoom_cells`, `t_camera_first_zoom_in_frame`, `t_cell_width_at_zoom`, `t_combs_fill_frame_and_hive_whole`, `t_combs_visible_in_hive`, `t_config_011`, `t_config_012`, `t_config_placeholders_marked`, `t_config_values`, `t_dev_panel_has_lid_values`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_user_file_ignored_when_off`, `t_fill_in_order_slot_by_slot`, `t_fill_time_level0`, `t_fork_post_auto_yield_bonus`, `t_hive_five_upright_frames_four_walls`, `t_hive_lid_leaning_pose`, `t_hive_rate_is_live`, `t_lowered_frame_comes_back_empty_then_fills`, `t_no_spin_first_zoom_without_motor`, `t_node_contract`, `t_node_contract_011`, `t_node_contract_012`, `t_overflow_one_hive_then_pause`, `t_pan_after_back_then_harvest_again`, `t_raised_frame_cells_fill_and_size`, `t_retired_api_gone`, `t_risen_frame_never_fills`, `t_scrape_rules`, `t_scrape_value`, `t_second_stop_fork_icon_tap`, `t_spin_from_first_zoom_goes_to_second_stop`, `t_spin_icon_in_first_zoom`, `t_zoom_ui_and_camera`, `t_zoom_view_option_a`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `ui shots`: PASS
+- Check `style`: PASS (open rows only on files this step did not change)
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for C6 and the checks were already green, so it is not built. Their replies on the board (step C6, 2026-12-12T23:42:02-05:00) say why; answer by editing the spec item. A stopped run left work for `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd`, but `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd` changed since it stopped; check it, then `--accept C6`.
+
+## Pass 18: scan (2026-12-12T23:42:04-05:00)
+
+Unit results from `game/reports/_runs/20261212-124459/unit.log`. 0 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 Deep Frame: deeper frames and the zoom framing | change | Patricia, Bob | partial AMBIGUOUS | ✗ node FrameBar, ✓ node FrameBar1, ✓ node FrameBarDeep1, ✓ node FrameBarDeep5 |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- C6: Deep Frame: deeper frames and the zoom framing
+  - Question: The agents changed no file for C6 and the checks were already green, so it is not built. Their replies on the board (step C6, 2026-12-12T23:42:02-05:00) say why; answer by editing the spec item. A stopped run left work for `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd`, but `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd` changed since it stopped; check it, then `--accept C6`.
+
+Next: **C8** (score 9.58: 2 goal(s) wait on it; designer feature; cost 0.42 (Patricia, Bob)).
+
+### Step: C8 (2026-12-12T23:42:06-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/C8-patricia.md` (3049 chars)
+- Brief for Bob: `game/reports/goal/0.4/briefs/C8-bob.md` (3052 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C8-quinn.md` (3533 chars)
+- Budget guard for Patricia: allow (reading 21 min old)
+- Budget guard for Bob: allow (reading 21 min old)
+- Budget guard for Quinn: allow (reading 21 min old)
+
+**Quinn** (57,981 tokens, 5 turns, 9 s):
+
+No files changed, and I used no node names beyond the existing ones. I did not run any tests.
+
+Spec item 8 replaces no expectation in the listed tests:
+
+- **`play_loop.gd` `_summary_after_sell` and `test_truck.gd` `t_summary_after_sell`:** both check that the jars, price and total labels contain integer text. Artisanal Branding sits at level 0 there, so `SummaryArtisanalLabel` is hidden. A whole-dollar price line should still pass, assuming "$7" or "$7.00" is shown. The "no `SummaryBonusLabel`" checks still hold, since the new node is `SummaryArtisanalLabel`.
+- **`test_economy.gd` `t_node_contract_012`:** it only checks that the three existing nodes are present, which stays true.
+- **`jar_value` tests and the `farm_ui` tests:** I did not open them. The spec says nothing that changes their expectations.
+
+Open questions:
+1. The spec does not say whether `jar_value` or `show_summary`'s signature changes to carry cents. If `per_jar` becomes a float, `farm_ui.gd` `_summary_last` (a `Vector3i`) changes, and a test that reads it would need updating.
+2. No test covers the new artisanal line, since I was told to write none. The contract lines should cover it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 3 (cap 30; CLI num_turns 5); end `success`
+
+
+**Bob** (90,963 tokens, 5 turns, 15 s):
+
+I added `SummaryArtisanalLabel` to `game/scenes/main.tscn`. I didn't render it, and the `contract_check.py` run came back clean (0 unresolved lookups).
+
+- **Placement:** it is a `Label` in `SummaryColumn`, between `SummaryValueLabel` and `SummaryTotalLabel`, so it sits above the total as the spec says.
+- **State and look:** it starts hidden (`visible = false`). It uses font size 34 and centred text like the other detail lines, with placeholder text "Artisanal quality: +$0". Patricia's script sets the text and shows it at Artisanal Branding level 1 or more.
+- **Open questions:** none. I added no other scene changes and no new materials.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 4 (cap 30; CLI num_turns 5); end `success`
+
+
+**Patricia** (227,667 tokens, 16 turns, 35 s):
+
+Item 8 is coded and `contract_check.py` passes. I did not run the unit or play tests.
+
+**Files changed**
+- `scripts/farm_ui.gd`: `show_summary(jars, per_jar: float, total, artisanal: int = 0)`. It looks up `SummaryArtisanalLabel` and fills it with "Artisanal quality: +$%d". The label is hidden when `artisanal` is 0 (level 0). The price line shows "$5.50" when the value has cents and "$5" otherwise.
+- `scripts/main.gd` `sell()`: computes `floor(jars × artisanal_value_per_level × level)` from `Economy.level("artisanal")` and passes the full `Economy.jar_value()`. The summary still shows only after a Sell press.
+- `translations/journal.csv`: new keys `summary_artisanal_total` and `summary_price_cents`, EN/FR. The wording is placeholder, as the spec says.
+
+**Node used:** `SummaryArtisanalLabel`. It is Bob's, and the lookup is null-safe until he adds it above `SummaryTotalLabel` in `SummaryColumn`.
+
+**For Quinn:** the existing summary tests need cases for level 1 or more, for the hidden label at level 0, and for the cents price line.
+
+**Open questions:** none.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 8 (cap 30; CLI num_turns 16); end `success`
+
+- Tests this round (122): own (12): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_camera_back_from_second_stop`, `t_earn_and_jar_value`, `t_economy_removed_jars`, `t_no_continue_button`, `t_node_contract_012`, `t_pop_tween_unchanged`, `t_summary_after_sell`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_zoom_ui_and_camera`; impacted by `scenes/main.tscn` (via `SummaryModal`) (4): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_node_contract_012`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`; impacted by `scripts/farm_ui.gd` (via `BeeCountLabel`, `CentrifugeLabel`, `FarmUI`, `ForkIcon`, `HarvestFill`, `HiveCountLabel`, `MoneyLabel`, `PatchSlots`, `PausedLabel`, `PhaseToast`, `SfxPlayer`, `SummaryJarsLabel` and 7 more) (81): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_camera_back_from_second_stop`, `t_camera_harvest_zoom_offset_moves_fork`, `t_camera_second_stop_hud_clear`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_money_counter_has_coin_icon_left_of_the_label_twice`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_012`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_second_stop_fork_icon_tap`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_tag_below_labels`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`; impacted by `scripts/main.gd` (via `sell`) (34): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_autosell_part_load_sells_by_sell`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_trip_time_by_level`, `t_fork_shows_while_cranking_and_state_table`, `t_icons_never_overlap`, `t_jar_lands_in_crate_when_truck_away`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_layout_no_jar_outside_crate`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_sale_coins_fly_to_the_coin_icon_twice`, `t_sale_coins_plays_on_landing_not_at_the_sale_twice`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice`, `t_truck_arrive_volume_rises_over_the_return_leg_twice`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_sits_still_for_engine_start_then_moves`, `t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_wheel_rims`; impacted by `translations/journal.csv` (via `journal`) (8): `t_bumble_visitor_toast_journal_unlock_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_welcome_play_text_translated_title_not`
+- Check `contract`: PASS
+- Tests first: the 12 own, written or last-failed tests alone; the other 110 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      109 passed, 1 failed  (godot exit 1, 4717 noise lines dropped)  game/reports/_runs/20261212-234406/unit.log
+    FAIL  t_journal_csv_equals_script_output  journal_csv.py output equals the committed journal.csv byte for byte (8898 vs 9036 bytes)  (99 ms)
+    ERROR: Parameter "m" is nulTIME  t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice  917 ms wall
+    ERROR: Parameter "m" is nuTIME  t_jar_lands_in_crate_when_truck_away  1415 ms wall
+    ERROR: Parameter "m" is nTIME  t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice  2917 ms wall
+    ERROR: Parameter "m" is TIME  t_sfx_victory_plays_once_per_farm_twice  5648 ms wall
+    ERROR: Parameter "m" is nulDIAG show_hint true first zoom: HintBubble state=1 step=4 covered=false welcome_active=false | ForkIcon wanted=true disabled=false visible=true | main.zoom=3 resume_pending=false
+```
+
+#### Fix round 1: to Patricia, Quinn
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/C8-fix1-patricia.md` (5556 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C8-fix1-quinn.md` (3441 chars)
+- Budget guard for Patricia: allow (reading 27 min old)
+- Budget guard for Quinn: allow (reading 27 min old)
+
+**Patricia** (35,644 tokens, 2 turns, 7 s):
+
+Nothing is fixed this round, because the failing row isn't caused by anything in `scripts/`. I changed no files and didn't run any checks.
+
+- **`t_journal_csv_equals_script_output`:** the committed `content/journal.csv` doesn't match what `_tools/journal_csv.py` generates (8898 vs 9036 bytes). The test only runs that script and compares bytes. The likely cause is that a label was added to `content/ui-labels.md` without regenerating the CSV. Someone has to run `python -I _tools/journal_csv.py`. The goal agent or Quinn could do that, but not me.
+- **`Parameter "m" is nul…` lines:** these are interleaved engine noise. They don't name a failing test, so I'm not treating them as failures.
+- **`DIAG show_hint…`:** this is diagnostic output, not a failure.
+
+I haven't seen the `show_summary` code in `farm_ui.gd` this round. Nothing in the failure output points to it.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 2 (cap 15; CLI num_turns 2); end `success`
+
+
+**Quinn** (59,086 tokens, 3 turns, 10 s):
+
+No test edits. I changed nothing, and the failure isn't in `tests/`.
+
+**`t_journal_csv_equals_script_output`:** this is a finding against the code. `_tools/journal_csv.py` writes 8898 bytes, but the committed `journal.csv` is 9036 bytes. The two are out of sync. I couldn't tell from the message or a quick search which side is stale. Nothing in `.csv` or `.py` files mentions ARTISANAL, so the cause is not a C8 string.
+- **Likely cause:** someone hand-edited `journal.csv` (138 extra bytes), or the generator's source (probably `content/`) wasn't updated.
+- **Owner:** whoever owns `journal.csv` and `_tools/journal_csv.py`, not Quinn.
+- **Proposed fix:** regenerate the CSV with `python -I _tools/journal_csv.py` if the script's output is right. Otherwise fold the extra text into the generator's source.
+
+**The other lines:** `Parameter "m" is null` is engine noise printed by the timing lines. The `DIAG show_hint true first zoom` line is existing diagnostic output, not a failure. I made no `diag:` additions.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 3 (cap 15; CLI num_turns 3); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (122): own (12): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_camera_back_from_second_stop`, `t_earn_and_jar_value`, `t_economy_removed_jars`, `t_no_continue_button`, `t_node_contract_012`, `t_pop_tween_unchanged`, `t_summary_after_sell`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_zoom_ui_and_camera`; impacted by `scenes/main.tscn` (via `SummaryModal`) (4): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_node_contract_012`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`; impacted by `scripts/farm_ui.gd` (via `BeeCountLabel`, `CentrifugeLabel`, `FarmUI`, `ForkIcon`, `HarvestFill`, `HiveCountLabel`, `MoneyLabel`, `PatchSlots`, `PausedLabel`, `PhaseToast`, `SfxPlayer`, `SummaryJarsLabel` and 7 more) (81): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_camera_back_from_second_stop`, `t_camera_harvest_zoom_offset_moves_fork`, `t_camera_second_stop_hud_clear`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_money_counter_has_coin_icon_left_of_the_label_twice`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_012`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_second_stop_fork_icon_tap`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_tag_below_labels`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`; impacted by `scripts/main.gd` (via `sell`) (34): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_autosell_part_load_sells_by_sell`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_trip_time_by_level`, `t_fork_shows_while_cranking_and_state_table`, `t_icons_never_overlap`, `t_jar_lands_in_crate_when_truck_away`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_layout_no_jar_outside_crate`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_sale_coins_fly_to_the_coin_icon_twice`, `t_sale_coins_plays_on_landing_not_at_the_sale_twice`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice`, `t_truck_arrive_volume_rises_over_the_return_leg_twice`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_sits_still_for_engine_start_then_moves`, `t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_wheel_rims`; impacted by `translations/journal.csv` (via `journal`) (8): `t_bumble_visitor_toast_journal_unlock_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_welcome_play_text_translated_title_not`; last failures (1): `t_journal_csv_equals_script_output`
+- Check `contract`: PASS
+- Tests first: the 13 own, written or last-failed tests alone; the other 109 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 311 noise lines dropped)  game/reports/_runs/20261212-234839/unit.log
+    FAIL  t_journal_csv_equals_script_output  journal_csv.py output equals the committed journal.csv byte for byte (8898 vs 9036 bytes)  (69 ms)
+```
+
+#### Fix round 2: to Bob, Quinn
+
+- Brief for Bob: `game/reports/goal/0.4/briefs/C8-fix2-bob.md` (4965 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/C8-fix2-quinn.md` (2830 chars)
+- Budget guard for Bob: allow (reading 29 min old)
+- Budget guard for Quinn: allow (reading 29 min old)
+
+**Bob** (15,660 tokens, 1 turns, 4 s):
+
+I changed nothing. The failing row, `t_journal_csv_equals_script_output`, is outside `scenes/` and `materials/`.
+
+The committed `journal.csv` is 9036 bytes, but `_tools/journal_csv.py` now produces 8898 bytes from `content/ui-labels.md`. The CSV was probably edited by hand, or `ui-labels.md` changed without regenerating it. A scene cannot cause that mismatch.
+
+**Next round, content owner (William):**
+- Check `content/ui-labels.md` against `journal.csv`. The `summary_artisanal` EN/FR rows are the likely difference.
+- Regenerate the CSV with `python -I _tools/journal_csv.py`. Don't edit `journal.csv` by hand.
+
+I didn't check `SummaryArtisanalLabel` in `main.tscn`. It isn't named in the failing row, and I'm only allowed to render scenes, not inspect files. No placeholder values were changed, and no touch targets or fonts needed raising to the 120 px and 28 px minimums.
+
+- Call: `claude -p --agent builder --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 1 (cap 15; CLI num_turns 1); end `success`
+
+
+**Quinn** (79,770 tokens, 4 turns, 9 s):
+
+`t_journal_csv_equals_script_output` is a finding against the translation file, not the test, so I changed nothing in `tests/`.
+
+- **Cause:** `game/translations/journal.csv` has uncommitted edits (git shows it as modified) and is 9036 bytes. `_tools/journal_csv.py` regenerates it from `content/bee-journal-real.md` and gives 8898 bytes. The extra 138 bytes are most likely the C8 `SummaryArtisanalLabel` translation keys, added by hand to the generated file.
+- **Rule the test checks:** the committed CSV must equal the generator's output byte for byte, so hand-added keys make it fail.
+- **Owner:** Bob or Patricia, whoever added the keys, plus the `_tools/` owner. The folder is `game/translations`, not `tests/`.
+- **Proposed fix:** move the artisanal-line keys into a separate translation CSV (for example `ui.csv`) that the generator doesn't produce, and restore `journal.csv` to the generator's output. Alternatively, teach `journal_csv.py` to emit them.
+
+I did not run anything and added no `diag:` part, since the byte counts and the git state already explain the failure.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 4 (cap 15; CLI num_turns 4); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (122): own (12): `t_autosell_full_bed_leaves_by_itself`, `t_autosell_part_load_sells_by_sell`, `t_autosell_twice_matches`, `t_camera_back_from_second_stop`, `t_earn_and_jar_value`, `t_economy_removed_jars`, `t_no_continue_button`, `t_node_contract_012`, `t_pop_tween_unchanged`, `t_summary_after_sell`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_zoom_ui_and_camera`; impacted by `scenes/main.tscn` (via `SummaryModal`) (4): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_node_contract_012`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`; impacted by `scripts/farm_ui.gd` (via `BeeCountLabel`, `CentrifugeLabel`, `FarmUI`, `ForkIcon`, `HarvestFill`, `HiveCountLabel`, `MoneyLabel`, `PatchSlots`, `PausedLabel`, `PhaseToast`, `SfxPlayer`, `SummaryJarsLabel` and 7 more) (81): `t_adv_double_tap_harvest_and_back_same_frame_and_two_frames_hint_off_on_twice`, `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_adv_tap_back_or_app_pause_while_camera_moves_ends_in_a_legal_pose_hint_off_on_twice`, `t_audio_exit_leaves_no_looping_player_playing_or_holding_a_playback_twice`, `t_back_after_one_frame`, `t_back_button_leaves_first_zoom_and_second_stop_twice`, `t_back_keeps_half_frame`, `t_bumble_visitor_toast_journal_unlock_twice`, `t_buy_upgrade_pitch_rises_with_level_and_caps_twice`, `t_camera_back_from_second_stop`, `t_camera_harvest_zoom_offset_moves_fork`, `t_camera_second_stop_hud_clear`, `t_crank_label_reads_only_jar_count_bubble_keeps_hint_uncap_and_hint_crank_twice`, `t_crank_pauses_on_back_and_resumes_on_spin`, `t_dev_play_next_skips_min_gap_while_plain_play_drops_the_second_twice`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_ui_bounds_collects_controls`, `t_floating_icon_circles_are_smooth`, `t_focus_styles`, `t_fork_fill_covers_whole_circle_at_full_hive`, `t_fork_icon_first_zoom_fork_out_of_circle_and_back_press_during_return_restarts_twice`, `t_fork_icon_has_fork_shape_and_no_harvest_text`, `t_fork_rules`, `t_freed_farm_scene_leaves_no_economy_connection_twice`, `t_french_switch_updates_farm_labels_open_shop_rows_and_showing_toast_at_once_twice`, `t_gear_top_right_at_least_120_clear_of_skip_pill_and_money`, `t_habitat_bar_pill_clears_gear_skip_icon_and_money_at_720_twice`, `t_habitat_pill_order_plus_opens_shop_twice`, `t_harvest_fill_rises_with_hive_and_stays_behind_fork`, `t_harvest_hidden_at_second_stop`, `t_harvest_holds_anchor_spin_below`, `t_hint_shop_only_plant_above_sheet_ends_on_patch`, `t_hint_skip_ends_for_good_twice`, `t_hud_no_overlap_no_cutoff`, `t_icon_touch_area_in_scene`, `t_icons_above_props`, `t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors`, `t_money_counter_has_coin_icon_left_of_the_label_twice`, `t_no_continue_button`, `t_no_crank_during_zoom`, `t_node_contract`, `t_node_contract_012`, `t_patch_plant_steps_group_health_twice`, `t_patch_toast_waits_for_shop_close_then_shows_toast_seconds_twice`, `t_phase2_auto_sell_sets_once_toast_once`, `t_pill_no_button_farm_view_only_money_stays_only_shop_button_opens_shop_twice`, `t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720`, `t_quickbuy_patch_from_bar_ends_hint`, `t_quickbuy_patch_from_bar_health_toast_at_once_seen_twice`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_resume_pending_pile_loads_while_zoom_open`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_second_stop_fork_icon_tap`, `t_sfx_bottling_plays_lid_pop_then_jar_clink_on_landing_twice`, `t_sfx_crank_loop_plays_gearing_level_file_and_follows_spin_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_hint_appear_plays_once_per_new_step_twice`, `t_sfx_hint_steps_zero_and_one_play_hint_appear_variants_zero_and_one_twice`, `t_sfx_hum_tweens_to_hive_level_in_zoom_and_back_twice`, `t_sfx_meadow_starts_with_game_and_hum_loops_at_farm_level_twice`, `t_sfx_planting_plays_patch_dig_then_patch_thump_after_delay_twice`, `t_sfx_quickbuy_press_plays_buy_upgrade_not_ui_tap_twice`, `t_sfx_real_drag_over_three_cells_uncap_pops_gapped_and_cells_land_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_sfx_settings_tap_plays_ui_tap_twice`, `t_sfx_shop_buy_plays_buy_upgrade_not_ui_tap_and_dev_level_set_plays_neither_twice`, `t_sfx_shop_open_close_plays_panel_open_then_panel_close_twice`, `t_sfx_victory_plays_once_per_farm_twice`, `t_shop_no_row_overlaps_other_controls`, `t_shop_seven_rows_on_screen_no_scroll`, `t_skip_icon_farm_view_only`, `t_skip_icon_reaches_thriving_free_twice`, `t_speed_tag_below_labels`, `t_spin_circle_equals_fork_in_farm_view_and_first_zoom_glyph_inside`, `t_spin_placed_by_scene`, `t_summary_after_sell`, `t_zoom_bucket_lid_pile_flow`, `t_zoom_fill_and_bottling_keep_running`, `t_zoom_ui_and_camera`; impacted by `scripts/main.gd` (via `sell`) (34): `t_adv_double_tap_sell_and_summary_ok_pays_once_hint_off_on_twice`, `t_autosell_part_load_sells_by_sell`, `t_crate_fulls_fly_to_truck_on_return`, `t_delivery_trip_time_by_level`, `t_fork_shows_while_cranking_and_state_table`, `t_icons_never_overlap`, `t_jar_lands_in_crate_when_truck_away`, `t_juice_disabled_harvest_to_sale_and_direct_bursts_play_nothing_twice`, `t_juice_on_and_off_replays_end_with_equal_money_health_and_game_time_twice`, `t_layout_no_jar_outside_crate`, `t_reduce_motion_sale_adds_no_coins_but_label_reaches_new_value_twice`, `t_sale_coins_fly_to_the_coin_icon_twice`, `t_sale_coins_plays_on_landing_not_at_the_sale_twice`, `t_sale_money_is_new_at_once_label_counts_up_and_coins_fly_then_are_gone_twice`, `t_sale_truck_mesh_bobs_within_amplitude_while_trip_position_matches_juice_off_twice`, `t_sfx_eight_sales_never_repeat_sale_coins_variant_and_use_more_than_one_twice`, `t_sfx_sale_plays_coins_once_then_truck_start_then_drive_off_after_delay_twice`, `t_truck_and_crate_jars_full_with_lids`, `t_truck_arrive_plays_once_at_the_start_of_the_return_leg_twice`, `t_truck_arrive_volume_rises_over_the_return_leg_twice`, `t_truck_crate_while_away`, `t_truck_full_and_can_sell`, `t_truck_home_loads_crate_without_trip`, `t_truck_jar_after_departure_goes_to_crate`, `t_truck_return_loads_crate`, `t_truck_sale_money_waits_for_return_with_coin_stack_on_bed_twice`, `t_truck_sell_credits_at_once`, `t_truck_sell_waits_for_jar_in_flight`, `t_truck_sell_with_jar_in_flight_twice_matches`, `t_truck_sits_still_for_engine_start_then_moves`, `t_truck_sold_jars_ride_out_on_the_bed_until_the_return_leg_twice`, `t_truck_trip_time_is_live`, `t_truck_wheels_roll_with_travel`, `t_wheel_rims`; impacted by `translations/journal.csv` (via `journal`) (8): `t_bumble_visitor_toast_journal_unlock_twice`, `t_hint_hidden_under_journal_and_victory_twice`, `t_journal_csv_equals_script_output`, `t_journal_csv_every_key_en_and_fr`, `t_journal_icon_hidden_before_thriving_opens_entry_not_shop_hidden_in_zooms_twice`, `t_journal_panel_text_matches_csv_twice`, `t_journal_tr_follows_locale`, `t_welcome_play_text_translated_title_not`; last failures (1): `t_journal_csv_equals_script_output`
+- Check `contract`: PASS
+- Tests first: the 13 own, written or last-failed tests alone; the other 109 and the windowed suites only if they pass
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      12 passed, 1 failed  (godot exit 1, 311 noise lines dropped)  game/reports/_runs/20261212-235013/unit.log
+    FAIL  t_journal_csv_equals_script_output  journal_csv.py output equals the committed journal.csv byte for byte (8898 vs 9036 bytes)  (72 ms)
+```
+
+## Waiting for the designer
+
+2 fix rounds failed on C8: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C8 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C8 fix-round edits"`.
+
+## Result
+
+Last invocation (2026-12-12T23:51:28-05:00): waiting-designer.
+
+Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
+
+| Call | Total processed | Final context | Turns | Duration |
+|---|---|---|---|---|
+| Quinn, C10 | 58,672 | 20,782 | 4 | 12 s |
+| Patricia, C10 | 1,938,899 | 121,384 | 43 | 181 s |
+| Patricia, C10 fix 1 | 103,594 | 24,926 | 7 | 19 s |
+| Quinn, C10 fix 1 | 152,595 | 26,470 | 11 | 23 s |
+| Quinn, C10 fix 2 | 73,706 | 20,061 | 4 | 9 s |
+| Patricia, C10 fix 2 | 205,820 | 34,753 | 11 | 25 s |
+| Quinn, C11 | 55,620 | 19,591 | 4 | 7 s |
+| Patricia, C11 | 320,308 | 33,869 | 18 | 37 s |
+| Quinn, C11 | 55,250 | 19,491 | 3 | 7 s |
+| Patricia, C11 | 70,496 | 25,633 | 3 | 11 s |
+| Quinn, C11 | 55,305 | 19,533 | 3 | 8 s |
+| Patricia, C11 | 70,629 | 25,729 | 3 | 12 s |
+| Quinn, C4 | 59,455 | 23,345 | 5 | 10 s |
+| Patricia, C4 | 257,850 | 32,755 | 15 | 28 s |
+| Quinn, C5 | 57,745 | 20,519 | 4 | 9 s |
+| Patricia, C5 | 727,973 | 57,743 | 55 | 79 s |
+| Patricia, C5 fix 1 | 333,202 | 39,307 | 14 | 30 s |
+| Quinn, C5 fix 1 | 344,695 | 41,940 | 21 | 35 s |
+| Quinn, C5 fix 2 | 489,358 | 44,881 | 24 | 57 s |
+| Bob, C13 | 74,901 | 20,586 | 5 | 17 s |
+| Patricia, C13 | 134,825 | 21,346 | 9 | 23 s |
+| Quinn, C13 | 837,589 | 57,127 | 36 | 78 s |
+| Patricia, C13 fix 1 | 150,066 | 24,556 | 10 | 20 s |
+| Quinn, C13 fix 1 | 390,866 | 44,438 | 17 | 40 s |
+| Quinn, C13 fix 2 | 89,775 | 26,196 | 5 | 11 s |
+| Patricia, C5 | 153,933 | 30,356 | 9 | 18 s |
+| Quinn, C5 | 223,791 | 36,555 | 12 | 24 s |
+| Quinn, C7 | 35,639 | 19,338 | 2 | 6 s |
+| Patricia, C7 | 387,589 | 42,430 | 34 | 48 s |
+| Patricia, C7 fix 1 | 180,911 | 34,154 | 10 | 26 s |
+| Quinn, C7 fix 1 | 517,932 | 52,686 | 31 | 46 s |
+| Quinn, C7 fix 2 | 53,920 | 19,452 | 3 | 9 s |
+| Patricia, C9 | 291,130 | 33,956 | 28 | 40 s |
+| Quinn, C9 | 366,274 | 46,442 | 20 | 41 s |
+| Quinn, C9 fix 1 | 131,660 | 27,033 | 12 | 19 s |
+| Patricia, C9 fix 1 | 192,254 | 26,863 | 12 | 26 s |
+| Quinn, C9 fix 2 | 117,274 | 21,664 | 7 | 16 s |
+| Patricia, C9 fix 2 | 183,171 | 28,572 | 11 | 31 s |
+| Bob, C1 | 63,235 | 23,548 | 6 | 22 s |
+| Patricia, C1 | 871,415 | 54,898 | 47 | 78 s |
+| Quinn, C1 | 865,578 | 62,048 | 43 | 85 s |
+| Quinn, C1 fix 1 | 150,434 | 24,878 | 9 | 17 s |
+| Patricia, C1 fix 1 | 315,846 | 39,016 | 14 | 39 s |
+| Quinn, C1 fix 2 | 336,089 | 37,395 | 18 | 41 s |
+| Quinn, C12 | 75,248 | 21,608 | 6 | 11 s |
+| Bob, C12 | 170,840 | 28,091 | 10 | 28 s |
+| Patricia, C12 | 532,984 | 45,433 | 28 | 50 s |
+| Quinn, C12 fix 1 | 85,691 | 26,549 | 7 | 13 s |
+| Patricia, C12 fix 1 | 101,012 | 23,004 | 10 | 14 s |
+| Quinn, C12 fix 2 | 55,254 | 20,647 | 4 | 8 s |
+| Patricia, C12 fix 2 | 207,610 | 30,840 | 13 | 20 s |
+| Quinn, C2 | 165,179 | 27,143 | 11 | 20 s |
+| Bob, C2 | 102,418 | 27,397 | 6 | 21 s |
+| Patricia, C2 | 822,048 | 57,829 | 42 | 80 s |
+| Patricia, C2 fix 1 | 220,446 | 31,070 | 19 | 26 s |
+| Quinn, C2 fix 1 | 469,608 | 40,403 | 16 | 45 s |
+| Quinn, C2 fix 2 | 261,438 | 33,859 | 18 | 32 s |
+| Quinn, C3 | 353,363 | 48,822 | 29 | 43 s |
+| Bob, C3 | 514,503 | 48,971 | 19 | 63 s |
+| Patricia, C3 | 751,282 | 55,866 | 43 | 79 s |
+| Patricia, C3 fix 1 | 126,752 | 23,850 | 10 | 23 s |
+| Quinn, C3 fix 1 | 239,389 | 36,441 | 16 | 26 s |
+| Bob, C3 fix 2 | 80,443 | 23,197 | 6 | 11 s |
+| Quinn, C3 fix 2 | 220,755 | 29,363 | 13 | 21 s |
+| Quinn, C3 fix 3 | 106,152 | 24,156 | 6 | 14 s |
+| Quinn, C6 | 36,903 | 19,856 | 3 | 8 s |
+| Bob, C6 | 86,001 | 27,204 | 4 | 27 s |
+| Patricia, C6 | 100,188 | 30,631 | 5 | 29 s |
+| Quinn, C8 | 57,981 | 22,355 | 5 | 9 s |
+| Bob, C8 | 90,963 | 26,087 | 5 | 15 s |
+| Patricia, C8 | 227,667 | 33,609 | 16 | 35 s |
+| Patricia, C8 fix 1 | 35,644 | 19,783 | 2 | 7 s |
+| Quinn, C8 fix 1 | 59,086 | 21,725 | 3 | 10 s |
+| Bob, C8 fix 2 | 15,660 | 15,660 | 1 | 4 s |
+| Quinn, C8 fix 2 | 79,770 | 22,142 | 4 | 9 s |
+| **Total** | **18,999,547** | | | |

@@ -1,0 +1,15 @@
+Goal agent run `0.4`, spec `game/specs/0.4-full-automation.md`, goal C8. Work in the main folder on branch `main`; do not commit, switch branch or edit outside your folder. Follow `game/CONTEXT.md` (Process 2-5, 8). Read only the spec text below, not the whole spec.
+
+Build your part (scripts/) of this change. Bob works on the scenes in parallel; the handoff is your contract. Run `python -I _tools/contract_check.py` before you finish. Where a panel sits, how it opens and what fits on screen come from the designer's Claude Design canvas: read `UI_DESIGN.md` and the matching board in `proposals/design/ui-screens-mockup/project/` for the look and placement of what the spec item asks for. Build only what the spec asks (a board part it does not name, like tabs, waits for a later revision); where the spec text differs, the spec wins. Before writing any `(designer)` row, look for the answer in `UI_DESIGN.md`, the canvas boards, `README.md` (Outstanding TBDs), `proposals/design/ui-screens.md` and `_meta/sessions/*/decisions.md`: if one answers it, apply that answer and cite the file. If the topic is already a listed TBD, build the placeholder, name the TBD and go on; it is not a question. Ask only when none of them covers it. STYLE_GUIDE minimums are approved values, not votes: raise a touch target below 120 px to 120 and a font below 28 px to 28 without asking, and say so in your reply. 
+
+Your contract lines:
+- Item 8: `farm_ui.gd` `show_summary` takes the artisanal part and fills `SummaryArtisanalLabel`.
+
+Spec text:
+8. **The "artisanal quality" line in the sale summary** (roadmap row 6; GDD §2 Stage 3: "a summary shows the jars sold, the price per jar and the total, plus tool precision and artisanal quality bonuses once those exist"). Today the sale summary (`farm_ui.gd` `show_summary`, :306) has three lines, jars sold, price per jar and total (`SummaryJarsLabel`, `SummaryValueLabel`, `SummaryTotalLabel` in `main.tscn`), and it shows only after a Sell press (`main.gd` `sell`, :362), not after an Auto-Sell departure. After this change, with Artisanal Branding at level 1 or more, a fourth line `SummaryArtisanalLabel` sits above the total: the artisanal part of the sale, `floor(jars × artisanal_value_per_level × level)`, as "Artisanal quality: +$%d" (French "Qualité artisanale : +%d $"; placeholder wording). The price line shows the full jar value with cents when it has them ("$5.50"). At level 0 the line is hidden. The summary still shows only after a Sell press.
+
+Recipes: `game/RECIPES.md` says how to add what the game already has (a panel, a corner icon, a translated label, a config value, a Dev button, a toast, their tests). Follow the one that fits instead of working it out again.
+
+Code map: run `python -I _tools/code_map.py --for SummaryArtisanalLabel,SummaryColumn,SummaryJarsLabel,SummaryTotalLabel,SummaryValueLabel,artisanal_value_per_level,farm_ui,show_summary` (too long to inline) and read it before opening any script.
+
+Reply in at most 150 words: files changed, node names used, open questions.

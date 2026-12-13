@@ -1,11 +1,1 @@
-{
- "C6": {
-  "game/scenes/props/hive.tscn": "c3d4cb3ab15a327c8ef61a013827af8e2c1426f5",
-  "game/scripts/game_config.gd": "73969a3e864b50c53a17004f77203c86707a59a5",
-  "game/scripts/hive.gd": "58e6d34f98712a3d2ef5c0c7e70b16e4f4f0e289",
-  "game/scripts/hive_comb_view.gd": "de793fe0f2e0892f063cce9b0119490bc1153d9f",
-  "game/scripts/honeycomb.gd": "35ebca4dd86fd2547ffa92789533b58ad9530a3e",
-  "game/scripts/main.gd": "29af03d95808fa2b8303cff982204d933722d6cd",
-  "game/tests/test_hive_model.gd": "a6a48f48e653ea513840e70efd32623d62dea4c3"
- }
-}
+{}
