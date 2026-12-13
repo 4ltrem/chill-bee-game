@@ -3229,9 +3229,30 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --note Main session: CFG's 6 Dev buttons now exist (checkpoint above); full suite 436/437 (_runs/20261213-003357), the red was the test helper matching 'Save now' for 'Save', fixed; Dev tests 23/23 (_runs/20261213-004447).` (the run had stopped: `waiting-tests`).
+
+Designer's answer: Main session: CFG's 6 Dev buttons now exist (checkpoint above); full suite 436/437 (_runs/20261213-003357), the red was the test helper matching 'Save now' for 'Save', fixed; Dev tests 23/23 (_runs/20261213-004447).
+Branch `main`: stays on it.
+
+## Pass 23: scan (2026-12-13T00:45:48-05:00)
+
+Unit results from `game/reports/_runs/20261213-003357/unit.log`. 26 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| CFG Config and Dev mode | change | Patricia | partial (built, waits on its tests) | 16/17 present: ✓ dev button +1 Deep Frame (free), ✓ dev button +1 Artisanal (free), ✓ dev button +1 Overflow (free), ✓ dev button Save now, ✓ dev button Delete save, ✓ dev button Away 1 h, ✗ dev button  buttons follow , ✓ test t_long_fork_cost_gate_and_bu ... |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
+
 ## Result
 
-Last invocation (2026-12-13T00:32:58-05:00): waiting-tests.
+Last invocation (2026-12-13T00:45:48-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 

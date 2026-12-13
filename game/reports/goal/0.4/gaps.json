@@ -1,8 +1,8 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-13T00:32:58-05:00",
- "unit_log": "game/reports/_runs/20261212-235215/unit.log",
+ "at": "2026-12-13T00:45:48-05:00",
+ "unit_log": "game/reports/_runs/20261213-003357/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -1120,32 +1120,32 @@
     {
      "kind": "dev button",
      "name": "+1 Deep Frame (free)",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
      "name": "+1 Artisanal (free)",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
      "name": "+1 Overflow (free)",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
      "name": "Save now",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
      "name": "Delete save",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
      "name": "Away 1 h",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "dev button",
