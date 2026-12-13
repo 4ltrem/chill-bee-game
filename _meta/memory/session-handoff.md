@@ -5,10 +5,12 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-13T06:50:51.662Z
+  modified: 2026-12-13T07:30:08.484Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**12/13 ~02:30 NEXT (top): TASTE JUDGE BUILT** (plan `_meta/drafts/0.4/plan-taste-judge.md` status done, Progress has the evidence). Commits 4bb0c70 (Tess `.claude/agents/taste-judge.md`, `taste_judge.py` core, TASTE.md Domain levels), 43cec2e (`--taste` in goal_agent `taste_settles()` and style_loop `choose()`; `votes`/`calibrate`/`backtest`; text-only vote card), 15e3474 (docs), 6fc5a4c (backtest + CLI usage logging). Backtest: 4/4 DECIDE match the designer, audio and T3.1 ESCALATE (in-sample, not level-2 evidence). Not yet run live: the first real use is `goal_agent.py ... --taste` or `style_loop.py <slug> --taste`, then `taste_judge.py votes` and, after the designer votes, `calibrate`. The session was run by the designer's substitute (designer asleep, [[designer-substitute]]): nothing designer-only was decided. Still waiting on the designer: the 0.4 play-test, then AFK items 3-4 below.
 
 **12/13 ~02:40 NEXT (top): WORKFLOW-FIXES PLAN DONE** (AFK item 2; `_meta/drafts/0.4/plan-workflow-fixes.md` status done, Progress has the evidence). CP1 df514d1 (label + gd_lint step checks, approval gate with 17 grandfathered specs, `run_lock.py` shared by guard_shell/checkpoint/4 runners, guard rule 9), CP2 b06c0cb (docs, L74, L75, memory [[spec-approval-designer-only]]). New rule: any new spec needs `python -I _tools/approve_spec.py <spec> --designer-said "<quote>"` from the designer's AskUserQuestion answer before goal_agent builds it. Not yet exercised live: pre-commit gd_lint on a staged `.gd`, approve_spec on a real spec, Rex `godot_run.py start` with no lock. NEXT: the designer plays 0.4 (still waiting), then AFK queue item 3 (Godot baseline re-run, Rex) or item 4 (proposals).
 
