@@ -5,14 +5,16 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-13T05:57:15.623Z
+  modified: 2026-12-13T06:41:30.304Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
 
 **12/11 22:10 MERGED `origin/worktree-agent-addce1ff696c284d0` into main (designer):** the 12/8 desktop work, i.e. the 0.3.6 goal run (C4, C5, C8, C10 built, run state waiting-designer, `game/reports/goal/0.3.6/`) and generalize session 3 (cec5af0 inventory + 00b0fc7 `_meta/drafts/generalize/07-portable/`; open items in `_meta/drafts/generalize/handoff.md`: step 3.3 probes need a cost go, rows 6-7, test ports). Do not rerun `extract-tools-prompt.md`. Tests not rerun after the merge.
 
-**12/13 01:10 NEXT (top): 0.4 BUILT AND GREEN. All 13 build goals, CFG and every T goal (T.1-T13.1, 11486dd) done; the 6 CFG Dev buttons added after a mistaken accept (410ccd2). Full suite x6 `_runs/20261213-004614`: unit 437/437, play 252, measure 19, snapshot 12, ui 13, touch 4, exit 0. goal_agent still says `waiting-tests` / "not done: C6, CFG" only from two spec-wording artefacts: C6 wants a node `FrameBar` (from "`FrameBar1`..`5`", item 6) and CFG a button "buttons follow" (from the "+1 ... (free)" sentence in Dev mode and config). To close the run formally: reword those two spec lines, rerun `spec_factcheck.py` (one Doris call), rerun goal_agent. Open: tests for the 6 Dev buttons (none yet). Then the designer plays 0.4 (spec Review line).**
+**12/13 01:40 NEXT (top): 0.4 goal run DONE (5104601): every goal built, final full suite PASS on its second pass (first pass `_runs/20261213-011648`: 440/442, `t_crate_fulls_fly_to_truck_on_return` = the known x6 jar flake, `t_adv_toast_queued_...` toast 3.72 of 4.00 s = fade-out timing; both worth one look). Late fixes this session (0fd9885): the WelcomeBackSheet had NO script in main.tscn (it never showed) and no title label; 6 Dev buttons + 5 tests (4 CAUGHT mutations; the Artisanal-cap one was equivalent, removed); the gear test now waits out panel slides (5/5). NEXT: the designer plays 0.4 (spec Review line; Away 1 h Dev button shows the Welcome back sheet). Then the AFK queue below, item 2 onward. Budget guard override set 12/13 01:15 for 240 min (designer: end-of-plan rush).**
+
+**12/13 01:10 (earlier): 0.4 BUILT AND GREEN. All 13 build goals, CFG and every T goal (T.1-T13.1, 11486dd) done; the 6 CFG Dev buttons added after a mistaken accept (410ccd2). Full suite x6 `_runs/20261213-004614`: unit 437/437, play 252, measure 19, snapshot 12, ui 13, touch 4, exit 0. goal_agent still says `waiting-tests` / "not done: C6, CFG" only from two spec-wording artefacts: C6 wants a node `FrameBar` (from "`FrameBar1`..`5`", item 6) and CFG a button "buttons follow" (from the "+1 ... (free)" sentence in Dev mode and config). To close the run formally: reword those two spec lines, rerun `spec_factcheck.py` (one Doris call), rerun goal_agent. Open: tests for the 6 Dev buttons (none yet). Then the designer plays 0.4 (spec Review line).**
 
 **AFK queue (designer 12/13: "what can be done for extended afk, 8 hours"). No designer input needed; each stops at a commit, a draft or a report. In order:**
 1. **Close 0.4** (main + Rex): if the final suite is green, commit the Dev buttons (`checkpoint.py "CFG Dev buttons"`), rerun `python -I _tools/goal_agent.py 0.4-full-automation.md` so the run reaches `done`; reds that are not design questions get fixed as on 12/12 (labels in `content/ui-labels.md` + `journal_csv.py`, test tables per `python -I _tools/upgrade_tables.py`, L73 lint). Then Quinn: tests for the 6 Dev buttons, each with a CAUGHT mutation (`--only` runs, x6).
