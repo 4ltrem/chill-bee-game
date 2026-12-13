@@ -74,6 +74,8 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | quick_note_auto_scraper | QuickBuy note (placeholder) | Uncaps by itself |
 | shop_needs_longfork | auto-scraper lock line | Needs Long Fork |
 | summary_artisanal | bottling summary, artisanal line (0.4 item 8) | Artisanal quality: +$%.2f per jar |
+| summary_artisanal_total | bottling summary, artisanal total (0.4 item 8) | Artisanal quality: +$%d |
+| summary_price_cents | bottling summary, price with cents (0.4 item 7) | Price per jar: $%.2f |
 | welcome_back_title | Welcome back sheet title (0.4 item 12) | Welcome back! |
 | welcome_back_away | time away line (%s = "1 h 20 min") | You were away %s |
 | welcome_back_jars | earned line, no automation | +%d jars of honey |
@@ -192,6 +194,8 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | quick_note_auto_scraper | note QuickBuy (placeholder) | Désopercule seul |
 | shop_needs_longfork | verrou du désoperculateur | Requiert Longue fourchette |
 | summary_artisanal | résumé, ligne artisanale (0.4 item 8) | Qualité artisanale : +%.2f $ par pot |
+| summary_artisanal_total | résumé, total artisanal (0.4 item 8) | Qualité artisanale : +%d $ |
+| summary_price_cents | résumé, prix avec cents (0.4 item 7) | Prix du pot : %.2f $ |
 | welcome_back_title | titre de la feuille Bon retour (0.4 item 12) | Bon retour! |
 | welcome_back_away | ligne d'absence | Vous étiez absent %s |
 | welcome_back_jars | ligne de gains, sans automatisation | +%d pots de miel |
@@ -336,6 +340,8 @@ shop_note_auto_scraper,"Uncaps by itself","Désopercule seul"
 quick_note_auto_scraper,"Uncaps by itself","Désopercule seul"
 shop_needs_longfork,"Needs Long Fork","Requiert Longue fourchette"
 summary_artisanal,"Artisanal quality: +$%.2f per jar","Qualité artisanale : +%.2f $ par pot"
+summary_artisanal_total,"Artisanal quality: +$%d","Qualité artisanale : +%d $"
+summary_price_cents,"Price per jar: $%.2f","Prix du pot : %.2f $"
 welcome_back_title,"Welcome back!","Bon retour!"
 welcome_back_away,"You were away %s","Vous étiez absent %s"
 welcome_back_jars,"+%d jars of honey","+%d pots de miel"
