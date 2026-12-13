@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -3196,9 +3196,28 @@ Every goal left waits on an open question (Process 1):
 
 Answer each in the spec, or mark it "(answered: ...)" in the handoff, then rerun `goal_agent.py 0.4-full-automation.md --note "<the answer>"`.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --accept CFG --note CFG keys and Dev buttons were built inside items 1-12's goals; the CFG round found them green and changed nothing.` (the run had stopped: `waiting-designer`).
+
+### Manual fix: CFG (2026-12-13T00:32:32-05:00)
+
+- Change (orchestrator, Process 9): CFG keys and Dev buttons were built inside items 1-12's goals; the CFG round found them green and changed nothing.
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 152 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 437 registered tests match 437 functions
+
 ## Result
 
-Last invocation (2026-12-13T00:32:04-05:00): waiting-designer.
+CFG accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 152 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 437 registered tests match 437 functions). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 
