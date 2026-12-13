@@ -66,7 +66,7 @@ except Exception:
 
 ROOT = Path(__file__).resolve().parent.parent
 WRITER, CRITIC, RESEARCHER = "writer", "content-critic", "research-assistant"
-NAMES = {WRITER: "William", CRITIC: "Critic", RESEARCHER: "Ruth"}
+NAMES = {WRITER: "William", CRITIC: "Critic", RESEARCHER: "Ruth", "taste-judge": "Tess"}
 TYPES = ("story", "onboarding", "journal", "ui-text")
 LOG_TABLE = "Content generation"
 RUNS = Path("_meta") / "sessions" / "runs"

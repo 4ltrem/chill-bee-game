@@ -9,6 +9,7 @@ The design of a cozy mobile beekeeping idle game, built by one developer directi
 | [GDD.md](GDD.md) | the game design document: the single source of truth for every decision |
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | the approved look and voice rules (V1–V15, T1–T6) and palette tokens that scenes and text are checked against |
 | [UI_DESIGN.md](UI_DESIGN.md) | the designer's UI preferences (icons over the shots, no nav bar, Harvest fork meter, Royal Jelly icon K) and the UI canvas map; read before any UI work |
+| [TASTE.md](TASTE.md) | the designer's taste profile mined from past picks: trust levels, tie-breaks and rules for design calls made with no designer present, plus the calibration log format |
 | [STYLE_LOOP.md](STYLE_LOOP.md) | how the two style loops (visual: Bob, `style_check.py`, Vera; voice: William, Clara) enforce the guide, with the demo runs and their cost |
 | [MILESTONES.md](MILESTONES.md) | build stages, version numbers and the milestones, fitted to the course deadlines |
 | [CREW.md](CREW.md) | the content crew write-up (Ruth, William, Clara and `generate.py`), with its diagram and results |
@@ -47,6 +48,7 @@ The design of a cozy mobile beekeeping idle game, built by one developer directi
 | an applied design needs code | Patricia: `.claude/agents/programmer.md`, writing to [game/](game/CONTEXT.md) `scripts/` | Quinn's report |
 | a biome or layout needs a scene | Bob: `.claude/agents/builder.md`, writing to [game/](game/CONTEXT.md) `scenes/` | Quinn's report |
 | a scene needs a style check | `python -I _tools/style_loop.py <slug>`: `style_check.py`, then Vera (`.claude/agents/style-critic.md`), then Bob, writing the blackboard to `game/reports/style/` | a PASS, or a designer stop with its question on the Design Votes page (`_tools/compare_page.py add`) |
+| a design stop in an unattended run | Tess: `.claude/agents/taste-judge.md` via `--taste` (goal_agent.py or style_loop.py) | an ESCALATE |
 | a prop needs colorbox variants to compare | Milo: `.claude/agents/modeler.md`, writing to [game/scenes/variants/](game/scenes/variants/CONTEXT.md) | the designer's pick on the compare page |
 | a test suite, build, mutation or shot script needs running | Rex: `.claude/agents/script-runner.md`, dispatched by the main session, reporting to it | its reply (failures go to their owner) |
 | a feature or build is ready to test | Quinn: `.claude/agents/qa-build-engineer.md`, writing to [game/](game/CONTEXT.md) `tests/` and `reports/` | the developer plays the build |

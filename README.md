@@ -60,6 +60,7 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 | [STYLE_GUIDE.md](STYLE_GUIDE.md) | The approved look and voice rules (V1–V15, T1–T6) and palette tokens that scenes and text are checked against. |
 | [STYLE_LOOP.md](STYLE_LOOP.md) | How the two style loops (visual: Bob, `style_check.py`, Vera; voice: William, Clara) enforce the guide, with the demo runs and their cost. |
 | [UI_DESIGN.md](UI_DESIGN.md) | The designer's UI preferences and the UI canvas map; read before any UI work. |
+| [TASTE.md](TASTE.md) | The designer's taste profile mined from past picks: trust levels, tie-breaks and rules for design calls made with no designer present, plus the calibration log format. |
 | [GOAL_AGENT.md](GOAL_AGENT.md) | The goal agent (`_tools/goal_agent.py`) that builds a milestone spec goal by goal, with the 0.1.4 run and its cost. |
 | [PIPELINE.md](PIPELINE.md) | The complete AI dev pipeline (Assignment 7): the playable link and 2-minute steps, the automated flow, and the one-page audit; the full audit is `_meta/drafts/a7/audit.pdf`. |
 | [ONBOARDING.md](ONBOARDING.md) | A draft onboarding guide for working in this repository (unfinished). |
