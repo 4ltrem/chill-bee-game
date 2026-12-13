@@ -42,6 +42,7 @@ REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 import godot_run  # noqa: E402
 import live  # noqa: E402
+import run_lock  # noqa: E402
 
 
 def failed_tests(result):
@@ -110,6 +111,7 @@ def sweep_stale(hours=6):
 
 
 def main(argv=None):
+    run_lock.refuse_if_live("mutate", REPO)
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("names", nargs="*", help="run only these mutations (default: all)")
     ap.add_argument("--since", help="run only mutations new or changed since this git commit")

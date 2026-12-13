@@ -23,6 +23,14 @@ python -I _tools/spec_lint.py --staged || {
     echo "pre-commit: a staged spec has a Quinn line naming several items (above): one item per line" >&2
     exit 1
 }
+staged_gd=$(git diff --cached --name-only --diff-filter=ACM -- 'game/scripts/*.gd')
+if [ -n "$staged_gd" ]; then
+    # shellcheck disable=SC2086
+    python -I _tools/gd_lint.py $staged_gd || {
+        echo "pre-commit: a staged script uses a Godot 4.2.1 crash pattern (above): L71/L73" >&2
+        exit 1
+    }
+fi
 python -I _tools/links.py > /dev/null || {
     python -I _tools/links.py >&2
     echo "pre-commit: broken links (above)" >&2

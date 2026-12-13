@@ -71,6 +71,7 @@ except Exception:
     pass
 
 ROOT = Path(__file__).resolve().parent.parent
+TOOLS_DIR = Path(__file__).resolve().parent   # the real scripts, also when a test points ROOT at a fixture
 PROGRAMMER, BUILDER, QA = "programmer", "builder", "qa-build-engineer"
 OWNERS = {"Patricia": PROGRAMMER, "Bob": BUILDER, "Quinn": QA}
 CRITIC = "style-critic"   # Vera: the style check and the pick match on every Bob scene change (designer, 2026-11-08)
@@ -1453,7 +1454,41 @@ def checks(spec, goal, base, version, suites=()):
                                    f"goal_agent {version} {goal['id']}: check Bob's change against STYLE_GUIDE.md"], None))
     if goal["kind"] == "test":
         out.append(("mutations", py + ["_tools/mutate.py", "--since", base, "--budget", str(MUTATE_BUDGET_S)], None))
+    out.append(("labels", py + ["_tools/label_check.py"], None))
+    out.append(("gd_lint", py + ["_tools/gd_lint.py"], None))   # run_check adds the step's changed .gd files (R4)
     return out   # step() adds `--tests <own tests>` to `mutations`: Quinn marks them after this list is made
+
+
+LABELS_RULE = ("A `labels` row: add the row to `content/ui-labels.md` (EN table, FR table, CSV block), run "
+               "`python -I _tools/journal_csv.py`, never edit `journal.csv`.")
+
+
+def changed_gd(base):
+    """The `.gd` files under game/scripts changed since `base` (committed or not) or new (R4)."""
+    names = git("diff", "--name-only", base, "--", "game/scripts")[1].splitlines() + \
+        git("ls-files", "--others", "--exclude-standard", "--", "game/scripts")[1].splitlines()
+    return sorted({n.strip() for n in names if n.strip().endswith(".gd")})
+
+
+def run_check(label, cmd, env, base):
+    """(exit code, output) of one check; `labels` and `gd_lint` name a missing script instead of crashing, and
+    `gd_lint` runs on the step's changed `.gd` files only (PASS when there are none)."""
+    script = next((c for c in cmd if c.startswith("_tools/")), "")
+    if label in ("labels", "gd_lint") and script and not (TOOLS_DIR / Path(script).name).is_file():
+        return 1, f"missing script {script}: the {label} check cannot run"
+    if label == "gd_lint":
+        files = changed_gd(base)
+        if not files:
+            return 0, ""
+        cmd = cmd + files
+    return run_cmd(cmd, env=env)
+
+
+def upgrade_tables_text():
+    """`--plan`: the output of upgrade_tables.py, or a clear note when the script is missing."""
+    if not (TOOLS_DIR / "upgrade_tables.py").is_file():
+        return "missing script _tools/upgrade_tables.py"
+    return run_cmd([sys.executable, "-I", "_tools/upgrade_tables.py"])[1].rstrip() + "\n"
 
 
 def mutate_skipped(out):
@@ -1497,7 +1532,8 @@ def git(*args):
 
 
 BUILD_PATHS = ["game/scripts", "game/scenes", "game/materials", "game/tests", "game/specs",
-               "game/translations", "game/project.godot"]   # 0.2 C8's CSV and its project.godot registration were left out
+               "game/translations", "game/project.godot",   # 0.2 C8's CSV and its project.godot registration were left out
+               "content/ui-labels.md"]   # the labels' source: a labels-only change is a change (not "held") and is committed
 
 
 def tree_state(paths=None):
@@ -1924,7 +1960,7 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
                 if stuck:
                     return "paused"
             else:
-                code, out = run_cmd(cmd, env=env)
+                code, out = run_check(label, cmd, env, base)
             if code and label == "mutations" and "no mutations to run" in out:   # 0.3 T1.1: committed earlier, so
                 names = item_mutations(spec, batch)                               # --since finds none: run the items'
                 if names:
@@ -2321,6 +2357,8 @@ def fix_briefs(spec, goal, batch, failed, run, branch, rnd, quinn="", replies=No
     """Failures go to the owners of the folders involved (Process 9): code owners for test failures; Quinn alone when
     quinn_round() names a reason (`quinn`), with the code owners' replies that blamed the test."""
     report = "\n\n".join(f"{label}:\n{text}" for label, text in failed)
+    if any(l == "labels" for l, _ in failed):
+        report += f"\n\n{LABELS_RULE}"
     owners = [OWNERS[o] for o in goal["owners"]] if goal["kind"] != "test" else \
         sorted({OWNERS[o] for n in goal["items"] for o in spec["goals"].get(f"C{n}", {}).get("owners", [])}
                - {QA}) or [PROGRAMMER]
@@ -2417,7 +2455,7 @@ def one_owner(report, rnd, replies=None):
     return PROGRAMMER if rnd % 2 else BUILDER
 
 
-SCOPE = {PROGRAMMER: ("game/scripts/",), BUILDER: ("game/scenes/", "game/materials/"), QA: ("game/tests/",)}
+SCOPE = {PROGRAMMER: ("game/scripts/", "content/ui-labels.md", "game/translations/"), BUILDER: ("game/scenes/", "game/materials/"), QA: ("game/tests/",)}
 
 
 def file_states():
@@ -2510,6 +2548,29 @@ def log_usage(usage, run):
 
 
 # ---------------------------------------------------------------------------------------------- the loop
+# R3: specs approved before approve_spec.py existed; every other spec needs `approved:` and `designer:` in its frontmatter
+GRANDFATHERED = frozenset({
+    "0.1-harvest.md", "0.1.1-playtest-fixes.md", "0.1.2-bottling-and-sale.md", "0.1.3-next-revision.md",
+    "0.1.4-ui-placement.md", "0.2-first-automation.md", "0.3-course-build.md", "0.3.1-playtest-fixes.md",
+    "0.3.2-tests-and-quick-buy.md", "0.3.3-playtest-fixes.md", "0.3.4-audio.md", "0.3.5-juice-pass.md",
+    "0.3.6-after-final-polish.md", "0.4-full-automation.md", "flower-patch-b.md", "m2-style-loop.md",
+    "m3-goal-agent.md"})
+
+
+def approval_gate(path):
+    """(ok, message): the spec has `approved: <date>` and `designer: "<quote>"` as _tools/approve_spec.py writes them,
+    or is on the GRANDFATHERED list."""
+    name = Path(path).name
+    if name in GRANDFATHERED:
+        return True, ""
+    meta = front(Path(path).read_text(encoding="utf-8"))
+    if re.match(r"\d{4}-\d{2}-\d{2}\s*$", meta.get("approved", "")) and meta.get("designer", "").strip(' "'):
+        return True, ""
+    return False, (f"{name} has no designer approval (`approved:` date and `designer:` quote); nothing is built. Run "
+                   f"`python -I _tools/approve_spec.py {name} --designer-said \"<quote>\"`; the quote is the designer's "
+                   f"own AskUserQuestion answer, never a /goal line.")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("spec", help="a file in game/specs/, e.g. 0.1.4-ui-placement.md")
@@ -2548,6 +2609,11 @@ def main(argv=None):
     if spec["status"] != "approved":
         print(f"goal_agent: {spec['file']} is `{spec['status'] or 'no status'}`, not approved; nothing is built.")
         return 2
+    if not (a.plan or a.dry_run):   # plan-workflow-fixes criterion 7: a build starts only from the designer's own approval
+        ok, msg = approval_gate(path)
+        if not ok:
+            print("goal_agent: " + msg)
+            return 2
     import spec_lint   # the spec-consistency rule: a FAIL stops a build run; --plan/--dry-run only print it
     if spec_lint.lint(path, out=lambda line: print("goal_agent: " + line)) and not (a.plan or a.dry_run):
         print("goal_agent: fix the FAIL lines in the spec first (python -I _tools/spec_lint.py SPEC)")
@@ -2602,12 +2668,15 @@ def main(argv=None):
         lock.parent.mkdir(parents=True, exist_ok=True)
         lock.write_text(json.dumps({"spec": spec["file"], "run": run, "pid": os.getpid(), "start": now()}),
                         encoding="utf-8")
+        # R2: every child (agents, runners) inherits this; the runners' lock refusal honours CHILLBEE_HEADLESS
+        os.environ["CHILLBEE_HEADLESS"] = "1"
     try:
         while True:
             report, ranked, ambiguous = plan_pass(spec, ROOT / "game", folder, board, costs, n)
             n += 1
             print_plan(spec, report, ranked, ambiguous, folder)
             if a.plan:
+                print("\nTables a new upgrade must join:\n" + upgrade_tables_text())
                 return 0
             ready = [e for e in ranked if e["factors"]["ready"]]
             if wanted is not None:   # item 8: only the listed goals, in order; a done one is a clean skip, not exit 1

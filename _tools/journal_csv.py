@@ -5,6 +5,7 @@ Text is copied verbatim from the approved file (only the heading's italic Latin 
 the italic wrapper of the closing note are dropped). Run: python -I _tools/journal_csv.py
 """
 import csv
+import io
 import re
 from pathlib import Path
 
@@ -32,19 +33,27 @@ def entry(lines: list[str], prefix: str) -> tuple[str, str]:
     return title, "\n\n".join(paras)
 
 
-def main() -> None:
+def build_csv() -> str:
+    """The exact text main() writes to OUT."""
     lines = SOURCE.read_text(encoding="utf-8").splitlines()
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")
+    w.writerow(["keys", "en", "fr"])
+    for eid, (en_p, fr_p) in ENTRIES.items():
+        en_t, en_b = entry(lines, en_p)
+        fr_t, fr_b = entry(lines, fr_p)
+        w.writerow([f"JOURNAL_{eid}_TITLE", en_t, fr_t])
+        w.writerow([f"JOURNAL_{eid}_BODY", en_b, fr_b])
+    for row in ui_rows():   # 0.3 items 3-6, 0.3.1 items 4 and 7: the approved victory, toast, skip, hint and UI label strings
+        w.writerow(row)   # welcome_play and journal_icon now come from content/ui-labels.md
+    return buf.getvalue()
+
+
+def main() -> None:
+    text = build_csv()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     with OUT.open("w", encoding="utf-8", newline="") as f:
-        w = csv.writer(f, lineterminator="\n")
-        w.writerow(["keys", "en", "fr"])
-        for eid, (en_p, fr_p) in ENTRIES.items():
-            en_t, en_b = entry(lines, en_p)
-            fr_t, fr_b = entry(lines, fr_p)
-            w.writerow([f"JOURNAL_{eid}_TITLE", en_t, fr_t])
-            w.writerow([f"JOURNAL_{eid}_BODY", en_b, fr_b])
-        for row in ui_rows():   # 0.3 items 3-6, 0.3.1 items 4 and 7: the approved victory, toast, skip, hint and UI label strings
-            w.writerow(row)   # welcome_play and journal_icon now come from content/ui-labels.md
+        f.write(text)
     print("wrote", OUT)
 
 

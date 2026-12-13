@@ -30,6 +30,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)  # -I leaves the script's folder off sys.path
 from godot_path import GODOT  # noqa: E402
+import run_lock  # noqa: E402
 EDGE = os.environ.get("EDGE", r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe")
 TARGETS = {
     "windows": ("Windows Desktop", "builds/windows/ChillBeeGame.exe"),
@@ -118,6 +119,7 @@ def smoke(root, version):
 
 
 def main(argv=None):
+    run_lock.refuse_if_live("build", REPO)
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("version")
     ap.add_argument("--targets", default="windows,web")

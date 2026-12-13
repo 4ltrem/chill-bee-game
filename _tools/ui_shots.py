@@ -30,6 +30,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)
 from godot_run import GODOT  # noqa: E402
+import run_lock  # noqa: E402
 
 REL_SCRIPT = os.path.join("game", "tests", "ui_compare_shots.gd")
 # L54: since 0.3 the shipped config opens on the welcome overlay, which nothing in MOMENTS presses, so every shot
@@ -88,6 +89,7 @@ def shoot(label, tree, script, timeout, sets=(), time_scale=6.0, resolution="720
 
 
 def main(argv=None):
+    run_lock.refuse_if_live("ui_shots", REPO)
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("targets", nargs="+", help="LABEL=WORKTREE")
     ap.add_argument("--script", default=os.path.join(REPO, REL_SCRIPT))

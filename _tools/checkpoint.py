@@ -14,8 +14,9 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_PATHS = ["game/scripts", "game/scenes", "game/materials", "game/tests", "game/specs", "_tools"]
-LOCK = "_meta/usage/goal-run.lock"
+DEFAULT_PATHS = ["game/scripts", "game/scenes", "game/materials", "game/tests", "game/specs", "_tools", "content/ui-labels.md"]
+sys.path.insert(0, str(ROOT / "_tools"))  # -I leaves the script's folder off sys.path
+from run_lock import LOCK  # noqa: E402
 TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 

@@ -55,6 +55,7 @@ REPO = os.path.dirname(TOOLS)
 sys.path.insert(0, TOOLS)  # -I leaves the script's folder off sys.path
 from godot_path import GODOT  # noqa: E402
 import live  # noqa: E402
+import run_lock  # noqa: E402
 import test_registry  # noqa: E402
 WINDOW =["--resolution", "720x1280", "--position", "0,0"]
 
@@ -606,6 +607,7 @@ def suite_env(args):
 
 
 def main(argv=None):
+    run_lock.refuse_if_live("godot_run", REPO)
     if hasattr(sys.stdout, "reconfigure"):   # 0.2 T8.1: French/em-dash test output crashed the cp1252 console print
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])

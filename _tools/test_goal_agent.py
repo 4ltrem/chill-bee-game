@@ -14,6 +14,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -251,7 +252,9 @@ class Loop(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         shutil.copytree(FIX / "game", self.tmp / "game")
         self.saved = {k: getattr(ga, k) for k in ("ROOT", "run_agent", "run_cmd", "budget_ok", "log_usage",
-                                                  "change_snapshot", "file_diff", "factcheck_gate")}
+                                                  "change_snapshot", "file_diff", "factcheck_gate", "GRANDFATHERED")}
+        self.had_headless = os.environ.get("CHILLBEE_HEADLESS")
+        ga.GRANDFATHERED = ga.GRANDFATHERED | {"9.9-fixture.md"}   # the approval gate has its own tests below
         ga.factcheck_gate = lambda spec_path: (True, "")   # L52's gate has its own tests (FactCheck)
         ga.ROOT = self.tmp
         self.calls, self.cmds, self.check_codes, self.budget, self.idle = [], [], [], (True, "allow"), False
@@ -268,6 +271,8 @@ class Loop(unittest.TestCase):
     def tearDown(self):
         for k, v in self.saved.items():
             setattr(ga, k, v)
+        if self.had_headless is None:
+            os.environ.pop("CHILLBEE_HEADLESS", None)
         shutil.rmtree(self.tmp, ignore_errors=True)
 
     def fake_agent(self, agent, prompt, max_turns=None):
@@ -486,7 +491,7 @@ class Loop(unittest.TestCase):
             envs.append(env)
             return fake(c, env, timeout)
         ga.run_cmd = cmd
-        self.check_codes = [0, 0, 0, 1, 0, 0, 0, 0]                         # x1 red in round 0, green after the fix
+        self.check_codes = [0, 0, 0, 0, 1, 0, 0, 0, 0]                      # contract, tests, mutations, labels; x1 red in round 0
         only = "CB_ONLY: running 1 test(s): [t_meter_wall_clock]\n"
         self.logs = ["PASS  t_meter_fill  (5 ms)\n", only + "FAIL  t_meter_wall_clock  lid sinks 0.015  (5 ms)\n",
                      "PASS  t_meter_fill  (5 ms)\n", only + "PASS  t_meter_wall_clock  (5 ms)\n"]
@@ -805,6 +810,106 @@ class Loop(unittest.TestCase):
         spec.write_text(spec.read_text(encoding="utf-8").replace("status: approved", "status: draft"), encoding="utf-8")
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(ga.main(["9.9-fixture.md", "--run", "t", "--plan"]), 2)
+
+    def approval_spec(self, extra=""):
+        """The fixture spec under a name that is not on the grandfather list, with `extra` frontmatter lines."""
+        src = self.tmp / "game" / "specs" / "9.9-fixture.md"
+        (self.tmp / "game" / "specs" / "9.8-new.md").write_text(
+            src.read_text(encoding="utf-8").replace("status: approved\n", "status: approved\n" + extra, 1),
+            encoding="utf-8")
+
+    def test_unlisted_spec_without_designer_approval_is_refused(self):
+        self.approval_spec()
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = ga.main(["9.8-new.md", "--run", "t"])
+        self.assertEqual((code, self.calls), (2, []))
+        self.assertIn("approve_spec.py 9.8-new.md --designer-said", out.getvalue())
+        self.assertIn("never a /goal line", out.getvalue())
+
+    def test_unlisted_spec_with_approved_and_designer_lines_is_built(self):
+        self.approval_spec('approved: 2026-12-13\ndesigner: "yes, build it"\n')
+        self.assertEqual(ga.approval_gate(self.tmp / "game" / "specs" / "9.8-new.md"), (True, ""))
+        self.approval_spec('approved: 2026-12-13\n')                         # the designer line is missing
+        self.assertFalse(ga.approval_gate(self.tmp / "game" / "specs" / "9.8-new.md")[0])
+
+    def test_grandfathered_specs_pass_without_the_lines_and_match_the_approved_specs(self):
+        self.assertTrue(ga.approval_gate(Path("0.4-full-automation.md"))[0])   # listed: no file read
+        real = self.saved["GRANDFATHERED"]                                  # the list as shipped, not the test's
+        self.assertEqual(len(real), 17)
+        self.assertNotIn("9.9-fixture.md", real)
+        specs = Path(__file__).resolve().parent.parent / "game" / "specs"
+        approved = {p.name for p in specs.glob("*.md") if re.search(r"^status: approved\s*$", (t := p.read_text(encoding="utf-8")), re.M)
+                    and not re.search(r"^designer:", t, re.M)}              # specs approved by approve_spec.py need no listing
+        self.assertLessEqual(approved - set(real), set())                  # every spec approved today is listed
+
+    def test_a_build_run_sets_the_headless_env_for_its_children(self):
+        os.environ.pop("CHILLBEE_HEADLESS", None)
+        self.run_main("--max-goals", "1")
+        self.assertEqual(os.environ.get("CHILLBEE_HEADLESS"), "1")
+        os.environ.pop("CHILLBEE_HEADLESS", None)
+        self.run_main("--plan")
+        self.assertNotIn("CHILLBEE_HEADLESS", os.environ)                   # plan takes no lock
+
+    def test_plan_prints_the_upgrade_tables(self):
+        code, out, board = self.run_main("--plan")
+        self.assertIn("Tables a new upgrade must join", out)
+        self.assertTrue(any("upgrade_tables.py" in " ".join(c) for c in self.cmds))
+
+    def test_label_and_lint_checks_are_listed_and_a_missing_script_fails_clearly(self):
+        goal = {"kind": "change", "owners": ["Patricia"], "id": "C1"}
+        cmds = {l: c for l, c, _ in ga.checks({}, goal, "abc", "9.9")}
+        self.assertEqual(cmds["labels"][-1], "_tools/label_check.py")
+        self.assertEqual(cmds["gd_lint"][-1], "_tools/gd_lint.py")
+        saved = ga.TOOLS_DIR
+        ga.TOOLS_DIR = self.tmp / "nowhere"
+        try:
+            code, out = ga.run_check("labels", cmds["labels"], None, "abc")
+        finally:
+            ga.TOOLS_DIR = saved
+        self.assertEqual(code, 1)
+        self.assertIn("missing script _tools/label_check.py", out)
+
+    def test_gd_lint_runs_on_changed_gd_files_and_passes_when_none(self):
+        git_out = {"diff": "game/scripts/a.gd\ngame/scripts/b.txt\n", "ls-files": "game/scripts/new.gd\n"}
+        ga.run_cmd = lambda cmd, env=None, timeout=0: (self.cmds.append(cmd) or (0, git_out.get(cmd[1], "")))
+        cmd = [sys.executable, "-I", "_tools/gd_lint.py"]
+        self.assertEqual(ga.run_check("gd_lint", cmd, None, "abc")[0], 0)
+        self.assertEqual(self.cmds[-1][-2:], ["game/scripts/a.gd", "game/scripts/new.gd"])
+        self.cmds.clear()
+        git_out.clear()
+        self.assertEqual(ga.run_check("gd_lint", cmd, None, "abc"), (0, ""))
+        self.assertFalse(any("gd_lint.py" in " ".join(c) for c in self.cmds))   # nothing changed: no run
+
+    def test_a_labels_fail_brief_names_the_ui_labels_source(self):
+        spec = ga.parse_spec(self.tmp / "game" / "specs" / "9.9-fixture.md")
+        goal = spec["goals"]["C3"]
+        fix = ga.fix_briefs(spec, goal, [goal], [("labels", "FAIL shop_x has no row")], "t", "main", 1)
+        text = "\n".join(fix.values())
+        self.assertIn("add the row to `content/ui-labels.md` (EN table, FR table, CSV block)", text)
+        self.assertIn("python -I _tools/journal_csv.py", text)
+        self.assertIn("never edit `journal.csv`", text)
+
+    def test_a_labels_only_change_is_a_change_not_held(self):
+        (self.tmp / "game" / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
+        self.idle = True
+        plain = self.fake_cmd
+
+        def labels_move(cmd, env=None, timeout=0):
+            if cmd[0] == "git" and cmd[1] in ("status", "diff") and "content/ui-labels.md" in cmd:
+                return 0, f" M content/ui-labels.md {len(self.calls)}\n"   # only the labels file changes
+            return plain(cmd, env, timeout)
+        ga.run_cmd = labels_move
+        self.assertIn("content/ui-labels.md", ga.BUILD_PATHS)
+        code, out, board = self.run_main("--max-goals", "1")
+        self.assertNotIn("**Held:**", board)
+        self.assertTrue(any(c[:2] == ["git", "commit"] for c in self.cmds))
+
+    def test_patricia_may_edit_the_labels_and_translations(self):
+        before = {}
+        after = {"content/ui-labels.md": "a", "game/translations/journal.csv": "b", "game/scripts/x.gd": "c"}
+        self.assertEqual(ga.out_of_scope(before, after, [ga.PROGRAMMER]), [])
+        self.assertEqual(ga.out_of_scope(before, after, [ga.BUILDER]), sorted(after))
 
     def impact_fixture(self):
         """C3 (key frame_scale, removes OldBar) is read by one unit test and one play-suite helper."""

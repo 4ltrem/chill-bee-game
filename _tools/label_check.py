@@ -45,21 +45,9 @@ SCENE_TEXT_RE = re.compile(r'^text = "([^"\\]*)"\s*$', re.M)
 
 
 def expected_csv_text() -> str:
-    """What `journal_csv.main()` would write, built in memory with its own functions.
-    (Deferred: a `build_csv() -> str` in journal_csv.py would replace this copy of main().)"""
+    """What `journal_csv.main()` would write, built in memory by `journal_csv.build_csv()`."""
     import journal_csv as jc
-    lines = jc.SOURCE.read_text(encoding="utf-8").splitlines()
-    buf = io.StringIO()
-    w = csv.writer(buf, lineterminator="\n")
-    w.writerow(["keys", "en", "fr"])
-    for eid, (en_p, fr_p) in jc.ENTRIES.items():
-        en_t, en_b = jc.entry(lines, en_p)
-        fr_t, fr_b = jc.entry(lines, fr_p)
-        w.writerow([f"JOURNAL_{eid}_TITLE", en_t, fr_t])
-        w.writerow([f"JOURNAL_{eid}_BODY", en_b, fr_b])
-    for row in jc.ui_rows():
-        w.writerow(row)
-    return buf.getvalue()
+    return jc.build_csv()
 
 
 def strip_comment(line: str) -> str:

@@ -33,6 +33,9 @@ Each refusal names the rule and the right way to do it, so the caller rewrites t
   8. link-delete (L45): no recursive delete (`git worktree remove`, `rm -r`, `Remove-Item -Recurse`, `rmdir /s`)
      of a folder that holds a junction or symlink: the delete can follow it and empty the target (a worktree's
      Godot junction emptied the repo's Godot folder, 2026-11-21). Remove the link alone first (`cmd //c rmdir LINK`).
+  9. designer-only-approval (plan-workflow-fixes, criterion 7): no main-session Edit/Write that adds `status: approved`
+     to `game/specs/*.md`. `python -I _tools/approve_spec.py <spec> --designer-said "<quote>"` does it; the quote is the
+     designer's own AskUserQuestion answer, never a /goal line (the 0.4 spec was self-approved under a /goal).
 Fails open: a hook input it can't read allows the call. Standard library only.
 """
 import json
@@ -44,9 +47,9 @@ import time
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DESIGN_VOTES = "https://claude.ai/artifact/17i3YsGsf9zD7NowGxtDSa"   # the old online page: read-only history
 LOCAL_PAGE = "game/reports/votes/design-votes.html"                    # served by votes_server.py
-LOCK = "_meta/usage/goal-run.lock"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off sys.path
+from run_lock import LOCK, STALE  # noqa: E402
 RUN_OWNS = ("game/scripts/", "game/scenes/", "game/materials/", "game/tests/", "game/specs/")
-STALE = 12 * 3600
 INTERP = r"(?:python3?|py|node|ruby|perl|bash|sh)(?:\.exe)?"
 FLAGS = r"(?:\s+-[A-Za-z]+)*"
 
@@ -101,8 +104,17 @@ def shell(cmd, repo):
     return None
 
 
-def write(tool, path, repo):
+APPROVED = re.compile(r"^\s*status:\s*approved\b", re.M)
+
+
+def write(tool, path, repo, inp=None):
     rel = inside(path, repo)
+    inp = inp or {}
+    if rel and re.match(r"game/specs/[^/]+\.md$", rel) and APPROVED.search(inp.get("new_string") or inp.get("content") or "") \
+            and not APPROVED.search(inp.get("old_string") or ""):
+        return ("designer-only-approval: the designer approves a spec, not this session. Run `python -I "
+                "_tools/approve_spec.py <spec> --designer-said \"<quote>\"`; the quote comes from the designer's own "
+                "AskUserQuestion answer, never from a /goal line.")
     if rel is None:
         if "/.claude/plans/" in norm(path):
             return None
@@ -226,7 +238,7 @@ def decide(tool, inp, repo=REPO, agent=None):
         cmd = inp.get("command") or ""
         return shell(cmd, repo) or rex_only(cmd, agent, repo) or link_delete(cmd, repo)
     if tool in ("Write", "Edit"):
-        return write(tool, inp.get("file_path") or "", repo)
+        return write(tool, inp.get("file_path") or "", repo, inp)
     if tool == "Artifact":
         return artifact(inp)
     return None
