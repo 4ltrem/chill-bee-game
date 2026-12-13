@@ -1,8 +1,8 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-12T23:42:04-05:00",
- "unit_log": "game/reports/_runs/20261212-124459/unit.log",
+ "at": "2026-12-13T00:32:04-05:00",
+ "unit_log": "game/reports/_runs/20261212-235215/unit.log",
  "goals": {
   "C1": {
    "kind": "change",
@@ -15,12 +15,66 @@
     1
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "LongHead",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -29,7 +83,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -44,8 +98,62 @@
     2
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "ae93e91",
@@ -53,7 +161,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -68,12 +176,66 @@
     3
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "ScraperHead",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
     },
     {
      "kind": "ledger",
@@ -82,7 +244,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -96,8 +258,62 @@
     4
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "3c4e243",
@@ -105,7 +321,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -119,8 +335,62 @@
     5
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "00daf18",
@@ -128,7 +398,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -164,14 +434,71 @@
      "kind": "node",
      "name": "FrameBarDeep5",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "9724412",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for C6 and the checks were already green, so it is not built. Their replies on the board (step C6, 2026-12-12T23:42:02-05:00) say why; answer by editing the spec item. A stopped run left work for `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd`, but `game/scenes/props/hive.tscn`, `game/scripts/game_config.gd`, `game/scripts/hive_comb_view.gd`, `game/scripts/honeycomb.gd`, `game/scripts/main.gd`, `game/tests/test_hive_model.gd` changed since it stopped; check it, then `--accept C6`."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "C7": {
    "kind": "change",
@@ -183,8 +510,62 @@
     7
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "68dbad3",
@@ -192,7 +573,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -207,12 +588,12 @@
     8
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
      "name": "SummaryArtisanalLabel",
-     "ok": false
+     "ok": true
     },
     {
      "kind": "node",
@@ -233,9 +614,68 @@
      "kind": "node",
      "name": "SummaryValueLabel",
      "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.4",
+     "ok": true
     }
    ],
-   "built": false,
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -250,8 +690,62 @@
     9
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "dd2fcb0",
@@ -259,7 +753,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -273,8 +767,62 @@
     10
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "10078ab",
@@ -282,7 +830,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -296,8 +844,62 @@
     11
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
     {
      "kind": "ledger",
      "name": "0.4",
@@ -305,7 +907,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -320,7 +922,7 @@
     12
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -348,13 +950,67 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "d9c496c",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -369,7 +1025,7 @@
     13
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
@@ -387,13 +1043,67 @@
      "ok": true
     },
     {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
      "kind": "ledger",
      "name": "aa01eb0",
      "ok": true
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -405,7 +1115,7 @@
    ],
    "items": [],
    "depends": [],
-   "status": "missing",
+   "status": "partial",
    "evidence": [
     {
      "kind": "dev button",
@@ -441,12 +1151,68 @@
      "kind": "dev button",
      "name": " buttons follow ",
      "ok": false
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
     }
    ],
    "built": false,
    "waits_on_tests": false,
-   "questions": [],
-   "ambiguous": false
+   "questions": [
+    "The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
   },
   "T.1": {
    "kind": "test",
@@ -484,9 +1250,69 @@
     "C12",
     "C13"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "11486dd",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -503,9 +1329,69 @@
    "depends": [
     "C1"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "11486dd",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -522,8 +1408,63 @@
    "depends": [
     "C2"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -541,8 +1482,63 @@
    "depends": [
     "C3"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -560,8 +1556,63 @@
    "depends": [
     "C4"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -579,8 +1630,63 @@
    "depends": [
     "C5"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -598,8 +1704,63 @@
    "depends": [
     "C6"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -617,8 +1778,63 @@
    "depends": [
     "C7"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -636,8 +1852,63 @@
    "depends": [
     "C8"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -655,8 +1926,63 @@
    "depends": [
     "C9"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -674,9 +2000,69 @@
    "depends": [
     "C10"
    ],
-   "status": "missing",
-   "evidence": [],
-   "built": false,
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "11486dd",
+     "ok": true
+    }
+   ],
+   "built": true,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
@@ -693,8 +2079,63 @@
    "depends": [
     "C11"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -712,8 +2153,63 @@
    "depends": [
     "C12"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
@@ -731,193 +2227,71 @@
    "depends": [
     "C13"
    ],
-   "status": "missing",
-   "evidence": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_long_head_visible_and_head_hidden_only_while_owned_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_away_truck_loads_home_with_its_money_credited_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_save_on_app_pause_writes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    }
+   ],
    "built": false,
    "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   }
  },
- "order": [
-  {
-   "id": "C8",
-   "score": 9.58,
-   "factors": {
-    "unblocks": 2,
-    "value": 2,
-    "cost": 0.42,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "CFG",
-   "score": 3.81,
-   "factors": {
-    "unblocks": 0,
-    "value": 2,
-    "cost": 0.19,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T1.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T10.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T11.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T12.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T13.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T2.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T3.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T4.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T5.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T6.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T7.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T8.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  },
-  {
-   "id": "T9.1",
-   "score": 1.86,
-   "factors": {
-    "unblocks": 0,
-    "value": 1,
-    "cost": 0.14,
-    "ready": 1,
-    "blocked_by": []
-   }
-  }
- ],
+ "order": [],
  "ambiguous": [
-  "C6"
+  "CFG"
  ]
 }

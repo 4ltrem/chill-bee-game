@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: stopped
+result: waiting-designer
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -3000,16 +3000,207 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 428 registered tests match 428 functions
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --note Designer 12/13: run the test goals (Quinn's T goals, then the end-of-run full suite). Labels rule: new labels go in content/ui-labels.md and through journal_csv.py, never journal.csv by hand.` (the run had stopped: `stopped`).
+
+Designer's answer: Designer 12/13: run the test goals (Quinn's T goals, then the end-of-run full suite). Labels rule: new labels go in content/ui-labels.md and through journal_csv.py, never journal.csv by hand.
+Branch `main`: stays on it.
+
+## Pass 19: scan (2026-12-13T00:15:48-05:00)
+
+Unit results from `game/reports/_runs/20261212-235215/unit.log`. 0 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (2 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C6 Deep Frame: deeper frames and the zoom framing | change | Patricia, Bob | partial (built, waits on its tests) | ✗ node FrameBar, ✓ node FrameBar1, ✓ node FrameBarDeep1, ✓ node FrameBarDeep5, ✓ ledger 9724412 |
+| C8 The "artisanal quality" line in the sale summary | change | Patricia, Bob | partial (built, waits on its tests) | ✓ node SummaryArtisanalLabel, ✓ node SummaryColumn, ✓ node SummaryJarsLabel, ✓ node SummaryTotalLabel, ✓ node SummaryValueLabel, ✓ ledger 0.4 |
+
+No score changed.
+
+Next: **CFG** (score 3.81: designer feature; cost 0.19 (Patricia)).
+
+### Step: CFG (2026-12-13T00:15:48-05:00)
+
+- Brief for Patricia: `game/reports/goal/0.4/briefs/CFG-patricia.md` (1742 chars)
+- Brief for Quinn: `game/reports/goal/0.4/briefs/CFG-quinn.md` (4057 chars)
+- Budget guard for Patricia: allow (reading 3 min old)
+- Budget guard for Quinn: allow (reading 3 min old)
+
+**Quinn** (16,686 tokens, 1 turns, 3 s):
+
+No files changed. The "Spec text:" section of the task was empty, so I had nothing to compare the 29 listed tests against.
+
+I did not read `game/specs/0.4-full-automation.md` myself, because the task says to read only the spec text it supplies. Without a spec line to quote, any edit to those tests would be a guess, so I left them all as they are. I added no helpers and no node names, and ran nothing.
+
+Open question: please resend the task with the spec excerpt for goal CFG, or allow me to read the relevant section of `game/specs/0.4-full-automation.md`. I can then check each listed test against it and update only the ones whose expectation the spec changes.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 1 (cap 30; CLI num_turns 1); end `success`
+
+
+**Patricia** (30,247 tokens, 2 turns, 5 s):
+
+I stopped before writing any code because the brief has nothing to build from. The "Your contract lines" and "Spec text" sections are both empty, and a search of `game/specs/0.4-full-automation.md` for "CFG" found no match.
+
+Questions:
+1. What does goal CFG ask for? Please paste its spec text or the contract lines, or give the goal's real heading in the spec.
+2. Is the spec file path right? If the goal is in a different file, which one?
+
+I changed no files and started no processes. I haven't run `contract_check.py`, since nothing changed.
+
+- Call: `claude -p --agent programmer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 2 (cap 30; CLI num_turns 2); end `success`
+
+- Tests this round (35): own (35): `t_check_panel_settings_and_journal_toast_waits_hint_hides_close_reopen`, `t_config_012`, `t_dev_actions`, `t_dev_backquote_opens`, `t_dev_bottling_seconds`, `t_dev_bottom_slot_button_switches_bar_and_shows_value_twice`, `t_dev_button_clear_of_hud`, `t_dev_button_opens_panel`, `t_dev_max_tap_rate`, `t_dev_mode_setting`, `t_dev_no_panel_when_off`, `t_dev_panel_has_lid_values`, `t_dev_panel_when_on`, `t_dev_physical_key_toggles`, `t_dev_plus_one_patch_free_and_health_almost_thriving_buttons_twice`, `t_dev_reset_habitat_and_unlock_journal_buttons_twice`, `t_dev_save_only_edited_values`, `t_dev_save_reset_roundtrip`, `t_dev_show_ui_bounds`, `t_dev_show_welcome_and_show_victory_buttons_show_their_overlays_twice`, `t_dev_sounds_every_play_button_adds_its_moment_id_to_played_twice`, `t_dev_three_finger_opens`, `t_dev_ui_bounds_collects_controls`, `t_dev_user_file_ignored_when_off`, `t_habitat_bar_label_and_fill_follow_health_at_start_patch_thriving_twice`, `t_hint_skip_ends_for_good_twice`, `t_no_listed_label_reads_english_in_french_language_names_untranslated_twice`, `t_patch_bar_blossom_icon_bounces_once_and_returns_to_rest_twice`, `t_patch_dev_plant_adds_petals_health_at_once_and_bar_reaches_new_value_after_tween_twice`, `t_patch_shop_buy_and_skip_icon_also_burst_petals_and_tween_the_bar_twice`, `t_phase2_toast_shows_and_reset_habitat_empties_queue`, `t_reach_ring_hidden_in_play_shown_in_ui_bounds_hidden_after_twice`, `t_speed_hotkeys`, `t_speed_reset`, `t_speed_tag`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- **Held:** no file changed in game/scripts, game/scenes, game/materials, game/tests, game/specs, game/translations, game/project.godot; not committed. The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item.
+
+## Pass 20: scan (2026-12-13T00:17:32-05:00)
+
+Unit results from `game/reports/_runs/20261212-235215/unit.log`. 0 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| CFG Config and Dev mode | change | Patricia | missing AMBIGUOUS | ✗ dev button +1 Deep Frame (free), ✗ dev button +1 Artisanal (free), ✗ dev button +1 Overflow (free), ✗ dev button Save now, ✗ dev button Delete save, ✗ dev button Away 1 h, ✗ dev button  buttons follow  |
+
+No score changed.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- CFG: Config and Dev mode
+  - Question: The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item.
+
+Next: **T.1** (score 1.86: housekeeping/handoff; cost 0.14 (Quinn)), with T1.1, T10.1.
+
+### Step: T.1, T1.1, T10.1 (2026-12-13T00:17:32-05:00)
+
+- Brief for Quinn: `game/reports/goal/0.4/briefs/T.1-quinn.md` (19872 chars)
+- Budget guard for Quinn: allow (reading 5 min old)
+
+**Quinn** (2,392,801 tokens, 39 turns, 269 s):
+
+I wrote the Long Fork (T1.1) and save/load (T10.1) tests. Nothing was run, and the Godot parse check wasn't possible because `godot` isn't on PATH. `test_registry.py` passes (437 tests registered).
+
+**Files**
+- New: `tests/test_helpers_21.gd`, `tests/test_longfork.gd`, `tests/test_save.gd`.
+- Edited: `tests/run_tests.gd` (extends `test_save.gd`, 0.4 group comment, 9 tests) and `tests/mutations.json` (14 mutations).
+- T.1 already holds: `_mk_main` forces `show_hint`, `juice_enabled` and `save_enabled` false.
+
+**Nodes and hooks used**
+- `UncapFork` with `Head` and `LongHead`, and `Honeycomb`.
+- `main.save_game` (`save_path`, `save()`, `load_game()`), plus `Hive`, `Centrifuge`, `Truck`, `Pile`.
+
+**Open questions**
+- Item 1: does the head swap when the Long Fork is bought mid-zoom, or only on the next press? I test it at launch and on press.
+- Item 10: does the first-time hint's saved flag need a test? It isn't in T10.1, so I skipped it.
+- Item 10: what do the interval and purchase saves do mid-sale? No test written.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 30`; model calls 30 (cap 30; CLI num_turns 39); end `success`
+
+- Tests this round (11): calls a helper changed in `tests/mutations.json` (2): `t_every_mutation_find_occurs_exactly_once_in_its_file`, `t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught`; calls a helper changed in `tests/test_helpers_21.gd` (6): `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`; calls a helper changed in `tests/test_longfork.gd` (1): `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`; changed in `tests/run_tests.gd` (9): `t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice`, `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`, `t_long_head_visible_and_head_hidden_only_while_owned_twice`, `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`; changed in `tests/test_longfork.gd` (3): `t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice`, `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`, `t_long_head_visible_and_head_hidden_only_while_owned_twice`; changed in `tests/test_save.gd` (6): `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`
+- Check `contract`: PASS
+- Check `tests`: FAIL (exit 1)
+
+```
+FAIL    unit      10 passed, 1 failed  (godot exit 1, 1029 noise lines dropped)  game/reports/_runs/20261213-002211/unit.log
+    FAIL  t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice  step setup: a batch is in progress (cranking, done or bottling)  (1161 ms)
+    ERROR: Parameter "m" is nulTIME  t_save_away_truck_loads_home_with_its_money_credited_twice  1554 ms wall
+```
+
+#### Fix round 1: to Quinn (the failing tests are ones this step wrote)
+
+- Brief for Quinn: `game/reports/goal/0.4/briefs/T.1-fix1-quinn.md` (17574 chars)
+- Budget guard for Quinn: allow (reading 12 min old)
+
+**Quinn** (249,489 tokens, 13 turns, 20 s):
+
+Two edits in `game/tests/test_save.gd`. I ran nothing.
+
+**`t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`**
+- The test called `begin_crank()` right after the bucket filled.
+- `centrifuge.gd` lines 393-395 only queue the crank while the lid isn't fully on, so the state stayed FULL.
+- Spec 0.3.2 item 11 says no spin starts before the lid is on. That's a test bug, not a game bug.
+- Fix: added the shared `_land_lid(cent)` call before `begin_crank`.
+
+**`t_save_away_truck_loads_home_with_its_money_credited_twice`**
+- The failure shows only `Parameter "m" is null`, and I can't tell where it comes from from the log or the code.
+- I did not guess a fix. I extended the "step away: the truck left" message with a `diag:` part. It prints `away`, `held_money`, `loaded_jars`, `capacity` and the sale amount.
+- The next check will print it.
+
+No open `(designer)` questions.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 9 (cap 15; CLI num_turns 13); end `success`
+
+- Check `scope`: PASS
+- Check `visual numbers`: PASS
+- Tests this round (11): calls a helper changed in `tests/mutations.json` (2): `t_every_mutation_find_occurs_exactly_once_in_its_file`, `t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught`; calls a helper changed in `tests/test_helpers_21.gd` (6): `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`; calls a helper changed in `tests/test_longfork.gd` (1): `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`; changed in `tests/run_tests.gd` (9): `t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice`, `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`, `t_long_head_visible_and_head_hidden_only_while_owned_twice`, `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`; changed in `tests/test_longfork.gd` (3): `t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice`, `t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice`, `t_long_head_visible_and_head_hidden_only_while_owned_twice`; changed in `tests/test_save.gd` (6): `t_save_away_truck_loads_home_with_its_money_credited_twice`, `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`, `t_save_disabled_writes_no_file_and_reads_none_twice`, `t_save_full_farm_roundtrip_equal_on_every_saved_field_twice`, `t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice`, `t_save_on_app_pause_writes_the_file_twice`; last failures (1): `t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice`
+- Check `contract`: PASS
+- Check `tests`: PASS
+- Check `mutations`: PASS
+- Green: checkpoint `11486dd` on `main`
+
+## Pass 21: scan (2026-12-13T00:32:04-05:00)
+
+Unit results from `game/reports/_runs/20261212-235215/unit.log`. 26 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (28 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 Long Fork: one sweep uncaps the whole frame | change | Patricia, Bob | done | 11/11 present: ✓ node LongHead, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ... |
+| C2 The centrifuge motor | change | Patricia, Bob | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C3 The auto-scraper | change | Patricia, Bob | done | 11/11 present: ✓ node ScraperHead, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twi ... |
+| C4 The capacity pause ends; the after-automation tool bonuses g | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C5 Deep Frame: more jars per frame | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C6 Deep Frame: deeper frames and the zoom framing | change | Patricia, Bob | partial (built, waits on its tests) | 13/14 present: ✗ node FrameBar, ✓ node FrameBar1, ✓ node FrameBarDeep1, ✓ node FrameBarDeep5, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ te ... |
+| C7 Artisanal Branding: a higher jar price | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C8 The "artisanal quality" line in the sale summary | change | Patricia, Bob | done | 15/15 present: ✓ node SummaryArtisanalLabel, ✓ node SummaryColumn, ✓ node SummaryJarsLabel, ✓ node SummaryTotalLabel, ✓ node SummaryValueLabel, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column ... |
+| C9 Overflow Storage | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C10 Save and load | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C11 Offline earnings at the free 4 h cap | change | Patricia | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C12 The Welcome back sheet | change | Patricia, Bob | done | 15/15 present: ✓ node AwayLabel, ✓ node CapLabel, ✓ node EarnedLabel, ✓ node PopupLayer, ✓ node WelcomeBackOkButton, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only ... |
+| C13 The Shop's Tree B rows split over three tabs | change | Patricia, Bob | done | 13/13 present: ✓ node TabHive, ✓ node TabMachines, ✓ node TabSales, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and ... |
+| CFG Config and Dev mode | change | Patricia | partial AMBIGUOUS | 9/16 present: ✗ dev button +1 Deep Frame (free), ✗ dev button +1 Artisanal (free), ✗ dev button +1 Overflow (free), ✗ dev button Save now, ✗ dev button Delete save, ✗ dev button Away 1 h, ✗ dev button  buttons follow , ✓ test t_long_fork_cost_gate_and_bu ... |
+| T.1 every run sets `show_hint = false`, `juice_enabled = false`  | test | Quinn | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T1.1 item 1: Long Fork's cost is 200 and its row is locked below  | test | Quinn | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T2.1 item 2: the motor is locked below Gearing 2; with it owned,  | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T3.1 item 3: the auto-scraper is locked until the Long Fork is ow | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T4.1 item 4: at Gearing 5 with the motor bought (toggle off), the | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T5.1 item 5: Deep Frame's cost equals `floor(150 × 1.45^level)` f | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T6.1 item 6: at Deep Frame 1 a frame has 4 rows and at 0 it has 2 | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T7.1 item 7: Artisanal's cost equals `floor(60 × 1.25^level)` for | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T8.1 item 8: after a Sell press of 10 jars at Artisanal 2, `Summa | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T9.1 item 9: at Overflow Storage 0..3 with Deep Frame 0, `overflo | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T10.1 item 10: a farm with money, levels, phase 2, Habitat Health, | test | Quinn | done | 10/10 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T11.1 item 11: with a stamp 2 h old and no automation, the hive ga | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T12.1 item 12: after Play with 1 h counted, `WelcomeBackSheet` is  | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T13.1 item 13: the seven tabs in order; each upgrade id in its tab | test | Quinn | done | 9/9 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+
+Nothing left to build.
+
+### Ambiguous (not scored; built after the designer answers)
+
+- CFG: Config and Dev mode
+  - Question: The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item.
+
+## Waiting for the designer
+
+Every goal left waits on an open question (Process 1):
+
+- CFG: Config and Dev mode
+  - The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item.
+
+Answer each in the spec, or mark it "(answered: ...)" in the handoff, then rerun `goal_agent.py 0.4-full-automation.md --note "<the answer>"`.
+
 ## Result
 
-C8 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 152 lookups in 180 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 428 registered tests match 428 functions). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
+Last invocation (2026-12-13T00:32:04-05:00): waiting-designer.
 
-Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
+Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 
 | Call | Total processed | Final context | Turns | Duration |
 |---|---|---|---|---|
@@ -3088,4 +3279,8 @@ Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 | Quinn, C8 fix 1 | 59,086 | 21,725 | 3 | 10 s |
 | Bob, C8 fix 2 | 15,660 | 15,660 | 1 | 4 s |
 | Quinn, C8 fix 2 | 79,770 | 22,142 | 4 | 9 s |
-| **Total** | **18,999,547** | | | |
+| Quinn, CFG | 16,686 | 16,686 | 1 | 3 s |
+| Patricia, CFG | 30,247 | 15,934 | 2 | 5 s |
+| Quinn, T.1, T1.1, T10.1 | 2,392,801 | 122,624 | 39 | 269 s |
+| Quinn, T.1, T1.1, T10.1 fix 1 | 249,489 | 32,201 | 13 | 20 s |
+| **Total** | **21,688,770** | | | |

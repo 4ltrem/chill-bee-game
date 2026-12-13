@@ -1027,6 +1027,27 @@
   "C8": {
    "run": "0.4",
    "at": "2026-12-13T00:06:52-05:00"
+  },
+  "CFG": {
+   "run": "0.4",
+   "at": "2026-12-13T00:17:31-05:00",
+   "held": "The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item.",
+   "text": "da39a3ee5e6b"
+  },
+  "T.1": {
+   "run": "0.4",
+   "at": "2026-12-13T00:31:52-05:00",
+   "commit": "11486dd"
+  },
+  "T1.1": {
+   "run": "0.4",
+   "at": "2026-12-13T00:31:52-05:00",
+   "commit": "11486dd"
+  },
+  "T10.1": {
+   "run": "0.4",
+   "at": "2026-12-13T00:31:52-05:00",
+   "commit": "11486dd"
   }
  }
 }

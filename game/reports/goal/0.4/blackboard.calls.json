@@ -598,5 +598,37 @@
   "turns": 4,
   "seconds": 9,
   "transcripts": "_meta/sessions/runs/2026-12-12-goal-0.4"
+ },
+ {
+  "call": "Quinn, CFG",
+  "tokens": 16686,
+  "final": 16686,
+  "turns": 1,
+  "seconds": 3,
+  "transcripts": "_meta/sessions/runs/2026-12-13-goal-0.4"
+ },
+ {
+  "call": "Patricia, CFG",
+  "tokens": 30247,
+  "final": 15934,
+  "turns": 2,
+  "seconds": 5,
+  "transcripts": "_meta/sessions/runs/2026-12-13-goal-0.4"
+ },
+ {
+  "call": "Quinn, T.1, T1.1, T10.1",
+  "tokens": 2392801,
+  "final": 122624,
+  "turns": 39,
+  "seconds": 269,
+  "transcripts": "_meta/sessions/runs/2026-12-13-goal-0.4"
+ },
+ {
+  "call": "Quinn, T.1, T1.1, T10.1 fix 1",
+  "tokens": 249489,
+  "final": 32201,
+  "turns": 13,
+  "seconds": 20,
+  "transcripts": "_meta/sessions/runs/2026-12-13-goal-0.4"
  }
 ]
