@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: stopped
+result: waiting-tests
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -3210,14 +3210,28 @@ contract: 0 emitted signals unheard
 contract: 0 looked-up names used twice
 test_registry: OK, 437 registered tests match 437 functions
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md` (the run had stopped: `stopped`).
+Branch `main`: stays on it.
+
+## Pass 22: scan (2026-12-13T00:32:58-05:00)
+
+Unit results from `game/reports/_runs/20261212-235215/unit.log`. 26 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (1 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| CFG Config and Dev mode | change | Patricia | partial (built, waits on its tests) | 10/17 present: ✗ dev button +1 Deep Frame (free), ✗ dev button +1 Artisanal (free), ✗ dev button +1 Overflow (free), ✗ dev button Save now, ✗ dev button Delete save, ✗ dev button Away 1 h, ✗ dev button  buttons follow , ✓ test t_long_fork_cost_gate_and_bu ... |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
+
 ## Result
 
-CFG accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
-docs agree with code and config
-contract: 152 lookups in 180 top-level scenes, 0 unresolved
-contract: 0 emitted signals unheard
-contract: 0 looked-up names used twice
-test_registry: OK, 437 registered tests match 437 functions). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
+Last invocation (2026-12-13T00:32:58-05:00): waiting-tests.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 

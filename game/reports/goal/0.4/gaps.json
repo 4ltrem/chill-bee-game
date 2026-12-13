@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-13T00:32:04-05:00",
+ "at": "2026-12-13T00:32:58-05:00",
  "unit_log": "game/reports/_runs/20261212-235215/unit.log",
  "goals": {
   "C1": {
@@ -1205,14 +1205,17 @@
      "name": "t_save_on_app_pause_writes_the_file_twice",
      "ok": true,
      "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.4",
+     "ok": true
     }
    ],
-   "built": false,
-   "waits_on_tests": false,
-   "questions": [
-    "The agents changed no file for CFG and the checks were already green, so it is not built. Their replies on the board (step CFG, 2026-12-13T00:17:31-05:00) say why; answer by editing the spec item."
-   ],
-   "ambiguous": true
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
   },
   "T.1": {
    "kind": "test",
@@ -2291,7 +2294,5 @@
   }
  },
  "order": [],
- "ambiguous": [
-  "CFG"
- ]
+ "ambiguous": []
 }
