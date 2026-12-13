@@ -45,6 +45,7 @@ import live  # noqa: E402
 import run_lock  # noqa: E402
 
 BASELINE_SHARDS = 4   # Godot processes for the unmutated baseline run (godot_run.run_sharded)
+BASELINE_TIME_SCALE = "6"   # the checkpoint speed (test-speed-fixes); shard timeouts are sized for it
 
 
 def failed_tests(result):
@@ -157,10 +158,12 @@ def main(argv=None):
                            for t in m.get("expect") or []})
         red_before = set()
         if expected:   # the baseline: an expected test that fails unmutated catches every mutation for free
-            # sharded at x1, each shard timed by its test count: one process for ~280 tests overran the 900 s
-            # timeout, the TIMEOUT marked every expected test red and every mutation read BROKEN (12/12 full run)
-            base = godot_run.run_sharded(copy, logdir, BASELINE_SHARDS, env={"CB_ONLY": ",".join(expected)})
-            red_before = failed_tests(base) if base["status"] != "TIMEOUT" else set(expected)
+            # sharded at the checkpoint's x6: at x1 one process (12/12) and then 4 shards (12/13) overran their timeouts,
+            # sized for x6, and every mutation read BROKEN. merge_shards writes `FAIL <name> TIMEOUT` for each test a
+            # shard never reported, so failed_tests() is exact even on a timeout: no blanket "all expected are red"
+            base = godot_run.run_sharded(copy, logdir, BASELINE_SHARDS,
+                                         env={"CB_ONLY": ",".join(expected), "CB_TIME_SCALE": BASELINE_TIME_SCALE})
+            red_before = failed_tests(base)
             print(f"mutate baseline: {len(expected)} expected tests, {len(red_before)} already failing",
                   file=sys.stderr, flush=True)
             for line in base.get("fails") or []:   # the temp copy's logs are deleted, so show why each baseline test failed
@@ -171,6 +174,10 @@ def main(argv=None):
                 rows.append((m["name"], "SKIPPED", "budget"))
                 continue
             path = os.path.join(copy, m["file"])
+            if not os.path.isfile(path):   # a renamed or deleted script (quick_buy.gd, 12/13) crashed the whole run
+                rows.append((m["name"], "BROKEN", f"file not found: {m['file']}"))
+                all_caught = False
+                continue
             original = open(path, encoding="utf-8").read()
             count = original.count(m["find"])
             if count != 1:

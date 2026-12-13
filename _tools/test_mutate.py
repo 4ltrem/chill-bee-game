@@ -38,13 +38,13 @@ class BudgetTest(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def run_main(self, budget, setup_secs=1000, mutation_secs=60):
+    def run_main(self, budget, setup_secs=1000, mutation_secs=60, baseline=None):
         clock = [0.0]
 
         def fake_run_sharded(copy, logdir, n, env=None):   # the baseline: setup takes far longer than the budget
-            self.assertEqual((n, env), (mutate.BASELINE_SHARDS, {"CB_ONLY": "t_a,t_b,t_c"}))
+            self.assertEqual((n, env), (mutate.BASELINE_SHARDS, {"CB_ONLY": "t_a,t_b,t_c", "CB_TIME_SCALE": "6"}))
             clock[0] += setup_secs
-            return {"status": "PASS", "fails": []}
+            return baseline or {"status": "PASS", "fails": []}
 
         def fake_run_suite(suite, copy, logdir, timeout, env=None, log_name=""):
             clock[0] += mutation_secs
@@ -56,8 +56,25 @@ class BudgetTest(unittest.TestCase):
                 mock.patch.object(mutate.godot_run, "run_sharded", side_effect=fake_run_sharded) as sh, \
                 mock.patch.object(mutate.live, "event"), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-            code = mutate.main(["--file", self.mfile, "--root", self.root, "--budget", str(budget)])
+            code = mutate.main(["--file", self.mfile, "--root", self.root] + ([] if budget is None else ["--budget", str(budget)]))
         return code, out.getvalue(), sh.call_count + rs.call_count
+
+    def test_baseline_timeout_marks_only_unreported_tests_red(self):
+        # 12/13: a timed-out baseline marked every expected test red, so every mutation read BROKEN
+        code, out, _ = self.run_main(budget=None, baseline={"status": "TIMEOUT", "fails": ["FAIL  t_b  TIMEOUT"]})
+        self.assertIn("CAUGHT  mA: failed: t_a", out)
+        self.assertIn("BROKEN  mB: already failing without the mutation: t_b", out)
+        self.assertIn("CAUGHT  mC: failed: t_c", out)
+
+    def test_missing_file_is_broken_not_a_crash(self):
+        # 12/13: a mutation on a deleted script (quick_buy.gd) raised FileNotFoundError and ended the run
+        rows = json.loads(Path(self.mfile).read_text(encoding="utf-8"))
+        rows[0]["file"] = "scripts/gone.gd"
+        Path(self.mfile).write_text(json.dumps(rows), encoding="utf-8")
+        code, out, _ = self.run_main(budget=None)
+        self.assertIn("BROKEN  mA: file not found: scripts/gone.gd", out)
+        self.assertIn("CAUGHT  mC: failed: t_c", out)
+        self.assertEqual(code, 1)
 
     def test_budget_starts_after_setup_and_first_mutation_always_runs(self):
         # setup (1000 s) is far past the 100 s budget; the budget counts from after it:
