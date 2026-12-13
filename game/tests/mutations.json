@@ -4366,5 +4366,117 @@
   "replace": "\"find\": \"Economy.buy(_nxt)\"",
   "expect": ["t_every_mutation_find_occurs_exactly_once_in_its_file"],
   "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: the Long Fork's column rule is dropped (a covered column no longer uncaps whole)",
+  "file": "scripts/honeycomb.gd",
+  "find": "if cells[j] == CAPPED and long_cols.has(j / rows):",
+  "replace": "if false:",
+  "expect": ["t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: the column rule applies without the Long Fork",
+  "file": "scripts/honeycomb.gd",
+  "find": "var has_long: bool = owns_long_fork()",
+  "replace": "var has_long: bool = true",
+  "expect": ["t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: the Long Fork costs one dollar too much",
+  "file": "scripts/economy.gd",
+  "find": "\"long_fork\": return floori(config.long_fork_cost)",
+  "replace": "\"long_fork\": return floori(config.long_fork_cost) + 1",
+  "expect": ["t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: the Long Fork stays locked at its unlock level",
+  "file": "scripts/economy.gd",
+  "find": "level(\"heated_fork\") < config.long_fork_unlock_heated_level",
+  "replace": "level(\"heated_fork\") <= config.long_fork_unlock_heated_level",
+  "expect": ["t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: Head stays visible with the Long Fork",
+  "file": "scripts/uncap_fork.gd",
+  "find": "n.visible = not use_long",
+  "replace": "n.visible = true",
+  "expect": ["t_long_head_visible_and_head_hidden_only_while_owned_twice", "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 1 T1.1: LongHead never shows",
+  "file": "scripts/uncap_fork.gd",
+  "find": "l.visible = use_long",
+  "replace": "l.visible = false",
+  "expect": ["t_long_head_visible_and_head_hidden_only_while_owned_twice", "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: the save drops the truck's crate jars",
+  "file": "scripts/truck.gd",
+  "find": "\"crate\": crate_jars, \"held\": held_money}",
+  "replace": "\"crate\": 0, \"held\": held_money}",
+  "expect": ["t_save_full_farm_roundtrip_equal_on_every_saved_field_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: the save drops Habitat Health",
+  "file": "scripts/economy.gd",
+  "find": "\"habitat\": habitat_health, \"thriving\": _thriving_fired}",
+  "replace": "\"habitat\": config.habitat_health_start, \"thriving\": _thriving_fired}",
+  "expect": ["t_save_full_farm_roundtrip_equal_on_every_saved_field_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: the save drops the hive's pending honey",
+  "file": "scripts/hive.gd",
+  "find": "\"pending\": _pending}",
+  "replace": "\"pending\": 0.0}",
+  "expect": ["t_save_full_farm_roundtrip_equal_on_every_saved_field_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: a loaded away truck forgets its held money",
+  "file": "scripts/truck.gd",
+  "find": "held_money = maxi(int(d.get(\"held\", 0)), 0)",
+  "replace": "held_money = 0",
+  "expect": ["t_save_away_truck_loads_home_with_its_money_credited_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: a newer-version file is loaded",
+  "file": "scripts/save_game.gd",
+  "find": "if int(data[\"version\"]) > SAVE_VERSION:",
+  "replace": "if false:",
+  "expect": ["t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: saving ignores save_enabled",
+  "file": "scripts/save_game.gd",
+  "find": "return Economy.config.save_enabled",
+  "replace": "return true",
+  "expect": ["t_save_disabled_writes_no_file_and_reads_none_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: the app pause no longer saves",
+  "file": "scripts/save_game.gd",
+  "find": "if what == NOTIFICATION_APPLICATION_PAUSED or what",
+  "replace": "if what",
+  "expect": ["t_save_on_app_pause_writes_the_file_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 item 10 T10.1: a batch in progress loads as a bucket still loading",
+  "file": "scripts/centrifuge.gd",
+  "find": "_set_state(State.FULL if closed else",
+  "replace": "_set_state(State.LOADING if closed else",
+  "expect": ["t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice", "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice"],
+  "suite": "unit"
  }
 ]

@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_mutation_finds.gd"
+extends "res://tests/test_save.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -346,6 +346,12 @@ func _run() -> void:
 		"t_flight_icon_path_is_flight_n_of_the_level_buy_gives_and_file_exists_twice",
 		# 0.3.6 item 3 (written from game/specs/0.3.6-after-final-polish.md before the code; test_mutation_finds.gd): the fixed Settings mutation and every find exists (T3.1)
 		"t_settings_choice_never_saved_mutation_matches_the_current_save_line_and_is_expected_caught", "t_every_mutation_find_occurs_exactly_once_in_its_file",
+		# 0.4 items 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 (written from game/specs/0.4-full-automation.md before the code; test_longfork.gd and test_save.gd, helpers in test_helpers_21.gd): the Long Fork (T1.1) and save and load (T10.1)
+		"t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice", "t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice",
+		"t_long_head_visible_and_head_hidden_only_while_owned_twice",
+		"t_save_full_farm_roundtrip_equal_on_every_saved_field_twice", "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
+		"t_save_away_truck_loads_home_with_its_money_credited_twice", "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+		"t_save_disabled_writes_no_file_and_reads_none_twice", "t_save_on_app_pause_writes_the_file_twice",
 		# post-final play-test row 20 (0.3.5; test_loadloop.gd): the pile reloads the bucket after every spin at 5x
 		"t_row20_pile_reloads_bucket_after_every_spin_at_speed", "t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns",
 	]
