@@ -1,0 +1,100 @@
+BROKEN  hive lid lifts only half the height: `find` occurs 0 times in scripts/lid_motion.gd
+BROKEN  no summary after Sell: `find` occurs 0 times in scripts/main.gd
+BROKEN  summary button reads Continue: `find` occurs 2 times in scenes/main.tscn
+BROKEN  zoom camera too tight (option A): `find` occurs 0 times in scripts/default_config.tres
+BROKEN  ground stops short of the truck: `find` occurs 0 times in scenes/main.tscn
+BROKEN  zoom_size 12 shrinks the cells below 20 px: `find` occurs 0 times in scripts/default_config.tres
+MISSED  first zoom too far out: cells under min_cell_px: still passing: t_camera_first_zoom_cells
+BROKEN  camera pan takes half the seconds: `find` occurs 4 times in scripts/main.gd
+MISSED  second stop HUD: top info not fitted around hive: still passing: t_camera_second_stop_hud_clear
+BROKEN  Harvest icon not moved at the second stop: `find` occurs 0 times in scripts/main.gd
+BROKEN  Spin icon not moved at the second stop: `find` occurs 0 times in scripts/main.gd
+BROKEN  Back does nothing at the second stop: `find` occurs 0 times in scripts/main.gd
+MISSED  ground shrunk back to 13 x 13 (truck floats off the land): still passing: t_layout_truck_wheels_on_ground
+BROKEN  Spin anchored on the Fork's anchor: `find` occurs 0 times in scenes/main.tscn
+BROKEN  no pan after the last frame: `find` occurs 0 times in scripts/main.gd
+BROKEN  Spin hidden in the first zoom: `find` occurs 0 times in scripts/main.gd
+BROKEN  Closing the zoom with a full bucket does not pan: `find` occurs 0 times in scripts/main.gd
+BROKEN  flower patch skips the colour override: `find` occurs 0 times in scripts/flower_patch.gd
+BROKEN  0.1.4 a per-view offset moves the buttons off their anchors: `find` occurs 0 times in scripts/floating_icon.gd
+BROKEN  0.1.4 buttons are not nudged clear of each other: `find` occurs 0 times in scripts/floating_icon.gd
+BROKEN  0.1.4 Harvest shows at the second stop: `find` occurs 0 times in scripts/main.gd
+BROKEN  0.1.4 item 10 the in-hive comb cells are packed at 0.7 pitch, not edge to edge: `find` occurs 0 times in scripts/hive_comb_view.gd
+MISSED  0.1.4 item 12 the motor is owned from the start: still passing: t_no_motor_in_phase_1
+BROKEN  0.1.4 item 12 a full bucket in the first zoom is cranked at once: `find` occurs 0 times in scripts/main.gd
+BROKEN  0.1.4 item 12 the reload after a pour spins in the farm view whatever the motor: `find` occurs 0 times in scripts/main.gd
+MISSED  0.1.4 item 13 CentrifugeLabel is not moved off Spin and Back: still passing: t_centrifuge_label_on_centrifuge
+MISSED  0.1.4 T14.2 one grid column fewer, so the cells no longer fill the frame: still passing: t_raised_frame_cells_fill_and_size
+MISSED  0.1.4 T15.2 Spin is hidden in the farm view while a crank is paused: still passing: t_crank_pauses_on_back_and_resumes_on_spin, t_paused_crank_never_finishes_in_farm_view
+MISSED  0.1.4 item 20 Harvest treats Spin as a blocker again: still passing: t_harvest_holds_anchor_spin_below
+BROKEN  0.2 item 1 a buy takes one dollar too many: `find` occurs 0 times in scripts/economy.gd
+BROKEN  0.2 item 1 the level text drops the max: `find` occurs 0 times in scripts/shop_ui.gd
+BROKEN  0.2 item 1 the shop list is taller than the screen: `find` occurs 0 times in scenes/main.tscn
+BROKEN  0.2 item 3 the fork reach ignores the Heated level: `find` occurs 0 times in scripts/honeycomb.gd
+MISSED  0.2 item 3 level 0 uncaps the neighbours too: still passing: t_fork_reach_by_level
+BROKEN  0.2 item 3 the yield bonus applies without the auto-scraper: `find` occurs 0 times in scripts/honeycomb.gd
+BROKEN  0.2 item 3 the fork stays after the drag ends: `find` occurs 0 times in scripts/uncap_fork.gd
+BROKEN  0.2 item 3 the fork never shows on a second drag: `find` occurs 0 times in scripts/uncap_fork.gd
+BROKEN  0.2 item 4 the motor cut applies without the motor: `find` occurs 0 times in scripts/centrifuge.gd
+BROKEN  0.2 item 7 any upgrade sets phase 2: `find` occurs 0 times in scripts/economy.gd
+BROKEN  0.2 item 7 Auto-Sell never sets phase 2: `find` occurs 0 times in scripts/economy.gd
+BROKEN  0.2 item 7 phase 2 announced on every set: `find` occurs 0 times in scripts/economy.gd
+BROKEN  0.2 item 7 toast shows every time: `find` occurs 0 times in scripts/farm_ui.gd
+BROKEN  0.2 item 8 French title left empty in the CSV: `find` occurs 2 times in translations/journal.csv
+MISSED  0.2 item 8 panel text not refreshed on reopen: still passing: t_journal_panel_text_matches_csv_twice
+BROKEN  0.2 item 13 pending departure never cleared (second run differs): `find` occurs 0 times in scripts/truck.gd
+BROKEN  0.2 item 14 a scroll container returns around the rows: `find` occurs 0 times in scenes/main.tscn
+BROKEN  0.2 item 10 fork keeps its shrunk scale after the return: `find` occurs 0 times in scripts/uncap_fork.gd
+BROKEN  0.2 item 10 release leaves the fork on screen: `find` occurs 0 times in scripts/uncap_fork.gd
+MISSED  0.3.1 item 8 leave step: Back with the Tools sheet open does not close it: still passing: t_tools_second_stop_sheet_gearing_spigot_buy_blocks_exits_twice
+MISSED  0.3.1 item 8 the Tools icon shows on the farm view too: still passing: t_tools_icon_first_zoom_place_and_farm_view_twice, t_tools_icon_second_stop_place_and_farm_view_twice
+BROKEN  0.3.1 item 8 the second stop's Tools sheet lists Gearing only: `find` occurs 0 times in scripts/shop_ui.gd
+BROKEN  0.3.1 item 8 the first zoom's Tools sheet lists Gearing with the fork: `find` occurs 0 times in scripts/shop_ui.gd
+BROKEN  0.3.1 item 8 the Tools sheet shows the tabs: `find` occurs 0 times in scripts/shop_ui.gd
+MISSED  0.3.1 item 8 the French Tools label is not translated: still passing: t_tools_label_and_title_read_outils_in_french
+BROKEN  0.3 item 1 the overlay is dropped at launch even with show_welcome on: `find` occurs 0 times in scripts/main.gd
+BROKEN  0.3 item 1 show_welcome false is ignored: the overlay and the idle world stay: `find` occurs 0 times in scripts/main.gd
+MISSED  0.3 item 1 the Play button shows the raw key (not through the translation): still passing: t_welcome_shows_title_and_play_only
+BROKEN  0.3 item 2 leave step: a new farm cannot reach thriving again: `find` occurs 2 times in scripts/economy.gd
+BROKEN  0.3 item 2 the + does not open the Shop: `find` occurs 0 times in scripts/habitat_pill.gd
+MISSED  0.3 item 5 victory ignores the delay: still passing: t_victory_delay_show_close_once_per_farm
+MISSED  0.3 item 5 victory shows again in the same farm: still passing: t_victory_delay_show_close_once_per_farm
+MISSED  0.3 item 5 victory ignores the farm view: still passing: t_victory_waits_for_farm_view
+BROKEN  0.3 item 2 the number never refreshes: `find` occurs 0 times in scripts/habitat_pill.gd
+BROKEN  0.3 item 4 twice step: the toast shows only once per session: `find` occurs 0 times in scripts/farm_ui.gd
+BROKEN  0.3 item 4 the Journal button shows below thriving: `find` occurs 0 times in scripts/journal_ui.gd
+BROKEN  icons: Sell lands on the top info bar at the second stop: `find` occurs 0 times in scripts/floating_icon.gd
+MISSED  0.3.1 item 4 the hint shows under the welcome overlay: still passing: t_hint_waits_for_play_then_starts_twice
+BROKEN  0.3.1 item 4 Skip does not end the hint: `find` occurs 0 times in scripts/hint.gd
+MISSED  0.3.1 item 4 twice step: the second farm starts with the first one's progress kept: still passing: t_hint_steps_follow_state_in_order_twice
+MISSED  0.3.1 item 4 the bubble covers its own target: still passing: t_hint_waits_for_play_then_starts_twice, t_hint_steps_follow_state_in_order_twice
+MISSED  0.3.1 item 4 the bubble overlaps the toasts' place: still passing: t_hint_hidden_under_journal_and_victory_twice
+BROKEN  0.3.1 item 4 the Skip target is 60 px: `find` occurs 0 times in scenes/main.tscn
+MISSED  0.3.1 item 4 planting the first patch does not end the hint: still passing: t_hint_shop_only_plant_above_sheet_ends_on_patch
+MISSED  0.3.2 item 17 the shell no longer follows Godot's load progress: still passing: t_web_shell_is_branded_loader_with_progress
+BROKEN  0.3.2 item 17 the shell drops the honey gold: `find` occurs 3 times in web/shell.html
+MISSED  0.3.2 item 2 Tab text: the equal-width tabs clip their text: still passing: t_tab_text_fits_its_button_english_and_french
+BROKEN  0.3.2 item 2 Gear under sheets: the gear stays while a sheet is open: already failing without the mutation: t_gear_hidden_under_every_sheet_and_panel_twice
+MISSED  0.3.2 item 3 T1.1: the Journal icon is moved onto the ShopButton: still passing: t_journal_icon_clears_shop_button_skip_icon_hive_count_and_anchors
+BROKEN  0.3.2 item 3 T3.1: the Shop rows refresh on the first money change only: `find` occurs 0 times in scripts/shop_ui.gd
+BROKEN  0.3.2 item 3 T3.1: the compact panel shows the tabs: `find` occurs 0 times in scripts/shop_ui.gd
+MISSED  0.3.2 item 3 T3.6: the victory shows over an open Settings sheet: still passing: t_victory_waits_for_journal_and_settings_panel_then_shows_twice
+BROKEN  0.3.2 item 6 (FIND TO ALIGN): the planted patch does not end the hint when bought from the bar: file not found: scripts/quick_buy.gd
+BROKEN  0.3.2 item 6 (FIND TO ALIGN): the Dev Bottom slot button does not change the config: `find` occurs 0 times in scripts/dev_panel.gd
+BROKEN  0.3.2 item 7 (FIND TO ALIGN): the Shop rows' PreviewTile node is renamed (no tile on any row): `find` occurs 0 times in scenes/main.tscn
+MISSED  0.3.2 item 7 (FIND TO ALIGN): the Shop rows are never given their picture: still passing: t_preview_every_shop_row_has_tile_at_left_in_build_style_twice, t_preview_tools_first_zoom_row_has_tile_twice
+BROKEN  0.3.2 item 7 (FIND TO ALIGN): the bar's tile keeps the first picture after a purchase (second step and second run): `find` occurs 0 times in scripts/preview_tile.gd
+BROKEN  0.3.3 item 15: the fork also uncaps the cell under the pointer, outside the head's footprint: `find` occurs 0 times in scripts/honeycomb.gd
+BROKEN  0.3.3 item 15: the footprint box ignores the Heated Fork growth (Heated 1 uncaps no more than 0): `find` occurs 0 times in scripts/honeycomb.gd
+MISSED  0.3.3 item 19: at max level the icon index runs past the max icon: still passing: t_quickbuy_preview_shows_icon_of_level_buy_gives_twice
+BROKEN  0.3.3 item 19: the ReachRing is half the uncap footprint wide: `find` occurs 0 times in scripts/uncap_fork.gd
+BROKEN  0.3.4 item 7: switching on never unmutes (the second run starts muted): `find` occurs 0 times in scripts/settings_ui.gd
+MISSED  0.3.4 item 7: the Music row has no French text (key falls back to English): still passing: t_settings_sound_music_rows_read_sons_musique_in_french_twice
+BROKEN  0.3.4 item 3 T3.1: min_gap is ignored (a sweep roars): `find` occurs 0 times in scripts/sfx_player.gd
+BROKEN  0.3.4 item 3 T3.1: a sale plays sale_coins twice: `find` occurs 0 times in scripts/sfx_player.gd
+BROKEN  0.3.4 item 6 T6.1: with no track file the player still plays a stream: `find` occurs 0 times in scripts/music_player.gd
+BROKEN  0.3.6 item 4: the replay drops every recorded drag motion, so the tines never cross the comb and the bucket stays empty: `find` occurs 0 times in tests/replay_core.gd
+BROKEN  0.3.6 item 4: the replay never feeds the last events (Back's press), so the zoom never closes (leave step): `find` occurs 0 times in tests/replay_core.gd
+BROKEN  0.3.5 item 6 T6.1: the bob stops working from the second sale on - twice step: `find` occurs 0 times in scripts/truck.gd
+BROKEN  0.3.6 item 2 T2.1: the head loop stops after the first material mesh, so only one tine is counted: `find` occurs 0 times in scripts/uncap_fork.gd
+mutate: 373 of 472 caught, 0 SKIPPED (budget)
