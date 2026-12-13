@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-tests
+result: paused
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -3267,9 +3267,75 @@ Nothing left to build.
 
 **Stop:** nothing ready to build (waiting-tests); not done: C6, CFG.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --note Main session: WelcomeBackSheet had no script in main.tscn (the sheet never showed); attached. Dev button tests 6/6, mutations 4/4 CAUGHT (_runs/20261213-010104, -010133).` (the run had stopped: `waiting-tests`).
+
+Designer's answer: Main session: WelcomeBackSheet had no script in main.tscn (the sheet never showed); attached. Dev button tests 6/6, mutations 4/4 CAUGHT (_runs/20261213-010104, -010133).
+Branch `main`: stays on it.
+
+## Pass 25: scan (2026-12-13T01:02:21-05:00)
+
+Unit results from `game/reports/_runs/20261213-004614/unit.log`. 28 of 28 goals done. Only what changed since the last pass is shown.
+
+### Gaps changed (28 of 28)
+
+| Goal | Kind | Owners | Status | Evidence |
+|---|---|---|---|---|
+| C1 Long Fork: one sweep uncaps the whole frame | change | Patricia, Bob | done | 16/16 present: ✓ node LongHead, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ... |
+| C2 The centrifuge motor | change | Patricia, Bob | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C3 The auto-scraper | change | Patricia, Bob | done | 16/16 present: ✓ node ScraperHead, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twi ... |
+| C4 The capacity pause ends; the after-automation tool bonuses g | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C5 Deep Frame: more jars per frame | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C6 Deep Frame: deeper frames and the zoom framing | change | Patricia, Bob | done | 19/19 present: ✓ node FrameBar1, ✓ node FrameBar5, ✓ node FrameBarDeep1, ✓ node FrameBarDeep5, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ t ... |
+| C7 Artisanal Branding: a higher jar price | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C8 The "artisanal quality" line in the sale summary | change | Patricia, Bob | done | 20/20 present: ✓ node SummaryArtisanalLabel, ✓ node SummaryColumn, ✓ node SummaryJarsLabel, ✓ node SummaryTotalLabel, ✓ node SummaryValueLabel, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column ... |
+| C9 Overflow Storage | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C10 Save and load | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C11 Offline earnings at the free 4 h cap | change | Patricia | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| C12 The Welcome back sheet | change | Patricia, Bob | done | 20/20 present: ✓ node AwayLabel, ✓ node CapLabel, ✓ node EarnedLabel, ✓ node PopupLayer, ✓ node WelcomeBackOkButton, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only ... |
+| C13 The Shop's Tree B rows split over three tabs | change | Patricia, Bob | done | 18/18 present: ✓ node TabHive, ✓ node TabMachines, ✓ node TabSales, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and ... |
+| CFG Config and Dev mode | change | Patricia | done | 21/21 present: ✓ dev button +1 Deep Frame (free), ✓ dev button +1 Artisanal (free), ✓ dev button +1 Overflow (free), ✓ dev button Save now, ✓ dev button Delete save, ✓ dev button Away 1 h, ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ ... |
+| T.1 every run sets `show_hint = false`, `juice_enabled = false`  | test | Quinn | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T1.1 item 1: Long Fork's cost is 200 and its row is locked below  | test | Quinn | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T2.1 item 2: the motor is locked below Gearing 2; with it owned,  | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T3.1 item 3: the auto-scraper is locked until the Long Fork is ow | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T4.1 item 4: at Gearing 5 with the motor bought (toggle off), the | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T5.1 item 5: Deep Frame's cost equals `floor(150 × 1.45^level)` f | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T6.1 item 6: at Deep Frame 1 a frame has 4 rows and at 0 it has 2 | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T7.1 item 7: Artisanal's cost equals `floor(60 × 1.25^level)` for | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T8.1 item 8: after a Sell press of 10 jars at Artisanal 2, `Summa | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T9.1 item 9: at Overflow Storage 0..3 with Deep Frame 0, `overflo | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T10.1 item 10: a farm with money, levels, phase 2, Habitat Health, | test | Quinn | done | 15/15 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T11.1 item 11: with a stamp 2 h old and no automation, the hive ga | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T12.1 item 12: after Play with 1 h counted, `WelcomeBackSheet` is  | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+| T13.1 item 13: the seven tabs in order; each upgrade id in its tab | test | Quinn | done | 14/14 present: ✓ test t_long_fork_cost_gate_and_buy_at_heated_fork_level_twice, ✓ test t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice, ✓ test t_long_head_visible_and_head_hidden_only_while_owned_twice, ✓ test t_save_fu ... |
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (done); not done: none.
+
+### Full suite (2026-12-13T01:02:21-05:00)
+
+- Check `full suite`: FAIL (exit 1)
+
+```
+FAIL    unit      441 passed, 1 failed  (godot exit 1, 20376 noise lines dropped)  game/reports/_runs/20261213-010221/unit.log
+    FAIL  t_gear_hidden_under_every_sheet_and_panel_twice  run 2 step SettingsPanel: open, the gear is hidden  (839 ms)
+    ERROR: Parameter "m" is nulTIME  t_truck_return_loads_crate  412 ms wall
+    ERROR: Parameter "m" is nuTIME  t_dev_backquote_opens  482 ms wall
+    ERROR: Parameter "m" is nTIME  t_dev_show_ui_bounds  534 ms wall
+    ERROR: Parameter "m" is TIME  t_speed_jar_cycle  13906 ms wall
+    ERROR: Parameter "m" isTIME  t_combs_visible_in_hive  997 ms wall
+```
+- Brief for Quinn: `game/reports/goal/0.4/briefs/suite-fix1-quinn.md` (1775 chars)
+
+**Paused:** Budget guard: weekly usage is 20% with 10% of the week gone, more than 10 points ahead of pace, so heavy agents (qa-build-engineer) wait (reading 12 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
+Run the same command again to resume.
+
 ## Result
 
-Last invocation (2026-12-13T00:56:44-05:00): waiting-tests.
+Last invocation (2026-12-13T01:13:36-05:00): paused.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 

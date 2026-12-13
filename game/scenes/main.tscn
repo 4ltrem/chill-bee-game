@@ -21,6 +21,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/uncapping_fork.tscn" id="uncap_fork_scene"]
 [ext_resource type="Script" path="res://scripts/modal_panel.gd" id="modal_panel_script"]
 [ext_resource type="PackedScene" path="res://scenes/props/auto_scraper.tscn" id="auto_scraper_scene"]
+[ext_resource type="Script" path="res://scripts/welcome_back_sheet.gd" id="welcome_back_sheet_script"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBox_wildflower"]
 bg_color = Color(0.97, 0.66, 0.78, 1)
@@ -1456,6 +1457,7 @@ text = "Close"
 
 [node name="WelcomeBackSheet" type="PanelContainer" parent="PopupLayer" groups=["modal_panels"]]
 visible = false
+script = ExtResource("welcome_back_sheet_script")
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1480,6 +1482,13 @@ theme_override_constants/margin_bottom = 24
 [node name="WelcomeBackColumn" type="VBoxContainer" parent="PopupLayer/WelcomeBackSheet/WelcomeBackMargin"]
 layout_mode = 2
 theme_override_constants/separation = 16
+
+[node name="WelcomeBackTitle" type="Label" parent="PopupLayer/WelcomeBackSheet/WelcomeBackMargin/WelcomeBackColumn"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 44
+text = "welcome_back_title"
+horizontal_alignment = 1
 
 [node name="AwayLabel" type="Label" parent="PopupLayer/WelcomeBackSheet/WelcomeBackMargin/WelcomeBackColumn"]
 layout_mode = 2

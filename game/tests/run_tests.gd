@@ -1,7 +1,7 @@
 # Quinn: the test runner. Tests live in test_*.gd, one file per area (each extends the one before it, test_base.gd first).
 #   Godot --headless --path game --script res://tests/run_tests.gd
 # See test_base.gd for the rules. Exit 0 only if every test passed AND "RAN n of n" printed with n == the number of tests.
-extends "res://tests/test_save.gd"
+extends "res://tests/test_devbuttons.gd"
 
 
 # Tests that stay at x1 (they read the wall clock on purpose). The ONE place; every other test runs at CB_TIME_SCALE. Empty since plan Q2
@@ -351,7 +351,10 @@ func _run() -> void:
 		"t_long_head_visible_and_head_hidden_only_while_owned_twice",
 		"t_save_full_farm_roundtrip_equal_on_every_saved_field_twice", "t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice",
 		"t_save_away_truck_loads_home_with_its_money_credited_twice", "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
-		"t_save_disabled_writes_no_file_and_reads_none_twice", "t_save_on_app_pause_writes_the_file_twice",
+		"t_dev_plus_one_deep_frame_free_raises_level_capped_twice", "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+		"t_dev_plus_one_overflow_free_raises_level_capped_twice", "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+		"t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+		"t_save_disabled_writes_no_file_and_reads_none_twice","t_save_on_app_pause_writes_the_file_twice",
 		# post-final play-test row 20 (0.3.5; test_loadloop.gd): the pile reloads the bucket after every spin at 5x
 		"t_row20_pile_reloads_bucket_after_every_spin_at_speed", "t_row20_back_while_reloaded_lid_lands_leaves_no_live_crank_and_spin_returns",
 	]

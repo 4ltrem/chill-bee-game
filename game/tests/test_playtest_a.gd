@@ -212,6 +212,7 @@ func t_gear_hidden_under_every_sheet_and_panel_twice() -> void:
 		await _pt_tap(gear)
 		ck(not _shown(gear), "%s step Settings: opened by the gear, the gear hides" % L)
 		(_nn(m, "SettingsPanel") as ModalPanel).close()
+		await create_timer(float(cv("sheet_slide_seconds")) + 0.1).timeout   # 12/13: a still-sliding panel is "visible", so the loop's open() returned early
 		await _frames(3)
 		ck(_shown(gear), "%s step Settings: the gear is back after the sheet closes" % L)
 		var seen: Array = []
@@ -224,6 +225,7 @@ func t_gear_hidden_under_every_sheet_and_panel_twice() -> void:
 			await _frames(3)
 			ck(not _shown(gear), "%s step %s: open, the gear is hidden" % [L, mp.name])
 			mp.close()
+			await create_timer(float(cv("sheet_slide_seconds")) + 0.1).timeout   # 12/13: wait out the slide (wall-clock tween), not 3 frames
 			await _frames(3)
 			ck(_shown(gear), "%s step %s: closed, the gear is back" % [L, mp.name])
 		ck(seen.has("SettingsPanel"), "%s step panels: the modal panels found include SettingsPanel (%s)" % [L, str(seen)])

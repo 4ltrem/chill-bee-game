@@ -1,7 +1,7 @@
 {
  "spec": "0.4-full-automation.md",
  "version": "0.4",
- "at": "2026-12-13T00:56:44-05:00",
+ "at": "2026-12-13T01:02:21-05:00",
  "unit_log": "game/reports/_runs/20261213-004614/unit.log",
  "goals": {
   "C1": {
@@ -61,6 +61,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -139,6 +169,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -227,6 +287,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -299,6 +389,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -381,6 +501,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -413,16 +563,16 @@
     6
    ],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "node",
-     "name": "FrameBar",
-     "ok": false
+     "name": "FrameBar1",
+     "ok": true
     },
     {
      "kind": "node",
-     "name": "FrameBar1",
+     "name": "FrameBar5",
      "ok": true
     },
     {
@@ -479,6 +629,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -496,7 +676,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -551,6 +731,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -659,6 +869,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -731,6 +971,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -813,6 +1083,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -885,6 +1185,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -993,6 +1323,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1086,6 +1446,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1115,7 +1505,7 @@
    ],
    "items": [],
    "depends": [],
-   "status": "partial",
+   "status": "done",
    "evidence": [
     {
      "kind": "dev button",
@@ -1146,11 +1536,6 @@
      "kind": "dev button",
      "name": "Away 1 h",
      "ok": true
-    },
-    {
-     "kind": "dev button",
-     "name": " buttons follow ",
-     "ok": false
     },
     {
      "kind": "test",
@@ -1196,6 +1581,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1213,7 +1628,7 @@
     }
    ],
    "built": true,
-   "waits_on_tests": true,
+   "waits_on_tests": false,
    "questions": [],
    "ambiguous": false
   },
@@ -1299,6 +1714,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1373,6 +1818,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -1457,6 +1932,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1526,6 +2031,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -1605,6 +2140,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1674,6 +2239,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -1753,6 +2348,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1822,6 +2447,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -1901,6 +2556,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -1975,6 +2660,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -2044,6 +2759,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },
@@ -2128,6 +2873,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -2202,6 +2977,36 @@
     },
     {
      "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
      "name": "t_save_disabled_writes_no_file_and_reads_none_twice",
      "ok": true,
      "result": "PASS"
@@ -2271,6 +3076,36 @@
     {
      "kind": "test",
      "name": "t_save_missing_garbage_and_newer_version_each_start_a_new_farm_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_deep_frame_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_artisanal_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_plus_one_overflow_free_raises_level_capped_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_save_now_writes_and_delete_save_removes_the_file_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice",
      "ok": true,
      "result": "PASS"
     },

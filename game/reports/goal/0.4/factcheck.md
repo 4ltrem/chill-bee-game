@@ -1,13 +1,13 @@
 ---
 spec: 0.4-full-automation.md
-spec_hash: 6033bd7c8eea
+spec_hash: c7ad54e859b8
 claims: 47
 untrue: 0
 unclear: 0
 ---
 # Fact-check: 0.4-full-automation.md
 
-Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Doris: 94,651 tokens, 11 turns. 43 unchanged claims kept their earlier verdicts; 4 checked now.
+Written by `_tools/spec_factcheck.py` (L52). goal_agent builds only when every row is TRUE or NEW and `spec_hash` matches the spec. Fix an UNTRUE claim in the spec and re-run; settle an UNCLEAR one in the spec, or set its verdict to TRUE by hand once checked. Every claim kept its earlier verdict. 47 unchanged claims kept their earlier verdicts; 0 checked now.
 
 | # | Verdict | Evidence | Why | Item | Claim |
 |---|---|---|---|---|---|

@@ -4478,5 +4478,37 @@
   "replace": "_set_state(State.LOADING if closed else",
   "expect": ["t_save_batch_in_progress_loads_as_full_bucket_with_same_unbottled_jars_twice", "t_save_full_farm_roundtrip_equal_on_every_saved_field_twice"],
   "suite": "unit"
+ },
+ {
+  "name": "0.4 Dev buttons: +1 Deep Frame adds two levels",
+  "file": "scripts/dev_panel.gd",
+  "find": "_raise_one(\"deep_frame\")",
+  "replace": "_raise_one(\"deep_frame\"); _raise_one(\"deep_frame\")",
+  "expect": ["t_dev_plus_one_deep_frame_free_raises_level_capped_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 Dev buttons: +1 Overflow raises the wrong upgrade",
+  "file": "scripts/dev_panel.gd",
+  "find": "_raise_one(\"overflow_storage\")",
+  "replace": "_raise_one(\"deep_frame\")",
+  "expect": ["t_dev_plus_one_overflow_free_raises_level_capped_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 Dev buttons: Save now writes nothing",
+  "file": "scripts/dev_panel.gd",
+  "find": "\tif node != null:\n\t\tnode.save()",
+  "replace": "\tif node != null:\n\t\tpass",
+  "expect": ["t_dev_save_now_writes_and_delete_save_removes_the_file_twice"],
+  "suite": "unit"
+ },
+ {
+  "name": "0.4 Dev buttons: Away 1 h counts 60 s",
+  "file": "scripts/dev_panel.gd",
+  "find": "node.apply_away(3600.0)",
+  "replace": "node.apply_away(60.0)",
+  "expect": ["t_dev_away_one_hour_counts_3600_seconds_and_shows_welcome_back_twice"],
+  "suite": "unit"
  }
 ]
