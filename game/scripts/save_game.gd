@@ -198,6 +198,14 @@ func _apply_offline(data: Dictionary) -> void:
 		offline_result["jars"] = floori(maxf(_hive.storage + _hive.overflow - before, 0.0) + 0.0001)
 
 
+## Dev "Away 1 h": runs the offline step as if the saved stamp were `seconds` ago; the result lands in `offline_result`.
+func apply_away(seconds: float) -> void:
+	var now: float = Time.get_unix_time_from_system() if now_override < 0.0 else now_override
+	var data: Dictionary = {}
+	data["saved_at"] = now - seconds
+	_apply_offline(data)
+
+
 func _valid(data: Dictionary) -> bool:
 	for section: String in SCHEMA:
 		if not data.has(section):

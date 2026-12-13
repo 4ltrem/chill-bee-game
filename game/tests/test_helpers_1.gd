@@ -332,6 +332,9 @@ func _row_spin(panel: Node, prop: String) -> SpinBox:
 
 
 func _button_with(panel: Node, needle: String) -> Button:
+	for b in panel.find_children("*", "Button", true, false):   # 12/13: an exact text match first ("Save" vs 0.4's "Save now")
+		if (b as Button).text.to_lower() == needle.to_lower():
+			return b as Button
 	for b in panel.find_children("*", "Button", true, false):
 		if (b as Button).text.to_lower().contains(needle.to_lower()):
 			return b as Button

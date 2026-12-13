@@ -387,6 +387,12 @@ func _actions_row() -> Control:
 	flow.add_child(_button("Show welcome", _show_welcome))   # 0.3.1 item 5: 0.3's six buttons
 	flow.add_child(_button("Show victory", _show_victory))
 	flow.add_child(_button("+1 patch (free)", _plant_one_patch))
+	flow.add_child(_button("+1 Deep Frame (free)", func() -> void: _raise_one("deep_frame")))   # 0.4 Dev buttons
+	flow.add_child(_button("+1 Artisanal (free)", func() -> void: _raise_one("artisanal")))
+	flow.add_child(_button("+1 Overflow (free)", func() -> void: _raise_one("overflow_storage")))
+	flow.add_child(_button("Save now", _save_now))
+	flow.add_child(_button("Delete save", _delete_save))
+	flow.add_child(_button("Away 1 h", _away_one_hour))
 	flow.add_child(_button("Health to thriving − 1 patch", _health_almost_thriving))
 	flow.add_child(_button("Reset habitat", reset_habitat))
 	flow.add_child(_button("Unlock Journal", _unlock_journal))
@@ -444,6 +450,40 @@ func _show_victory() -> void:
 ## The same path as a shop buy and the skip icon: Economy.set_level, then PatchSlots grows the patch in and adds the Health.
 func _plant_one_patch() -> void:
 	Economy.set_level("plant_patch", Economy.level("plant_patch") + 1)
+
+
+## 0.4 Dev: one free level of an upgrade, capped at its max.
+func _raise_one(id: String) -> void:
+	if Economy.level(id) < Economy.max_level(id):
+		Economy.set_level(id, Economy.level(id) + 1)
+
+
+func _save_node() -> SaveGame:
+	return get_tree().root.find_child("SaveGame", true, false) as SaveGame
+
+
+func _save_now() -> void:
+	var node: SaveGame = _save_node()
+	if node != null:
+		node.save()
+
+
+## Removes the save file; the next launch is a new farm.
+func _delete_save() -> void:
+	var node: SaveGame = _save_node()
+	if node != null and FileAccess.file_exists(node.save_path):
+		DirAccess.remove_absolute(node.save_path)
+
+
+## Item 11's offline step with 3600 s, then item 12's Welcome back sheet.
+func _away_one_hour() -> void:
+	var node: SaveGame = _save_node()
+	if node == null:
+		return
+	node.apply_away(3600.0)
+	var sheet: WelcomeBackSheet = get_tree().root.find_child("WelcomeBackSheet", true, false) as WelcomeBackSheet
+	if sheet != null:
+		sheet.show_away(node.offline_result)
 
 
 ## Plants patches (free) until one more would reach thriving: Health = thriving − habitat_health_per_patch at most.
