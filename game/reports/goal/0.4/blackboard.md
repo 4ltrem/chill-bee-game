@@ -2986,9 +2986,28 @@ Command: `goal_agent.py 0.4-full-automation.md --accept C6 --note C6 code was in
 - Change (orchestrator, Process 9): C6 code was in the pause checkpoint 64dde9d; the resumed round found it green and changed nothing. Full suite at x6 (_runs/20261212-235215): play 252, measure 19, snapshot 12, ui 13, touch 4 PASS, unit 426/428 (2 reds fixed under C8).
 - Accepted: checkpoint `9724412` on `main`
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C8 --note Main session: summary_artisanal_total and summary_price_cents moved from a hand-edited journal.csv into content/ui-labels.md; SummaryArtisanalLabel placeholder text emptied (French-label test). Rex: the 2 full-suite reds + summary + journal tests PASS twice (_runs/20261213-000527, -000549); the gear test red was a run-2-only flake.` (the run had stopped: `stopped`).
+
+### Manual fix: C8 (2026-12-13T00:06:52-05:00)
+
+- Change (orchestrator, Process 9): Main session: summary_artisanal_total and summary_price_cents moved from a hand-edited journal.csv into content/ui-labels.md; SummaryArtisanalLabel placeholder text emptied (French-label test). Rex: the 2 full-suite reds + summary + journal tests PASS twice (_runs/20261213-000527, -000549); the gear test red was a run-2-only flake.
+- Accepted: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 152 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 428 registered tests match 428 functions
+
 ## Result
 
-C6 accepted with a manual fix (checkpoint `9724412` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
+C8 accepted with a manual fix (commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 152 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 428 registered tests match 428 functions). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
