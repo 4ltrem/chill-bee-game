@@ -41,20 +41,23 @@ class BudgetTest(unittest.TestCase):
     def run_main(self, budget, setup_secs=1000, mutation_secs=60):
         clock = [0.0]
 
+        def fake_run_sharded(copy, logdir, n, env=None):   # the baseline: setup takes far longer than the budget
+            self.assertEqual((n, env), (mutate.BASELINE_SHARDS, {"CB_ONLY": "t_a,t_b,t_c"}))
+            clock[0] += setup_secs
+            return {"status": "PASS", "fails": []}
+
         def fake_run_suite(suite, copy, logdir, timeout, env=None, log_name=""):
-            if log_name.endswith("baseline"):   # the baseline: setup takes far longer than the budget
-                clock[0] += setup_secs
-                return {"status": "PASS", "fails": []}
             clock[0] += mutation_secs
             return {"status": "FAIL", "fails": [f"FAIL {env['CB_ONLY']} expected"]}
 
         out = io.StringIO()
         with mock.patch.object(mutate, "time", types.SimpleNamespace(time=lambda: clock[0])), \
                 mock.patch.object(mutate.godot_run, "run_suite", side_effect=fake_run_suite) as rs, \
+                mock.patch.object(mutate.godot_run, "run_sharded", side_effect=fake_run_sharded) as sh, \
                 mock.patch.object(mutate.live, "event"), \
                 contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
             code = mutate.main(["--file", self.mfile, "--root", self.root, "--budget", str(budget)])
-        return code, out.getvalue(), rs.call_count
+        return code, out.getvalue(), sh.call_count + rs.call_count
 
     def test_budget_starts_after_setup_and_first_mutation_always_runs(self):
         # setup (1000 s) is far past the 100 s budget; the budget counts from after it:

@@ -44,6 +44,8 @@ import godot_run  # noqa: E402
 import live  # noqa: E402
 import run_lock  # noqa: E402
 
+BASELINE_SHARDS = 4   # Godot processes for the unmutated baseline run (godot_run.run_sharded)
+
 
 def failed_tests(result):
     names = set()
@@ -155,8 +157,9 @@ def main(argv=None):
                            for t in m.get("expect") or []})
         red_before = set()
         if expected:   # the baseline: an expected test that fails unmutated catches every mutation for free
-            base = godot_run.run_suite("unit", copy, logdir, args.timeout, env={"CB_ONLY": ",".join(expected)},
-                                       log_name="unit-0-baseline")
+            # sharded at x1, each shard timed by its test count: one process for ~280 tests overran the 900 s
+            # timeout, the TIMEOUT marked every expected test red and every mutation read BROKEN (12/12 full run)
+            base = godot_run.run_sharded(copy, logdir, BASELINE_SHARDS, env={"CB_ONLY": ",".join(expected)})
             red_before = failed_tests(base) if base["status"] != "TIMEOUT" else set(expected)
             print(f"mutate baseline: {len(expected)} expected tests, {len(red_before)} already failing",
                   file=sys.stderr, flush=True)

@@ -73,11 +73,12 @@ def main(raw, root=None):
     if (five is not None or week is not None) and data.get("session_id"):   # no session: a hand test, not saved
         stamp = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         reading = {"ts": stamp, "session": data.get("session_id", ""), "five_hour": five, "seven_day": week}
-        resets = ((data.get("rate_limits") or {}).get("seven_day") or {}).get("resets_at")
-        if isinstance(resets, (int, float)):   # epoch seconds; budget_guard.py paces the week by it
-            resets = datetime.datetime.fromtimestamp(resets, datetime.timezone.utc).isoformat()
-        if isinstance(resets, str) and resets:
-            reading["week_resets"] = resets
+        for window, key in (("seven_day", "week_resets"), ("five_hour", "five_resets")):
+            resets = ((data.get("rate_limits") or {}).get(window) or {}).get("resets_at")
+            if isinstance(resets, (int, float)):   # epoch seconds; budget_guard.py paces the week by it,
+                resets = datetime.datetime.fromtimestamp(resets, datetime.timezone.utc).isoformat()
+            if isinstance(resets, str) and resets:   # five_resets times the resume after a 5-hour limit
+                reading[key] = resets
         save(reading, (root or ROOT) / "_meta" / "usage" / "readings.jsonl")
     return line(data, root)
 
