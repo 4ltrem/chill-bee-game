@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: waiting-designer
+result: stopped
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -2977,9 +2977,18 @@ FAIL    unit      12 passed, 1 failed  (godot exit 1, 311 noise lines dropped)  
 
 2 fix rounds failed on C8: `tests` still fail (output above). The designer decides: change the spec or the test, or fix it by hand and record it with `goal_agent.py 0.4-full-automation.md --accept C8 --note "<the change>"`. Then rerun the same command to go on. The fix rounds' edits are not committed: keep them with `python -I _tools/checkpoint.py "C8 fix-round edits"`.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --accept C6 --note C6 code was in the pause checkpoint 64dde9d; the resumed round found it green and changed nothing. Full suite at x6 (_runs/20261212-235215): play 252, measure 19, snapshot 12, ui 13, touch 4 PASS, unit 426/428 (2 reds fixed under C8).` (the run had stopped: `waiting-designer`).
+
+### Manual fix: C6 (2026-12-13T00:06:30-05:00)
+
+- Change (orchestrator, Process 9): C6 code was in the pause checkpoint 64dde9d; the resumed round found it green and changed nothing. Full suite at x6 (_runs/20261212-235215): play 252, measure 19, snapshot 12, ui 13, touch 4 PASS, unit 426/428 (2 reds fixed under C8).
+- Accepted: checkpoint `9724412` on `main`
+
 ## Result
 
-Last invocation (2026-12-12T23:51:28-05:00): waiting-designer.
+C6 accepted with a manual fix (checkpoint `9724412` on `main`). Rerun `goal_agent.py 0.4-full-automation.md` to build the rest.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`
 
