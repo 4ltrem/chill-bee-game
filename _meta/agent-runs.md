@@ -12,7 +12,7 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1609 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1786 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
 **Document review** (12 runs)
 
@@ -80,50 +80,51 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (713 runs)
+**Subagent runs** (811 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 65 | 57,844 | 1,168,039 | 533 s |
-| Bob (builder) | post-ICM | 36 | 52,770 | 751,259 | 252 s |
-| Quinn (qa-build-engineer) | post-ICM | 76 | 65,712 | 1,598,788 | 574 s |
+| Patricia (programmer) | post-ICM | 69 | 55,679 | 1,103,862 | 502 s |
+| Bob (builder) | post-ICM | 39 | 51,915 | 713,106 | 236 s |
+| Quinn (qa-build-engineer) | post-ICM | 79 | 64,042 | 1,540,897 | 553 s |
 | claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
 | Martin (hiring-manager) | post-ICM | 11 | 38,769 | 240,795 | 62 s |
-| Ruth (research-assistant) | post-ICM | 2 | 35,684 | 189,386 | 100 s |
-| general-purpose | post-ICM | 65 | 92,555 | 1,272,317 | 165 s |
-| Terry (progression-tree-expert) | post-ICM | 5 | 74,328 | 1,049,160 | 308 s |
-| Milo (modeler) | post-ICM | 26 | 85,462 | 661,278 | 216 s |
-| Rex (script-runner) | post-ICM | 409 | 19,296 | 170,765 | 314 s |
-| Gerard (gameplay-architect) | post-ICM | 5 | 85,059 | 619,829 | 258 s |
+| Ruth (research-assistant) | post-ICM | 3 | 34,242 | 150,631 | 80 s |
+| general-purpose | post-ICM | 91 | 109,345 | 2,292,512 | 880 s |
+| Terry (progression-tree-expert) | post-ICM | 8 | 75,982 | 981,311 | 281 s |
+| Milo (modeler) | post-ICM | 42 | 88,976 | 600,383 | 236 s |
+| Rex (script-runner) | post-ICM | 447 | 19,291 | 162,835 | 296 s |
+| Gerard (gameplay-architect) | post-ICM | 7 | 80,781 | 630,360 | 242 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 1 | 118,926 | 1,456,850 | 115 s |
-| Andrew (audiophile) | post-ICM | 7 | 114,853 | 2,885,286 | 393 s |
-| **All** | | **713** | **41,099** | **600,922** | 337 s |
+| Andrew (audiophile) | post-ICM | 8 | 107,888 | 2,583,897 | 357 s |
+| Clara (content-critic) | post-ICM | 1 | 47,514 | 131,722 | 53 s |
+| **All** | | **811** | **44,723** | **704,282** | 393 s |
 
-**Orchestrator** (145 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 145 | — | 14,296,773 | 12,052 s |
-
-**Style loop** (47 runs)
+**Orchestrator** (172 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Vera | post-ICM | 37 | 26,516 | 56,116 | 22 s |
+| Orchestrator (main session) | post-ICM | 172 | — | 13,107,429 | 11,131 s |
+
+**Style loop** (49 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
+| Vera | post-ICM | 39 | 26,629 | 56,345 | 22 s |
 | Bob | post-ICM | 7 | 29,979 | 164,614 | 26 s |
 | Patricia | post-ICM | 3 | 23,913 | 114,853 | 23 s |
-| **All** | | **47** | **26,866** | **76,025** | 23 s |
+| **All** | | **49** | **26,941** | **75,394** | 23 s |
 
-**Goal agent** (586 runs)
+**Goal agent** (636 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 196 | 30,929 | 225,526 | 84 s |
-| Bob (builder) | post-ICM | 85 | 29,024 | 191,986 | 33 s |
-| Quinn (qa-build-engineer) | post-ICM | 271 | 36,701 | 349,657 | 53 s |
-| Doris (doc-auditor) | post-ICM | 34 | — | 233,469 | 35 s |
-| **All** | | **586** | **33,469** | **278,527** | 59 s |
+| Patricia (programmer) | post-ICM | 205 | 30,662 | 221,245 | 82 s |
+| Bob (builder) | post-ICM | 91 | 28,882 | 188,717 | 32 s |
+| Quinn (qa-build-engineer) | post-ICM | 300 | 36,077 | 335,531 | 50 s |
+| Doris (doc-auditor) | post-ICM | 40 | — | 228,850 | 35 s |
+| **All** | | **636** | **33,116** | **270,978** | 57 s |
 
 **Pick match** (1 run)
 

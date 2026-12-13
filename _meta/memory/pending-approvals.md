@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: fa5df4be-6365-415d-bd06-9f0be0bb573b
-  modified: 2026-12-03T05:20:52.282Z
+  modified: 2026-12-08T06:29:56.844Z
 ---
 
 Decided 2026-11-03 (in each file's `decided:` / `decision:`): research/bee-journal-real.md rejected (Haiku brief),
@@ -19,9 +19,8 @@ now wrong (fork icon, tap/hold the centrifuge's physical crank or the screen aro
 Also waiting (2026-11-05, M2): `content/biome-intros.md` went back to `draft` after the T6 voice-loop revise
 (`content/_runs/biome-intros/run-2/blackboard.md`) and needs re-approval. `STYLE_LOOP.md` (the A6 write-up) was approved 2026-11-05 (second shift).
 
-Follow-up (the other three were done 2026-11-07):
-- Both onboarding-script and biome-intros wait on a separate guides file ([[guide-playtest]], 2026-11-07). `content/guides.md` is approved (2026-11-07), so both can now be re-checked against it.
+Both onboarding-script and biome-intros are still `status: draft` and wait on a re-check against `content/guides.md` (approved 2026-11-07, [[guide-playtest]]).
 
 **Why:** a content draft citing a research brief cannot be approved before its briefs (content/CONTEXT.md, Check).
 
-**How to apply:** raise the follow-ups when the designer returns to content after the prototype.
+**How to apply:** raise the follow-up when the designer returns to content (post-final: now).
