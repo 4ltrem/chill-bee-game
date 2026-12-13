@@ -1497,6 +1497,122 @@ class Loop(unittest.TestCase):
         repo = Path(__file__).resolve().parent.parent
         self.assertIn("t_habitat_start_cap_thriving_once", ga.mutated_tests(repo))   # L50: read from the real mutations.json
 
+    # ---- --taste (plan-taste-judge AC6): Tess settles fix-round rows; the calibration CSV goes to a temp path
+    ROW = "- Row height: A: keep 120 px; B: 64 px (designer)"
+
+    def taste_run(self, verdicts, *args, row=None, changes=False):
+        """Fix round 1 replies with a `(designer)` row (or changes a visual number); Tess answers `verdicts`
+        (one table row each). Returns (code, board, calls to Tess, calibration CSV path)."""
+        import taste_judge
+        csv_path = self.tmp / "taste-calibration.csv"
+        saved = taste_judge.CALIBRATION
+        taste_judge.CALIBRATION = csv_path
+        self.addCleanup(setattr, taste_judge, "CALIBRATION", saved)
+        (self.tmp / "game" / "specs" / "9.9-node-handoff.md").write_text("# handoff\n", encoding="utf-8")
+        scene, fake, tess = self.tmp / "game" / "scenes" / "main.tscn", self.fake_agent, []
+        def agent(a, prompt, max_turns=None):
+            if a == ga.TASTE:
+                tess.append(prompt)
+                return ("| # | DECIDE or ESCALATE | pick | rules | domain | why |\n|---|---|---|---|---|---|\n"
+                        + "\n".join(f"| {i} | {v} |" for i, v in enumerate(verdicts, 1)),
+                        {"tokens": 5, "turns": 1, "seconds": 1, "start": None, "end": None})
+            reply, u = fake(a, prompt, max_turns)
+            if "fix round 1" in prompt and changes:
+                scene.write_text(scene.read_text(encoding="utf-8") + "custom_minimum_size = Vector2(0, 64)\n",
+                                 encoding="utf-8")
+            ask = "fix round 1" in prompt and not changes and a == ga.PROGRAMMER   # one reply carries the rows
+            return ((row or self.ROW) if ask else reply), u
+        ga.run_agent = agent
+        self.check_codes = [1, 1]                                           # the contract fails twice: two fix rounds
+        code, out, board = self.run_main(*args)
+        return code, board, tess, csv_path
+
+    def test_taste_all_decide_goes_on_with_the_pick_in_the_next_brief(self):
+        code, board, tess, csv_path = self.taste_run(["DECIDE | A | TB1 | ui | the approved height stays"], "--taste")
+        self.assertEqual(len(tess), 1)
+        self.assertIn("Check `taste`: DECIDE", board)
+        self.assertNotIn("waiting-designer", board)
+        self.assertNotIn("## Waiting for the designer", board)
+        fix2 = [p for a, p in self.calls if "fix round 2" in p]
+        self.assertEqual(len(fix2), 1)
+        self.assertIn("Taste picks in this run (Tess", fix2[0])
+        self.assertIn("Row height: A: keep 120 px; B: 64 px", fix2[0].split("Taste picks in this run")[1])
+        self.assertIn("## Taste picks (confirm on Design Votes)", board)
+        self.assertIn("taste-1", board.split("## Taste picks (confirm on Design Votes)")[1])
+        self.assertIn("goal t", csv_path.read_text(encoding="utf-8"))      # logged to the temp calibration CSV
+
+    def test_taste_pick_is_never_the_designers_answer(self):
+        """L75: only the designer's own words are an answer; a taste pick is labelled as Tess's."""
+        code, board, tess, csv_path = self.taste_run(["DECIDE | A | TB1 | ui | the approved height stays"], "--taste")
+        self.assertRegex(board, r"(?m)^Taste pick \(rules TB1\): ")
+        self.assertNotIn("Designer's answer:", board)
+        fix2 = next(p for a, p in self.calls if "fix round 2" in p)
+        self.assertNotIn("The designer's earlier answers", fix2)
+        answers = ga.earlier_answers(self.tmp / "game" / "reports" / "goal" / "t" / "blackboard.md")
+        self.assertTrue(answers.startswith("Taste picks in this run (Tess"))
+
+    def test_taste_one_escalate_stops_with_the_judge_table(self):
+        code, board, tess, csv_path = self.taste_run(["DECIDE | A | TB1 | ui | stays",
+                                                      "ESCALATE | - | - | visual | a colour is the designer's"],
+                                                     "--taste", row=self.ROW + "\n- Icon colour: A: amber; B: honey (designer)")
+        self.assertEqual(code, 1)
+        self.assertIn("Check `taste`: ESCALATE (1 of 2 for the designer)", board)
+        self.assertIn("| taste-2 | Patricia | Icon colour: A: amber; B: honey (designer) | ESCALATE |", board)
+        self.assertIn("Check `visual numbers`: STOP (2 for the designer)", board)
+        self.assertIn("result: waiting-designer", board)
+        self.assertFalse([p for _, p in self.calls if "fix round 2" in p])
+        self.assertNotRegex(board, r"(?m)^Taste pick \(rules ")              # no pick passes on from a stopped round
+        self.assertEqual(len(csv_path.read_text(encoding="utf-8").splitlines()), 3)   # both rows logged, header
+
+    def test_taste_changed_row_judged_undo_stops(self):
+        code, board, tess, csv_path = self.taste_run(["DECIDE | B: undo it | TB1 | ui | the old height was voted"],
+                                                     "--taste", changes=True)
+        self.assertEqual(len(tess), 1)
+        self.assertIn("undoing a changed value is the designer's", board)
+        self.assertIn("Check `visual numbers`: STOP (1 for the designer)", board)
+        self.assertIn("result: waiting-designer", board)
+
+    def test_taste_changed_row_judged_keep_goes_on(self):
+        code, board, tess, csv_path = self.taste_run(["DECIDE | A: keep the new value | TB1 | ui | close to the board"],
+                                                     "--taste", changes=True)
+        self.assertEqual(len(tess), 1)
+        self.assertIn("Check `taste`: DECIDE", board)
+        self.assertNotIn("## Waiting for the designer", board)
+
+    def test_without_taste_nothing_changes_and_no_judge_runs(self):
+        import taste_judge
+        def boom(*a, **k):
+            raise AssertionError("the judge ran without --taste")
+        saved = taste_judge.judge
+        taste_judge.judge = boom
+        self.addCleanup(setattr, taste_judge, "judge", saved)
+        code, board, tess, csv_path = self.taste_run(["DECIDE | A | TB1 | ui | stays"])
+        self.assertEqual((code, tess), (1, []))
+        self.assertFalse(csv_path.exists())
+        self.assertIn("Check `visual numbers`: STOP (1 for the designer)", board)
+        self.assertIn("result: waiting-designer", board)
+        for word in ("Taste", "taste", "Tess"):
+            self.assertNotIn(word, board)
+
+    def test_taste_leaves_the_assumptions_stop_alone(self):
+        """L52: assumption rows are factual claims, not taste; they still stop with --taste on."""
+        import taste_judge
+        saved = taste_judge.CALIBRATION
+        taste_judge.CALIBRATION = self.tmp / "taste-calibration.csv"
+        self.addCleanup(setattr, taste_judge, "CALIBRATION", saved)
+        line = "- I assumed `JournalButton` still sits in the shop sheet and appears as soon as `thriving` fires."
+        fake = self.fake_agent
+        def agent(a, p, max_turns=None):
+            if a == ga.TASTE:
+                raise AssertionError("Tess judged an assumption row")
+            return line, fake(a, p, max_turns)[1]
+        ga.run_agent = agent
+        code, out, board = self.run_main("--max-goals", "1", "--taste")
+        self.assertIn("Check `assumptions`: STOP (1)", board)
+        self.assertIn("result: waiting-designer", board)
+        self.assertFalse((self.tmp / "taste-calibration.csv").exists())
+        self.assertEqual(ga.row_options(self.ROW), ["keep 120 px", "64 px"])
+
 
 class DefaultedStops(unittest.TestCase):
     """2026-11-22: the 0.3 stops that needed no decision (placeholders, minimums, empty rows, mutation tooling)."""

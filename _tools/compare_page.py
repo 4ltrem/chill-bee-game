@@ -424,14 +424,16 @@ def cmd_variants(shots_dir, out, title, checks=None):
 
 def vote_card(sid, title, shot, lines=(), pill=None, meta=None, wide=False):
     """One votable card (yes / maybe / no + note), the same markup the votes SCRIPT binds to.
-    wide: keep the image's own proportions (a contact sheet) instead of the head's 9:16 phone box."""
+    wide: keep the image's own proportions (a contact sheet) instead of the head's 9:16 phone box.
+    shot=None: a text-only card (no figure), e.g. a taste pick with no shot (taste_judge.py votes)."""
     sid = re.sub(r"[^A-Za-z0-9_\-.~:@+]+", "-", sid).strip("-")  # the db refuses other characters, so a vote would never save
-    meta = dict(meta or {}, file=os.path.basename(shot))
+    meta = dict(meta or {}, file=os.path.basename(shot)) if shot else dict(meta or {})
     pill_html = f'<span class="pill {"ok" if pill[1] else "low"}">{esc(pill[0])}</span>' if pill else ""
     body = "".join(f'<p class="small">{l}</p>' for l in lines)
     ratio = ' style="aspect-ratio:auto"' if wide else ""
+    fig = f'<figure><img src="{shot_src(shot)}" alt="{esc(title)}"{ratio}></figure>' if shot else ""
     return (f'<article class="card" data-id="{esc(sid)}" data-meta="{html.escape(json.dumps(meta), quote=True)}">'
-            f'<header><h2>{esc(title)}</h2>{pill_html}</header><figure><img src="{shot_src(shot)}" alt="{esc(title)}"{ratio}></figure>{body}'
+            f'<header><h2>{esc(title)}</h2>{pill_html}</header>{fig}{body}'
             f'<div class="votes" role="group" aria-label="Vote for {esc(sid)}">'
             + "".join(f'<button type="button" data-v="{v}" aria-pressed="false">{v}</button>' for v in ("yes", "maybe", "no"))
             + f'</div><textarea aria-label="Note for {esc(sid)}" placeholder="Note (optional)" rows="1"></textarea></article>')

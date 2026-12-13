@@ -75,7 +75,10 @@ TOOLS_DIR = Path(__file__).resolve().parent   # the real scripts, also when a te
 PROGRAMMER, BUILDER, QA = "programmer", "builder", "qa-build-engineer"
 OWNERS = {"Patricia": PROGRAMMER, "Bob": BUILDER, "Quinn": QA}
 CRITIC = "style-critic"   # Vera: the style check and the pick match on every Bob scene change (designer, 2026-11-08)
-g.NAMES.update({PROGRAMMER: "Patricia", BUILDER: "Bob", QA: "Quinn", CRITIC: "Vera"})
+TASTE = "taste-judge"   # Tess: with --taste, settles a fix round's visual-number and designer-question rows (TASTE.md)
+g.NAMES.update({PROGRAMMER: "Patricia", BUILDER: "Bob", QA: "Quinn", CRITIC: "Vera", TASTE: "Tess"})
+TASTE_PICK = re.compile(r"^Taste pick \(rules [^)]+\): (.+)$", re.M)   # a board line a fix round passes on (never the designer's)
+TASTE_SECTION = "## Taste picks (confirm on Design Votes)"
 LOOKS = ("pick match", "style")   # checks whose failures are Bob's alone
 FOLDERS = {PROGRAMMER: "scripts/", BUILDER: "scenes/ and materials/", QA: "tests/"}
 LOG_TABLE = "Goal agent"
@@ -1371,8 +1374,8 @@ def scan_handoffs(game=None):
 
 
 def run_agent(agent, prompt, max_turns=None):
-    """One fresh headless agent (generate.run_agent with file and shell tools; Vera reads only). Replaced by a fake in the tests."""
-    return g.run_agent(agent, prompt, tools="Read,Grep,Glob" if agent == CRITIC else TOOLS, max_turns=max_turns)
+    """One fresh headless agent (generate.run_agent with file and shell tools; Vera and Tess read only). Replaced by a fake in the tests."""
+    return g.run_agent(agent, prompt, tools="Read,Grep,Glob" if agent in (CRITIC, TASTE) else TOOLS, max_turns=max_turns)
 
 
 class Transient(Exception):
@@ -1808,6 +1811,67 @@ def keep_placeholders(folder, ids, votes):
         f.write(f"\n## {ids} ({now()})\n\n" + "\n".join(f"- {who}: {row}" for who, row in votes) + "\n")
 
 
+def row_options(row):
+    """The options a `(designer)` row lists from `A:` on (`A: keep 120 px; B: 64 px` -> ['keep 120 px', '64 px'])."""
+    m = re.search(r"\bA:\s*", row)
+    if not m:
+        return []
+    parts = re.split(r"[;,.]?\s+(?=[B-H]:\s)", DESIGNER_ROW.sub("", row[m.start():]))
+    return [re.sub(r"^[A-H]:\s*", "", p).strip(" ;,.") for p in parts if p.strip(" ;,.")]
+
+
+UNDO = re.compile(r"\bundo\b|\bold value\b|^\s*(?:option\s+)?B\b", re.I)
+KEEP = re.compile(r"^\s*(?:option\s+)?A\b|\bkeep\b", re.I)
+
+
+def taste_settles(votes, asks, board, run, context="", usage=None):
+    """--taste (plan-taste-judge AC6): Tess judges a fix round's `visual numbers` and `designer questions` rows
+    (placeholder rows never reach her: that path runs first). True when every row is DECIDE: each pick goes on the
+    board as a `Taste pick (rules ...): ...` line, which earlier_answers() passes to the next fix round, and the run
+    does not stop. False on any ESCALATE: the judge's table is on the board and the caller stops as without --taste.
+    A `changed` row is only ever kept by a DECIDE; undo is always ESCALATE. A taste pick is never written as
+    `Designer's answer:` (L75). A network error goes through agent_once_more: a second one raises Transient (a pause)."""
+    import taste_judge   # only a --taste run loads it
+    items = list(votes) + list(asks)
+    rows = [{"question": f"A fix round changed a visual number (uncommitted): {row}. Keep it or undo it?",
+             "options": ["keep the new value", "undo it (keep the old value)"], "changed": True} if who == "changed"
+            else {"question": f"{who} asks: {row}", "options": row_options(row)} for who, row in items]
+
+    def call(prompt):
+        reply, u = agent_once_more(TASTE, prompt, board)
+        if usage is not None:
+            usage.append((TASTE, f"{context} taste", u))
+        return reply
+    out = taste_judge.judge(rows, context, f"goal {run}", call=call)
+    for r, (who, _) in zip(out, items):
+        if who == "changed" and r["verdict"] == "DECIDE" and (UNDO.search(r["pick"]) or not KEEP.search(r["pick"])):
+            r["verdict"], r["guard"] = "ESCALATE", "undoing a changed value is the designer's"
+    settled = all(r["verdict"] == "DECIDE" for r in out)
+    cell = lambda s: str(s).replace("|", "/").replace("\n", " ")
+    say(board, "- Check `taste`: " + ("DECIDE (every row settled by Tess; confirm on Design Votes)" if settled else
+               f"ESCALATE ({sum(r['verdict'] != 'DECIDE' for r in out)} of {len(out)} for the designer)")
+        + "\n\n| # | Who | Row | Verdict | Pick | Rules | Domain | Why |\n|---|---|---|---|---|---|---|---|\n" + "\n".join(
+            f"| {r['id']} | {who} | {cell(row)} | {r['verdict']} | {cell(r['pick']) or '-'} | {' '.join(r['rules']) or '-'} "
+            f"| {r['domain'] or '-'} | {cell(r['guard'] or r['why'])} |" for r, (who, row) in zip(out, items)) + "\n")
+    if settled:
+        say(board, "\n" + "\n".join(f"Taste pick (rules {' '.join(r['rules'])}): {who}'s row \"{cell(row)}\" -> "
+                                    f"{cell(r['pick'])} ({r['id']}, {r['domain']})" for r, (who, row) in zip(out, items))
+            + "\n\n")
+    return settled
+
+
+def taste_section(board):
+    """The final board's list of every taste pick of the run, rewritten in place (like the Result section)."""
+    old = board.read_text(encoding="utf-8")
+    text = re.sub(r"\n" + re.escape(TASTE_SECTION) + r".*?(?=\n## |\Z)", "", old, flags=re.S).rstrip("\n")
+    picks = TASTE_PICK.findall(text)
+    if not picks and TASTE_SECTION not in old:
+        return
+    if picks:
+        text += f"\n\n{TASTE_SECTION}\n\n" + "\n".join(f"- {p}" for p in picks)
+    board.write_text(text + "\n", encoding="utf-8", newline="\n")
+
+
 def text_hash(goal):
     return hashlib.sha1(goal["text"].encode("utf-8")).hexdigest()[:12]
 
@@ -1876,7 +1940,7 @@ def ensure_branch(version):
     return cur.strip(), "stays on it" + ("" if cur.strip() == "main" else " (not main: merge it after the run)")
 
 
-def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
+def step(spec, goal, batch, run, folder, board, branch, usage, dry=False, taste=False):
     """Build one goal (and its test batch) to green: agents, checks, fix rounds, checkpoint. Returns a result word."""
     ids = ", ".join(b["id"] for b in batch)
     plan = briefs(spec, goal, batch, run, branch)
@@ -2105,7 +2169,18 @@ def step(spec, goal, batch, run, folder, board, branch, usage, dry=False):
             say(board, f"- Check `visual numbers`: PLACEHOLDER ({len(votes)} kept for the play-test, listed in "
                        f"`placeholders.md`)" + table(votes, "Row") + "\n")
             votes = []
-        say(board, "- Check `visual numbers`: " + (f"STOP ({len(votes)} for the designer)\n" if votes else "PASS\n"))
+        settled = False
+        if taste and (votes or asks):   # AC6: Tess settles the rows, or the step stops below as without --taste
+            try:
+                settled = taste_settles(votes, asks, board, run, f"{spec['version']} goal {ids}: {goal['title']}",
+                                        usage)
+            except Transient as e:
+                say(board, f"\n**Paused:** {e} (a network or API error, twice). Run the same command again to resume.\n")
+                return "paused"
+            if settled:
+                votes, asks = [], []
+        say(board, "- Check `visual numbers`: " + (f"STOP ({len(votes)} for the designer)\n" if votes else
+                                                   "PASS (taste picks above)\n" if settled else "PASS\n"))
         if asks:
             say(board, f"- Check `designer questions`: STOP ({len(asks)})\n")
         if votes:   # item 12: the way style_loop.py stops on its (designer) rows
@@ -2326,11 +2401,16 @@ def visual_rule(spec):
 
 
 def earlier_answers(board, n=5):
-    """The designer's last n answers on this run's board (0.3 C6 asked what C3 had just been told)."""
+    """The designer's last n answers on this run's board (0.3 C6 asked what C3 had just been told), then the taste
+    judge's last n picks (--taste), labelled as Tess's, never as the designer's (L75)."""
     path = Path(board) if board is not None else None
-    found = re.findall(r"^Designer's answer: (.+)$", path.read_text(encoding="utf-8"), re.M) if path and path.is_file() else []
-    return ("The designer's earlier answers in this run still hold; do not ask them again:\n"
-            + "\n".join(f"- {a}" for a in found[-n:]) + "\n\n") if found else ""
+    text = path.read_text(encoding="utf-8") if path and path.is_file() else ""
+    found = re.findall(r"^Designer's answer: (.+)$", text, re.M)
+    picks = TASTE_PICK.findall(text)
+    return (("The designer's earlier answers in this run still hold; do not ask them again:\n"
+             + "\n".join(f"- {a}" for a in found[-n:]) + "\n\n") if found else "") + (
+        ("Taste picks in this run (Tess, by TASTE.md; not the designer's answers, who confirms them on Design Votes): "
+         "build on them and do not ask them again:\n" + "\n".join(f"- {p}" for p in picks[-n:]) + "\n\n") if picks else "")
 
 
 def mutation_base(spec, ledger_path, head):
@@ -2588,6 +2668,8 @@ def main(argv=None):
                     "the windowed suites its step would add, then exit; any goal, built or not")
     ap.add_argument("--changed", action="store_true", help="print the tests a round would run for every uncommitted "
                     "build file (L42's change impact, against HEAD), then exit")
+    ap.add_argument("--taste", action="store_true", help="a fix round's visual-number and designer-question rows go "
+                    "to Tess (TASTE.md) first; the run stops only on an ESCALATE (plan-taste-judge AC6)")
     a = ap.parse_args(argv)
     if a.changed:
         imp = change_impact(step_changes({}))
@@ -2714,7 +2796,7 @@ def main(argv=None):
             batch = quinn_batch(spec, top, ready)
             say(board, f"\nNext: **{top['id']}** (score {ready[0]['score']}: {why(spec, ready[0])})" +
                      (f", with {', '.join(b['id'] for b in batch[1:])}" if batch[1:] else "") + ".\n")
-            outcome = step(spec, top, batch, run, folder, board, branch, usage, dry=a.dry_run)
+            outcome = step(spec, top, batch, run, folder, board, branch, usage, dry=a.dry_run, taste=a.taste)
             if wanted and outcome in ("green", "held"):
                 wanted = [x for x in wanted if x not in {b["id"] for b in batch}]
             if outcome == "held":   # like an open question: the rest is built, then the run waits on the designer
@@ -2740,6 +2822,8 @@ def main(argv=None):
     finally:
         if lock:
             lock.unlink(missing_ok=True)
+        if board is not None and a.taste:   # AC6: every taste pick of the run, for the designer to confirm
+            taste_section(board)
         if board is not None:   # one Result, rewritten in place, with every call of the run so far
             word = result.split(" ")[0] if not result.startswith("stopped after") else "stopped"
             g.finish_board(board, [(f"{g.NAMES[agent]}, {label}", u) for agent, label, u in usage], word,

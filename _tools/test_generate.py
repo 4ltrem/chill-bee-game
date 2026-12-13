@@ -1568,6 +1568,56 @@ class StyleLoop(unittest.TestCase):
         self.assertIsNone(fixes[held[1]])  # follows the V3 row, no Bob row of its own
         self.assertIn("recolour to cream (0.9, 0.85, 0.7) (ΔE 13.0) (the loop's choice A)", fixes[held[2]])
 
+    # --taste (plan-taste-judge AC7): Tess may pick any listed letter; ESCALATE keeps A; some rows are never judged
+    TRUCK = ("| 1 | V8 | 04-bucket-full.png | truck outshines honey | Mute the bar. (designer) A: shrink the truck. "
+             "B: enlarge the honey props. |")
+
+    def taste(self, reply):
+        import taste_judge
+        csv_path, prompts = self.root / "_meta" / "taste-calibration.csv", []
+
+        def call(prompt):
+            prompts.append(prompt)
+            return reply
+        return (lambda rows: taste_judge.judge(rows, "ctx", "style s", call=call, path=csv_path)), prompts, csv_path
+
+    def test_taste_pick_b_goes_to_bob(self):
+        judge, prompts, csv_path = self.taste("| 1 | DECIDE | B | TB1 | visual | bigger on screen wins |")
+        picked, stops = self.sl.choose([self.TRUCK], judge)
+        self.assertEqual((len(picked), stops, len(prompts)), (1, [], 1))
+        self.assertIn("B. enlarge the honey props", prompts[0])
+        _, bob, chosen = picked[0]
+        self.assertIn("| enlarge the honey props (Tess's pick B, taste-1) |", bob)
+        self.assertNotIn("shrink the truck", bob)
+        self.assertTrue(chosen.startswith("B: enlarge the honey props"))
+        self.assertIn("taste-1", csv_path.read_text(encoding="utf-8"))
+
+    def test_taste_escalate_keeps_option_a(self):
+        judge, prompts, csv_path = self.taste("| 1 | ESCALATE | | | visual | unsure |")
+        picked, stops = self.sl.choose([self.TRUCK], judge)
+        self.assertEqual((stops, len(prompts)), ([], 1))
+        self.assertIn("| shrink the truck (the loop's choice A, Tess escalated, taste-1) |", picked[0][1])
+        self.assertIn("ESCALATE", csv_path.read_text(encoding="utf-8"))
+
+    def test_taste_never_judges_a_row_with_no_option_a(self):
+        judge, prompts, csv_path = self.taste("| 1 | DECIDE | B | TB1 | visual | x |")
+        row = "| 1 | V8 | 04-bucket-full.png | truck outshines honey | shrink or enlarge? (designer) |"
+        picked, stops = self.sl.choose([row], judge)
+        self.assertEqual((picked, stops, prompts), ([], [row], []))
+        self.assertFalse(csv_path.exists())
+
+    def test_taste_never_judges_v3_or_token_rows(self):
+        judge, prompts, csv_path = self.taste("| 1 | DECIDE | B | TB1 | visual | x |")
+        held = ["| 1 | V3 | `materials/rim.tres:4` | 3 accents | A: recolour `rim` to charcoal; B: approve `rim` "
+                "(designer) |",
+                "| 2 | V1 | `materials/x.tres:2` | ΔE 14 | A: recolour to cream; B: add a token for it (designer) |"]
+        picked, stops = self.sl.choose(held, judge)
+        self.assertEqual((stops, prompts), ([], []))
+        fixes = {o: b for o, b, _ in picked}
+        self.assertIn("| recolour `rim` to charcoal (the loop's choice A) |", fixes[held[0]])
+        self.assertIn("| recolour to cream (the loop's choice A) |", fixes[held[1]])
+        self.assertFalse(csv_path.exists())
+
     def test_designer_stop_then_resume(self):
         self.mat(NEON)
         calls, prompts = self.fake(["FAIL:guide", "PASS"])

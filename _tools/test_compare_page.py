@@ -1,8 +1,9 @@
 """Tests for compare_page.py's local-votes mode (link srcs, the local db script, --relink-audio). Temp dirs only.
 
     python -I _tools/test_compare_page.py
+    python -I _tools/py_tests.py --only test_compare_page   (the same tests as unittest cases)
 """
-import contextlib, io, json, os, sys, tempfile, traceback
+import contextlib, io, json, os, sys, tempfile, traceback, unittest
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off sys.path
 import compare_page as cp  # noqa: E402
@@ -108,8 +109,40 @@ def t_relink_audio(root):
     assert 'src="audio/old/gone.ogg"' in page and "gone.ogg" in log.getvalue(), "unmapped src not kept and reported"
 
 
+def t_text_card_without_shot(root):
+    base = setup(root)
+    card = cp.vote_card("taste-1-b", "B: bigger frames", None, ["bigger frames"], pill=("taste pick", True),
+                        meta={"question": "taste-1", "option": "B"})
+    assert "<figure" not in card and "<img" not in card, "a text-only card still has a figure"
+    assert 'data-id="taste-1-b"' in card and "taste pick" in card and "bigger frames" in card
+    assert "&quot;file&quot;" not in card, "a text-only card names a file in its meta"
+    out = os.path.join(root, "out.html")
+    cp.cmd_add(base, out, [{"eyebrow": "Taste pick", "h2": "Frames?", "text": "x", "cards": [card]}], "New", "")
+    assert 'data-id="taste-1-b"' in read(out)
+
+
 TESTS = [t_add_writes_f_srcs, t_add_inline_flag, t_variants_still_inline, t_add_upgrades_old_vote_script,
-         t_duplicate_ids_refused, t_relink_audio]
+         t_duplicate_ids_refused, t_relink_audio, t_text_card_without_shot]
+
+
+class ComparePage(unittest.TestCase):
+    """py_tests.py loads unittest cases only: one case per t_ function, each in its own temp dir."""
+
+
+def _case(t):
+    def run(self):
+        root0 = cp.ROOT
+        with tempfile.TemporaryDirectory() as d:
+            try:
+                t(d)
+            finally:
+                cp.ROOT, cp.LINK_MODE = root0, False
+                cp.AUDIO_FILES.clear()
+    return run
+
+
+for _t in TESTS:
+    setattr(ComparePage, "test_" + _t.__name__[2:], _case(_t))
 
 
 def main():

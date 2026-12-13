@@ -25,6 +25,8 @@ Fix ends "(designer)" and lists an option A (by convention the option that fits 
 the one Vera expects to score higher) goes to Bob as option A, without stopping. Each choice is listed
 under `### Loop's choices` on the blackboard, Vera is told about it next round, and it is added to
 the Design Votes page afterwards (`_tools/compare_page.py add`) so the designer can reverse it.
+With --taste, Tess (taste_judge.py, TASTE.md) may pick any listed letter instead, an ESCALATE keeps A, V3 rows and rows
+naming an accent, token or rule always get A, and each judged row is logged with a `taste-<n>` calibration id.
 Designer stops: a "(designer)" row with no option A (only a new token or a rule change would fix it)
 is never sent to Bob. If a round has any, Bob fixes the other rows, the rows
 are listed under `## Waiting for the designer`, and the run stops with `result: waiting-designer`.
@@ -54,8 +56,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script
 import generate as g  # noqa: E402
 import style_check  # noqa: E402
 
-BUILDER, CRITIC, UI_FIXER = "builder", "style-critic", "programmer"
-g.NAMES.update({BUILDER: "Bob", CRITIC: "Vera", UI_FIXER: "Patricia"})
+BUILDER, CRITIC, UI_FIXER, TASTE = "builder", "style-critic", "programmer", "taste-judge"
+g.NAMES.update({BUILDER: "Bob", CRITIC: "Vera", UI_FIXER: "Patricia", TASTE: "Tess"})
 LOG_TABLE = "Style loop"
 from godot_path import GODOT  # noqa: E402
 WATCHED = ("scenes", "materials", "scripts")  # what the refiners may edit, relative to the game folder
@@ -356,21 +358,68 @@ def open_rows(script_rows, block):
 
 
 OPTION_A = re.compile(r"\bA:\s*(.+?)\s*(?:[;.,]?\s*\bB:|\(designer\)|$)")
+OPTION = re.compile(r"\b([A-H]):\s*(.+?)\s*(?=[;.,]?\s*\b[A-H]:|\(designer\)|$)")
+NEVER_JUDGED = re.compile(r"\b(accents?|tokens?|rules?)\b", re.I)   # AC7: these rows always get option A
 
 
-def choose(held):
+def options(fix):
+    """{letter: text} of the options a Fix lists, A first, letters in order (A, B, C...)."""
+    out = {}
+    for m in OPTION.finditer(fix):
+        if m.group(1) == chr(65 + len(out)):
+            out[m.group(1)] = m.group(2).rstrip(".;, ")
+    return out
+
+
+def letter_of(pick, opts):
+    """The option letter Tess's pick names (its letter or its text), or None."""
+    p = (pick or "").strip().strip("`\"'").strip()
+    m = re.match(r"(?:[Oo]ption\s+)?([A-H])(?:$|[\s.:)\-])", p)
+    if m and m.group(1) in opts:
+        return m.group(1)
+    low = p.lower()
+    for k, text in opts.items():
+        if low and (text.lower() in low or (len(low) >= 3 and low in text.lower())):
+            return k
+    return None
+
+
+def choose(held, judge=None):
     """Split held rows into the loop's choices and true designer stops. A row whose Fix lists an option A
     goes to Bob with option A as its Fix; a V1 row waiting on the V3 decision for the same file follows
     that V3 row's choice (no Bob row of its own). Returns (choices, stops); a choice is
-    (original row, row for Bob or None, what was chosen)."""
+    (original row, row for Bob or None, what was chosen).
+    judge (--taste): rows -> one taste_judge verdict dict per row. Rows with options, except V3 rows and rows naming
+    an accent, token or rule, go to it in one call; a DECIDE on a listed letter wins, anything else keeps A."""
     choices, stops = [], []
     v3_files = set()
+    picks = {}
+    if judge:
+        asked = [r for r in held if (c := [x.strip() for x in r.strip().strip("|").split("|")])
+                 and OPTION_A.search(c[-1]) and c[1] != "V3" and not NEVER_JUDGED.search(r)]
+        if asked:
+            rows = []
+            for r in asked:
+                c = [x.strip() for x in r.strip().strip("|").split("|")]
+                rows.append({"question": f"{c[1]} at {c[2]}: {c[3]}", "options": list(options(c[-1]).values()),
+                             "context": c[-1]})
+            picks = dict(zip(asked, judge(rows)))
     for r in held:
         cells = [c.strip() for c in r.strip().strip("|").split("|")]
         m = OPTION_A.search(cells[-1])
         if m:
-            fix = f"{m.group(1).rstrip('.;, ')} (the loop's choice A)"
-            choices.append((r, "| " + " | ".join(cells[:-1] + [fix]) + " |", f"A: {m.group(1).rstrip('.;, ')}"))
+            letter, text, tag = "A", m.group(1).rstrip('.;, '), "the loop's choice A"
+            v = picks.get(r)
+            if v is not None:
+                opts = options(cells[-1])
+                k = letter_of(v.get("pick", ""), opts) if v.get("verdict") == "DECIDE" else None
+                if k:
+                    letter, text, tag = k, opts[k], f"Tess's pick {k}, {v.get('id', '')}"
+                else:
+                    tag = f"the loop's choice A, Tess escalated, {v.get('id', '')}"
+            fix = f"{text} ({tag})"
+            choices.append((r, "| " + " | ".join(cells[:-1] + [fix]) + " |",
+                            f"{letter}: {text}" + (f" ({tag})" if v is not None else "")))
             if cells[1] == "V3":
                 v3_files.add(cells[2])
         else:
@@ -406,6 +455,8 @@ def main(argv=None):
     ap.add_argument("--no-gate", action="store_true", help="skip the test gate after Bob's edits")
     ap.add_argument("--time-scale", type=float, default=6.0,
                     help="CB_TIME_SCALE for the style shots (default 6; 1 = real speed)")
+    ap.add_argument("--taste", action="store_true",
+                    help="Tess (TASTE.md) picks the option on (designer) rows; an ESCALATE keeps option A")
     a = ap.parse_args(argv)
     global TIME_SCALE
     TIME_SCALE = a.time_scale
@@ -447,6 +498,19 @@ def main(argv=None):
         g.append(board, f"\nTest gate baseline (before any edit): {summary}\n")
     usage, v, n, block, bob_rows, result = [], None, start - 1, None, [], "needs-review"
     previous_block, changes, choices = resumed_block, resumed_changes, None
+    judge = None
+    if a.taste:
+        import taste_judge
+
+        def tess(prompt):   # Tess only reads: never Bash, Write or Edit
+            reply, u = g.run_agent(TASTE, prompt, tools=taste_judge.TOOLS)
+            g.keep_transcript(u, run_folder, f"tess-round-{n}")
+            usage.append((TASTE, n, u))
+            return reply
+
+        def judge(rows):
+            return taste_judge.judge(rows, f"Style loop {a.slug}, round {n}: Vera's (designer) rows; each option is "
+                                           f"a Fix Bob can make.", f"style {a.slug}", call=tess)
     try:
         for n in range(start, a.max_rounds + 1):
             g.append(board, f"\n## Round {n}\n")
@@ -489,12 +553,15 @@ def main(argv=None):
                 result = "pass"
                 break
             bob_rows, held = open_rows(rows, block)
-            picked, held = choose(held)
+            picked, held = choose(held, judge)
             if picked:
                 bob_rows += [b for _, b, _ in picked if b]
                 choices = "\n".join(f"- {o.strip()} → chose {c}" for o, _, c in picked)
+                took = ("Tess picked an option per TASTE.md, or the loop took option A where she escalated or the row "
+                        "is never judged (its `taste-<n>` id is in _meta/taste-calibration.csv)" if judge else
+                        "The loop took option A (it fits the current guide)")
                 g.append(board, f"\n### Loop's choices, round {n}\n\nThese rows had more than one acceptable answer. "
-                                f"The loop took option A (it fits the current guide) without stopping; each goes on "
+                                f"{took} without stopping; each goes on "
                                 f"the Design Votes page afterwards (`_tools/compare_page.py add`) so the designer can "
                                 f"reverse it.\n\n{choices}\n")
                 print(f"round {n}: the loop chose option A on {len(picked)} (designer) row(s)", flush=True)
