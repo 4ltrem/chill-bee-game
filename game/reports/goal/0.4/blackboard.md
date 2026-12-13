@@ -3,7 +3,7 @@ spec: 0.4-full-automation.md
 version: 0.4
 run: 0.4
 started: 2026-12-12
-result: paused
+result: done
 ---
 # Goal agent: 0.4-full-automation.md (run 0.4)
 
@@ -3333,9 +3333,62 @@ FAIL    unit      441 passed, 1 failed  (godot exit 1, 20376 noise lines dropped
 **Paused:** Budget guard: weekly usage is 20% with 10% of the week gone, more than 10 points ahead of pace, so heavy agents (qa-build-engineer) wait (reading 12 min old). Don't start it: wait for the reset, or ask the designer to run `python -I _tools/budget_guard.py --allow-for 60`.
 Run the same command again to resume.
 
+## Resumed 2026-12-13
+
+Command: `goal_agent.py 0.4-full-automation.md --note Main session: WelcomeBackSheet script + title label, gear test slide waits (5/5), Dev button tests (0fd9885). Final full suite.` (the run had stopped: `paused`).
+
+Designer's answer: Main session: WelcomeBackSheet script + title label, gear test slide waits (5/5), Dev button tests (0fd9885). Final full suite.
+Branch `main`: stays on it.
+
+## Pass 26: scan (2026-12-13T01:16:48-05:00)
+
+Unit results from `game/reports/_runs/20261213-010221/unit.log`. 28 of 28 goals done. Only what changed since the last pass is shown.
+
+No gap changed.
+
+Nothing left to build.
+
+**Stop:** nothing ready to build (done); not done: none.
+
+### Full suite (2026-12-13T01:16:48-05:00)
+
+- Check `full suite`: FAIL (exit 1)
+
+```
+FAIL    unit      440 passed, 2 failed  (godot exit 1, 20375 noise lines dropped)  game/reports/_runs/20261213-011648/unit.log
+    FAIL  t_crate_fulls_fly_to_truck_on_return  exactly truck_capacity_jars (3) full jars flew from the crate onto the truck; diag: traces=21 loaded=3 crate=2 away=false shown0=5 extra=5 traces_seen_in_fulls=8 traces_seen_on_truck=5: expected 3
+    FAIL  t_adv_toast_queued_with_each_panel_open_waits_or_is_seen_then_shows_full_time_hint_off_on_twice  hint false, ShopPanel step full time: the toast stayed for toast_seconds (3.72 of 4.00)  (25857 ms)
+    ERROR: Parameter "m" is nulTIME  t_truck_home_loads_crate_without_trip  399 ms wall
+    ERROR: Parameter "m" is nuTIME  t_dev_panel_when_on  407 ms wall
+    ERROR: Parameter "m" is TIME  t_crate_fulls_fly_to_truck_on_return  1086 ms wall
+    ERROR: Parameter "m" isTIME  t_camera_first_zoom_v7  952 ms wall
+    ERROR: Parameter "m" iTIME  t_no_spin_after_pour_farm_view  1444 ms wall
+```
+- Brief for Quinn: `game/reports/goal/0.4/briefs/suite-fix1-quinn.md` (2141 chars)
+- Budget guard for Quinn: override
+
+**Quinn** (289,713 tokens, 17 turns, 32 s):
+
+I changed nothing. Neither failure traces to a spec change, and I can't run suites to reproduce them.
+
+**Findings**
+- **`t_crate_fulls_fly_to_truck_on_return`** (`test_jars.gd:320`): the truck loaded 3 jars (`loaded=3`) but only 2 flights were traced. No spec item (1–12) changes crate or truck loading, and `truck.gd` already carries the 0.4 item 10 save hooks. Likely a sampling miss in `_cut_flight`/`_record` at time-scale 6: one jar's flight was never sampled in the fulls zone. Suspect the test timing, with `truck.gd:276` `_load_crate_jars` as the second place to look.
+- **`t_adv_toast_queued_…_hint_off_on_twice`** (`test_adversarial.gd:438`): the toast was visible 3.72 s of 4.00. `_cb_toast_text` counts it only while `modulate.a >= 0.05`, so the fade-out probably cuts the span. Spec item 12 says "toasts wait until it closes" for panels, and the full-time check was already there. Only the hint-off ShopPanel case failed. Likely timing; the toast code (not in `main.gd`) is the file to check if it recurs.
+- **`Parameter "m" is nul…` errors** (5 tests): interleaved log noise from a null `_mk_main()` result. No failing test is tied to it, so I could not trace it.
+
+- Call: `claude -p --agent qa-build-engineer --output-format stream-json --verbose --permission-mode acceptEdits --allowedTools Bash,Read,Grep,Glob,Write,Edit --max-turns 15`; model calls 10 (cap 15; CLI num_turns 17); end `success`
+
+- Check `full suite`: PASS
+- Green: commit failed: no changes added to commit (use "git add" and/or "git commit -a")
+docs agree with code and config
+contract: 158 lookups in 180 top-level scenes, 0 unresolved
+contract: 0 emitted signals unheard
+contract: 0 looked-up names used twice
+test_registry: OK, 442 registered tests match 442 functions
+
 ## Result
 
-Last invocation (2026-12-13T01:13:36-05:00): paused.
+Last invocation (2026-12-13T01:41:03-05:00): done.
 
 Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/2026-12-13-goal-0.4/`
 
@@ -3420,4 +3473,5 @@ Transcripts: `_meta/sessions/runs/2026-12-12-goal-0.4/`, `_meta/sessions/runs/20
 | Patricia, CFG | 30,247 | 15,934 | 2 | 5 s |
 | Quinn, T.1, T1.1, T10.1 | 2,392,801 | 122,624 | 39 | 269 s |
 | Quinn, T.1, T1.1, T10.1 fix 1 | 249,489 | 32,201 | 13 | 20 s |
-| **Total** | **21,688,770** | | | |
+| Quinn, full suite fix 1 | 289,713 | 40,540 | 17 | 32 s |
+| **Total** | **21,978,483** | | | |
