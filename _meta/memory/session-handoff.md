@@ -1,14 +1,16 @@
 ---
 name: session-handoff
-description: "Where work stands (2026-12-13 19:25): votes applied (zoom 9, deep rise 1.23, Long Fork blade, 6576465); NEXT (designer's /next pick) = desktop merge per _meta/drafts/0.4/plan-desktop-merge.md, then rebuild + play-test; read first"
+description: "Where work stands (2026-12-13 19:50): desktop MERGED + pushed (4a95e8a), 0.4.0 Windows build ready; NEXT = designer play-test of 0.4 (incl. desktop's pour rounds), then 0.3.7 crate slots; read first"
 metadata:
   node_type: memory
   type: project
   originSessionId: 07a94b6d-d289-4a7b-88b4-6d60465cfa56
-  modified: 2026-12-14T00:16:40.399Z
+  modified: 2026-12-14T00:43:58.103Z
 ---
 
 Current state only; history lives in `_meta/sessions/*/decisions.md` and git. Replace, don't append.
+
+**12/13 19:50 NEXT (top): DESKTOP MERGE DONE, pushed (4a95e8a; plan `_meta/drafts/0.4/plan-desktop-merge.md` status done).** Both machines are now one history: 0.4 + the desktop's 0.3.6 item 6 pour rounds (Spigot Flow max 3, `spigot_jars_at_once` [1,2,4,6]), nozzle pick b, lid tween fix, 0.3.7 crate/windshield scenes. Twice-built 0.3.6 tests: this machine's kept, desktop duplicates deleted; desktop's 0.3.6 run reports in `game/reports/goal/0.3.6-desktop/`. Full suite `_runs/20261213-192818`: all suites pass except unit 441/449 = **6 crate/truck tests RED BY DESIGN until 0.3.7** (t_crate_shows_empties, t_layout_no_jar_outside_crate, t_jar_lands_in_crate_when_truck_away, t_truck_and_crate_jars_full_with_lids, t_crate_fulls_fly_to_truck_on_return, t_jar_flights_to_spigot_and_truck) + 2 journal tests fixed (Spigot text now in `content/ui-labels.md`; the desktop had edited journal.csv only; `-194137` 2/2 after `--refresh`). Build `game/builds/windows/ChillBeeGame.exe` 0.4.0 (`config/version` 0.4.0 uncommitted); shots `game/reports/builds/merge-0.4/ui/` (crate jars overhang = the 0.3.7 red rows). **NEXT:** (1) the designer plays 0.4.0 (0.4 upgrades + pour rounds at Spigot 1-3 via Dev; ForkIcon blank while scraping, see below); (2) spec `game/specs/0.3.7*` crate slots (10 jar places) turns the 6 crate tests green; (3) from the desktop's handoff, still open: shop row text 28 px (V12), 71 stale mutation finds (report now, fix later).
 
 **12/13 19:25 votes session (done):** the desktop's 69 vote files were missing here, so earlier questions showed no votes; copied from origin/main (7bc993e, identical files, merge-safe). Designer picks applied in 6576465: `deep_frame_zoom_size` 9, `deep_frame_rise` 1.23 (designer: "cells look good but the frame assembly is rising too high"), Long Fork head = blade r1-c (Bob: `LongHead/TineBlade`, decisions.json). Tests `_runs/20261213-191417` 8/8; blade shot `game/reports/builds/longfork-blade/ui/4-zoom-scraping.png`. In that shot the ForkIcon circle is blank while scraping: check at the play-test. Merge note: 6576465 touches `game_config.gd` and `uncapping_fork.tscn`; check the plan's per-file list for them.
 **12/13 18:40 NEXT (top, designer's /next pick 19:15): MERGE THE DESKTOP (one fresh session).** The desktop pushed 65 commits (origin/main 2578b67): its own 0.3.6 run, Spigot Flow multi-jar pour rounds, nozzle pick b, lid tween fix, PourStream fix, 0.3.7 crate/windshield picks, votes (bee legs r1-r3, truck level5, windshield r3...). A merge attempt hit 26 conflicts (9 game code, add/add twice-built 0.3.6 tests); designer: "Abort, plan it". Aborted, plan with the per-file decisions: `_meta/drafts/0.4/plan-desktop-merge.md`. Not pushed: this machine is 104+ ahead. After the merge: Rex full suite, rebuild 0.4.0 Windows (`build.py 0.4.0 --targets windows --no-zip`; `config/version` is "0.4.0" uncommitted from today's build), then the designer's play-test.

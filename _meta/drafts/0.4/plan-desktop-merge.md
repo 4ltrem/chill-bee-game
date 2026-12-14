@@ -1,6 +1,6 @@
 # Plan: merge the desktop's origin/main into 0.4 main
 
-status: draft (designer 12/13: "compare each and choose", then "Abort, plan it"; the next fresh session's one job)
+status: done 12/13 (merge 4a95e8a, pushed; full suite `_runs/20261213-192818` unit 441/449 = 6 crate red by design + 2 journal fixed `-194137`; build 0.4.0 Windows; shots `game/reports/builds/merge-0.4/ui/`)
 
 ## Goal and done
 Bring the desktop's 65 commits (`HEAD..origin/main`, tip 2578b67, merge base f9fc03c = the 12/11 merge) into this machine's main (05f1a20 and later) with one implementation of every 0.3.6 item, 0.4 intact. Done = merge commit, `contract_check` + `links.py` pass, Rex `godot_run.py all --time-scale 6 --shards 4` green except the known x6 flakes (crate flight, toast, gear, patch timing; flake-diagnosis.md), then push.
