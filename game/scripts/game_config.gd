@@ -126,8 +126,8 @@ extends Resource
 @export var deep_frame_cost_growth: float = 1.45       # GDD 3 Tree B (spec 0.4 item 5)
 @export var deep_frame_max_level: int = 3              # GDD 3 Tree B (spec 0.4 item 5)
 @export var deep_frame_rows_factor: int = 2             # spec 0.4 item 6: deep frames have grid_rows x this rows (GDD 3 Tree B: twice as long)
-@export var deep_frame_rise: float = 2.6                # PLACEHOLDER (spec 0.4 item 6; Quinn/designer tune on a shot): rise of a deep frame, hive root units (frame_rise 0.92 + about one old frame of extra height)
-@export var deep_frame_zoom_size: float = 15.0          # PLACEHOLDER (spec 0.4 item 6; tune on a shot): first-zoom ortho size from Deep Frame level 1, whole risen frame and bucket at 720 x 1280
+@export var deep_frame_rise: float = 1.23               # designer pick 12/13 (Design Votes deeprise-1.23; spec 0.4 item 6): rise of a deep frame, hive root units; the deep bottom ends where a standard frame's bottom ends (frame_rise 0.92 + the 0.31 the deep bar sits lower)
+@export var deep_frame_zoom_size: float = 9.0           # designer pick 12/13 (Design Votes deepzoom-9, = the standard zoom; spec 0.4 item 6): first-zoom ortho size from Deep Frame level 1, whole risen frame and bucket at 720 x 1280
 @export var deep_frame_jars_per_level: int = 1        # spec 0.4 item 5: 2, 3, 4, 5 jars per frame
 @export var overflow_storage_base_cost: float = 120.0  # PLACEHOLDER, errs slow (spec 0.4 item 9)
 @export var overflow_storage_cost_growth: float = 1.40 # PLACEHOLDER (spec 0.4 item 9)

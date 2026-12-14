@@ -1,0 +1,13 @@
+{
+ "question": "long-fork-r1",
+ "read": "2026-12-13",
+ "source": "Design Votes 12/13, collection votes",
+ "pick": "long-fork-r1-c (the blade): game/scenes/variants/long-fork-r1/long-fork-r1-c.tscn, promoted 12/13 into LongHead of scenes/props/uncapping_fork.tscn (one TineBlade box replaces Tine1..Tine9 and the caps)",
+ "votes": {
+  "long-fork-r1-a": "maybe",
+  "long-fork-r1-b": "no",
+  "long-fork-r1-c": "maybe"
+ },
+ "notes": {"long-fork-r1-c": "voted maybe, then picked by the designer 12/13"},
+ "next": "Rex runs t_long_head_visible_and_head_hidden_only_while_owned_twice and t_long_fork_stroke_first_to_last_column_leaves_no_capped_cell_only_when_owned_twice"
+}
