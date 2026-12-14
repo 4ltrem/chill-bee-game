@@ -8,7 +8,9 @@ Each refusal names the rule and the right way to do it, so the caller rewrites t
      Run a repo script by path (`python -I _tools/<name>.py`) or use grep/Read.
   2. edit-lines-only (team.md rule 5): no `sed -i`, no `>`/`>>`/`tee`/`Set-Content`/`Out-File` onto an
      existing repo file, and no Write over an existing file (except `_meta/memory/`, whose files are
-     replaced whole by design). Use Edit on the lines that change.
+     replaced whole by design). Use Edit on the lines that change. One exception (designer, 2026-12-09):
+     `>>` may append to a `blackboard.md` (e.g. `cat >> game/reports/goal/0.3.6/blackboard.md <<'EOF'`),
+     since blackboards only grow; `>` onto one is still refused.
   3. repo-only (Bash part): no leading `cd` into the repo and no absolute path that points inside it;
      the cwd is already the repo, and absolute paths trip the permission check.
   4. drafts-folder: no Write/Edit outside the repo (temp, scratchpad) except Claude Code's plan files.
@@ -50,6 +52,7 @@ LOCAL_PAGE = "game/reports/votes/design-votes.html"                    # served 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # -I leaves the script's folder off sys.path
 from run_lock import LOCK, STALE  # noqa: E402
 RUN_OWNS = ("game/scripts/", "game/scenes/", "game/materials/", "game/tests/", "game/specs/")
+APPEND_OK = re.compile(r"(^|/)blackboard\.md$")   # `>>` may append to a run blackboard (designer, 2026-12-09)
 INTERP = r"(?:python3?|py|node|ruby|perl|bash|sh)(?:\.exe)?"
 FLAGS = r"(?:\s+-[A-Za-z]+)*"
 
@@ -85,7 +88,8 @@ def shell(cmd, repo):
                 "Run a repo script by path (python -I _tools/<name>.py) or use grep/Read.")
     if re.search(r"\b(?:sed|perl)\b[^|;&\n]*\s-[A-Za-z]*i", cmd):
         return "edit-lines-only: no in-place sed/perl. Use the Edit tool on the lines that change."
-    targets = re.findall(r"(?<![0-9&<])>>?\s*([^\s|;&<>()]+)", cmd)
+    targets = [t for op, t in re.findall(r"(?<![0-9&<])(>>?)\s*([^\s|;&<>()]+)", cmd)
+               if not (op == ">>" and APPEND_OK.search(norm(t)))]   # blackboards are append-only logs
     targets += re.findall(r"\btee\s+(?:-a\s+)?([^\s|;&<>()]+)", cmd)
     for m in re.finditer(r"\b(?:Set-Content|Add-Content|Out-File)\b([^|;\n]*)", cmd, re.I):
         targets += re.findall(r"[^\s,]+", m.group(1))

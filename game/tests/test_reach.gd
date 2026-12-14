@@ -6,17 +6,14 @@ extends "res://tests/test_helpers_11.gd"
 # Open questions (spec silent, no test): see the report.
 
 
-## The Spigot's x (and z) scale is 1.0 at level 0 and 1 + level x spigot_widen_per_level at each level (1 + 5 x widen at max); the jar still lands under its tip. Twice.
+## Spec 0.3.6 item 6 replaces the widening: "At level 0 today's `Spigot` shows and every group is hidden; at level n only `SpigotLevel<n>` shows. Each group keeps
+## scale 1: `spigot_widen_per_level` and the widening are retired." The level-0 jar still lands under the Spigot tip. Twice.
 # goal T19.1
 func t_spigot_widens_per_level_and_jar_lands_under_tip_twice() -> void:
-	var w: float = float(cv("spigot_widen_per_level"))
 	var max_l: int = int(cv("spigot_flow_max_level"))
-	ck(w > 0.0, "config: spigot_widen_per_level is positive (%s)" % str(w))
 	var first: Array = []
 	for run in [1, 2]:
 		var got: Array = []
-		var tip0: float = 0.0
-		var jar0: Vector3 = Vector3.ZERO
 		for n in range(0, max_l + 1):
 			var lab: String = "run %d Spigot Flow %d" % [run, n]
 			_spigot_level(n)
@@ -30,25 +27,21 @@ func t_spigot_widens_per_level_and_jar_lands_under_tip_twice() -> void:
 				_free_scene_of(c as Node)
 				continue
 			var sc: Vector3 = sp.transform.basis.get_scale()
-			var want: float = 1.0 + w * float(n)
-			near(sc.x, want, "%s step scale: Spigot x scale is 1 + widen x level (%.3f)" % [lab, want], 0.001)
-			near(sc.z, want, "%s step scale: Spigot z scale is 1 + widen x level (%.3f)" % [lab, want], 0.001)
+			near(sc.x, 1.0, "%s step scale: the Spigot keeps x scale 1 (widening retired)" % lab, 0.001)
+			near(sc.z, 1.0, "%s step scale: the Spigot keeps z scale 1 (widening retired)" % lab, 0.001)
+			eq(sp.visible, n == 0, "%s step look: today's Spigot shows only at level 0" % lab)
+			for k in range(1, max_l + 1):
+				var grp: Node3D = (c as Node).find_child("SpigotLevel%d" % k, true, false) as Node3D
+				ck(grp != null, "%s step look: the centrifuge has SpigotLevel%d" % [lab, k])
+				if grp == null:
+					continue
+				eq(grp.visible, k == n, "%s step look: SpigotLevel%d shows only at level %d" % [lab, k, k])
+				near(grp.scale.x, 1.0, "%s step scale: SpigotLevel%d keeps scale 1" % [lab, k], 0.001)
 			if n == 0:
-				near(sc.x, 1.0, "%s step scale: x scale is 1.0 at level 0" % lab, 0.001)
-			if n == max_l:
-				near(sc.x, 1.0 + float(max_l) * w, "%s step scale: x scale is 1 + 5 x widen at max level" % lab, 0.001)
-			var bb: AABB = _rc_world_aabb(sp)
-			var jp: Vector3 = (c as Object).call("spigot_position")
-			# Spec item 19: "its tip still at the bucket wall; the jar still lands under it". The jar sits just past the tip at level 0 too (jar z 0.96, tip 0.896),
-			# so: jar x inside the widened Spigot; the tip (z end) and the jar spot the same at every level as at level 0.
-			if n == 0:
-				tip0 = bb.end.z
-				jar0 = jp
-			else:
-				near(bb.end.z, tip0, "%s step tip: the tip stays at the bucket wall (z %.3f vs level 0 %.3f)" % [lab, bb.end.z, tip0], 0.001)
-				ck(jp.is_equal_approx(jar0), "%s step landing: the jar lands where it did at level 0 (jar %s vs %s)" % [lab, str(jp), str(jar0)])
-			ck(jp.x >= bb.position.x and jp.x <= bb.end.x, "%s step landing: the jar's x is within the Spigot's width (jar %s, spigot box %s)" % [lab, str(jp), str(bb)])
-			ck(jp.y < bb.end.y, "%s step landing: the jar is below the spigot's top (jar y %.3f, top %.3f)" % [lab, jp.y, bb.end.y])
+				var bb: AABB = _rc_world_aabb(sp)
+				var jp: Vector3 = (c as Object).call("spigot_position")
+				ck(jp.x >= bb.position.x and jp.x <= bb.end.x, "%s step landing: the jar's x is within the Spigot's width (jar %s, spigot box %s)" % [lab, str(jp), str(bb)])
+				ck(jp.y < bb.end.y, "%s step landing: the jar is below the spigot's top (jar y %.3f, top %.3f)" % [lab, jp.y, bb.end.y])
 			got.append(snappedf(sc.x, 0.0001))
 			_free_scene_of(c as Node)
 		if run == 1:

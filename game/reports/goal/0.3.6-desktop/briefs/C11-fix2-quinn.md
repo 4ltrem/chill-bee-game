@@ -1,0 +1,17 @@
+Goal agent run `0.3.6`, fix round 2 for goal C11 of `game/specs/0.3.6-after-final-polish.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. Update only a test whose expectation this change of the spec replaces, and quote the spec line in a comment beside it. Any other failure is a finding against the code: leave the test and say which. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      22 passed, 2 failed  (godot exit 1, 1275 noise lines dropped)  game/reports/_runs/20261208-040106/unit.log
+    FAIL  t_preview_every_shop_row_has_tile_at_left_in_build_style_twice  run 1 step tab Hive: Row_auto_sell has its tile: expected [] got ["run 1 Hive Row_auto_sell: the tile [P: (36, 1242), S: (144, 144)] is not whole on screen"] | run 2 step
+    FAIL  t_rowdesc_every_shop_row_has_desc_and_note_en_fr_twice  run 1 en step tab Bees: Row_swarm has its description and note: expected [] got ["run 1 en tab Bees: RowDesc of swarm is 28 px, wants 24", "run 1 en tab Bees: RowNote of swarm is
+    ERROR: Parameter "m" is nulTIME  t_every_shop_row_with_a_png_shows_it_in_its_preview_tile_twice  2598 ms wall
+    ERROR: Parameter "m" is nuTIME  t_quickbuy_clears_shop_journal_sell_hive_count_toast_and_hint_at_720  994 ms wall
+    ERROR: Parameter "m" is nTIME  t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview  2046 ms wall
+    ERROR: Parameter "m" is TIME  t_tools_leaves_shop_tab_alone_twice  4295 ms wall
+
+Spec text:
+11. **The Plant patch tile shows the patch number** (designer, 12/8: "keep the original flower_patch icon and show the patch number in the preview's upper-right corner"). Today the Plant patch row's `PreviewTile` shows `plant_patch.png` and no number. After this change a number sits in the tile's upper-right corner, on the Shop row and on the QuickBuy bar when Plant patch is the next buy. It is the patch Buy would give: owned + 1 (designer, 12/8), and at the max (`patch_slots`) it shows the max. It updates when a patch is bought. Its size and colour are placeholders the designer confirms at play-test; it reads at the 144 px tile size and uses a STYLE_GUIDE palette token.
+
+Reply in at most 150 words.

@@ -1,0 +1,54 @@
+Keys for the session and memory tools. Every key is optional; the value shown is the built-in default (empty = off / skipped). Merge into `project.json`. Notes: `rename.text_extensions` empty means the tool's built-in list; `decision_page.id_prefix` and `status.decision_prefix` should match.
+
+- sessions.transcript_source: module name the core imports to read sessions ("none" disables export, digest and cost; the Claude Code one is `claude_transcripts`)
+- sessions.quiz_answer_markers: strings that mark a structured-question answer in a transcript (read by the Claude Code source)
+- end_of_day.hooks_path: expected git `core.hooksPath` for the setup check ("" = not checked)
+- end_of_day.memory_setting: optional {file, key, suffix}: a settings file key that must end with the suffix (a tool's memory-folder setting)
+- end_of_day.never_staged: regexes of repo-relative paths that must never be staged (transcripts, manifests, run folders); also used by checkpoint
+- end_of_day.prep: steps for `prep`, each {label, cmd}; a `_tools/*.py` cmd is skipped when absent (default shown above)
+- end_of_day.checks: steps for `checks`, same shape; add a test runner step here (default: decision page, consistency, index, links)
+- decision_page.template: HTML template with the `/*__DATA__*/null` marker (a built-in plain page is used if the file is absent)
+- decision_page.out: where the built page is written
+- decision_page.id_prefix: letter prefix of decision headings (`### D12 · date · Topic · Title`)
+- doc_audit.auditor: role id run through agent_runner
+- doc_audit.history_excludes: pathspecs left out of the audited diff (history that records what was true then)
+- doc_audit.run_dir: folder for each audit's stat/diff/audit/usage files
+- doc_audit.log_table: run-log table name for the audit call
+- sync_docs.docs: files holding generated sections (empty = every .md with a marker)
+- sync_docs.generators: {section name: "module:function"} generators; built in: `roles-table`, `run-summary`
+- consistency.checks: toggles {generated, roster, map}
+- consistency.roster_file: roster table whose rows link each role definition
+- consistency.route_doc: route table that must mention every role definition path
+- consistency.map_docs: [[doc, "## Heading"], ...] map tables that must name every tracked top-level path
+- consistency.map_exempt: top-level names the map need not list
+- consistency.role_exempt: file stems in the roles folder that are not roles
+- index.folders: folders `index.py` rebuilds/checks when none is given
+- index.skip_names: extra file names never listed as notes
+- links.skip: folder names the link check ignores
+- checkpoint.paths: paths a checkpoint commit stages
+- checkpoint.version_file: file the commit subject's version is read from ("" = "wip")
+- checkpoint.version_regex: one-group regex for that version
+- checkpoint.test_log_glob: test logs (newest full log + newer partial ones) for the pass/fail counts ("" = none)
+- checkpoint.pass_regex: regex (group 1 = test name) for a passing line in those logs
+- checkpoint.fail_regex: same for a failing line
+- checkpoint.partial_regex: regex marking a log as a filtered run ("" = every log is full)
+- checkpoint.count_command: alternative: a command whose output gives the counts
+- checkpoint.count_regex: two-group regex (passed, failed) over that output
+- checkpoint.lock_file: refuse while this lock file exists (falls back to guard.run_lock.path)
+- run_cost.prices: {model prefix: [input, output, cache read]} in $ per million tokens
+- run_cost.cache_write_multipliers: [5-minute, 1-hour] cache write multiple of the input price
+- run_cost.fallback_model: a key of `prices` charged for unlisted models
+- status.goal_boards_glob: loop run boards (front matter `result:`); section skipped when empty
+- status.waiting_heading: heading of a board's "waiting for the owner" section
+- status.test_runs_glob: test-run folders (newest by name); section skipped when empty
+- status.test_total_regex: two-group regex (count, failed) over each folder's *.log
+- status.stop_pattern: regex for open STOP lines in `paths.handoff`
+- status.decision_glob: decision logs read for the next decision ID
+- status.decision_prefix: decision ID prefix
+- status.usage_file: JSONL of usage readings (last line's numeric fields shown); skipped when empty
+- status.deep_folders: top folders whose uncommitted paths are grouped one level deeper
+- rename.default_map: default `old<TAB>new` map file
+- rename.never_rewrite: extra files the path rewrite never touches
+- rename.short_forms: {"long/prefix/": "short/prefix/"} forms docs use for a path
+- rename.text_extensions: file extensions the rewrite reads (empty = built-in list)
+- md_to_pdf.browser: path to a Chromium-family browser (else BROWSER_PATH, then PATH and usual install paths)

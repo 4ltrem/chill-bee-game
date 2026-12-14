@@ -17,7 +17,10 @@ Environment overrides: BUDGET_GUARD_CAP, BUDGET_GUARD_WARN, BUDGET_GUARD_WEEK_CA
 BUDGET_GUARD_WEEK_RESET.
 
 Designer override: `python -I _tools/budget_guard.py --allow-for 60` writes `_meta/usage/override.json`,
-which lets launches through for that many minutes. With no recent reading, launches are allowed.
+which lets launches through for that many minutes (every check off).
+Pace only: `--pace off` writes `_meta/usage/pace.json` and turns off just the pace check (the caps stay);
+`--pace on` restores the default slack, `--pace N` sets it. The hook and goal_agent.py both read it (week_slack()).
+Added 2026-12-08 (designer: deadlines are past, running out early only means waiting for the reset). With no recent reading, launches are allowed.
 Added 2026-11-05 after a run hit the 5-hour limit mid-task. Standard library only.
 """
 import datetime
@@ -29,6 +32,7 @@ TOOLS = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(TOOLS)
 READINGS = os.path.join(REPO, "_meta", "usage", "readings.jsonl")
 OVERRIDE = os.path.join(REPO, "_meta", "usage", "override.json")
+PACE = os.path.join(REPO, "_meta", "usage", "pace.json")   # {"slack": N} or {"slack": null} = pace check off
 MAX_AGE = datetime.timedelta(minutes=60)
 WEEK = datetime.timedelta(days=7)
 WEEK_RESET = "2026-11-07T13:59:00+00:00"   # Sat 8:59am Toronto, from /usage (2026-11-05)
@@ -96,6 +100,16 @@ def latest(path=READINGS):
     return best
 
 
+def week_slack(path=PACE, default=10):
+    """The pace slack: `pace.json`'s value (None = pace check off), else BUDGET_GUARD_WEEK_SLACK, else 10."""
+    try:
+        with open(path, encoding="utf-8") as fh:
+            value = json.load(fh)["slack"]
+        return None if value is None else int(value)
+    except (OSError, ValueError, KeyError, TypeError):
+        return int(os.environ.get("BUDGET_GUARD_WEEK_SLACK", default))
+
+
 def overridden(path=OVERRIDE):
     try:
         with open(path, encoding="utf-8") as fh:
@@ -134,7 +148,7 @@ def decide(reading, agent, at=None, cap=95, warn=65, week_cap=95, slack=10, rese
                         f"over the {cap}% cap" + tail)
     if week >= week_cap:
         return "deny", f"Budget guard: weekly usage is {week}% (cap {week_cap}%)" + tail
-    if cost >= 10 and week > pace + slack:
+    if slack is not None and cost >= 10 and week > pace + slack:
         return "deny", (f"Budget guard: weekly usage is {week}% with {pace:.0f}% of the week gone, more than {slack} "
                         f"points ahead of pace, so heavy agents ({agent or 'agent'}) wait" + tail)
     if five >= warn:
@@ -152,6 +166,18 @@ def main(argv=None):
             json.dump({"until": (now() + datetime.timedelta(minutes=minutes)).isoformat()}, fh)
         print(f"budget_guard: agent launches allowed for {minutes} minutes")
         return 0
+    if argv[:1] == ["--pace"]:
+        arg = argv[1] if len(argv) > 1 else "on"
+        if arg == "on":
+            if os.path.exists(PACE):
+                os.remove(PACE)
+            print(f"budget_guard: pace check on (slack {week_slack()})")
+            return 0
+        os.makedirs(os.path.dirname(PACE), exist_ok=True)
+        with open(PACE, "w", encoding="utf-8") as fh:
+            json.dump({"slack": None if arg == "off" else int(arg)}, fh)
+        print(f"budget_guard: pace check {'off (caps stay on)' if arg == 'off' else f'slack {int(arg)}'}")
+        return 0
     if argv[:1] == ["--costs"]:
         for kind, cost in sorted(average_costs().items(), key=lambda kv: -kv[1]):
             print(f"{kind:26} {cost}%")
@@ -166,7 +192,7 @@ def main(argv=None):
     agent = "Workflow" if tool == "Workflow" else ((event.get("tool_input") or {}).get("subagent_type") or "general-purpose")
     env = os.environ.get
     verdict, msg = decide(latest(), agent, cap=int(env("BUDGET_GUARD_CAP", 95)), warn=int(env("BUDGET_GUARD_WARN", 65)),
-                          week_cap=int(env("BUDGET_GUARD_WEEK_CAP", 95)), slack=int(env("BUDGET_GUARD_WEEK_SLACK", 10)),
+                          week_cap=int(env("BUDGET_GUARD_WEEK_CAP", 95)), slack=week_slack(),
                           reset=env("BUDGET_GUARD_WEEK_RESET"), costs=average_costs())
     if verdict == "deny":
         print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",

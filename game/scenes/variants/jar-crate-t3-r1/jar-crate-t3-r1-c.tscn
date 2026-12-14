@@ -1,0 +1,86 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="1_crate"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_wood"]
+
+[sub_resource type="BoxMesh" id="Mesh_Body"]
+material = ExtResource("1_crate")
+size = Vector3(4.2, 0.45, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh_TopW"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.06, 1.44)
+
+[sub_resource type="BoxMesh" id="Mesh_TopE"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.06, 1.44)
+
+[sub_resource type="BoxMesh" id="Mesh_VertWN"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.45, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_VertWS"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.45, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_VertEN"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.45, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_VertES"]
+material = ExtResource("2_wood")
+size = Vector3(0.12, 0.45, 0.06)
+
+[node name="JarCrateT3" type="Node3D"]
+
+[node name="Body" type="Node3D" parent="."]
+
+[node name="Box" type="MeshInstance3D" parent="Body"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.225, 0)
+mesh = SubResource("Mesh_Body")
+
+[node name="Straps" type="Node3D" parent="."]
+
+[node name="TopW" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.48, 0)
+mesh = SubResource("Mesh_TopW")
+
+[node name="TopE" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.48, 0)
+mesh = SubResource("Mesh_TopE")
+
+[node name="VertWN" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.225, -0.73)
+mesh = SubResource("Mesh_VertWN")
+
+[node name="VertWS" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7, 0.225, 0.73)
+mesh = SubResource("Mesh_VertWS")
+
+[node name="VertEN" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.225, -0.73)
+mesh = SubResource("Mesh_VertEN")
+
+[node name="VertES" type="MeshInstance3D" parent="Straps"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.7, 0.225, 0.73)
+mesh = SubResource("Mesh_VertES")
+
+[node name="Slots" type="Node3D" parent="."]
+
+[node name="Slot0" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.45, -0.35)
+
+[node name="Slot1" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.4, 0.45, 0.35)
+
+[node name="Slot2" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.35)
+
+[node name="Slot3" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.35)
+
+[node name="Slot4" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.45, -0.35)
+
+[node name="Slot5" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 0.45, 0.35)

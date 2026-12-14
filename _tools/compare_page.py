@@ -17,7 +17,7 @@ votes: the 3 x 3 grid-zoom vote page; votes live in collection "votes", one doc 
 stop:  one designer-stop row of the latest "## Waiting for the designer" table (| # | Rule | Where | Finding | Fix |),
        Fix = "A: ...; B: ..."; each option's NAME PNG comes from its folder, px = that folder's measure.json cell_px_min.
 """
-import argparse, base64, html, json, os, re, sys
+import argparse, base64, html, json, os, re, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)  # the repo root; votes_server.py serves its files at /f/<repo-relative path>
@@ -516,13 +516,17 @@ def variants_section(shots_dir, prefix, title, checks=None):
     files = sorted(f for f in os.listdir(shots_dir) if f.endswith(".png"))[:9]
     checks = json.load(open(checks, encoding="utf-8")) if checks else {}
     cards = []
+    wide = False
     for f in files:
         c = checks.get(f, {})
         sid = f[:-4] if f[:-4].startswith(prefix) else f"{prefix}-{f[:-4]}"  # model shots are already <prop>-a
+        with open(os.path.join(shots_dir, f), "rb") as fh:  # PNG IHDR: width, height at bytes 16-24
+            w, h = struct.unpack(">II", fh.read(24)[16:24])
+        wide = wide or w > h  # a landscape contact sheet keeps its proportions, one card per row
         cards.append(vote_card(sid, f[:-4], os.path.join(shots_dir, f), [esc(c.get("summary", ""))],
                                ("style_check " + ("PASS" if c.get("pass", True) else "FAIL"), c.get("pass", True)),
-                               meta={"question": prefix}))
-    return {"eyebrow": "Colorbox variants (Milo) &middot; 5 &times; 5 test grid", "h2": title,
+                               meta={"question": prefix}, wide=w > h))
+    return {"eyebrow": "Colorbox variants (Milo) &middot; 5 &times; 5 test grid", "h2": title, "wide": wide,
             "text": "Each variant on the test grid under the farm's light and camera, checked by <code>style_check.py</code>. "
                     "Bob promotes the pick into <code>game/scenes/props/</code>.", "cards": cards}
 

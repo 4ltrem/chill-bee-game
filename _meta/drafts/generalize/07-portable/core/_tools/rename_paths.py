@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
-"""Move report folders by a mapping file, then rewrite the old paths in the repo's text files (naming review, 2026-11-21).
+"""Move folders or files by a mapping file, then rewrite the old paths in the repo's text files.
 
     python -I _tools/rename_paths.py --move    [MAP]            # git mv each row (a plain move for untracked files)
     python -I _tools/rename_paths.py --rewrite [MAP] [--apply]  # dry run by default: per-file counts only
 
-MAP (default _meta/drafts/naming/moves.tsv) holds `old<TAB>new` rows, repo-relative files or folders; `#` lines are
-comments. Rows run in order, so a file row moves out of a folder before that folder's own row.
+MAP (default project.json `rename.default_map`, else `<drafts>/naming/moves.tsv`) holds `old<TAB>new` rows,
+repo-relative files or folders; `#` lines are comments. Rows run in order, so a file row moves out of a
+folder before that folder's own row.
 
---rewrite is the one stated exception to the edit-lines rule (designer, 2026-11-21, option A): 512 references in
-about 140 files. It changes only the old-path strings, never anything else: the text is matched as a whole path
-(`reports/...` or `content/_runs/...`, not followed by a letter, digit, `_` or `-`, so `farm-0-2-0` never matches
-inside `farm-0-2-0-r5`), line endings are kept byte for byte, and a file with no match is not written. It reads
-tracked and untracked (not ignored) text files, minus the map itself, the naming review draft and this script.
-Standard library only.
+--rewrite is a stated exception to the edit-lines rule (the owner approves each use): a rename touches many
+references in many files. It changes only the old-path strings, never anything else: the text is matched as a
+whole path (not followed by a letter, digit, `_` or `-`, so `run-1` never matches inside `run-1-r5`), line
+endings are kept byte for byte, and a file with no match is not written. It reads tracked and untracked (not
+ignored) text files, minus the map itself, `rename.never_rewrite` and this script. Docs often write a short form
+of a path; `rename.short_forms` ({"long/prefix/": "short/prefix/"}) makes both forms match. Standard library only.
 """
 import argparse
 import re
@@ -21,14 +22,26 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MAP = "_meta/drafts/naming/moves.tsv"
-TEXT = {".md", ".json", ".py", ".gd", ".txt", ".html", ".log", ".csv", ".tsv", ".cfg", ".yml", ".yaml", ".diff", ".patch"}
-NEVER = {MAP, "_meta/drafts/naming/reports-naming-review.md", "_tools/rename_paths.py"}
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
+import project  # noqa: E402
+
+TEXT = [".md", ".json", ".py", ".txt", ".html", ".log", ".csv", ".tsv", ".cfg", ".yml", ".yaml", ".toml", ".diff", ".patch"]
+
+
+def root():
+    return project.root()
+
+
+def default_map():
+    return project.get("rename.default_map", project.get("paths.drafts", "_meta/drafts") + "/naming/moves.tsv")
+
+
+def never(map_rel):
+    return {map_rel, "_tools/rename_paths.py", *project.get("rename.never_rewrite", [])}
 
 
 def git(*args):
-    p = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8")
+    p = subprocess.run(["git", *args], cwd=root(), capture_output=True, text=True, encoding="utf-8")
     return p.returncode, (p.stdout + p.stderr).strip()
 
 
@@ -46,7 +59,7 @@ def rows(map_path):
 def move(pairs):
     moved = 0
     for old, new in pairs:
-        src, dst = ROOT / old, ROOT / new
+        src, dst = root() / old, root() / new
         if not src.exists():
             print(f"skip (not there): {old}")
             continue
@@ -55,8 +68,8 @@ def move(pairs):
         tracked = bool(git("ls-files", "--", old)[1])
         if new.startswith(old + "/"):   # a folder into its own subfolder: through a temporary name
             tmp = src.with_name(src.name + ".moving")
-            step(old, tmp.relative_to(ROOT).as_posix(), tracked)
-            old, src = tmp.relative_to(ROOT).as_posix(), tmp
+            step(old, tmp.relative_to(root()).as_posix(), tracked)
+            old, src = tmp.relative_to(root()).as_posix(), tmp
         dst.parent.mkdir(parents=True, exist_ok=True)
         step(old, new, tracked)
         moved += 1
@@ -69,12 +82,15 @@ def step(old, new, tracked):
         if code:
             sys.exit(f"git mv {old} {new} failed: {out}")
     else:
-        shutil.move(str(ROOT / old), str(ROOT / new))
+        shutil.move(str(root() / old), str(root() / new))
 
 
 def short(path):
-    """The form a doc writes: `reports/...` (also inside `game/reports/...`) or `content/_runs/...`."""
-    return path[len("game/"):] if path.startswith("game/reports/") else path
+    """The form a doc writes, when `rename.short_forms` names one for this path's prefix."""
+    for long, brief in (project.get("rename.short_forms", {}) or {}).items():
+        if path.startswith(long):
+            return brief + path[len(long):]
+    return path
 
 
 def pattern(pairs):
@@ -82,19 +98,24 @@ def pattern(pairs):
     return re.compile(r"(?<![\w-])(" + "|".join(re.escape(k) for k in keys) + r")(?![\w-])")
 
 
-def files():
+def files(map_rel):
     _, tracked = git("ls-files", "-z")
     _, other = git("ls-files", "-z", "--others", "--exclude-standard")
     names = [n for n in (tracked + "\0" + other).split("\0") if n]
-    return sorted({n for n in names if Path(n).suffix.lower() in TEXT and n not in NEVER and (ROOT / n).is_file()})
+    exts = {e.lower() for e in (project.get("rename.text_extensions") or TEXT)}
+    skip = never(map_rel)
+    return sorted({n for n in names if Path(n).suffix.lower() in exts and n not in skip and (root() / n).is_file()})
 
 
-def rewrite(pairs, apply):
+def rewrite(pairs, apply, map_rel):
+    if not pairs:
+        print("nothing to rewrite: the map has no rows")
+        return
     to = {short(o): short(n) for o, n in pairs}
     rx = pattern(pairs)
     total, touched = 0, 0
-    for name in files():
-        raw = (ROOT / name).read_bytes()
+    for name in files(map_rel):
+        raw = (root() / name).read_bytes()
         try:
             text = raw.decode("utf-8")
         except UnicodeDecodeError:
@@ -104,23 +125,27 @@ def rewrite(pairs, apply):
             total, touched = total + n, touched + 1
             print(f"{n:4} {name}")
             if apply:
-                (ROOT / name).write_bytes(new.encode("utf-8"))   # same bytes outside the matches: LF/CRLF kept
+                (root() / name).write_bytes(new.encode("utf-8"))   # same bytes outside the matches: LF/CRLF kept
     print(f"{'rewrote' if apply else 'would rewrite'} {total} path(s) in {touched} file(s)")
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("map", nargs="?", default=MAP)
+    ap.add_argument("map", nargs="?", default=None)
     g = ap.add_mutually_exclusive_group(required=True)
     g.add_argument("--move", action="store_true")
     g.add_argument("--rewrite", action="store_true")
     ap.add_argument("--apply", action="store_true", help="with --rewrite: write the files (default: dry run)")
     a = ap.parse_args(argv)
-    pairs = rows(ROOT / a.map)
+    map_rel = a.map or default_map()
+    if not (root() / map_rel).is_file():
+        print(f"rename_paths: no map file at {map_rel}; give one with old<TAB>new rows")
+        return 1
+    pairs = rows(root() / map_rel)
     if a.move:
         move(pairs)
     else:
-        rewrite(pairs, a.apply)
+        rewrite(pairs, a.apply, map_rel)
     return 0
 
 

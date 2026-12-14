@@ -3,10 +3,11 @@
 
     python -I _tools/watch.py              # what runs now, the last 15 events, then follow (Ctrl+C stops)
     python -I _tools/watch.py --once       # what runs now and the last 15 events, then exit
-    python -I _tools/watch.py --last 40 --only Patricia
+    python -I _tools/watch.py --last 40 --only builder
 
-Reads _meta/usage/live.json and live.log (see live.py). When nothing new comes for 30 s it prints what is still
-running and for how long, so a long unit run never looks stalled (L5). Standard library only.
+Reads live.json and live.log under `paths.usage` (see live.py). When nothing new comes for 30 s it prints what
+is still running and for how long, so a long test run never looks stalled (04-learnings §D, L5). This is the
+tool-neutral live view; a tool-specific pane would only render the same two files. Standard library only.
 """
 import argparse
 import datetime
@@ -30,7 +31,7 @@ def local(ts):
 
 
 def fmt(rec):
-    """One event as a line: '18:28:41 · Patricia  Edit game/scripts/main.gd   [goal 0.2 · C14]'."""
+    """One event as a line: '18:28:41 · builder  Edit src/main.py   [build 0.2 · C14]'."""
     kind = rec.get("kind", "")
     mark = MARK.get(kind, "?")
     if kind == "end":
@@ -105,16 +106,16 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--once", action="store_true", help="print the state and recent events, then exit")
     ap.add_argument("--last", type=int, default=15, help="how many past events to show first")
-    ap.add_argument("--only", help="show one name only (Patricia, unit, git commit)")
+    ap.add_argument("--only", help="show one name only (a role id, a step name)")
     a = ap.parse_args(argv)
     print(now_line())
-    for rec in read_events(live.LOG, a.only)[-a.last:] if a.last else []:
+    for rec in read_events(live.log_path(), a.only)[-a.last:] if a.last else []:
         print(fmt(rec))
     if a.once:
         return 0
     print("-- following (Ctrl+C stops) --", flush=True)
     try:
-        follow(live.LOG, a.only)
+        follow(live.log_path(), a.only)
     except KeyboardInterrupt:
         pass
     return 0

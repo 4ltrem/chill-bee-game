@@ -1435,7 +1435,7 @@ def budget_ok(agent):
     if budget_guard.overridden():
         return True, "override"
     reading = budget_guard.latest()
-    verdict, msg = budget_guard.decide(reading, agent)
+    verdict, msg = budget_guard.decide(reading, agent, slack=budget_guard.week_slack())
     age = ""
     if reading:
         age = f" (reading {int((budget_guard.now() - budget_guard.parse_ts(reading['ts'])).total_seconds() // 60)} min old)"

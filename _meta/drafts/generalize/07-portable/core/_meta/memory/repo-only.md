@@ -1,12 +1,12 @@
 ---
 name: repo-only
-description: Write only inside the repo; reading outside is fine; moving or deleting outside files needs a yes; no cd prefix or absolute repo paths
-type: feedback
-guard: _tools/check.py rules 3 (repo-only) and 4 (outside-write)
+description: "Write only inside the repo; reading elsewhere is fine; repo-relative paths in shell commands"
+metadata:
+  type: feedback
 ---
 
-Write only inside the project folder. Reading outside is fine; moving or deleting anything outside needs the owner's yes. Run commands from the repo root with repo-relative paths: no leading `cd` into the repo, no absolute path into it.
+Write only inside the project folder; reading elsewhere is fine. In shell commands use repo-relative paths: no leading cd into the repo, no absolute path that points inside it.
 
-**Why:** work written to temp or scratch space is lost to the next session, and absolute paths trip permission checks so every call needs approval.
+**Why:** Files written to temp or outside the repo vanished and the next session could not find them; absolute paths and cd prefixes trip permission checks.
 
-**How to apply:** throwaway output goes in `paths.throwaway`, unfinished work in [[drafts-folder]]. `check.py` refuses outside writes and `cd` prefixes where the tool has hooks; the floor cannot see outside writes (CAPABILITIES.md).
+**How to apply:** Work the next session needs goes in the drafts folder; throwaway output goes in paths.throwaway. Guard: _tools/check.py rule 3 (repo-relative paths) and rule 4 (repo-only writes).

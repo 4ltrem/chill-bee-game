@@ -1,12 +1,12 @@
 ---
 name: drafts-folder
-description: Unfinished work for a later session goes in _meta/drafts/<version>/, never temp; the handoff links it
-type: feedback
-guard: _tools/check.py rule 4 (outside-write)
+description: "Unfinished work for a later session goes in the versioned drafts folder, never temp"
+metadata:
+  type: feedback
 ---
 
-Work a later session needs (plans, half-done analyses, prompts) goes in `_meta/drafts/<version>/`, and the handoff links it.
+Unfinished work for a later session goes in _meta/drafts/<version>/ inside the repo, and the handoff links it. Throwaway output goes in the throwaway folder under the repo (paths.throwaway).
 
-**Why:** temp folders are wiped and invisible to the next session, so the work had to be redone.
+**Why:** Temp files vanish and the next session cannot find them.
 
-**How to apply:** name the folder after the version or job; link it from the handoff's NEXT or Still open. Related: [[repo-only]].
+**How to apply:** Name the folder after the version or job, put a short README line in each file's header saying what it is for, and link it from the handoff's Still open. Guard: _tools/check.py rule 4 (no writes outside the repo).

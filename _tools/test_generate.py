@@ -1093,6 +1093,17 @@ class BuildToolsTest(unittest.TestCase):
         self.assertEqual(dec(r(60, 50), "mystery"), "allow")             # unknown counts as 25
         self.assertEqual(dec(r(40, 80), "builder"), "deny")              # 80 > pace 66 + 10
         self.assertEqual(dec(r(40, 80), "style-critic"), "allow")        # light agents ignore the pace
+        off = lambda rd, agent: b.decide(rd, agent, t, reset=reset, slack=None)[0]
+        self.assertEqual(off(r(40, 80), "builder"), "allow")             # pace check off (designer 2026-12-08)
+        self.assertEqual(off(r(10, 95), "builder"), "deny")              # the weekly cap stays
+        self.assertEqual(off(r(70, 50), "qa-build-engineer"), "deny")    # the 5-hour cap stays
+        with tempfile.TemporaryDirectory() as tmp:
+            pace = str(Path(tmp) / "pace.json")
+            self.assertEqual(b.week_slack(pace), 10)                     # no file: the default
+            Path(pace).write_text('{"slack": null}', encoding="utf-8")
+            self.assertIsNone(b.week_slack(pace))
+            Path(pace).write_text('{"slack": 20}', encoding="utf-8")
+            self.assertEqual(b.week_slack(pace), 20)
         self.assertEqual(dec(r(10, 95), "style-critic"), "deny")         # weekly cap
         self.assertEqual(dec(r(99, 50, 120), "builder"), "allow")        # stale reading
         self.assertEqual(dec(None, "builder"), "allow")
@@ -1183,6 +1194,12 @@ class BuildToolsTest(unittest.TestCase):
                         "cat a.py | python", "sed -i 's/a/b/' GDD.md", "echo x >> GDD.md", "echo x | tee GDD.md",
                         "cd _tools && ls", f'cd "{repo}" && git status', f"cat {repo}/GDD.md"]:
                 self.assertIsNotNone(sh(bad), bad)
+            bb = Path(repo) / "game" / "reports" / "goal" / "0.3.6"
+            bb.mkdir(parents=True)
+            (bb / "blackboard.md").write_text("x", encoding="utf-8")
+            self.assertIsNone(sh("cat >> game/reports/goal/0.3.6/blackboard.md <<'EOF'\n## note\nEOF"))
+            self.assertIsNotNone(sh("cat > game/reports/goal/0.3.6/blackboard.md <<'EOF'\nx\nEOF"))
+            self.assertIsNotNone(sh("echo x >> GDD.md && echo y >> game/reports/goal/0.3.6/blackboard.md"))
             self.assertIsNotNone(sh("'x' | Set-Content GDD.md", "PowerShell"))
             self.assertIsNotNone(sh("@'\nx\n'@ | python -", "PowerShell"))
             for ok in ["python -I _tools/links.py", "git commit -m \"$(cat <<'EOF'\nmsg\nEOF\n)\"",

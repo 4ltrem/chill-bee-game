@@ -1,7 +1,11 @@
 """Local Design Votes server: serves the votes page and stores each vote as a JSON file.
 
 Run: python -I _tools/votes_server.py [--port 8765]
-Listens on 127.0.0.1 only.
+Listens on 127.0.0.1 only: the page, `/f/<repo path>` for image and audio files under the repo root (an allow-list
+of file types, no `..`, nothing outside the root), `GET /api/votes` and `POST /api/votes/<id>` (one JSON file per
+vote). Settings (project.json `votes`): page (default reports/votes/design-votes.html), db_dir (default
+reports/votes/db/votes), port (default 8765). Pairs with compare_page.py. Standard library only.
+Tests: python -I _tools/test_loops.py
 """
 import argparse
 import json
@@ -11,18 +15,20 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
 import project  # noqa: E402
 
 ROOT = project.ROOT
-PAGE = Path(project.get("paths.votes_page", "reports/votes/votes.html"))
-DB_DIR = PAGE.parent / (PAGE.stem + "-db") / "votes"
+PAGE = Path(project.get("votes.page", "reports/votes/design-votes.html"))
+DB_DIR = Path(project.get("votes.db_dir", "reports/votes/db/votes"))
 MAX_BODY = 64 * 1024
 ID_RE = re.compile(r"[A-Za-z0-9_\-.~:@+]{1,200}")
 MIME = {
     ".png": "image/png",
     ".svg": "image/svg+xml",
+    ".gif": "image/gif",
     ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
     ".webp": "image/webp",
     ".ogg": "audio/ogg",
     ".mp3": "audio/mpeg",
@@ -136,7 +142,7 @@ def make_server(port=8765, root=ROOT, db_dir=None):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Serve Design Votes locally.")
-    ap.add_argument("--port", type=int, default=8765)
+    ap.add_argument("--port", type=int, default=int(project.get("votes.port", 8765)))
     args = ap.parse_args(argv)
     srv = make_server(args.port)
     print(f"Design Votes: http://127.0.0.1:{srv.server_address[1]}/  (Ctrl+C to stop)", flush=True)

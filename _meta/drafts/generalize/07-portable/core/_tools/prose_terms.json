@@ -1,0 +1,26 @@
+{
+  "//": "Rules for prose_check.py. Replace the example terms and limits with your project's own; keys starting // are comments.",
+  "//rule_ids": "The ids shown in the check's findings (name them as your style rules are named).",
+  "rule_ids": {"sources": "R1", "terms": "R2", "complete": "R3", "length": "R4", "cite": "R5"},
+  "//sources_marker": "The line of a draft that lists the source-document sections it cites, as `<doc> (Section A, Section B §3)`.",
+  "sources_marker": "**Sources:**",
+  "//glossary": "Where the source document lists terms; a row containing rejected_marker makes its first cell a banned term.",
+  "glossary": {"heading": "## Glossary", "rejected_marker": "**Rejected.**"},
+  "//second_language_heading_regex": "An H2 matching this starts a section the term rule skips (the listed terms are main-language words).",
+  "second_language_heading_regex": "\\(FR\\)|French|fran[cç]ais",
+  "//placeholders": "A table cell that is only one of these (after the first cell) fails the completeness rule.",
+  "placeholders": ["to write", "tbd", "todo", "(proposed)", "...", "…", ""],
+  "//rules": "Word limits (0 = off) and the fact tag: a sentence containing fact_marker must also match citation_regex.",
+  "rules": {
+    "max_words_per_line": 40,
+    "max_words_total": 0,
+    "min_words_total": 0,
+    "fact_marker": "[fact]",
+    "citation_regex": "https?://|\\[\\d+\\]|\\(Source:"
+  },
+  "//terms": "pattern (regex, whole words, any case), use (what to write instead), section (where the rule lives), confirmed (true = FAIL, false = a minor row).",
+  "terms": [
+    {"pattern": "utilize|utilise", "use": "use", "section": "Style", "confirmed": false},
+    {"pattern": "very unique", "use": "unique", "section": "Style", "confirmed": true}
+  ]
+}

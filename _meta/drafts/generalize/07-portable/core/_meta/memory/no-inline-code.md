@@ -1,12 +1,12 @@
 ---
 name: no-inline-code
-description: No inline interpreter code (python -c, node -e, heredoc into an interpreter); put the code in a script and run it by path
-type: feedback
-guard: _tools/check.py rule 1 (no-inline-code), floor on committed scripts
+description: "Run repo scripts by path; never inline interpreter code"
+metadata:
+  type: feedback
 ---
 
-Never run code inline through an interpreter. Put it in a script under `_tools/` and run `python -I _tools/<name>.py`, or use the search tool.
+Run repo scripts by path (python -I _tools/<name>.py). Never run inline interpreter code: an interpreter's inline-code flag, or a heredoc piped into an interpreter. Use the search tool for searches.
 
-**Why:** every inline call needs the owner's approval in the permission prompt, and the code leaves no record to rerun or review.
+**Why:** Inline code makes the owner approve every call; it was the correction that kept coming back, four times in four days.
 
-**How to apply:** a one-off check becomes a small script with a docstring; reuse it next time. `check.py` refuses inline code at tool time; the floor refuses it in committed shell scripts and CI files.
+**How to apply:** If a one-off needs code, write a script file under _tools/ or the drafts folder and run it by path. Guard: _tools/check.py rule 1 (no-inline-code).

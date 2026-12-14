@@ -7,7 +7,7 @@ decision: values adopted as provisional; Heated Fork +4%/level after automation;
 description: Provisional 0.2 "First automation" values: post-automation Heated Fork and Gearing, costs and gates of motor, Faster Delivery, Auto-Sell, Long Fork and auto-scraper
 ---
 # First Automation Values (milestone 0.2, provisional)
-**Sources:** `GDD.md` (§3 Tree A and Tree B, lines 89-106; Glossary rows "Equal for veterans" and "Throughput cap", by grep), `proposals/balance/harvest-upgrade-paths.md` (adopted structure and parameter names), `proposals/balance/refinery-parameters.md` (§2.2 rush-gap table and κ row only), `game/scripts/default_config.tres` (economy keys, by grep). Model script: `game/reports/_runs/terry-first-automation/fa_sim.py` (throwaway; `fa_sim2.py` runs a variant).
+**Sources:** `GDD.md` (§3 Tree A and Tree B, lines 89-106; Glossary rows "Equal for veterans" and "Throughput cap", by grep), `proposals/balance/harvest-upgrade-paths.md` (adopted structure and parameter names), `proposals/balance/refinery-parameters.md` (§2.2 rush-gap table and κ row only), `game/scripts/default_config.tres` (economy keys, by grep). Model script: `proposals/balance/models/first-automation/fa_sim.py` (`fa_sim2.py` runs a variant).
 **Trigger:** Milestone 0.2 "First automation" needs provisional numbers for the TBD values in Tree B. A playtester must reach the truck automation (Auto-Sell) within about 10-15 minutes from a fresh start; placeholders err slow.
 
 ---

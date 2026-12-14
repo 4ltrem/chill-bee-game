@@ -1,11 +1,12 @@
 ---
 name: link-evidence-lines
-description: Any "I checked / I did X" cites the exact file:line and the commit where it shows
-type: feedback
+description: "Any claim of having checked or done something cites the exact file, line and commit"
+metadata:
+  type: feedback
 ---
 
-Every claim that something was checked or done carries its evidence: the exact `file:line`, the command and its result, and the commit.
+Any report that something was checked or done cites the exact file and line where it shows, and the commit.
 
-**Why:** unsupported "checked" claims turned out wrong more than once, and the owner cannot re-verify every line by hand.
+**Why:** A claim without evidence cannot be verified by the owner or a later session, and reports written from memory were wrong.
 
-**How to apply:** in reports, run boards and handoffs, put the citation in the same row as the claim. No citation, no claim.
+**How to apply:** Put the citation in the run board row or the report line itself, in the form path:line (commit hash).

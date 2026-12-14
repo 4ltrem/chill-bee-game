@@ -1,16 +1,16 @@
 - [Pending approvals](pending-approvals.md) — onboarding-script and biome-intros still draft (T6 revise); both wait on a re-check against content/guides.md
 - [End-of-day routine](end-of-day-routine.md) — "end of work day" runs the end-of-day skill; checkpoint commits on main allowed mid-session
-- [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (after the 12/6 final), UI agent, test helpers (L39)
+- [Future TBD](future-tbd.md) — tooling backlog: episodic memory, transcript sync, /goal wrapper, A6 grader steps (before the next style_loop run), Godot 4.7.2 upgrade (now unblocked; branch + planner), UI agent, test helpers (L39)
 - [Guide playtest](guide-playtest.md) — later: playtest the six guides in content/guides.md (approved); briefs drafted, not sent
 - [Usage calibration](usage-calibration.md) — every agent run logs /usage before and after, plus orchestrator tokens
-- [Session handoff](session-handoff.md) — read first: 12/8 desktop branch merged 12/11 (0.3.6 run waiting-designer, generalize done); row 20 centrifuge repro next
+- [Session handoff](session-handoff.md) — read first: 12/13 desktop + laptop merged; next = 0.3.6 goal rerun for T6/T7 (T6 streams 4b01b2a, Tween 4a62a41); row 20 centrifuge repro also open
 - [Dev mode and pacing](dev-mode-and-pacing.md) — every spec gets an in-game Dev mode; all tunables in config; placeholders err slow
-- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6
+- [Course milestones](course-milestones.md) — MILESTONES.md: 0.1 Harvest 11/9, A5 11/15, A6 11/22 (submitted), A7 11/29 (submitted), final 12/6 shipped (tag 0.3.5 = f66bcaf); M6 0.4+ next
 - [A/B comparison page](ab-comparison-page.md) — every creative A/B choice, every asset/variation choice (audio too: unpicked moments go there) AND every numerical visual change (scale, offset, size) becomes a new section of the one local Design Votes page (`compare_page.py add`, served by `votes_server.py`); votes read from the mirror files; never a new artifact
 - [Cost rules](cost-rules.md) — 9 approved token cuts: godot_run/build/mutate scripts, split tests, sliced briefs, 150-word replies, fresh session per milestone
 - [Edit lines only](edit-lines-only.md) — change only the needed lines with Edit; no whole-file rewrite scripts
 - [itch upload rule](itch-upload-rule.md) — itch only at a new milestone number (0.2.0, 0.3.0), or when the build is an assignment demo (0.1.4 = A5; 0.3.2 = the 12/2 demo)
-- [Test speed fixes](test-speed-fixes.md) — after a hand fix Rex runs ONLY start + `unit --only <real test names> --time-scale 6` (missed again 11/23); checkpoints `all --time-scale 6 --shards 4` + 13 former X1 names once at x1 (11/28); never VAR= prefixes
+- [Test speed fixes](test-speed-fixes.md) — after a hand fix Rex runs ONLY start + `unit --only <real test names> --time-scale 6` (missed again 11/23); checkpoints `all --time-scale 6 --shards 4` + the x1 list (empty since 11/28) once at x1 (11/28); never VAR= prefixes
 - [One folder rule](one-folder-rule.md) — main folder on `main` (no milestone branches since 11/21); tags mark shipped states; worktree only for parallel work
 - [Scripted shots](scripted-shots.md) — same moments = `_tools/ui_shots.py`; agent only when a new screen/phase/menu is added; gradual animations shot at several points
 - [Variant shots](variant-shots.md) — Milo's variants: one shared grid, one load, close-up shot of each
@@ -36,7 +36,7 @@
 - [UI vote shots](ui-vote-shots.md) — UI vote shots use --set ui_bounds=true and show_hint=false; icon overlap = drawn circles, not touch rects
 - [Link evidence lines](link-evidence-lines.md) — any "I checked/did X" cites the exact file:line and commits in the row or blackboard
 - [Diagnose before a third round](diagnose-before-third-round.md) — after two failed fix rounds on a goal, read the code and fix or brief one cause; no third blind agent round
-- [Bee model](bee-model.md) — bee picked 12/4 (r12-c, 3/4/5 bands = props/bee*.tscn); wings must flap, dancing legs later; farm bees stay spheres for the final
+- [Bee model](bee-model.md) — bee picked 12/4 (r12-c, 3/4/5 bands = props/bee*.tscn); wings must flap, dancing legs later; farm bees use it since 0.3.5; dancing legs next
 - [No hand-marked done](no-hand-marked-done.md) — never add test-only marks or hand accepts to make a check pass; expect the FAIL (old shipped boards may get --close)
 - [Music credit](music-credit.md) — music by Jemmy Lafontaine: credit stays in Settings next to the music controls + README Special Thanks
 - [Generalize is universal](generalize-universal.md) — generalize package targets any agent: core + git-hook floor + thin per-tool adapters
@@ -47,3 +47,4 @@
 - [Resume after limit](resume-after-limit.md) — near a 5-hour limit: one-shot CronCreate ~3 min after five_resets (statusline.py saves it) to continue the job from the handoff
 - [Move with children](move-with-children.md) — moving any object moves its hierarchy children and anything placed from it; brief them together
 - [Commit email](commit-email.md) — commit as 51710412+4ltrem@users.noreply.github.com; the private email gets pushes refused (GH007)
+- [Terminal scroll fix](terminal-scroll-fix.md) — scroll broken = tui fullscreen (keep default); background-job sessions need `claude --resume <id> --fork-session`

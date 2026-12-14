@@ -251,7 +251,7 @@ func t_jar_flights_to_spigot_and_truck() -> void:
 			else:
 				fulls_in_crate += 1
 	eq(empties_now, int(cv("crate_empty_jars_shown")), "the crate shows its empties again: a jar taken is replaced (unlimited supply)")
-	eq(fulls_in_crate, 0, "no full jar in the crate")
+	eq(fulls_in_crate, 0, "no full jar in the crate diag: state %d, empty %d, jars_n %d, crate_jars %d, loaded %d, vis_jars %d, shown cfg %d" % [int(c.get("state")), empty, jars_n, int(tk.get("crate_jars")), int(tk.get("loaded_jars")), _vis_jars(m).size(), int(cv("crate_empty_jars_shown"))])
 	_fin()
 
 

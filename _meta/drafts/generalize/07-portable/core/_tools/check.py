@@ -1,34 +1,46 @@
 #!/usr/bin/env python3
-"""One entry point for every guard rule: check(action) -> {"decision": "allow"|"deny", "rule", "reason"}.
+"""One entry point for every guard rule: check(action) -> allow / deny / warn + reason.
 
-    python -I _tools/check.py --action '{"kind": "shell", "command": "python -c 1"}'   one action, prints JSON
-    python -I _tools/check.py --staged                                                  the floor: every staged file
+The owner's standing rules hold without memory because a check refuses the call and names the right way to
+do it, so the caller rewrites the call and moves on. Three channels call the same rules:
 
-Ported from the original workspace's PreToolUse hook. Every agent tool reaches the same rules:
-  - tools with pre-action hooks (Claude Code, Codex, Cursor) through hook_shim.py, which turns their hook JSON
-    into an action and the decision back into their format;
-  - Kilo Code through its plugin (adapters/kilo), which calls hook_shim.py --tool kilo;
-  - any agent at all through the floor: the git pre-commit hook runs `check.py --staged`.
+  pre-action  an agent tool's hook, through its adapter shim (adapters/claude-code/.claude/hooks/claude_shim.py)
+              or the agent itself:  python -I _tools/check.py shell "<command>"   |   write <path>   |   edit <path>
+              python -I _tools/check.py --json < action.json      (prints the decision as JSON)
+  floor       the git pre-commit hook:  python -I _tools/check.py --staged   (rules a staged diff can show)
+  CI          the same --staged run against the branch's diff (--range BASE..HEAD)
 
-An action is a dict: kind = shell | write | edit | publish | commit, plus command / path / agent / asset, and for
-commit: status (A/M/D), old_lines, new_lines. Every domain name comes from project.json ("guard" block).
+Exit code: 0 allow or warn, 2 deny (--staged: 1 when any staged file is refused).
 
-The rules (a reason always names the rule and the right way, so the caller rewrites the call and moves on):
-  1. no-inline-code: no `python -c`, `node -e`, code piped or heredoc'd into an interpreter (each such call needs
-     the owner's approval; 04-learnings B1). Floor: added lines of committed scripts and CI files.
-  2. edit-lines-only: no `sed -i`, no redirect/tee/Set-Content onto an existing file, no whole-file write over an
-     existing file (except guard.whole_write_ok). Floor: a commit that replaces most of a long file.
-  3. repo-only (shell): no leading `cd` into the repo, no absolute path into it.
-  4. outside-write: no write outside the repo (except guard.outside_write_ok). Not visible to the floor.
-  5. one-votes-page: a file under guard.votes_paths is never published as a separate page.
-  6. run-owns-paths: while guard.run_lock is fresh, guard.run_owned paths change only through the run
-     (04-learnings B4). Floor: same check on staged paths (the lock is local, so CI cannot see it).
-  7. runner-only: guard.runner_scripts run only in the runner role's shell (04-learnings B1, L21).
-  8. link-delete: no recursive delete of a folder holding a junction or symlink (04-learnings E2, L45).
+Rules (numbers kept from the original guard so the learnings still match):
+  1. no-inline-code: no `python -c`, `node -e`, or code piped or heredoc'd into an interpreter. Inline code
+     makes the owner approve every call, and it was the correction that kept coming back (04-learnings §D).
+     Run a repo script by path (`python -I _tools/<name>.py`) or use the search tool.        [pre-action only]
+  2. edit-lines-only: no `sed -i`/`perl -i`, no `>`/`>>`/`tee`/`Set-Content`/`Out-File` onto an existing
+     file, no whole-file write over an existing file (except `guard.whole_file_ok`, e.g. memory files that are
+     replaced whole by design). Floor form: a staged file that lost more than `guard.rewrite.max_removed_share`
+     of its old lines (files of `guard.rewrite.min_lines`+ lines) is refused; `ALLOW_REWRITE=1` lets a real
+     rewrite through.                                                                       [pre-action + floor]
+  3. repo-relative: no leading `cd` into the repo and no absolute path pointing inside it; the cwd is
+     already the repo, and absolute paths trip permission checks.                            [pre-action only]
+  4. repo-only writes: no write outside the repo (temp, scratch dirs) except `guard.outside_repo_ok`. Work a
+     later session needs goes in the drafts folder; throwaway output in `paths.throwaway`.   [pre-action only]
+  5. no-publish: never publish a file under `guard.no_publish` (e.g. the one local vote page) as a separate
+     hosted page (04-learnings §G).                                                          [pre-action only]
+  6. run-owns-paths: while `guard.run_lock.path` is fresh, nothing but the run's own headless agents
+     (AGENT_HEADLESS=1) changes `guard.run_lock.protects`; a mid-run hand fix got credited to the run
+     (04-learnings §B). Make the edit in a separate worktree and merge after the run.        [pre-action + floor]
+  7. restricted-scripts: scripts in `guard.restricted_scripts.scripts` run only as one of `allowed_roles`
+     (AGENT_ROLE, or the agent type the shim passes). Scripts run by the wrong agent cost the main session's
+     context (04-learnings §C, L21).                                                         [pre-action only]
+  8. link-delete: no recursive delete of a folder that holds a junction or symlink: the delete can follow the
+     link and empty its target (04-learnings §E, L45). Remove the link alone first.          [pre-action only]
+  9. secrets (when `guard.secrets.enabled`): no reading secret files through the shell, no writing a
+     key-shaped string; floor form: staged secret files or added key-shaped lines.           [pre-action + floor]
 
-Fails open: an action it cannot read is allowed, and the floor's own errors never block a commit (they print).
-Standard library only.
+Fails open: an action it can't read is allowed (a guard must never break a session). Standard library only.
 """
+import fnmatch
 import json
 import os
 import re
@@ -40,16 +52,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import project  # noqa: E402
 
-REPO = str(project.ROOT)
 INTERP = r"(?:python3?|py|node|ruby|perl|bash|sh)(?:\.exe)?"
 FLAGS = r"(?:\s+-[A-Za-z]+)*"
-INLINE = (re.compile(rf"\b(?:python3?|py|node|ruby|perl)(?:\.exe)?{FLAGS}\s+-[ce]\b"),
-          re.compile(rf"\b{INTERP}{FLAGS}(?:\s+-)?\s*<<"),
-          re.compile(rf"\|\s*{INTERP}{FLAGS}(?:\s+-)?\s*(?:$|[;&|)])", re.M))
 
 
-def g(key, default, cfg):
-    return project.get(f"guard.{key}", default, cfg)
+def allow():
+    return {"decision": "allow", "rule": "", "reason": ""}
+
+
+def deny(rule, reason):
+    return {"decision": "deny", "rule": rule, "reason": f"{rule}: {reason}"}
+
+
+def repo():
+    return str(project.root())
 
 
 def norm(path):
@@ -59,9 +75,9 @@ def norm(path):
     return f"{m.group(1)}:/{m.group(2)}" if m else p
 
 
-def inside(path, repo):
+def inside(path, base):
     """Repo-relative path if `path` (absolute or relative to the repo) lies in the repo, else None."""
-    p, r = norm(path), norm(repo).rstrip("/")
+    p, r = norm(path), norm(base).rstrip("/")
     if not re.match(r"^([a-z]:)?/", p) and not p.startswith("~"):
         p = r + "/" + p
     p = os.path.normpath(p).replace("\\", "/").lower()
@@ -70,90 +86,64 @@ def inside(path, repo):
     return p[len(r) + 1:] if p.startswith(r + "/") else None
 
 
-def existing_file(token, repo):
-    rel = inside(token, repo)
-    return rel is not None and rel != "" and os.path.isfile(os.path.join(repo, rel))
+def existing_file(token, base):
+    rel = inside(token, base)
+    return rel is not None and rel != "" and os.path.isfile(os.path.join(base, rel))
 
 
-def inline_code(text):
-    return any(rx.search(text) for rx in INLINE)
+def starts(rel, prefixes):
+    return any(rel.startswith(p.lower()) for p in prefixes)
 
 
-# ------------------------------------------------------------------------------------------------ tool-time rules
-def shell(cmd, repo):
-    if inline_code(cmd):
-        return ("no-inline-code", "inline interpreter code needs the owner's approval on every call. "
-                "Put the code in a script and run it by path (python -I _tools/<name>.py), or use the search tool.")
+# ---------- rule 1-3: shell text ----------
+
+def rule_shell(cmd, base):
+    if re.search(rf"\b(?:python3?|py|node|ruby|perl)(?:\.exe)?{FLAGS}\s+-[ce]\b", cmd) \
+            or re.search(rf"\b{INTERP}{FLAGS}(?:\s+-)?\s*<<", cmd) \
+            or re.search(rf"\|\s*{INTERP}{FLAGS}(?:\s+-)?\s*(?:$|[;&|)])", cmd, re.M):
+        return deny("no-inline-code", "inline code makes the owner approve every call. "
+                    "Run a repo script by path (python -I _tools/<name>.py) or use the search tool.")
     if re.search(r"\b(?:sed|perl)\b[^|;&\n]*\s-[A-Za-z]*i", cmd):
-        return "edit-lines-only", "no in-place sed/perl. Edit only the lines that change."
+        return deny("edit-lines-only", "no in-place sed/perl. Edit the lines that change with a line edit.")
     targets = re.findall(r"(?<![0-9&<])>>?\s*([^\s|;&<>()]+)", cmd)
     targets += re.findall(r"\btee\s+(?:-a\s+)?([^\s|;&<>()]+)", cmd)
     for m in re.finditer(r"\b(?:Set-Content|Add-Content|Out-File)\b([^|;\n]*)", cmd, re.I):
         targets += re.findall(r"[^\s,]+", m.group(1))
     for t in targets:
-        if not t.startswith(("&", "$", "-")) and existing_file(t, repo):
-            return ("edit-lines-only", f"this rewrites {t.strip(chr(34) + chr(39))}. Edit only the lines that "
-                    "change (a generated file: run its own script).")
+        if not t.startswith(("&", "$", "-")) and existing_file(t, base):
+            return deny("edit-lines-only", f"this rewrites {t.strip(chr(34) + chr(39))}. "
+                        "Edit the lines that change (generated files: their own script).")
     m = re.match(r"\s*(?:cd|Set-Location|pushd)\s+(\"[^\"]*\"|'[^']*'|[^\s;&|]+)", cmd, re.I)
-    if m and inside(m.group(1), repo) is not None:
-        return "repo-only", "drop the cd prefix; the cwd is already the repo. Use repo-relative paths."
+    if m and inside(m.group(1), base) is not None:
+        return deny("repo-relative", "drop the cd prefix; the cwd is already the repo. Use repo-relative paths.")
     low = cmd.replace("\\", "/").lower()
-    r = norm(repo).rstrip("/")
+    r = norm(base).rstrip("/")
     if r in low or (len(r) > 2 and r[1] == ":" and ("/" + r[0] + r[2:]) in low):
-        return "repo-only", "use a repo-relative path; absolute paths into the repo trip permission checks."
+        return deny("repo-relative", "use a repo-relative path; absolute paths into the repo trip the "
+                    "permission check.")
     return None
 
 
-def write(kind, path, repo, cfg, env):
-    rel = inside(path, repo)
-    if rel is None:
-        if any(ok in norm(path) for ok in g("outside_write_ok", [], cfg)):
-            return None
-        drafts = project.get("paths.drafts", "_meta/drafts", cfg)
-        return ("outside-write", f"write inside the repo. Work a later session needs goes in {drafts}/<version>/ "
-                "(linked from the handoff); throwaway output in "
-                f"{project.get('paths.throwaway', 'reports/_runs', cfg)}/.")
-    if kind == "write" and rel and os.path.isfile(os.path.join(repo, rel)) \
-            and not rel.startswith(tuple(g("whole_write_ok", [], cfg))):
-        return "edit-lines-only", f"{rel} exists. Edit only the needed lines; a whole-file write is for new files."
-    return run_owned(rel, repo, cfg, env)
+# ---------- rule 7: restricted scripts ----------
 
-
-def run_owned(rel, repo, cfg, env):
-    owned = tuple(g("run_owned", [], cfg))
-    lock = os.path.join(repo, g("run_lock", "_meta/usage/goal-run.lock", cfg))
-    if owned and rel.startswith(owned) and env.get(g("headless_env", "AGENT_HEADLESS", cfg)) != "1" \
-            and os.path.isfile(lock) and time.time() - os.path.getmtime(lock) < 3600 * g("lock_stale_hours", 12, cfg):
-        return ("run-owns-paths", f"a build run is live ({os.path.relpath(lock, repo)}), so {rel} changes only "
-                "through it. Make this edit in a separate worktree and merge it after the run.")
-    return None
-
-
-def publish(path, asset, cfg):
-    p = norm(path or "")
-    if not asset and any(v.lower() in p for v in g("votes_paths", [], cfg)):
-        page = project.get("paths.votes_page", "reports/votes/votes.html", cfg)
-        return ("one-votes-page", f"add a section to the one votes page ({page}) with "
-                "`python -I _tools/compare_page.py add ...` and serve it with `python -I _tools/votes_server.py`; "
-                "never a separate page.")
-    return None
-
-
-def runner_only(cmd, agent, cfg):
-    scripts = g("runner_scripts", [], cfg)
+def rule_restricted(cmd, role):
+    cfg = project.get("guard.restricted_scripts", {}) or {}
+    scripts = cfg.get("scripts") or []
     if not scripts:
         return None
-    # the interpreter must start a word after whitespace: the original matched ".py _tools/x.py" in a file list
-    rx = re.compile(r"(?:^|\s)(?:python3?|py)(?:\.exe)?\s[^|;&\n]*?_tools[/\\](" +
-                    "|".join(re.escape(s) for s in scripts) + r")\.py\b", re.I)
-    role = g("runner_role", "script-runner", cfg)
+    role = role or os.environ.get("AGENT_ROLE")
+    allowed = cfg.get("allowed_roles") or []
+    names = "|".join(re.escape(s) for s in scripts)
+    pat = re.compile(rf"\b(?:python3?|py)(?:\.exe)?\b[^|;&\n]*?_tools[/\\]({names})\.py\b", re.I)
     for seg in re.split(r"[;&|\n]+", cmd):
-        m = rx.search(seg)
-        if m and agent != role:
-            return ("runner-only", f"{m.group(1)}.py runs in the {role} role's shell, not this one (L21). "
-                    f"Dispatch the {role} with the exact command and act on its reply.")
+        m = pat.search(seg)
+        if m and role not in allowed:
+            return deny("restricted-scripts", f"{m.group(1)}.py runs only as {' or '.join(allowed)}, not here. "
+                        "Dispatch that role with the exact command and act on its reply.")
     return None
 
+
+# ---------- rule 8: link delete ----------
 
 TREE_DELETE = re.compile(r"\bgit\b.*\bworktree\s+remove\b|\brm\s+-\w*r|\bRemove-Item\b.*-Recurse|\brmdir\s+/s\b|"
                          r"\brd\s+/s\b|shutil\.rmtree", re.I)
@@ -185,8 +175,7 @@ def links_inside(folder, limit=20):
     return found
 
 
-def link_delete(cmd, repo):
-    """Rule 8: a recursive delete can follow a junction and empty its target (04-learnings E2, L45)."""
+def rule_link_delete(cmd, base):
     for seg in re.split(r"[;&|\n]+", cmd):
         if not TREE_DELETE.search(seg):
             continue
@@ -194,104 +183,207 @@ def link_delete(cmd, repo):
             tok = tok.strip("\"'")
             if tok.startswith(("-", "/")) and not os.path.isabs(tok):
                 continue
-            path = tok if os.path.isabs(tok) else os.path.join(repo, tok)
-            if not os.path.isdir(path) or os.path.normcase(os.path.abspath(path)) == os.path.normcase(repo):
+            p = tok if os.path.isabs(tok) else os.path.join(base, tok)
+            if not os.path.isdir(p) or os.path.normcase(os.path.abspath(p)) == os.path.normcase(base):
                 continue
-            links = ([path] if os.path.islink(path) else []) or links_inside(path)
+            links = ([p] if os.path.islink(p) else []) or links_inside(p)
             if links:
-                rel = [os.path.relpath(x, repo).replace("\\", "/") for x in links]
-                return ("link-delete", f"{tok} holds a junction or symlink ({', '.join(rel[:5])}). A recursive "
-                        "delete can follow it and empty the folder it points to (L45). Remove each link alone "
-                        "first, then retry.")
+                rel = [os.path.relpath(x, base).replace("\\", "/") for x in links]
+                return deny("link-delete", f"{tok} holds a junction or symlink ({', '.join(rel[:5])}). A recursive "
+                            "delete can follow it and empty the folder it points to. Remove each link alone "
+                            "first (that leaves its target), then retry the delete.")
     return None
 
 
-# ------------------------------------------------------------------------------------------------ floor rules
-def commit(action, repo, cfg, env):
-    """A staged file, as the pre-commit hook sees it."""
-    rel = (action.get("path") or "").replace("\\", "/")
-    status, old, new = action.get("status", "M"), action.get("old_lines") or [], action.get("new_lines") or []
-    hit = run_owned(rel, repo, cfg, env)
-    if hit:
-        return hit
-    suffixes = tuple(g("commit_inline_code_files", [], cfg))
-    if rel.endswith(suffixes) or os.path.basename(rel) in suffixes:
-        added = set(new) - set(old)
-        if any(inline_code(line) for line in added):
-            return ("no-inline-code", f"{rel} adds inline interpreter code. Put it in a script and call the script "
-                    "by path.")
-    if status == "M" and len(old) >= g("commit_rewrite_min_lines", 20, cfg) \
-            and not rel.startswith(tuple(g("whole_write_ok", [], cfg))) \
-            and not rel.startswith(tuple(project.get("docs.generated", [], cfg))):
-        kept = len(set(old) & set(new))
-        if 1 - kept / len(set(old) or {""}) >= g("commit_rewrite_share", 0.9, cfg):
-            return ("edit-lines-only", f"{rel}: this commit replaces {round(100 * (1 - kept / len(set(old))))}% of "
-                    "its lines. Edit only the lines that change; if the rewrite is intended, list the path in "
-                    "project.json docs.generated or guard.whole_write_ok.")
+# ---------- rule 9: secrets ----------
+
+def secrets_on():
+    return bool(project.get("guard.secrets.enabled", False))
+
+
+def is_secret_path(rel):
+    name = rel.replace("\\", "/").split("/")[-1]
+    return any(fnmatch.fnmatch(name, g) for g in project.get("guard.secrets.read", []) or [])
+
+
+def rule_secret_shell(cmd):
+    if not secrets_on():
+        return None
+    for tok in re.findall(r"[^\s|;&<>()\"']+", cmd):
+        if is_secret_path(tok) and re.search(r"\b(?:cat|type|less|more|head|tail|Get-Content|grep|sed|awk)\b", cmd):
+            return deny("secrets", f"{tok} holds credentials; read the name of the setting from the docs, not "
+                        "the file. Ask the owner if a value is needed.")
     return None
 
 
-# ------------------------------------------------------------------------------------------------ the one entry point
-def check(action, repo=None, cfg=None, env=None):
-    """The decision for one action. Never raises: an unreadable action is allowed."""
-    repo = repo or REPO
-    cfg = project.load() if cfg is None else cfg
-    env = os.environ if env is None else env
+def rule_secret_text(text):
+    if not secrets_on() or not text:
+        return None
+    if re.search(project.get("guard.secrets.key_pattern"), text):
+        return deny("secrets", "this writes a key-shaped string. Read keys from the environment; never commit them.")
+    return None
+
+
+# ---------- rules 2, 4, 6 for writes ----------
+
+def lock_fresh():
+    cfg = project.get("guard.run_lock", {}) or {}
+    lock = project.root() / (cfg.get("path") or "_meta/usage/run.lock")
+    stale = float(cfg.get("stale_hours", 12)) * 3600
+    return lock.is_file() and time.time() - lock.stat().st_mtime < stale
+
+
+def rule_run_lock(rel):
+    protects = project.get("guard.run_lock.protects", []) or []
+    if protects and starts(rel, protects) and not project.headless() and lock_fresh():
+        return deny("run-owns-paths", f"a build run is live ({project.get('guard.run_lock.path')}), so {rel} changes "
+                    "only through it. Make this edit in a separate worktree, commit it there, and merge it after "
+                    "the run.")
+    return None
+
+
+def rule_write(kind, path, base, exists=None, content=None):
+    rel = inside(path, base)
+    if rel is None:
+        if any(p.lower() in norm(path) for p in project.get("guard.outside_repo_ok", []) or []):
+            return None
+        return deny("repo-only", "write inside the repo. Work a later session needs goes in "
+                    f"{project.get('paths.drafts')}/<version>/ (linked from the handoff); throwaway output in "
+                    f"{project.get('paths.throwaway')}/.")
+    if exists is None:
+        exists = bool(rel) and os.path.isfile(os.path.join(base, rel))
+    if kind == "write" and rel and exists and not starts(rel, project.get("guard.whole_file_ok", []) or []):
+        return deny("edit-lines-only", f"{rel} exists. Change it with a line edit on the needed lines; a whole-file "
+                    "write is for new files.")
+    return rule_run_lock(rel) or rule_secret_text(content)
+
+
+def rule_publish(path):
+    rel = norm(path)
+    for p in project.get("guard.no_publish", []) or []:
+        if p.lower() in rel:
+            return deny("no-publish", f"{path} is the project's one local page; add a section to it with its own "
+                        "script instead of publishing a separate page.")
+    return None
+
+
+# ---------- the one entry point ----------
+
+def check(action):
+    """Decision for one action dict: {kind: shell|write|edit|publish|spawn, command|path|content|agent|role}."""
     try:
-        kind = action.get("kind")
-        hit = None
+        base = repo()
+        kind = (action.get("kind") or "").lower()
+        role = action.get("role")
         if kind == "shell":
             cmd = action.get("command") or ""
-            hit = shell(cmd, repo) or runner_only(cmd, action.get("agent"), cfg) or link_delete(cmd, repo)
+            r = rule_shell(cmd, base) or rule_restricted(cmd, role) or rule_link_delete(cmd, base) \
+                or rule_secret_shell(cmd)
         elif kind in ("write", "edit"):
-            hit = write(kind, action.get("path") or "", repo, cfg, env)
+            r = rule_write(kind, action.get("path") or "", base, action.get("exists"), action.get("content"))
         elif kind == "publish":
-            hit = publish(action.get("path"), action.get("asset"), cfg)
-        elif kind == "commit":
-            hit = commit(action, repo, cfg, env)
-    except Exception as e:  # fail open, but say so
-        return {"decision": "allow", "rule": "", "reason": f"check.py could not read the action: {e}"}
-    if hit:
-        return {"decision": "deny", "rule": hit[0], "reason": f"{hit[0]}: {hit[1]}"}
-    return {"decision": "allow", "rule": "", "reason": ""}
+            r = rule_publish(action.get("path") or "")
+        else:
+            r = None
+        return r or allow()
+    except Exception as e:  # a guard must never break a session
+        return {"decision": "allow", "rule": "", "reason": f"check.py failed open: {e}"}
 
 
-def git(*args, repo):
-    return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, encoding="utf-8",
-                          errors="replace").stdout
+# ---------- floor: the staged diff ----------
+
+def git(*args):
+    return subprocess.run(["git", *args], cwd=repo(), capture_output=True, text=True,
+                          encoding="utf-8", errors="replace").stdout
 
 
-def staged_actions(repo):
-    """One commit action per staged file (added, modified; deletions carry no content to check)."""
-    out = []
-    for line in git("diff", "--cached", "--name-status", "--no-renames", repo=repo).splitlines():
+def staged_files(rng=None):
+    out = git("diff", "--name-status", rng) if rng else git("diff", "--cached", "--name-status")
+    rows = []
+    for line in out.splitlines():
         parts = line.split("\t")
-        if len(parts) < 2 or parts[0][:1] not in "AM":
-            continue
-        status, rel = parts[0][:1], parts[1]
-        new = git("show", f":{rel}", repo=repo).splitlines()
-        old = git("show", f"HEAD:{rel}", repo=repo).splitlines() if status == "M" else []
-        out.append({"kind": "commit", "path": rel, "status": status, "old_lines": old, "new_lines": new})
-    return out
+        if len(parts) >= 2:
+            rows.append((parts[0][0], parts[-1]))
+    return rows
+
+
+def numstat(rel, rng=None):
+    out = git("diff", "--numstat", rng, "--", rel) if rng else git("diff", "--cached", "--numstat", "--", rel)
+    for line in out.splitlines():
+        a, d, _ = (line.split("\t") + ["", ""])[:3]
+        if a.isdigit() and d.isdigit():
+            return int(a), int(d)
+    return 0, 0
+
+
+def old_lines(rel, rng=None):
+    ref = (rng.split("..")[0] if rng else "HEAD") + ":" + rel
+    return len(git("show", ref).splitlines())
+
+
+def added_text(rel, rng=None):
+    out = git("diff", rng, "--", rel) if rng else git("diff", "--cached", "--", rel)
+    return "\n".join(line[1:] for line in out.splitlines() if line.startswith("+") and not line.startswith("+++"))
+
+
+def staged(rng=None):
+    """Findings for the staged diff (or a commit range): list of deny dicts with the file in `path`."""
+    cfg = project.get("guard.rewrite", {}) or {}
+    skip = cfg.get("skip", []) or []
+    override = os.environ.get(cfg.get("override_env") or "ALLOW_REWRITE") == "1"
+    found = []
+    for status, rel in staged_files(rng):
+        low = rel.lower()
+        if status == "M" and not override and not starts(low, skip):
+            before = old_lines(rel, rng)
+            _, removed = numstat(rel, rng)
+            if before >= int(cfg.get("min_lines", 20)) and removed / max(before, 1) > float(cfg.get("max_removed_share", .8)):
+                found.append(dict(deny("edit-lines-only", f"{rel}: {removed} of {before} old lines replaced, a whole-file "
+                                       "rewrite. Change only the needed lines, or set ALLOW_REWRITE=1 for a real "
+                                       "rewrite."), path=rel))
+        if status in "AMR":
+            r = rule_run_lock(low)
+            if r:
+                found.append(dict(r, path=rel))
+            if secrets_on():
+                if is_secret_path(rel):
+                    found.append(dict(deny("secrets", f"{rel} is a secret file; keep it untracked (.gitignore)."), path=rel))
+                elif rule_secret_text(added_text(rel, rng)):
+                    found.append(dict(deny("secrets", f"{rel} adds a key-shaped string."), path=rel))
+    return found
 
 
 def main(argv):
-    if "--action" in argv:
-        action = json.loads(argv[argv.index("--action") + 1])
+    if not argv or argv[0] in ("-h", "--help"):
+        print(__doc__)
+        return 0
+    if argv[0] == "--staged":
+        rng = argv[argv.index("--range") + 1] if "--range" in argv else None
+        found = staged(rng)
+        for f in found:
+            print(f"DENY {f['reason']}")
+        if not found:
+            print("check --staged: ok")
+        return 1 if found else 0
+    if argv[0] == "--json":
+        try:
+            action = json.loads(sys.stdin.read() or "{}")
+        except ValueError:
+            action = {}
         res = check(action)
         print(json.dumps(res))
-        return 1 if res["decision"] == "deny" else 0
-    if "--staged" in argv:
-        try:
-            denied = [r for r in (check(a) for a in staged_actions(REPO)) if r["decision"] == "deny"]
-        except Exception as e:  # the floor's own failure never blocks a commit
-            print(f"check.py --staged: skipped ({e})", file=sys.stderr)
-            return 0
-        for r in denied:
-            print(f"check: {r['reason']}", file=sys.stderr)
-        return 1 if denied else 0
-    print(__doc__)
-    return 2
+        return 2 if res["decision"] == "deny" else 0
+    kind, rest = argv[0], argv[1:]
+    action = {"kind": kind}
+    if kind == "shell":
+        action["command"] = " ".join(rest)
+    elif kind == "spawn":
+        action["agent"] = rest[0] if rest else ""
+    else:
+        action["path"] = rest[0] if rest else ""
+    res = check(action)
+    print(res["decision"] + (f" {res['reason']}" if res["reason"] else ""))
+    return 2 if res["decision"] == "deny" else 0
 
 
 if __name__ == "__main__":

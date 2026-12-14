@@ -3,12 +3,14 @@
 
 Copy to _tools/ in a workspace and run from anywhere:
     python -I _tools/links.py [ROOT] [--skip FOLDER ...] [--graph FILE]
-ROOT defaults to the folder that holds _tools/. Standard library only.
+ROOT defaults to the repo root (project.py). Standard library only. Exit 0 clean, 1 broken (one
+`file: target` line each, then a count), so it can run in the pre-commit floor.
 
-Checks every .md file outside dot-folders, node_modules/, _archive/, _templates/, raw/, folders git
-ignores (in a git checkout) and any folder named with --skip:
+Checks every .md file outside dot-folders, the folders in project.json `links.skip` (default
+node_modules, _archive, _templates, raw), folders git ignores (in a git checkout) and any folder
+named with --skip:
   - markdown links [text](path), .md paths in consumes: / produces: frontmatter, and import
-    lines such as @AGENTS.md (the one-line pointers CLAUDE.md and GEMINI.md hold).
+    lines such as @AGENTS.md (the one-line pointers some tools' memory files hold).
     Web links, #anchors, {placeholders} and [[wikilinks]] are not checked.
   - backticked paths in list items under an Inputs heading, relative to the file or to ROOT.
     A reference (every-run) input must exist; any other input passes if its folder exists,
@@ -17,7 +19,6 @@ Fenced code blocks are skipped.
 
 --graph FILE also writes the graph it walked, one JSON object per line: first the root (relative
 to FILE), then each file (path, type, title, description, tags) and each link between .md files.
-viz.py draws it.
 """
 import json
 import os
@@ -32,10 +33,10 @@ try:
 except Exception:
     pass
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
 import project  # noqa: E402
 
-SKIP = set(project.get("docs.links_skip", ["node_modules", "_archive", "_templates", "raw"]))
+SKIP = {"node_modules", "_archive", "_templates", "raw"}
 LINK = re.compile(r"\[[^\]]*\]\((<[^>]+>|[^)\s]+)\)")
 TICK = re.compile(r"`([^`\s]+)`")
 HEADING = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
@@ -96,7 +97,7 @@ def ignored_dirs(root):
 
 
 def main():
-    args, skip, graph_out = sys.argv[1:], set(SKIP), None
+    args, skip, graph_out = sys.argv[1:], set(project.get("links.skip", sorted(SKIP))), None
     while "--skip" in args:
         i = args.index("--skip")
         skip.add(args[i + 1])
@@ -105,7 +106,7 @@ def main():
         i = args.index("--graph")
         graph_out = Path(args[i + 1]).resolve()
         del args[i:i + 2]
-    root = Path(args[0]).resolve() if args else Path(__file__).resolve().parent.parent
+    root = Path(args[0]).resolve() if args else project.root()
 
     ignored = ignored_dirs(root)
     files = sorted(f for f in root.rglob("*.md")

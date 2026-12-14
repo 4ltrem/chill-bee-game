@@ -85,10 +85,15 @@ func apply(s: float) -> void:
 ## tween it is play(false, delay). A separate timer raced the open tween's last frame and cut the lift short (T2.6).
 func close_after_open(delay: float) -> void:
 	if _tween != null and _tween.is_valid() and _playing_open and _lid.is_inside_tree():
-		_playing_open = false
-		if delay > 0.0:
-			_tween.tween_interval(delay)
-		_tween.tween_method(apply, 1.0, 0.0, total_seconds(config))
+		var running: Tween = _tween   # a started Tween cannot be appended to: wait for it, then play the close
+		running.finished.connect(_close_when_open_done.bind(running, delay), CONNECT_ONE_SHOT)
+		return
+	play(false, delay)
+
+
+## Deferred close: does nothing if a newer play() replaced the tween or the lid left the tree.
+func _close_when_open_done(finished_tween: Tween, delay: float) -> void:
+	if _tween != finished_tween or not _lid.is_inside_tree():
 		return
 	play(false, delay)
 

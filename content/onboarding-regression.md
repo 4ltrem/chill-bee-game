@@ -2,7 +2,9 @@
 title: Onboarding Regression Fixture
 author: william
 type: onboarding
-status: draft
+status: fixture
+decided: 2026-12-08
+decision: a known-bad regression fixture for the critic, never to be approved (designer, /next draft review)
 description: Regression fixture: run 1 onboarding draft with known errors (false bloom fact, wrong §9 citation), re-checked by the stricter critic
 run: content/_runs/onboarding-regression/run-2/blackboard.md
 ---

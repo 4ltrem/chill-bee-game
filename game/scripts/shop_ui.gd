@@ -695,7 +695,9 @@ static func _effect_text(id: String, key_prefix: String) -> String:
 		"flight": return fmt % roundi(cfg.flight_speed_bonus_per_level * 100.0)
 		"heated_fork": return fmt % roundi(cfg.heated_fork_radius_bonus_per_level * 100.0)
 		"gearing": return fmt % roundi(cfg.gearing_cut_per_level * 100.0)
-		"spigot_flow": return fmt % roundi(cfg.spigot_flow_cut_per_level * 100.0)
+		"spigot_flow":   # spec 0.3.6 item 6: the jars at once the next level gives (config.spigot_jars_at_once)
+			var next: int = clampi(Economy.level("spigot_flow") + 1, 0, cfg.spigot_jars_at_once.size() - 1)
+			return fmt % cfg.spigot_jars_at_once[next]
 		"faster_delivery": return fmt % roundi(cfg.faster_delivery_trip_cut_per_level * 100.0)
 		"deep_frame": return fmt % cfg.deep_frame_jars_per_level
 		"overflow_storage": return fmt % roundi(cfg.overflow_storage_hives_per_level * 100.0)

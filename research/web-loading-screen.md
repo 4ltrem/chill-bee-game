@@ -1,7 +1,9 @@
 ---
 author: ruth
 type: research
-status: draft
+status: approved
+decided: 2026-12-08
+decision: reference for the Godot 4.7.2 upgrade (single-thread web export, load size, web FPS); its gaps stay open there (designer, /next draft review)
 description: Why the Godot 4.2 web build on itch.io shows a loading screen, how to shorten it, and why gl_compatibility web FPS is lower (spec item 17, designer question "why we still get a loading screen").
 ---
 # Web loading screen and web frame rate

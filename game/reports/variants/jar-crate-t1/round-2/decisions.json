@@ -1,0 +1,12 @@
+{
+ "question": "cratet1r2",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/cratet1r2-*.json",
+ "pick": "jar-crate-t1-r2-c",
+ "votes": {"jar-crate-t1-r2-c": "yes"},
+ "notes": {},
+ "history": {
+  "r1": "a, b, c all no; designer: tier 1 = half of the t3 b look"
+ },
+ "next": "deep cavity half crate (1.4 x 1.4, rim 0.345, floor 0.14, 2 slots) picked; Bob promotes it to props/jar_crate.tscn (spec 0.3.7 item 4)"
+}

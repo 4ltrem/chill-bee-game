@@ -1,40 +1,52 @@
 #!/usr/bin/env python3
-"""What runs right now: the headless agents and the scripts' own steps, for the status line, watch.py and the pane.
+"""What runs right now: the headless agents and the scripts' own steps, for status lines, watch.py and status.py.
 
-Three local files under _meta/usage/ (gitignored, never committed):
-- live.json: {key: entry} for each thing running now. An entry has `agent` (a name: Patricia, unit, mutate,
-  git commit), `kind` (agent or step), `tag` (what its loop is on: "goal 0.2 · C14"), `start`, `pid`, and an
-  optional `note` (progress: "45 passed, 1 failed · t_shop_rows"). statusline.py shows it.
+Three local files under the usage folder (`paths.usage`, gitignored, never committed):
+- live.json: {key: entry} for each thing running now. An entry has `agent` (a name: a role, a script step),
+  `kind` (agent or step), `tag` (what its loop is on: "build 0.2 · C14"), `start`, `pid`, and an optional
+  `note` (progress: "45 passed, 1 failed").
 - live.log: one JSON line per event (start, end, note, tool call), for watch.py to follow. Rotated at 2 MB.
-- live/<key>.jsonl: an agent's full stream-json output while it runs (generate.run_agent), kept until the next run.
+- live/<key>.jsonl: an agent's full stream output while it runs (the loop runner), kept until the next run.
 
 A loop sets the tag with set_tag(); a script it starts inherits it through the AGENT_LIVE_TAG environment
-variable, so the test runner's suites show under the goal step that ran them. tool_line() reads Claude Code's
-stream-json messages; runner.py feeds it only for that backend. Nothing here may fail a run: every
-write swallows its errors. Standard library only.
+variable, so a test runner's suites show under the loop step that ran them. Nothing here may fail a run:
+every write swallows its errors (kept from the original: a status file must never break a run). Paths are
+read at call time from project.py, so a test can point PROJECT_ROOT at a temp workspace.
+Standard library only.
 """
 import contextlib
 import datetime
 import json
 import os
+import sys
 import threading
 import time
 from pathlib import Path
 
-import sys  # noqa: E402
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
 import project  # noqa: E402
 
-ROOT = project.ROOT
-DIR = project.path("paths.usage", "_meta/usage")
-FILE = DIR / "live.json"
-LOG = DIR / "live.log"
-STREAMS = DIR / "live"
 LOG_MAX = 2_000_000
 ENV_TAG = "AGENT_LIVE_TAG"
 
 _lock = threading.Lock()
 _tag = [os.environ.get(ENV_TAG, "")]
+
+
+def usage_dir():
+    return project.path("paths.usage", "_meta/usage")
+
+
+def file_path():
+    return usage_dir() / "live.json"
+
+
+def log_path():
+    return usage_dir() / "live.log"
+
+
+def streams_dir():
+    return usage_dir() / "live"
 
 
 def now_iso():
@@ -53,7 +65,7 @@ def tag():
 
 def update(key, entry=None, path=None):
     """Add (entry), merge into (entry with only some fields, existing key) or remove (None) one running item."""
-    path = path or FILE
+    path = path or file_path()
     with _lock:
         try:
             cur = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
@@ -74,7 +86,7 @@ def update(key, entry=None, path=None):
 
 def event(kind, name, text="", path=None, **extra):
     """Append one line to live.log: {ts, kind, name, tag, text}. kind: start, end, note, tool."""
-    path = path or LOG
+    path = path or log_path()
     rec = {"ts": now_iso(), "kind": kind, "name": name, "tag": extra.pop("tag", _tag[0]), "text": text, **extra}
     with _lock:
         try:
@@ -94,7 +106,7 @@ def new_key(name):
 def start(name, kind="step", key=None, text="", root=None):
     """Mark one item running; returns its key for note() and end()."""
     key = key or new_key(name)
-    base = Path(root) / "_meta" / "usage" if root else None
+    base = Path(root) / project.get("paths.usage", "_meta/usage") if root else None
     prune(base / "live.json" if base else None)
     update(key, {"agent": name, "kind": kind, "tag": _tag[0], "start": now_iso(), "pid": os.getpid()},
            base / "live.json" if base else None)
@@ -110,7 +122,7 @@ def note(key, text, every=2.0, _last={}):
     _last[key] = t
     with _lock:
         try:
-            cur = json.loads(FILE.read_text(encoding="utf-8"))
+            cur = json.loads(file_path().read_text(encoding="utf-8"))
         except (OSError, ValueError):
             return
     if key in cur:
@@ -173,8 +185,9 @@ def alive(pid):
 def running(root=None, at=None, max_hours=12):
     """The live items, oldest first, each with `mins`; dead processes and items over max_hours (3 h without a
     pid) are left out."""
+    where = (Path(root) / project.get("paths.usage", "_meta/usage")) if root else usage_dir()
     try:
-        cur = json.loads(((Path(root) / "_meta" / "usage") if root else DIR).joinpath("live.json").read_text(encoding="utf-8"))
+        cur = json.loads(where.joinpath("live.json").read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return []
     at = at or datetime.datetime.now(datetime.timezone.utc)
@@ -191,8 +204,8 @@ def running(root=None, at=None, max_hours=12):
 
 
 def prune(path=None):
-    """Drop entries whose process has ended (a killed run), so the pane, which can't check a pid, stays true."""
-    path = path or FILE
+    """Drop entries whose process has ended (a killed run), so a viewer that can't check a pid stays true."""
+    path = path or file_path()
     try:
         cur = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -203,15 +216,24 @@ def prune(path=None):
 
 
 def display(agent):
-    """A role's persona name from project.json "roles" (the role name when none is set)."""
-    return project.persona(agent)
+    """A role's display name: `name:` in its definition's frontmatter (roles folder), else the id itself."""
+    try:
+        text = (project.path("paths.roles", "roles") / f"{agent}.md").read_text(encoding="utf-8")
+        if text.startswith("---"):
+            for line in text.split("\n---", 1)[0].splitlines():
+                if line.startswith("name:"):
+                    name = line.split(":", 1)[1].strip().strip("\"'")
+                    return name if name and " " not in name else agent
+    except OSError:
+        pass
+    return agent
 
 
 def prune_streams(days=3):
     """Drop agent stream files older than `days` (the kept transcripts hold the full record)."""
     cut = time.time() - days * 86400
     try:
-        for p in STREAMS.glob("*.jsonl"):
+        for p in streams_dir().glob("*.jsonl"):
             if p.stat().st_mtime < cut:
                 p.unlink()
     except OSError:
@@ -219,8 +241,10 @@ def prune_streams(days=3):
 
 
 def tool_line(msg):
-    """One short line for a stream-json assistant message's tool calls: 'Edit game/scripts/main.gd'."""
+    """One short line for a stream-json assistant message's tool calls: 'Edit src/main.py'. Assumes the
+    `assistant` / `tool_use` stream shape that agent_runner's `claude-stream-json` result format reads."""
     parts = []
+    root = str(project.root())
     for c in ((msg.get("message") or {}).get("content") or []):
         if not isinstance(c, dict) or c.get("type") != "tool_use":
             continue
@@ -228,7 +252,7 @@ def tool_line(msg):
         path = i.get("file_path") or i.get("path")
         arg = (str(path).replace("\\", "/") if path else
                i.get("pattern") or i.get("command") or i.get("url") or i.get("description") or i.get("query") or "")
-        arg = str(arg).replace(str(ROOT).replace("\\", "/") + "/", "").replace(str(ROOT) + "\\", "")
+        arg = str(arg).replace(root.replace("\\", "/") + "/", "").replace(root + "\\", "")
         arg = " ".join(arg.split())
         parts.append(f"{c.get('name', '?')} {arg[:90]}".strip())
     return " · ".join(parts)

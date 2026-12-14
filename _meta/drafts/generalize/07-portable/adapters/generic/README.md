@@ -1,23 +1,13 @@
 # Generic adapter: any agent that reads AGENTS.md
 
-`python -I install.py --target generic` copies the core and the floor and nothing else: no agent-tool config.
+`python -I install.py --target generic --dest <repo>` installs the core and the floor and nothing else.
 
-What works:
-- `AGENTS.md` is loaded by most agent tools (Kilo, Codex, Cursor, Gemini CLI with a setting); it tells the agent to read `_meta/memory/MEMORY.md` first, so the seed memories steer from the first reply.
-- Skills in `.agents/skills/` are found by tools that support the Agent Skills format; otherwise the agent reads the `SKILL.md` when the route table points at it.
-- Roles in `roles/` are plain Markdown: paste one as the instructions of a subagent, or follow it yourself.
-- Every `_tools/` script runs with plain Python. Loops that start agents use `runner.py`; with `agent_tool: "generic"` they save each prompt under `reports/_runs/prompts/` for you to run by hand.
+What the agent gets: `AGENTS.md` (read every session), the memory index it points to, skills as `SKILL.md` folders in `.agents/skills/` (tools that scan that path load them; others read them when AGENTS.md routes there), role briefs in `roles/`, and every script in `_tools/`.
 
-What is lost without hooks (the floor catches some of it later, at commit time):
+What is lost without hooks (details in `CAPABILITIES.md`):
+- Guard rules are not refused before they run. AGENTS.md tells the agent to run `python -I _tools/check.py shell "<cmd>"` (or `write <path>`, `edit <path>`) first; the git pre-commit hook and CI catch whole-file rewrites, edits to paths a live run owns, and secrets at commit time.
+- No context warning, no plan-limit guard, no automatic run log, no status line.
+- No question tool assumed: owner decisions are asked as numbered options.
+- Loops need `agent_runner.command` in `_tools/project.json` set to the tool's headless command.
 
-| Rule | Without hooks |
-|---|---|
-| no-inline-code | not refused at tool time; the floor refuses it in committed scripts and CI files |
-| edit-lines-only | not refused at tool time; the floor flags a commit that replaces most of a long file |
-| repo-only, outside-write | not caught (the floor sees only repo files) |
-| one-votes-page | not caught |
-| run-owns-paths | caught at commit time by the floor |
-| runner-only, link-delete | not caught |
-| context warning | none; follow the handoff rule in AGENTS.md by habit |
-
-See [CAPABILITIES.md](../../core/CAPABILITIES.md) for each tool.
+Tools with their own hooks (Codex `.codex/hooks.json`, Cursor `.cursor/hooks.json`, Gemini `.gemini/settings.json`): point their pre-tool hook at `.claude/hooks/claude_shim.py` from the claude-code adapter (copy it to the same path); their stdin JSON carries `tool_name` and `tool_input` like Claude Code's. Untested; record what you find in `CAPABILITIES.md`.

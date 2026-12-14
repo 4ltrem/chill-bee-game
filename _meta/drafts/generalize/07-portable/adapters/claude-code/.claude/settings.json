@@ -1,0 +1,89 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "python -I \"${CLAUDE_PROJECT_DIR:-.}/_tools/statusline.py\""
+  },
+  "permissions": {
+    "allow": [
+      "Bash(python -I _tools/check.py *)",
+      "Bash(python -I _tools/links.py)",
+      "Bash(python -I _tools/links.py *)",
+      "Bash(python -I _tools/consistency.py)",
+      "Bash(python -I _tools/consistency.py *)",
+      "Bash(python -I _tools/status.py)",
+      "Bash(python -I _tools/status.py *)",
+      "Bash(python -I _tools/py_tests.py *)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Agent|Workflow",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/budget_guard.py\"",
+            "timeout": 15,
+            "statusMessage": "Checking plan usage"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell|Write|Edit|MultiEdit|Artifact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/.claude/hooks/claude_shim.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/log_subagent.py\"",
+            "timeout": 30,
+            "statusMessage": "Logging subagent run"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/log_session.py\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/context_hook.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python -I \"$CLAUDE_PROJECT_DIR/_tools/context_hook.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

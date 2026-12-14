@@ -1,0 +1,599 @@
+{
+  "project": {
+    "name": "",
+    "summary": "",
+    "source_of_truth": "SPEC.md",
+    "owner": "the owner",
+    "main_branch": "main",
+    "timezone": "UTC"
+  },
+  "paths": {
+    "memory": "_meta/memory",
+    "memory_index": "_meta/memory/MEMORY.md",
+    "handoff": "_meta/memory/session-handoff.md",
+    "drafts": "_meta/drafts",
+    "sessions": "_meta/sessions",
+    "learnings": "_meta/learnings",
+    "usage": "_meta/usage",
+    "runlog_csv": "_meta/agent-runs.csv",
+    "runlog_md": "_meta/agent-runs.md",
+    "throwaway": "_runs",
+    "roles": "roles",
+    "skills": ".agents/skills",
+    "templates": "_templates",
+    "reports": "reports"
+  },
+  "guard": {
+    "whole_file_ok": [
+      "_meta/memory/"
+    ],
+    "outside_repo_ok": [
+      "/.claude/plans/"
+    ],
+    "rewrite": {
+      "min_lines": 20,
+      "max_removed_share": 0.8,
+      "skip": [
+        "_meta/memory/"
+      ],
+      "override_env": "ALLOW_REWRITE"
+    },
+    "run_lock": {
+      "path": "_meta/usage/run.lock",
+      "protects": [],
+      "stale_hours": 12
+    },
+    "restricted_scripts": {
+      "scripts": [],
+      "allowed_roles": [
+        "script-runner"
+      ]
+    },
+    "no_publish": [],
+    "secrets": {
+      "enabled": false,
+      "read": [
+        ".env",
+        ".env.*",
+        "*.pem",
+        "*.key"
+      ],
+      "key_pattern": "(?:sk|pk|rk|ghp|gho|xox[abp])[-_][A-Za-z0-9_\\-]{16,}"
+    }
+  },
+  "context": {
+    "window": 200000,
+    "warn_at": [
+      50,
+      75
+    ]
+  },
+  "models": {
+    "cheap": {},
+    "standard": {},
+    "strong": {}
+  },
+  "checks": {
+    "pre_commit": [
+      [
+        "python",
+        "-I",
+        "_tools/check.py",
+        "--staged"
+      ],
+      [
+        "python",
+        "-I",
+        "_tools/links.py"
+      ]
+    ],
+    "ci": [
+      [
+        "python",
+        "-I",
+        "_tools/py_tests.py"
+      ]
+    ]
+  },
+  "commit": {
+    "attribution": ""
+  },
+  "goal": {
+    "specs_dir": null,
+    "reports_dir": "reports/goal",
+    "process_doc": "AGENTS.md",
+    "approved_status": "approved",
+    "spec": {
+      "changes_heading": "Changes",
+      "contract_heading": "Contract",
+      "config_marker": "Config",
+      "questions_heading": "Open questions"
+    },
+    "owners": null,
+    "critic_role": "critic",
+    "build_paths": null,
+    "ignore_suffixes": [],
+    "agent_tools": {
+      "build": "Bash,Read,Grep,Glob,Write,Edit",
+      "read": "Read,Grep,Glob"
+    },
+    "max_fix_rounds": 2,
+    "fix_max_turns": 15,
+    "build_max_turns": 30,
+    "qa_batch_max": 3,
+    "weights": {
+      "unblocks": 3.0,
+      "value": 2.0,
+      "cost": -1.0
+    },
+    "value": {
+      "playtest": 3,
+      "feature": 2,
+      "housekeeping": 1
+    },
+    "value_patterns": {
+      "playtest": "play-?test",
+      "housekeeping": "housekeeping"
+    },
+    "owner_cost": 0.0,
+    "factcheck": true,
+    "checks": [],
+    "review": false,
+    "review_owner": null,
+    "brief_rules": {
+      "maker": "",
+      "fix": ""
+    },
+    "answer_sources": [],
+    "recipes": null,
+    "mark_comment": "#",
+    "locked_values": {
+      "regex": null,
+      "paths": [],
+      "label": "sizes, offsets, fonts and margins",
+      "minimums": [],
+      "minimums_rule": "",
+      "row_regex": null
+    }
+  },
+  "stack": {
+    "config_files": [],
+    "config_key_regex": null,
+    "name_files": [],
+    "name_regex": "\\b([A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+)\\b",
+    "class_regex": "^\\s*(?:class|class_name)\\s+(\\w+)",
+    "ignore_names": [],
+    "extra": {},
+    "code_map_cmd": [
+      "python",
+      "-I",
+      "_tools/code_map.py",
+      "--for",
+      "{names}"
+    ]
+  },
+  "tests": {
+    "files": [
+      "tests/**/*"
+    ],
+    "func_regex": "^\\s*(?:async\\s+)?(?:def|func|function|fn|static\\s+func)\\s+(test_\\w+|t_\\w+)",
+    "def_regex": "^\\s*(?:async\\s+)?(?:static\\s+)?(?:def|func|function|fn)\\s+(\\w+)",
+    "mark_regex": "^\\s*(?:#+|//+|--|;+)\\s*goal\\s+(?:(\\d+(?:\\.\\d+)*[a-z]?)\\s+)?(\\S+)",
+    "result_regex": "^\\s*(PASS|FAIL|ERROR|TIMEOUT)\\s+(\\S+)",
+    "run_all": null,
+    "results_store": null,
+    "results_file": null,
+    "registry": [],
+    "group_regex": null,
+    "suite_files": {},
+    "suite_names": [],
+    "manual": [],
+    "known_flaky": [],
+    "set_aside_prefix": "",
+    "truncated_regex": "more FAIL lines",
+    "timeout_regex": "^\\s*TIMEOUT\\b",
+    "summary_regex": null,
+    "mutate": {
+      "cmd": [
+        "python",
+        "-I",
+        "_tools/mutate.py"
+      ],
+      "since_args": [
+        "--since",
+        "{since}"
+      ],
+      "tests_args": [
+        "--tests",
+        "{tests}"
+      ],
+      "budget_args": [
+        "--budget",
+        "{budget}"
+      ],
+      "budget_s": 300
+    },
+    "run": null,
+    "mutations_file": "tests/mutations.json",
+    "copy_root": ".",
+    "copy_ignore": [
+      ".git",
+      "node_modules",
+      "__pycache__",
+      "_runs",
+      "reports",
+      "builds",
+      "build",
+      "dist",
+      ".venv"
+    ],
+    "copy_siblings": [],
+    "only_env": null,
+    "fail_line_regex": "^\\s*(?:FAIL|FAILED)\\s+(\\S+)",
+    "crash_marker": "script error",
+    "timeout_s": 900,
+    "default_suite": "unit"
+  },
+  "refine": {
+    "target": "src",
+    "guide": null,
+    "reports_dir": "reports/refine",
+    "watch": [
+      "**/*"
+    ],
+    "copy_ignore": [
+      "reports",
+      ".git",
+      "node_modules",
+      "__pycache__",
+      "builds",
+      "dist"
+    ],
+    "copy_siblings": [],
+    "copy_docs": [],
+    "render_cmd": null,
+    "render_timeout_s": 300,
+    "check_cmd": [
+      "python",
+      "-I",
+      "_tools/domain_check.py",
+      "--root",
+      "{target}",
+      "--json",
+      "{json}"
+    ],
+    "gate_cmd": null,
+    "gate_timeout_s": 1800,
+    "section_regex": null,
+    "locks": [],
+    "refiners": [
+      {
+        "label": "Maker",
+        "role": "maker",
+        "files": [
+          "**/*"
+        ],
+        "rules": []
+      }
+    ],
+    "refiner_rules": "",
+    "critic_role": "critic",
+    "max_rounds": 3,
+    "max_tokens": 600000
+  },
+  "domain_check": {
+    "x1": {
+      "files": [],
+      "max": 120
+    }
+  },
+  "agent_runner": {
+    "preset": "claude-code",
+    "command": [
+      "claude",
+      "-p",
+      "--agent",
+      "{agent}",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--permission-mode",
+      "acceptEdits",
+      "--allowedTools",
+      "{tools}"
+    ],
+    "max_turns_args": [
+      "--max-turns",
+      "{max_turns}"
+    ],
+    "prompt_via": "stdin",
+    "persona_mode": "flag",
+    "target": "claude-code",
+    "result_format": "claude-stream-json",
+    "default_tools": "WebFetch,WebSearch",
+    "sandbox_read_only_tools": [
+      "Read",
+      "Grep",
+      "Glob",
+      "WebFetch",
+      "WebSearch"
+    ],
+    "transient_regex": null,
+    "env": {},
+    "timeout": null,
+    "timeout_per_turn": null,
+    "transcripts": null
+  },
+  "generate": {
+    "roles": {
+      "writer": "maker",
+      "critic": "critic",
+      "researcher": "researcher"
+    },
+    "names": {
+      "maker": "Maker",
+      "critic": "Critic",
+      "researcher": "Researcher"
+    },
+    "types": [
+      "doc"
+    ],
+    "research_types": [],
+    "shelf": "drafts",
+    "research_dir": "research",
+    "check_script": "prose_check",
+    "max_rounds": 3,
+    "max_tokens": 500000,
+    "log_table": "Generated drafts",
+    "phase": "",
+    "facts_check": "Facts",
+    "index_cmd": null
+  },
+  "prose": {
+    "terms_file": "_tools/prose_terms.json"
+  },
+  "critic_check": {
+    "fixtures": []
+  },
+  "research": {
+    "dir": "research",
+    "max_age_days": 180,
+    "skip_files": [
+      "CONTEXT.md",
+      "_index.md"
+    ]
+  },
+  "spec": {
+    "dir": "specs",
+    "test_owner": "Tests",
+    "owners": []
+  },
+  "spec_lint": {
+    "views": {},
+    "generic": [],
+    "cover": null,
+    "timed": null,
+    "answered": null,
+    "exclude": "handoff"
+  },
+  "factcheck": {
+    "agent": "doc-auditor",
+    "report_dir": "reports/factcheck",
+    "code_dirs": [
+      "src"
+    ],
+    "claim_regex": null,
+    "max_turns": 40,
+    "log_table": null
+  },
+  "votes": {
+    "page": "reports/votes/design-votes.html",
+    "db_dir": "reports/votes/db/votes",
+    "port": 8765,
+    "eyebrow": "Comparisons"
+  },
+  "images": {
+    "bg": [
+      247,
+      247,
+      245
+    ],
+    "ink": [
+      29,
+      31,
+      35
+    ]
+  },
+  "code_map": {
+    "dirs": null,
+    "skip_dirs": [
+      "tests",
+      "node_modules",
+      "__pycache__",
+      ".git",
+      "dist",
+      "build",
+      "_runs"
+    ],
+    "languages": {}
+  },
+  "sessions": {
+    "transcript_source": "claude_transcripts",
+    "quiz_answer_markers": [
+      "questions have been answered",
+      "User has answered"
+    ]
+  },
+  "end_of_day": {
+    "hooks_path": "",
+    "memory_setting": {},
+    "never_staged": [
+      "(^|/)(session\\.jsonl|manifest\\.json)$",
+      "/subagents/",
+      "^_meta/sessions/runs/"
+    ],
+    "prep": [
+      {
+        "label": "export",
+        "cmd": [
+          "_tools/export_session.py",
+          "--all"
+        ]
+      },
+      {
+        "label": "sync_docs",
+        "cmd": [
+          "_tools/sync_docs.py"
+        ]
+      }
+    ],
+    "checks": [
+      {
+        "label": "decision page",
+        "cmd": [
+          "_tools/decision_page.py"
+        ]
+      },
+      {
+        "label": "consistency",
+        "cmd": [
+          "_tools/consistency.py"
+        ]
+      },
+      {
+        "label": "index",
+        "cmd": [
+          "_tools/index.py"
+        ]
+      },
+      {
+        "label": "links",
+        "cmd": [
+          "_tools/links.py"
+        ]
+      }
+    ]
+  },
+  "decision_page": {
+    "template": "_templates/decision-page.html",
+    "out": "_meta/sessions/decision-comb.html",
+    "id_prefix": "D"
+  },
+  "doc_audit": {
+    "auditor": "doc-auditor",
+    "history_excludes": [
+      "_meta/sessions",
+      "_meta/agent-runs.md"
+    ],
+    "run_dir": "_meta/sessions/runs",
+    "log_table": "Doc audits"
+  },
+  "sync_docs": {
+    "docs": [],
+    "generators": {}
+  },
+  "consistency": {
+    "checks": {
+      "generated": true,
+      "roster": true,
+      "map": true
+    },
+    "roster_file": "_meta/team.md",
+    "route_doc": "AGENTS.md",
+    "map_docs": [
+      [
+        "AGENTS.md",
+        "## Where things live"
+      ]
+    ],
+    "map_exempt": [
+      "README.md",
+      "CLAUDE.md",
+      "AGENTS.md",
+      "GEMINI.md",
+      "LICENSE",
+      "CONTEXT.md"
+    ],
+    "role_exempt": [
+      "context",
+      "readme",
+      "_index"
+    ]
+  },
+  "index": {
+    "folders": [],
+    "skip_names": []
+  },
+  "links": {
+    "skip": [
+      "node_modules",
+      "_archive",
+      "_templates",
+      "raw"
+    ]
+  },
+  "checkpoint": {
+    "paths": [
+      "."
+    ],
+    "version_file": "",
+    "version_regex": "(\\d+\\.\\d+)",
+    "test_log_glob": "",
+    "pass_regex": "^PASS\\s+(\\S+)",
+    "fail_regex": "^FAIL\\s+(\\S+)",
+    "partial_regex": "",
+    "count_command": [],
+    "count_regex": "(\\d+) passed\\D+(\\d+) failed",
+    "lock_file": ""
+  },
+  "run_cost": {
+    "prices": {},
+    "cache_write_multipliers": [
+      1.25,
+      2.0
+    ],
+    "fallback_model": ""
+  },
+  "status": {
+    "goal_boards_glob": "",
+    "waiting_heading": "Waiting for the owner",
+    "test_runs_glob": "",
+    "test_total_regex": "(\\d+) passed, (\\d+) failed",
+    "stop_pattern": "^\\*\\*STOP",
+    "decision_glob": "_meta/sessions/*/decisions.md",
+    "decision_prefix": "D",
+    "usage_file": "",
+    "deep_folders": [
+      "_meta"
+    ]
+  },
+  "rename": {
+    "default_map": "_meta/drafts/naming/moves.tsv",
+    "never_rewrite": [],
+    "short_forms": {},
+    "text_extensions": []
+  },
+  "md_to_pdf": {
+    "browser": ""
+  },
+  "runlog": {
+    "subagent_table": "Subagent runs",
+    "orchestrator_table": "Orchestrator",
+    "phase": "",
+    "agent_defs": ".claude/agents"
+  },
+  "budget": {
+    "caps": {
+      "five_hour": 95,
+      "warn": 65,
+      "week": 95,
+      "week_slack": 10
+    },
+    "max_age_minutes": 60,
+    "heavy_at": 10,
+    "unknown_cost": 25,
+    "week_reset": "",
+    "costs": {},
+    "role_map": {}
+  }
+}

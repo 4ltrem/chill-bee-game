@@ -1,22 +1,28 @@
 #!/usr/bin/env python3
-"""Ruth's checked source quotes, reused by URL and date so Clara does not re-fetch them (A4 grader item a).
+"""A researcher's checked source quotes, reused by URL and date so the critic does not re-fetch them.
 
-    python -I _tools/source_cache.py content/SLUG.md     # print the quotes Clara would get for a draft
+    python -I _tools/source_cache.py <draft.md>     # print the quotes the critic would get for a draft
 
-Every research brief (research/*.md, template _templates/research-brief.md) has a Findings table with
-the claim, the verbatim quote, the URL and the date Ruth checked it. generate.py gives the critic the
-rows whose URL the draft cites, so she compares the draft's claim with the quote instead of calling
-WebFetch on that URL. A row older than MAX_AGE_DAYS, or from a rejected brief, is not used: that URL
-is fetched as before. Standard library only. Tests: python -I _tools/test_generate.py
+Every research brief (`research.dir`, default research/*.md) has a Findings table with the claim, the verbatim
+quote, the URL and the date it was checked. generate.py gives the critic the rows whose URL the draft cites, so it
+compares the draft's claim with the quote instead of fetching that URL again (04-learnings C3: do not repeat work
+that was already paid for). A row older than `research.max_age_days` (default 180), or from a brief with
+`status: rejected`, is not used: that URL is fetched as before. Standard library only.
+Tests: python -I _tools/test_loops.py
 """
 import datetime
 import re
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-MAX_AGE_DAYS = 180
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
+import project  # noqa: E402
+
 URL = re.compile(r"https?://[^\s|)>\]`\"']+")
+
+
+def max_age_days():
+    return int(project.get("research.max_age_days", 180))
 
 
 def cells(line):
@@ -52,13 +58,15 @@ def findings(brief_text, source=""):
 
 
 def load(root=None):
-    """All usable rows of every brief under research/, keyed by URL."""
-    folder = (root or ROOT) / "research"
+    """All usable rows of every brief under the research folder, keyed by URL."""
+    root = Path(root) if root else project.ROOT
+    folder = root / project.get("research.dir", "research")
+    skip = set(project.get("research.skip_files", ["CONTEXT.md", "_index.md"]))
     out = {}
     for p in sorted(folder.glob("*.md")) if folder.is_dir() else []:
-        if p.name in ("CONTEXT.md", "_index.md"):
+        if p.name in skip:
             continue
-        for r in findings(p.read_text(encoding="utf-8"), p.relative_to(root or ROOT).as_posix()):
+        for r in findings(p.read_text(encoding="utf-8"), p.relative_to(root).as_posix()):
             out.setdefault(r["url"], []).append(r)
     return out
 
@@ -68,7 +76,7 @@ def fresh(date, today=None):
         d = datetime.date.fromisoformat(date.strip()[:10])
     except ValueError:
         return False
-    return ((today or datetime.date.today()) - d).days <= MAX_AGE_DAYS
+    return ((today or datetime.date.today()) - d).days <= max_age_days()
 
 
 def for_draft(text, root=None, today=None):
@@ -82,8 +90,8 @@ def for_draft(text, root=None, today=None):
                              f"quote {r['quote']}")
     if not lines:
         return ""
-    return ("Checked source quotes (Ruth's briefs; use these instead of WebFetch for these URLs: a claim citing one "
-            "is confirmed only if its quote supports it, narrowed as the quote is):\n" + "\n".join(lines))
+    return ("Checked source quotes (the researcher's briefs; use these instead of fetching these URLs: a claim citing "
+            "one is confirmed only if its quote supports it, narrowed as the quote is):\n" + "\n".join(lines))
 
 
 if __name__ == "__main__":
@@ -91,4 +99,4 @@ if __name__ == "__main__":
         sys.stdout.reconfigure(encoding="utf-8")
     except Exception:
         pass
-    print(for_draft((ROOT / sys.argv[1]).read_text(encoding="utf-8")) or "no cached quotes for this draft")
+    print(for_draft((project.ROOT / sys.argv[1]).read_text(encoding="utf-8")) or "no cached quotes for this draft")

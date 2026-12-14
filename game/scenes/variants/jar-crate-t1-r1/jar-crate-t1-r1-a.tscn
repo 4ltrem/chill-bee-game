@@ -1,0 +1,98 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Material" path="res://materials/crate_wood.tres" id="1_crate"]
+[ext_resource type="Material" path="res://materials/wood.tres" id="2_wood"]
+
+[sub_resource type="BoxMesh" id="Mesh_Post1"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Post2"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Post3"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Post4"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.45, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_RailN"]
+material = ExtResource("1_crate")
+size = Vector3(1.4, 0.08, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_RailS"]
+material = ExtResource("1_crate")
+size = Vector3(1.4, 0.08, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh_RailW"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.08, 1.14)
+
+[sub_resource type="BoxMesh" id="Mesh_RailE"]
+material = ExtResource("1_crate")
+size = Vector3(0.14, 0.08, 1.14)
+
+[sub_resource type="BoxMesh" id="Mesh_Board1"]
+material = ExtResource("2_wood")
+size = Vector3(1.4, 0.08, 0.5)
+
+[sub_resource type="BoxMesh" id="Mesh_Board2"]
+material = ExtResource("2_wood")
+size = Vector3(1.4, 0.08, 0.5)
+
+[node name="JarCrateT1" type="Node3D"]
+
+[node name="Frame" type="Node3D" parent="."]
+
+[node name="Post1" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.225, -0.63)
+mesh = SubResource("Mesh_Post1")
+
+[node name="Post2" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.225, -0.63)
+mesh = SubResource("Mesh_Post2")
+
+[node name="Post3" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.225, 0.63)
+mesh = SubResource("Mesh_Post3")
+
+[node name="Post4" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.225, 0.63)
+mesh = SubResource("Mesh_Post4")
+
+[node name="RailN" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.63)
+mesh = SubResource("Mesh_RailN")
+
+[node name="RailS" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.63)
+mesh = SubResource("Mesh_RailS")
+
+[node name="RailW" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.63, 0.06, 0)
+mesh = SubResource("Mesh_RailW")
+
+[node name="RailE" type="MeshInstance3D" parent="Frame"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.63, 0.06, 0)
+mesh = SubResource("Mesh_RailE")
+
+[node name="Deck" type="Node3D" parent="."]
+
+[node name="Board1" type="MeshInstance3D" parent="Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, -0.36)
+mesh = SubResource("Mesh_Board1")
+
+[node name="Board2" type="MeshInstance3D" parent="Deck"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.41, 0.36)
+mesh = SubResource("Mesh_Board2")
+
+[node name="Slots" type="Node3D" parent="."]
+
+[node name="Slot0" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -0.35)
+
+[node name="Slot1" type="Marker3D" parent="Slots"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0.35)

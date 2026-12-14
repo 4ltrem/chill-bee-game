@@ -1,6 +1,6 @@
 # {Shelf name}
 
-Owner: **{role slot}** (`.claude/agents/{slug}.md`). One job: {one line}.
+Owner: **{role slot}** (`roles/{id}.md`). One job: {one line}.
 
 ## Inputs
 

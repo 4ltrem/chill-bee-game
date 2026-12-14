@@ -1,0 +1,12 @@
+{
+ "question": "nozzler1",
+ "read": "2026-12-09",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/nozzler1-*.json",
+ "pick": "centrifuge-nozzle-r1-b",
+ "votes": {"a level 1": "no", "a level 3": "no", "b level 1": "yes", "b level 3": "yes"},
+ "notes": {},
+ "history": {
+  "r1": "Bob's 0.3.6 question: a = pipe 0.5 inside the bucket, nozzles + SpigotJar z 1.5; b = SpigotLevel1..3 and SpigotJar +0.4 z (pipe at the wall, z 1.9). b YES at both levels"
+ },
+ "next": "applied to game/scenes/props/centrifuge.tscn (SpigotJar z 1.9, SpigotLevel1..3 z 0.9); Rex runs start + the spigot/centrifuge/jar tests"
+}

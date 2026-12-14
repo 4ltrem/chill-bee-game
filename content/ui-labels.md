@@ -95,7 +95,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_desc_flight | row description (placeholder) | Your bees fly faster |
 | shop_desc_heated_fork | row description (placeholder) | The fork uncaps a wider area |
 | shop_desc_gearing | row description (placeholder) | The centrifuge needs fewer turns |
-| shop_desc_spigot | row description (placeholder) | Honey bottles faster |
+| shop_desc_spigot | row description (placeholder) | Fills more jars at once |
 | shop_desc_faster_delivery | row description (placeholder) | The truck makes trips quicker |
 | shop_desc_auto_sell | row description (placeholder) | Sells full crates for you |
 | shop_desc_plant_patch | row description (placeholder) | Flowers help your habitat grow |
@@ -103,7 +103,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | shop_note_flight | row note (placeholder) | +%d%% bee speed |
 | shop_note_heated_fork | row note (placeholder) | +%d%% fork reach |
 | shop_note_gearing | row note (placeholder) | −%d%% crank turns |
-| shop_note_spigot | row note (placeholder) | −%d%% bottling time |
+| shop_note_spigot | row note (placeholder) | %d jars at once |
 | shop_note_faster_delivery | row note (placeholder) | −%d%% truck trip time |
 | shop_note_auto_sell | row note (placeholder) | Sells full crates by itself |
 | shop_note_plant_patch | row note (placeholder) | +%d Habitat Health |
@@ -111,7 +111,7 @@ One row per label. English is exactly as the game shows it today. `%d` and `$%d`
 | quick_note_flight | quick-buy bar effect, one line | +%d%% Speed |
 | quick_note_heated_fork | quick-buy bar effect, one line | +%d%% Reach |
 | quick_note_gearing | quick-buy bar effect, one line | −%d%% Turns |
-| quick_note_spigot | quick-buy bar effect, one line | −%d%% Bottling |
+| quick_note_spigot | quick-buy bar effect, one line | %d at once |
 | quick_note_faster_delivery | quick-buy bar effect, one line | −%d%% Trip |
 | quick_note_auto_sell | quick-buy bar effect, one line | Sells by itself |
 | quick_note_plant_patch | quick-buy bar effect, one line | +%d Health |
@@ -215,7 +215,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_desc_flight | description de ligne (placeholder) | Vos abeilles volent plus vite |
 | shop_desc_heated_fork | description de ligne (placeholder) | La fourche désoperculise une zone plus large |
 | shop_desc_gearing | description de ligne (placeholder) | La centrifugeuse demande moins de tours |
-| shop_desc_spigot | description de ligne (placeholder) | Le miel se met en pot plus vite |
+| shop_desc_spigot | description de ligne (placeholder) | Remplit plus de pots à la fois |
 | shop_desc_faster_delivery | description de ligne (placeholder) | Le camion fait ses trajets plus vite |
 | shop_desc_auto_sell | description de ligne (placeholder) | Vend les caisses pleines pour vous |
 | shop_desc_plant_patch | description de ligne (placeholder) | Les fleurs aident votre habitat à prospérer |
@@ -223,7 +223,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | shop_note_flight | note de ligne (placeholder) | +%d %% de vitesse des abeilles |
 | shop_note_heated_fork | note de ligne (placeholder) | +%d %% de portée de la fourche |
 | shop_note_gearing | note de ligne (placeholder) | −%d %% de tours de manivelle |
-| shop_note_spigot | note de ligne (placeholder) | −%d %% de temps de mise en pot |
+| shop_note_spigot | note de ligne (placeholder) | %d pots à la fois |
 | shop_note_faster_delivery | note de ligne (placeholder) | −%d %% de durée du trajet du camion |
 | shop_note_auto_sell | note de ligne (placeholder) | Vend les caisses pleines tout seul |
 | shop_note_plant_patch | note de ligne (placeholder) | +%d de santé de l'habitat |
@@ -231,7 +231,7 @@ Vouvoiement. La boutique, Vendre, Carnet des abeilles et la fourche suivent les 
 | quick_note_flight | effet court, barre d'achat rapide | +%d %% Vitesse |
 | quick_note_heated_fork | effet court, barre d'achat rapide | +%d %% Portée |
 | quick_note_gearing | effet court, barre d'achat rapide | −%d %% Tours |
-| quick_note_spigot | effet court, barre d'achat rapide | −%d %% Mise en pot |
+| quick_note_spigot | effet court, barre d'achat rapide | %d à la fois |
 | quick_note_faster_delivery | effet court, barre d'achat rapide | −%d %% Trajet |
 | quick_note_auto_sell | effet court, barre d'achat rapide | Vend seul |
 | quick_note_plant_patch | effet court, barre d'achat rapide | +%d Santé |
@@ -290,7 +290,7 @@ shop_desc_swarm,"More bees fill your hives faster","Plus d'abeilles remplissent 
 shop_desc_flight,"Your bees fly faster","Vos abeilles volent plus vite"
 shop_desc_heated_fork,"The fork uncaps a wider area","La fourche désoperculise une zone plus large"
 shop_desc_gearing,"The centrifuge needs fewer turns","La centrifugeuse demande moins de tours"
-shop_desc_spigot,"Honey bottles faster","Le miel se met en pot plus vite"
+shop_desc_spigot,"Fills more jars at once","Remplit plus de pots à la fois"
 shop_desc_faster_delivery,"The truck makes trips quicker","Le camion fait ses trajets plus vite"
 shop_desc_auto_sell,"Sells full crates for you","Vend les caisses pleines pour vous"
 shop_desc_plant_patch,"Flowers help your habitat grow","Les fleurs aident votre habitat à prospérer"
@@ -298,7 +298,7 @@ shop_note_swarm,"+%d%% hive filling speed","+%d %% de vitesse de remplissage"
 shop_note_flight,"+%d%% bee speed","+%d %% de vitesse des abeilles"
 shop_note_heated_fork,"+%d%% fork reach","+%d %% de portée de la fourche"
 shop_note_gearing,"−%d%% crank turns","−%d %% de tours de manivelle"
-shop_note_spigot,"−%d%% bottling time","−%d %% de temps de mise en pot"
+shop_note_spigot,"%d jars at once","%d pots à la fois"
 shop_note_faster_delivery,"−%d%% truck trip time","−%d %% de durée du trajet du camion"
 shop_note_auto_sell,"Sells full crates by itself","Vend les caisses pleines tout seul"
 shop_note_plant_patch,"+%d Habitat Health","+%d de santé de l'habitat"
@@ -306,7 +306,7 @@ quick_note_swarm,"+%d%% Filling","+%d %% Remplissage"
 quick_note_flight,"+%d%% Speed","+%d %% Vitesse"
 quick_note_heated_fork,"+%d%% Reach","+%d %% Portée"
 quick_note_gearing,"−%d%% Turns","−%d %% Tours"
-quick_note_spigot,"−%d%% Bottling","−%d %% Mise en pot"
+quick_note_spigot,"%d at once","%d à la fois"
 quick_note_faster_delivery,"−%d%% Trip","−%d %% Trajet"
 quick_note_auto_sell,"Sells by itself","Vend seul"
 quick_note_plant_patch,"+%d Health","+%d Santé"

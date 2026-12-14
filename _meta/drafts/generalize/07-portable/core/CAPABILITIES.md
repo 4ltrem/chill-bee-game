@@ -1,45 +1,46 @@
-# Capabilities: what each agent tool can do, and how each rule holds in it
+# Capabilities: what each agent tool can do, and how each rule is enforced in it
 
-The workspace is written once (`AGENTS.md`, `.agents/skills/`, `roles/`, `_tools/`) and `install.py --target <tool>` generates each tool's own files from it. This page says which tool can do what, so you know what an adapter adds and what falls back to the commit-time floor. Researched 2026-12-08 from each tool's docs (sources at the end); Claude Code from its own settings in the original workspace. Cells marked *unverified* were not confirmed in docs.
+This workspace works with any agent that reads `AGENTS.md`. Tools differ in what they can enforce *before* an action. Where a tool can't, the **floor** (git pre-commit hook + CI, both running `_tools/check.py --staged` and the checks in `project.json` `checks.pre_commit`) catches the result later. Docs checked 2026-12-09; "unconfirmed" means no official page said so.
 
-## Needs by tool
+## The tools
 
-| Need | Claude Code | Kilo Code | Codex CLI | Cursor (*unverified*) | Generic |
+| Need | Claude Code | Kilo Code | Codex CLI | Cursor | Any other AGENTS.md agent |
 |---|---|---|---|---|---|
-| Always-loaded instructions | `CLAUDE.md` = `@AGENTS.md` (generated) | `AGENTS.md`, native | `AGENTS.md`, native (32 KiB cap) | `AGENTS.md` reported; `.cursor/rules/` | `AGENTS.md` if the tool reads it |
-| Memory loaded each turn | `autoMemoryDirectory` → `_meta/memory/` (generated in `.claude/settings.local.json`) | none: `AGENTS.md` says read `MEMORY.md` first | a memories feature exists, location *unverified*: `AGENTS.md` line | *unverified*: `AGENTS.md` line | `AGENTS.md` line |
-| Skills | `.claude/skills/` (generated copy of `.agents/skills/`) | `.agents/skills/`, native | `.agents/skills/`, native | `.agents/skills/`, native | read on demand |
-| Subagents | `.claude/agents/*.md` (generated from `roles/`) | `.kilo/agents/*.md` (generated; permission map from capabilities) | `.codex/agents/*.toml` (generated) | `.cursor/agents/*.md` (no generator yet) | paste a role |
-| Pre-action guard | `PreToolUse` → `hook_shim.py --tool claude-code` → `check.py` | plugin `.kilo/plugin/guard.ts` (`tool.execute.before`) → `hook_shim.py --tool kilo`; plus `kilo.jsonc` deny rules | `.codex/hooks.json` `PreToolUse` → `hook_shim.py --tool codex` (trusted projects; approve with `/hooks`) | `hooks.json` `preToolUse`/`beforeShellExecution`; shim supports `--tool cursor`, no installer target yet | none: floor only |
-| Post-action / prompt hook | `PostToolUse`, `UserPromptSubmit` → context warning | plugin `tool.execute.after` exists; not wired | `PostToolUse`, `UserPromptSubmit` → context warning | `postToolUse` | none |
-| Context-use reading | transcript `message.usage` (`transcripts.py`) | none documented | event log `turn.completed` usage (*shape unverified*) | none known | none |
-| Status line | `statusLine` (extras) | none documented | *unverified* | *unverified* | none |
-| Structured questions | AskUserQuestion | none documented → numbered options | *unverified* → numbered options | *unverified* | numbered options |
-| Headless run (`runner.py`) | `claude -p --agent ROLE --output-format stream-json` | `kilo run --agent ROLE --format json --auto` | `codex exec --json -` (role text prepended) | `cursor-agent -p` (no backend yet) | `manual`: prompt saved for a human |
-| Usage and plan budget | extras: `runlog`, `statusline`, `budget_guard`, `log_subagent`, `log_session`, `run_cost`, `export_session`, `session_digest`, live pane | none | none | none | none |
+| Always-loaded instructions | `CLAUDE.md` = `@AGENTS.md` | `AGENTS.md` (native) | `AGENTS.md` (native, 32 KiB cap, no imports) | `AGENTS.md` (native) | `AGENTS.md` |
+| Skills | `.claude/skills/` (install mirrors `.agents/skills/`) | `.agents/skills/` (default path) | `.agents/skills/` | `.agents/skills/` | read `SKILL.md` when AGENTS.md routes to it |
+| Subagents | `.claude/agents/*.md` (generated: `tools`, `model`) | `.kilo/agents/*.md` (generated: `mode: subagent`, `permission`, `model`) | `.codex/agents/*.toml` (not generated yet) | `.cursor/agents/*.md`; also reads `.claude/agents/` | roles/*.md as briefs |
+| Pre-action hooks (can block) | yes: `PreToolUse` → `.claude/hooks/claude_shim.py` → `check.py` | **no shell hooks**; TypeScript plugins (`tool.execute.before`, block by throwing) exist but are not shipped (unverified) | yes: `.codex/hooks.json` `PreToolUse`, same JSON shape (not generated yet) | yes: `.cursor/hooks.json` `beforeShellExecution`/`preToolUse` (not generated yet) | no |
+| Post-action hooks | `PostToolUse`, `Stop`, `SubagentStop` (logging, context guard) | plugins only | `PostToolUse`, `Stop` | `afterFileEdit`, `stop` | no |
+| Status line | yes: `_tools/statusline.py` | no | built-in items only | unconfirmed | no |
+| Structured question tool | yes | yes (`question`; headless behaviour unconfirmed) | Plan mode only | unconfirmed | assume no: numbered options |
+| Memory | `autoMemoryDirectory` → `_meta/memory/` (install sets it) | no memory dir: AGENTS.md says read `_meta/memory/MEMORY.md` first | experimental | no | same as Kilo |
+| Headless run (loops) | `claude -p` (preset `claude-code`, verified) | `kilo run --auto --format json` (preset `kilo`, unverified) | `codex exec --json -` (preset `codex`, unverified) | `cursor-agent -p` (no preset) | set `agent_runner.command` by hand |
+| Context % to a script | yes (transcript; `_tools/context_hook.py`) | no | no (built-in footer only) | unconfirmed | no |
+| Plan-limit % to a script | yes (status line; `_tools/budget_guard.py`) | no (`kilo stats` after the fact) | no | unconfirmed | no |
 
-## How each rule is enforced
+## How each rule is enforced, per tool
 
-| Rule (`check.py`) | Claude Code | Kilo Code | Codex CLI | Generic | Floor (any tool, at commit) |
-|---|---|---|---|---|---|
-| 1 no-inline-code | hook | plugin + deny rule | hook | — | committed scripts and CI files |
-| 2 edit-lines-only | hook | plugin (+ `sed -i` deny) | hook (apply_patch Add over an existing file) | — | a commit replacing ≥90% of a ≥20-line file |
-| 3 repo-only (`cd`, absolute paths) | hook | plugin | hook | — | not visible |
-| 4 outside-write | hook | plugin | hook | — | not visible |
-| 5 one-votes-page | hook (Artifact publish) | no publish tool | no publish tool | — | not visible |
-| 6 run-owns-paths | hook | plugin | hook | — | yes (local lock; CI cannot see it) |
-| 7 runner-only | hook (`agent_type`) | plugin sees no agent identity: every caller is refused, use the script-runner subagent's own shell | no agent identity in hook input: same | — | not visible |
-| 8 link-delete | hook | plugin | hook | — | not visible |
-| context warning 50/75% | yes | **gap**: no context reading | yes (*shape unverified*) | **gap** | — |
+`check.py` rule numbers. **Hook** = refused before it runs. **Self** = the agent is told in AGENTS.md to run `python -I _tools/check.py ...` first (it can forget). **Floor** = the pre-commit hook / CI refuses the commit. **—** = nothing catches it.
 
-## Known gaps
+| Rule | Claude Code | Kilo / generic | Floor catches |
+|---|---|---|---|
+| 1 no-inline-code | hook | self | — (a command leaves no diff) |
+| 2 edit-lines-only | hook | self + floor | yes: a staged file with more than 80% of its old lines replaced (`ALLOW_REWRITE=1` for a real rewrite) |
+| 3 repo-relative paths | hook | self | — |
+| 4 repo-only writes | hook | self; the tool's own workspace sandbox if it has one | — (outside the repo is outside git) |
+| 5 no-publish | hook | self | — |
+| 6 run-owns-paths | hook | self + floor | yes: staged files under `guard.run_lock.protects` while the lock is fresh |
+| 7 restricted-scripts | hook (`agent_type` → role) | self; loop agents carry `AGENT_ROLE` | — |
+| 8 link-delete | hook | self | — (a pre-commit "many tracked files deleted" check is a possible addition) |
+| 9 secrets | hook | self + floor | yes: staged secret files, added key-shaped strings |
+| context warning 50/75% | hook (`context_hook.py`) | — : start a fresh session per job; the handoff carries state | — |
+| plan-limit guard | hook (`budget_guard.py`) | — : watch the tool's own usage page | — |
+| run log per agent | `log_subagent.py`, `log_session.py` | — : `runlog.py` rows can be added by hand | — |
+| 150-word replies, ask in the question tool | AGENTS.md + memory | AGENTS.md + memory | — (behaviour, not checkable) |
 
-- **Generic and any tool without hooks:** rules 3, 4, 5, 7, 8 are not caught at all; rules 1 and 2 only at commit time, and only in the forms a diff shows. The agent relies on `AGENTS.md` and the seed memories, which say the same rules.
-- **Kilo Code:** no context reading, so no 50/75% warning; no structured question tool; no status line; no memory folder. The plugin and `kilo run` backend follow the docs but were not run end to end in this package's tests (no Kilo CLI on the build machine).
-- **Codex CLI:** project hooks load only in trusted projects and must be approved with `/hooks`; `exec` has no per-call agent flag, so `runner.py` prepends the role text. Not run end to end here.
-- **Cursor:** its docs now redirect to another vendor's site, so nothing was verified; `hook_shim.py --tool cursor` exists, but `install.py` has no Cursor target yet.
-- **Rule 7 outside Claude Code:** no tool but Claude Code passes the calling agent's identity to a hook, so runner-only scripts are refused for everyone there unless `guard.runner_scripts` is left empty.
+## Known gaps by tool
 
-## Sources (fetched 2026-12-08)
-
-kilo.ai/docs/getting-started/migrating · kilo.ai/docs/customize/skills · kilo.ai/docs/customize/custom-subagents · kilo.ai/docs/automate/extending/plugins · kilo.ai/docs/code-with-ai/platforms/cli-reference · kilo.ai/articles/claude-code-to-kilo-code-migration-guide · learn.chatgpt.com/docs/hooks · learn.chatgpt.com/docs/build-skills · learn.chatgpt.com/docs/agent-configuration/agents-md.md · learn.chatgpt.com/docs/agent-configuration/subagents.md · learn.chatgpt.com/docs/non-interactive-mode.md (the last five redirect from developers.openai.com/codex) · docs.grok.com/build/agents-window/hooks (redirect target of cursor.com/docs/hooks).
+- **Kilo**: rules 1, 3, 4, 5, 7, 8 rest on the agent calling `check.py` itself; the floor catches 2, 6, 9 at commit. No context or plan-limit guard, no status line, no memory dir. A plugin shim (`.kilo/plugin/guard.ts` calling `check.py --json` and throwing on deny) would close the pre-action gap; it isn't shipped because blocking-by-throw is shown only in an example and Kilo wasn't installed to test it.
+- **Codex / Cursor**: their hooks take nearly the same JSON as Claude Code, so `claude_shim.py` should work with a matcher change, but no adapter is generated yet: install with `--target generic` and add `.codex/hooks.json` or `.cursor/hooks.json` by hand (see SETUP.md).
+- **Claude Code headless** (`claude -p`, the loops): the question tool is disabled, so a skill run headless falls back to numbered options and stops (seen in the probes); questions are an interactive-session feature.
+- **Generic**: same as Kilo, and subagents are just briefs the main session hands over.

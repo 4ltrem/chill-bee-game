@@ -1,0 +1,893 @@
+{
+ "spec": "0.3.6-after-final-polish.md",
+ "version": "0.3.6",
+ "at": "2026-12-09T14:35:53-05:00",
+ "unit_log": "game/reports/_runs/20261208-122755/unit.log",
+ "goals": {
+  "C2": {
+   "kind": "change",
+   "title": "The Heated Fork icon's ellipse sits on the tines",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "ReachRing",
+     "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "c84929e",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C3": {
+   "kind": "change",
+   "title": "A stale Settings mutation fixed",
+   "owners": [],
+   "items": [
+    3
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "3a846e4",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C4": {
+   "kind": "change",
+   "title": "The replay drag fixture re-recorded, and its two tests restored",
+   "owners": [],
+   "items": [
+    4
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C5": {
+   "kind": "change",
+   "title": "The audio exit leak in headless starts",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_audio_players_all_stopped_when_main_leaves_the_tree_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "c9195a8",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C6": {
+   "kind": "change",
+   "title": "Spigot Flow fills more jars at once, and the centrifuge shows its level's outlets",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [],
+   "status": "partial",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "PatchNumber",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotJar",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel1",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel3",
+     "ok": true
+    },
+    {
+     "kind": "ledger",
+     "name": "1a97443",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": true,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C7": {
+   "kind": "change",
+   "title": "Spigot Flow icons for the three levels.",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [
+    "The agents changed no file for C7 and the checks were already green, so it is not built. Their replies on the board (step C7, 2026-12-09T14:35:49-05:00) say why; answer by editing the spec item."
+   ],
+   "ambiguous": true
+  },
+  "C8": {
+   "kind": "change",
+   "title": "Per-level Swarm icons",
+   "owners": [],
+   "items": [
+    8
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "f7dee09",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C9": {
+   "kind": "change",
+   "title": "Per-level Flight Endurance icons",
+   "owners": [],
+   "items": [
+    9
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C10": {
+   "kind": "change",
+   "title": "Faster Delivery gets a fifth level: spoiler and ram bar",
+   "owners": [
+    "Patricia"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "DecalsBold",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "DecalsSmall",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "FlamesTop",
+     "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery_fifth_level_max_groups_and_trip",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "f006837",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "C11": {
+   "kind": "change",
+   "title": "The Plant patch tile shows the patch number",
+   "owners": [
+    "Patricia",
+    "Bob"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "node",
+     "name": "PatchNumber",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel1",
+     "ok": true
+    },
+    {
+     "kind": "node",
+     "name": "SpigotLevel3",
+     "ok": true
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T.1": {
+   "kind": "test",
+   "title": "every run sets `show_hint = false` and `juice_enabled = false` except ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+   ],
+   "depends": [
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_delivery_fifth_level_max_groups_and_trip",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_audio_players_all_stopped_when_main_leaves_the_tree_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "ec7ac52",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T2.1": {
+   "kind": "test",
+   "title": "item 2: with no `Honeycomb` and the icon recipe's camera, the `ReachRi",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    2
+   ],
+   "depends": [
+    "C2"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_fork_icon_ring_centre_on_tines_footprint_levels_one_three_five_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T3.1": {
+   "kind": "test",
+   "title": "item 3: the fixed mutation is CAUGHT and its `find` occurs exactly onc",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    3
+   ],
+   "depends": [
+    "C3"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_mutations_choice_never_saved_entry_applies_and_no_find_is_stale_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "ec7ac52",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T4.1": {
+   "kind": "test",
+   "title": "item 4: the re-recorded fixture and the two restored tests, as above;",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    4
+   ],
+   "depends": [
+    "C4"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_replay_fill_and_back",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_replay_without_back_stays_in_zoom",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "20e0302",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T5.1": {
+   "kind": "test",
+   "title": "item 5: 10 headless starts through `godot_run.py start` show no leaked",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    5
+   ],
+   "depends": [
+    "C5"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_audio_players_all_stopped_when_main_leaves_the_tree_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "83bf173",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.1": {
+   "kind": "test",
+   "title": "item 6: `Economy.max_level(\"spigot_flow\")` is 3; with `spigot_level_ov",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.2": {
+   "kind": "test",
+   "title": "item 6: batches of 1, 2, 3, 5, 6 and 7.5 jars at levels 0-3 bottle in ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.3": {
+   "kind": "test",
+   "title": "item 6: a round's jars fill the outlets nearest the centre first; each",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.4": {
+   "kind": "test",
+   "title": "item 6: each `SpigotLevel<n>` group's nozzles are within 0.05 m of tod",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T6.5": {
+   "kind": "test",
+   "title": "item 6: the replaced tests are `t_spigot_bottling_time_by_level`, `t_s",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    6
+   ],
+   "depends": [
+    "C6"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T7.1": {
+   "kind": "test",
+   "title": "item 7: `PreviewTile.icon_path` gives `spigot_flow_<n>` for each level",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    7
+   ],
+   "depends": [
+    "C7"
+   ],
+   "status": "missing",
+   "evidence": [],
+   "built": false,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T8.1": {
+   "kind": "test",
+   "title": "item 8: `PreviewTile.icon_path` gives `swarm_<n>` for each level Buy g",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    8
+   ],
+   "depends": [
+    "C8"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_swarm_icon_path_is_swarm_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "c42c42a",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T9.1": {
+   "kind": "test",
+   "title": "item 9: `PreviewTile.icon_path` gives `flight_<n>` for each level Buy ",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    9
+   ],
+   "depends": [
+    "C9"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_flight_icon_path_is_flight_n_for_each_level_buy_gives_and_file_exists_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "147d685",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T10.1": {
+   "kind": "test",
+   "title": "item 10: `Economy.max_level(\"faster_delivery\")` is 5; `groups_shown` s",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    10
+   ],
+   "depends": [
+    "C10"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_delivery_fifth_level_max_groups_and_trip",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "b19f8a7",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  },
+  "T11.1": {
+   "kind": "test",
+   "title": "item 11: the Plant patch tile's number is owned + 1 at 0, 1 and one be",
+   "owners": [
+    "Quinn"
+   ],
+   "items": [
+    11
+   ],
+   "depends": [
+    "C11"
+   ],
+   "status": "done",
+   "evidence": [
+    {
+     "kind": "test",
+     "name": "t_patch_number_shop_row_is_owned_plus_one_and_max_at_max_after_a_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "test",
+     "name": "t_patch_number_quickbuy_bar_is_owned_plus_one_and_follows_each_buy_twice",
+     "ok": true,
+     "result": "PASS"
+    },
+    {
+     "kind": "ledger",
+     "name": "0.3.6",
+     "ok": true
+    }
+   ],
+   "built": true,
+   "waits_on_tests": false,
+   "questions": [],
+   "ambiguous": false
+  }
+ },
+ "order": [
+  {
+   "id": "T6.1",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.2",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.3",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.4",
+   "score": 3.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T6.5",
+   "score": 1.84,
+   "factors": {
+    "unblocks": 0,
+    "value": 1,
+    "cost": 0.16,
+    "ready": 1,
+    "blocked_by": []
+   }
+  },
+  {
+   "id": "T7.1",
+   "score": 0.0,
+   "factors": {
+    "unblocks": 0,
+    "value": 2,
+    "cost": 0.16,
+    "ready": 0,
+    "blocked_by": [
+     "C7"
+    ]
+   }
+  }
+ ],
+ "ambiguous": [
+  "C7"
+ ]
+}

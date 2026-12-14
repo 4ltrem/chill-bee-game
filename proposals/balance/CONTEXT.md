@@ -18,6 +18,7 @@ Do NOT load: the review folders, `_meta/agent-runs.md`, superseded reports.
 
 ## Outputs
 - `<topic>-balance.md` -> this folder, `status: proposed`
+- the model scripts behind it -> `models/<topic>/` (committed, named in the report's Sources line; never `game/reports/_runs/`, which is gitignored)
 
 ## Check
 The designer reads the report and records a decision. Only then are accepted values edited into `GDD.md` and the status set to `applied` or `rejected`.

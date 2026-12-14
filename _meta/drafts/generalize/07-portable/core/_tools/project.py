@@ -1,56 +1,113 @@
 #!/usr/bin/env python3
-"""Read _tools/project.json: the one place every domain name lives.
+"""Project settings: every name a script needs that belongs to this project, read from `_tools/project.json`.
 
-    import project; cfg = project.load(); project.get("guard.run_owned", [])
-    python -I _tools/project.py KEY            print one value (dotted key) as JSON
+    import project
+    project.get("paths.memory", "_meta/memory")
+    project.path("paths.handoff")      # absolute Path under the repo root
 
-A missing file or key gives the default, so a tool never fails because a setting is not filled yet.
+DEFAULTS below are the package's starting values; `project.json` overrides any key (deep merge).
+The repo root is the parent of `_tools/`, or `$PROJECT_ROOT` when set (tests use that).
 Standard library only.
 """
+import copy
 import json
-import sys
+import os
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
-ROOT = TOOLS.parent
-FILE = TOOLS / "project.json"
-_cache = {}
+DEFAULTS = {
+    "project": {"name": "", "summary": "", "source_of_truth": "SPEC.md", "owner": "the owner",
+                "main_branch": "main", "timezone": "UTC"},
+    "paths": {
+        "memory": "_meta/memory",
+        "memory_index": "_meta/memory/MEMORY.md",
+        "handoff": "_meta/memory/session-handoff.md",
+        "drafts": "_meta/drafts",
+        "sessions": "_meta/sessions",
+        "learnings": "_meta/learnings",
+        "usage": "_meta/usage",
+        "runlog_csv": "_meta/agent-runs.csv",
+        "runlog_md": "_meta/agent-runs.md",
+        "throwaway": "_runs",
+        "roles": "roles",
+        "skills": ".agents/skills",
+        "templates": "_templates",
+        "reports": "reports",
+    },
+    "guard": {
+        "whole_file_ok": ["_meta/memory/"],
+        "outside_repo_ok": ["/.claude/plans/"],
+        "rewrite": {"min_lines": 20, "max_removed_share": 0.8, "skip": ["_meta/memory/"],
+                    "override_env": "ALLOW_REWRITE"},
+        "run_lock": {"path": "_meta/usage/run.lock", "protects": [], "stale_hours": 12},
+        "restricted_scripts": {"scripts": [], "allowed_roles": ["script-runner"]},
+        "no_publish": [],
+        "secrets": {"enabled": False, "read": [".env", ".env.*", "*.pem", "*.key"],
+                    "key_pattern": r"(?:sk|pk|rk|ghp|gho|xox[abp])[-_][A-Za-z0-9_\-]{16,}"},
+    },
+    "context": {"window": 200000, "warn_at": [50, 75]},
+    "models": {"cheap": {}, "standard": {}, "strong": {}},
+    "checks": {"pre_commit": [["python", "-I", "_tools/check.py", "--staged"],
+                              ["python", "-I", "_tools/links.py"]],
+               "ci": [["python", "-I", "_tools/py_tests.py"]]},
+    "commit": {"attribution": ""},
+}
+
+_cache = None
 
 
-def load(path=None):
-    """The whole config as a dict ({} if the file is missing or unreadable)."""
-    p = Path(path) if path else FILE
-    key = str(p)
-    if key not in _cache:
-        try:
-            _cache[key] = json.loads(p.read_text(encoding="utf-8"))
-        except (OSError, ValueError):
-            _cache[key] = {}
-    return _cache[key]
+def root():
+    env = os.environ.get("PROJECT_ROOT")
+    return Path(env).resolve() if env else Path(__file__).resolve().parent.parent
 
 
-def get(dotted, default=None, cfg=None):
-    """One value by dotted key, e.g. get("guard.run_owned", [])."""
-    node = load() if cfg is None else cfg
-    for part in dotted.split("."):
+ROOT = root()
+
+
+def _merge(base, over):
+    for k, v in over.items():
+        if isinstance(v, dict) and isinstance(base.get(k), dict):
+            _merge(base[k], v)
+        else:
+            base[k] = v
+    return base
+
+
+def reset():
+    """Forget the cached settings and re-read the root (tests call this after setting PROJECT_ROOT)."""
+    global _cache, ROOT
+    _cache, ROOT = None, root()
+
+
+def load():
+    global _cache
+    if _cache is None:
+        data = copy.deepcopy(DEFAULTS)
+        f = root() / "_tools" / "project.json"
+        if f.is_file():
+            raw = json.loads(f.read_text(encoding="utf-8"))
+            raw = {k: v for k, v in raw.items() if not k.startswith("//")}
+            _merge(data, raw)
+        _cache = data
+    return _cache
+
+
+def get(key, default=None):
+    node = load()
+    for part in key.split("."):
         if not isinstance(node, dict) or part not in node:
             return default
         node = node[part]
     return node
 
 
-def path(dotted, default, cfg=None):
-    """A repo-relative path setting as an absolute Path."""
-    return ROOT / get(dotted, default, cfg)
+def path(key, default=None):
+    v = get(key, default)
+    return root() / v if v is not None else None
 
 
-def persona(role, cfg=None):
-    """The persona name for a role, or the role name when none is set."""
-    return get(f"roles.{role}", "", cfg) or role
+def headless():
+    return os.environ.get("AGENT_HEADLESS") == "1"
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2:
-        print(__doc__)
-        sys.exit(2)
-    print(json.dumps(get(sys.argv[1]), indent=1))
+    print(json.dumps(load(), indent=1))

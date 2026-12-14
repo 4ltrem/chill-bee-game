@@ -1,11 +1,12 @@
 ---
 name: spec-consistency
-description: Before adding an item to a spec, search it for every line on the same subject and fix any contradiction in the same edit
-type: feedback
+description: "Before adding a check line to a spec, search it for the same object and fix contradictions in the same edit"
+metadata:
+  type: feedback
 ---
 
-Before adding or changing a spec line, search the spec for every other line about the same object or view, and resolve any contradiction in the same edit.
+Before adding a check line to a spec, search the spec for every line about the same object or view and fix contradictions in the same edit.
 
-**Why:** new lines contradicted older ones in the same spec, and builders followed whichever they read first.
+**Why:** A new line that contradicted an old one went unnoticed until a run built the wrong thing.
 
-**How to apply:** search by the object's name and its synonyms; if two lines conflict and the owner's words don't settle it, ask.
+**How to apply:** Search for the object's name and its synonyms; fix or delete the older line in the same edit. A spec lint script, if the project has one, also runs at pre-commit.

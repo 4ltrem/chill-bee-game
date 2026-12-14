@@ -9,7 +9,7 @@ Each child runs `python -I _tools/py_tests.py --child <file>` from the repo root
 test file by path with importlib and runs it through a small unittest runner that times every
 test method, so no test file needs editing. The parent prints one line per file (OK/FAIL, wall s)
 with its 5 slowest methods, the output of any failing file, and exits 1 if any file fails or
-crashes. Plan: _meta/drafts/0.3.2/plan-fast-tests.md, criterion 11, task P1. Standard library only.
+crashes. Suited to CI or a pre-push check (not pre-commit: it runs every test). Standard library only.
 """
 import argparse
 import importlib.util
@@ -67,7 +67,7 @@ def run_child(path):
 
 
 def is_test_file(path):
-    """A test_*.py that never mentions unittest is a tool, not tests (test_registry.py checks run_tests.gd)."""
+    """A test_*.py that never mentions unittest is a tool, not tests."""
     return "unittest" in path.read_text(encoding="utf-8", errors="replace")
 
 
@@ -172,7 +172,7 @@ def selftest():
 
 
 def main(argv=None):
-    if hasattr(sys.stdout, "reconfigure"):   # 0.2 T8.1: French/em-dash test output crashed the cp1252 console print
+    if hasattr(sys.stdout, "reconfigure"):   # non-ASCII test output crashed a cp1252 console print
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--only", help="comma-separated test files to run (e.g. generate,goal_agent)")

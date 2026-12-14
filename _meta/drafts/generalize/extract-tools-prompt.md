@@ -103,6 +103,7 @@ The package is done only once these pass, run inside a throwaway copy at `_meta/
 ## Step 4: hand off
 
 - Update `use-prompt.md` so it doesn't depend on any one agent tool: the other AI first **runs `install.py --target <its tool>`** (or `generic`), then reads `AGENTS.md` and the docs, then fills `project.json` with me. Remove any Claude Code–only wording from it, such as tool names.
+- Don't touch any other repo. The first real install (AI Infra) is its own later job; see `handoff.md`, "Session 4".
 - Add a "Machinery" section to `06-gaps.md` for what couldn't be ported or proven.
 - Reply in 150 words or fewer: counts by verdict, the probe results, the paths. Ask before committing.
 

@@ -1,11 +1,12 @@
 ---
 name: diagnose-before-third-round
-description: After two failed automated fix rounds on the same goal, stop delegating, read the code and fix or brief one identified cause
-type: feedback
+description: "After two failed automatic fix rounds on one goal, diagnose before a third"
+metadata:
+  type: feedback
 ---
 
-After two fix rounds on one goal have failed, do not start a third blind round. Read the code yourself, name the one cause, then fix it (small) or brief one owner with that cause (bigger).
+After two failed automated fix rounds on one goal, stop launching agents: read the code and the failing output, then make one fix yourself or brief one named cause. No third blind round.
 
-**Why:** third and fourth rounds repeated the same miss at full cost; one read of the code found the cause each time.
+**Why:** Alternating owners ignored replies that named the real owner, and fixers guessed at failures that were visible in the tests; rounds cost tokens without progress.
 
-**How to apply:** "who fixes, by size": a small, clear cause is fixed and committed by the main session; a bigger or repeated one goes back to the owning role with the diagnosis in the brief.
+**How to apply:** Count rounds on the run board. At round two, read the failing log's first error and the code it names, write the one-line diagnosis, then fix it (a small clear cause) or send it to the owning role with the cause.

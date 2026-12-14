@@ -1,23 +1,21 @@
 ---
-session: {full session id}
+session: {session id}
 dates: {first day} to {last day}
-transcript: session.jsonl (this folder, gitignored)
+transcript: session.jsonl (this folder, not committed)
 description: {one line: what this session worked on}
 ---
-# Decisions: session {first 8 of id} ({first day} to {last day})
+# Decisions: session {short id} ({first day} to {last day})
 
-Paths are from the repository root. "Designer" is the user. Decisions about a single proposal or draft live in that file's `decided:` / `decision:` frontmatter (the ledger); this log holds the process and architecture decisions that have no file of their own.
-
-Format (parsed by `_tools/decision_page.py`): one `### D<n> · <YYYY-MM-DD> · <Topic> · <Title>` heading per decision, then `- Label: text` bullets (`Decided`, `Why`, `Rejected`, `Files`, or any other label); `## Still open` lists what the designer still has to decide.
+Decisions about a single proposal or draft live in that file's ledger fields; this log holds the process and structure decisions that have no file of their own. IDs follow decision time, not log order.
 
 ## Decisions
 
 ### D{n} · {YYYY-MM-DD} · {Topic} · {Title}
 - Decided: {what}
-- Why: {why}
+- Why: {why, in the owner's words where possible}
 - Rejected: {alternatives turned down, or omit}
-- Files: `{path}`, `{path}`
+- Files: `{path}`
 
 ## Still open
 
-- {each item the designer still has to decide}
+- {each item the owner still has to decide}

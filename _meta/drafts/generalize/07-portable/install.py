@@ -1,239 +1,247 @@
 #!/usr/bin/env python3
 """Install the portable workspace into a repo for one agent tool.
 
-    python -I install.py --target claude-code|kilo|codex|generic [--dest DIR] [--extras] [--force] [--no-verify]
-    python -I install.py --regenerate [--dest DIR]      rebuild the agent files from roles/ (after a role changes)
+    python -I install.py --target claude-code|kilo|generic --dest PATH [--force] [--no-verify]
 
-Copies core/ to DIR (default: the current folder), installs floor/git-hooks/pre-commit as .githooks/pre-commit and
-points git at it, sets `agent_tool` in _tools/project.json, then GENERATES the adapter's files from core: agent
-files from roles/*.md, skills from .agents/skills/, hook configs that call _tools/hook_shim.py. Nothing in an
-adapter is hand-copied per role, so the targets cannot drift apart. --extras (claude-code only) adds the usage
-logging, plan budget gate and status line from adapters/claude-code/extras/. Existing files are kept unless
---force (project.json and the memory folder are never overwritten). Ends by running verify.py for the target.
-Standard library only.
+Steps:
+  1. copy core/ to the repo root (every tool reads AGENTS.md, _tools/, .agents/skills/, roles/, _meta/)
+  2. install the floor: .git/hooks/pre-commit (runs _tools/precommit.py) and _tools/ci.example.yml
+  3. the adapter: copy adapters/<target>/ and GENERATE the tool's agent and skill files from roles/ and
+     .agents/skills/, so the targets can't drift apart (claude-code: CLAUDE.md, .claude/agents/, .claude/skills/,
+     .claude/settings.local.json with this machine's memory path; kilo: .kilo/agents/; generic: nothing)
+  4. record the target and agent-runner preset in _tools/project.json ("install" block)
+  5. run verify.py --target <target> --dest PATH (skip with --no-verify)
+
+Existing files in the destination are never overwritten without --force; they are listed, so a merge plan
+can be written first. Run it again after editing roles/ or skills to regenerate the adapter files
+(generated files are always rewritten). Standard library only.
 """
 import argparse
 import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
-CORE, FLOOR, ADAPTERS = HERE / "core", HERE / "floor", HERE / "adapters"
-TARGETS = ("claude-code", "kilo", "codex", "generic")
-KEEP = ("_tools/project.json", "_meta/memory/")   # owner data: never overwritten
-CLAUDE_TOOLS = {"read": "Read", "search": "Grep, Glob", "write": "Write", "edit": "Edit", "shell": "Bash",
-                "web-search": "WebSearch", "web-fetch": "WebFetch", "image-read": ""}
-KILO_PERMS = {"write": "edit", "edit": "edit", "shell": "bash", "web-fetch": "webfetch", "web-search": "websearch"}
-GITIGNORE = ["_meta/usage/", "_meta/sessions/*/session.jsonl", "_meta/sessions/*/subagents/",
-             "_meta/sessions/*/manifest.json", "_meta/sessions/runs/", "reports/_runs/",
-             ".claude/settings.local.json", "__pycache__/", ".agent-install.json"]
+PKG = Path(__file__).resolve().parent
+TARGETS = ("claude-code", "kilo", "generic")
+
+# Role tier -> model per tool. Empty = inherit the session's model. Kilo needs provider/model ids
+# (e.g. "anthropic/claude-sonnet-..."): fill models.<tier>.kilo in project.json.
+DEFAULT_MODELS = {"claude-code": {"cheap": "haiku", "standard": "sonnet", "strong": "opus"}, "kilo": {}}
+CLAUDE_TOOLS = {"read": ["Read", "Grep", "Glob"], "write": ["Write", "Edit"], "shell": ["Bash"],
+                "web": ["WebSearch", "WebFetch"]}
 
 
-def front(text):
-    """(frontmatter dict, body) of a Markdown file with --- frontmatter."""
-    m = re.match(r"---\n(.*?)\n---\n?(.*)", text, re.S)
+def frontmatter(text):
+    """(dict of simple `key: value` / `key: [a, b]` fields, body) of a Markdown file with --- frontmatter."""
+    m = re.match(r"^---\s*\n(.*?)\n---\s*\n?(.*)$", text, re.S)
     if not m:
         return {}, text
-    fm = {}
+    meta = {}
     for line in m.group(1).splitlines():
-        if ":" in line:
-            k, v = line.split(":", 1)
-            fm[k.strip()] = v.strip()
-    return fm, m.group(2).strip() + "\n"
+        if ":" not in line or line.startswith((" ", "\t")):
+            continue
+        k, v = line.split(":", 1)
+        v = v.strip()
+        if v.startswith("[") and v.endswith("]"):
+            v = [x.strip().strip("\"'") for x in v[1:-1].split(",") if x.strip()]
+        elif v.lower() in ("true", "false"):
+            v = v.lower() == "true"
+        else:
+            v = v.strip("\"'")
+        meta[k.strip()] = v
+    return meta, m.group(2)
+
+
+def copy_tree(src, dest, force, skipped, written, exclude=()):
+    for p in sorted(src.rglob("*")):
+        if p.is_dir() or "__pycache__" in p.parts:
+            continue
+        rel = p.relative_to(src)
+        if str(rel).replace("\\", "/") in exclude:
+            continue
+        out = dest / rel
+        if out.exists() and not force:
+            skipped.append(str(rel).replace("\\", "/"))
+            continue
+        out.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(p, out)
+        written.append(str(rel).replace("\\", "/"))
+
+
+def write_generated(path, text, written, dest):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+    written.append(str(path.relative_to(dest)).replace("\\", "/"))
 
 
 def roles(dest):
     out = []
-    for p in sorted((dest / "roles").glob("*.md")):
-        fm, body = front(p.read_text(encoding="utf-8"))
-        caps = [c.strip() for c in fm.get("capabilities", "").split(",") if c.strip()]
-        out.append((fm.get("name", p.stem), fm.get("description", ""), caps, fm.get("tier", "standard"), body))
+    for f in sorted((dest / "roles").glob("*.md")):
+        if f.name.startswith("_"):
+            continue
+        meta, body = frontmatter(f.read_text(encoding="utf-8"))
+        if meta.get("name"):
+            out.append((meta, body))
     return out
 
 
-def copy_tree(src, dest, force, log):
-    for p in sorted(src.rglob("*")):
-        if p.is_dir() or "__pycache__" in p.parts:
-            continue
-        rel = p.relative_to(src).as_posix()
-        target = dest / rel
-        keep = any(rel == k or rel.startswith(k) for k in KEEP)
-        if target.exists() and (keep or not force):
-            continue
-        target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(p, target)
-        log.append(rel)
+def models_for(dest, target):
+    cfg = load_json(dest / "_tools" / "project.json")
+    m = dict(DEFAULT_MODELS.get(target, {}))
+    for tier, per_tool in (cfg.get("models") or {}).items():
+        if isinstance(per_tool, dict) and per_tool.get(target):
+            m[tier] = per_tool[target]
+    return m
 
 
-def write(path, text, log, dest):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8", newline="\n")
-    log.append(path.relative_to(dest).as_posix())
+GEN = "<!-- generated by install.py from roles/{name}.md: edit the role, then re-run install.py -->\n"
 
 
-def model_for(dest, tool, tier):
-    try:
-        cfg = json.loads((dest / "_tools" / "project.json").read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return ""
-    return (cfg.get("models", {}).get(tool, {}) or {}).get(tier, "")
-
-
-# ---------------------------------------------------------------------------------------------- adapter generators
-def claude_code(dest, extras, log):
-    shutil.copy2(ADAPTERS / "claude-code" / "CLAUDE.md.in", dest / "CLAUDE.md")   # .in: not a doc until installed
-    log.append("CLAUDE.md")
-    settings = json.loads((ADAPTERS / "claude-code" / "settings.json").read_text(encoding="utf-8"))
-    if extras:
-        add = json.loads((ADAPTERS / "claude-code" / "settings.extras.json").read_text(encoding="utf-8"))
-        settings["statusLine"] = add["statusLine"]
-        for event, groups in add["hooks"].items():
-            settings["hooks"].setdefault(event, []).extend(groups)
-        for p in sorted((ADAPTERS / "claude-code" / "extras").rglob("*")):
-            if p.is_file() and "__pycache__" not in p.parts:
-                rel = p.relative_to(ADAPTERS / "claude-code" / "extras")
-                target = dest / "_tools" / rel
-                target.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(p, target)
-                log.append(f"_tools/{rel.as_posix()}")
-    write(dest / ".claude" / "settings.json", json.dumps(settings, indent=2) + "\n", log, dest)
+def gen_claude(dest, written, force=False):
+    # CLAUDE.md is generated, not shipped: a one-line import would read as a broken link inside the package
+    claude_md = dest / "CLAUDE.md"
+    if force or not claude_md.exists():
+        write_generated(claude_md, "@AGENTS.md\n", written, dest)
+    elif claude_md.read_text(encoding="utf-8").strip() != "@AGENTS.md":
+        print("  note: CLAUDE.md exists with other content; make it the one line @AGENTS.md (merge its rules into "
+              "AGENTS.md first)")
+    models = models_for(dest, "claude-code")
+    for meta, body in roles(dest):
+        access = meta.get("access") or ["read"]
+        access = access if isinstance(access, list) else [access]
+        tools = [t for a in access for t in CLAUDE_TOOLS.get(a, [])]
+        lines = ["---", f"name: {meta['name']}", f"description: {meta.get('description', '')}",
+                 f"tools: {', '.join(tools)}"]
+        if models.get(meta.get("tier")):
+            lines.append(f"model: {models[meta['tier']]}")
+        text = "\n".join(lines) + "\n---\n" + GEN.format(name=meta["name"]) + "\n" + body.lstrip("\n")
+        write_generated(dest / ".claude" / "agents" / f"{meta['name']}.md", text, written, dest)
+    # Claude Code reads skills from .claude/skills/, not .agents/skills/: mirror them.
+    src = dest / ".agents" / "skills"
+    if src.is_dir():
+        for skill in sorted(p for p in src.iterdir() if p.is_dir()):
+            out = dest / ".claude" / "skills" / skill.name
+            if out.exists():
+                shutil.rmtree(out)
+            shutil.copytree(skill, out, ignore=shutil.ignore_patterns("__pycache__"))
+            written.append(f".claude/skills/{skill.name}/")
     local = dest / ".claude" / "settings.local.json"
-    data = {}
-    if local.is_file():
-        try:
-            data = json.loads(local.read_text(encoding="utf-8"))
-        except ValueError:
-            data = {}
-    data["autoMemoryDirectory"] = (dest / "_meta" / "memory").resolve().as_posix()
-    write(local, json.dumps(data, indent=2) + "\n", log, dest)
-    for name, desc, caps, tier, body in roles(dest):
-        tools = ", ".join(t for t in (CLAUDE_TOOLS.get(c, "") for c in caps) if t)
-        model = model_for(dest, "claude-code", tier)
-        text = (f"---\nname: {name}\ndescription: {desc}\ntools: {tools}\n" + (f"model: {model}\n" if model else "")
-                + f"---\n\n<!-- generated by install.py from roles/{name}.md; edit the role, then install.py --regenerate -->\n\n{body}")
-        write(dest / ".claude" / "agents" / f"{name}.md", text, log, dest)
-    for skill in sorted((dest / ".agents" / "skills").iterdir()):
-        if skill.is_dir():
-            target = dest / ".claude" / "skills" / skill.name
-            if target.exists():
-                shutil.rmtree(target)
-            shutil.copytree(skill, target)
-            log.append(f".claude/skills/{skill.name}/")
+    example = dest / ".claude" / "settings.local.example.json"
+    if not local.exists() and example.exists():
+        text = example.read_text(encoding="utf-8").replace("{REPO}", dest.resolve().as_posix())
+        write_generated(local, text, written, dest)
+    gitignore(dest, [".claude/settings.local.json", "_meta/sessions/*/transcripts/", "_meta/usage/"])
 
 
-def kilo(dest, extras, log):
-    write(dest / ".kilo" / "plugin" / "guard.ts", (ADAPTERS / "kilo" / "plugin" / "guard.ts").read_text(encoding="utf-8"),
-          log, dest)
-    if not (dest / "kilo.jsonc").exists():
-        write(dest / "kilo.jsonc", (ADAPTERS / "kilo" / "kilo.jsonc").read_text(encoding="utf-8"), log, dest)
-    for name, desc, caps, tier, body in roles(dest):
-        perms = {p: ("allow" if any(KILO_PERMS.get(c) == p for c in caps) else "deny")
-                 for p in ("edit", "bash", "webfetch", "websearch")}
-        model = model_for(dest, "kilo", tier)
-        lines = [f"description: {desc}", "mode: subagent"] + ([f"model: {model}"] if model else []) \
-            + ["permission:"] + [f"  {k}: {v}" for k, v in perms.items()]
-        text = ("---\n" + "\n".join(lines) + "\n---\n\n"
-                f"<!-- generated by install.py from roles/{name}.md; edit the role, then install.py --regenerate -->\n\n{body}")
-        write(dest / ".kilo" / "agents" / f"{name}.md", text, log, dest)
+def gen_kilo(dest, written):
+    models = models_for(dest, "kilo")
+    for meta, body in roles(dest):
+        access = meta.get("access") or ["read"]
+        access = access if isinstance(access, list) else [access]
+        perm = {"edit": "allow" if "write" in access else "deny",
+                "bash": "allow" if "shell" in access else "deny",
+                "webfetch": "allow" if "web" in access else "deny"}
+        lines = ["---", f"description: {meta.get('description', '')}", "mode: subagent"]
+        if models.get(meta.get("tier")):
+            lines.append(f"model: {models[meta['tier']]}")
+        lines.append("permission:")
+        lines += [f"  {k}: {v}" for k, v in perm.items()]
+        text = "\n".join(lines) + "\n---\n" + GEN.format(name=meta["name"]) + "\n" + body.lstrip("\n")
+        write_generated(dest / ".kilo" / "agents" / f"{meta['name']}.md", text, written, dest)
+    gitignore(dest, ["_meta/usage/"])
 
 
-def toml_str(s):
-    return '"""\n' + s.replace("\\", "\\\\").replace('"""', '\\"\\"\\"') + '"""'
-
-
-def codex(dest, extras, log):
-    write(dest / ".codex" / "hooks.json", (ADAPTERS / "codex" / "hooks.json").read_text(encoding="utf-8"), log, dest)
-    for name, desc, caps, tier, body in roles(dest):
-        model = model_for(dest, "codex", tier)
-        text = (f"# generated by install.py from roles/{name}.md; edit the role, then install.py --regenerate\n"
-                f"name = {json.dumps(name)}\ndescription = {json.dumps(desc)}\n" + (f"model = {json.dumps(model)}\n" if model else "")
-                + f"developer_instructions = {toml_str(body)}\n")
-        write(dest / ".codex" / "agents" / f"{name}.toml", text, log, dest)
-
-
-def generic(dest, extras, log):
-    pass
-
-
-GENERATORS = {"claude-code": claude_code, "kilo": kilo, "codex": codex, "generic": generic}
-
-
-# ---------------------------------------------------------------------------------------------- install
-def set_agent_tool(dest, target):
-    p = dest / "_tools" / "project.json"
-    cfg = json.loads(p.read_text(encoding="utf-8"))
-    if cfg.get("agent_tool") != target:
-        cfg["agent_tool"] = target
-        p.write_text(json.dumps(cfg, indent=2) + "\n", encoding="utf-8", newline="\n")
-
-
-def gitignore(dest, log):
-    p = dest / ".gitignore"
-    have = p.read_text(encoding="utf-8").splitlines() if p.is_file() else []
-    add = [g for g in GITIGNORE if g not in have]
+def gitignore(dest, lines):
+    f = dest / ".gitignore"
+    have = f.read_text(encoding="utf-8").splitlines() if f.exists() else []
+    add = [x for x in lines if x not in have]
     if add:
-        p.write_text("\n".join(have + add).strip() + "\n", encoding="utf-8", newline="\n")
-        log.append(".gitignore")
+        with f.open("a", encoding="utf-8", newline="\n") as fh:
+            if have and have[-1].strip():
+                fh.write("\n")
+            fh.write("\n".join(add) + "\n")
 
 
-def hook(dest, log):
-    target = dest / ".githooks" / "pre-commit"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(FLOOR / "git-hooks" / "pre-commit", target)
-    shutil.copy2(FLOOR / "ci.example.yml", dest / ".githooks" / "ci.example.yml")
+def load_json(p):
     try:
-        os.chmod(target, 0o755)
-    except OSError:
-        pass
-    log += [".githooks/pre-commit", ".githooks/ci.example.yml"]
-    if not (dest / ".git").exists():
-        subprocess.run(["git", "init", "-q"], cwd=dest, check=False)   # a new project: the floor needs a repo
-    if (dest / ".git").exists():
-        subprocess.run(["git", "config", "core.hooksPath", ".githooks"], cwd=dest, check=False)
+        return json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
 
 
-def install(target, dest, extras=False, force=False):
-    log = []
-    copy_tree(CORE, dest, force, log)
-    hook(dest, log)
-    gitignore(dest, log)
-    set_agent_tool(dest, target)
-    GENERATORS[target](dest, extras, log)
-    (dest / ".agent-install.json").write_text(json.dumps({"target": target, "extras": extras}) + "\n", encoding="utf-8")
-    return log
+def record_target(dest, target, written):
+    p = dest / "_tools" / "project.json"
+    data = load_json(p)
+    data["install"] = {"target": target}
+    if target in ("claude-code", "kilo"):   # generic: the owner sets agent_runner by hand (SETUP.md)
+        data.setdefault("agent_runner", {})["preset"] = target
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8", newline="\n")
+    written.append("_tools/project.json (install block)")
 
 
-def main(argv=None):
+def install_floor(dest, written, notes):
+    shutil.copy2(PKG / "floor" / "ci.example.yml", dest / "_tools" / "ci.example.yml")
+    written.append("_tools/ci.example.yml")
+    hooks = dest / ".git" / "hooks"
+    if not (dest / ".git").is_dir():
+        notes.append("no .git folder: run `git init` and install.py again to add the pre-commit hook")
+        return
+    hooks.mkdir(exist_ok=True)
+    hook = hooks / "pre-commit"
+    if hook.exists() and "_tools/precommit.py" not in hook.read_text(encoding="utf-8", errors="replace"):
+        hook.rename(hooks / "pre-commit.before-install")
+        notes.append("an existing pre-commit hook was kept as .git/hooks/pre-commit.before-install; merge it by hand")
+    # written with LF endings: a checkout with autocrlf would give the shell script CRLF, which breaks sh
+    text = (PKG / "floor" / "git-hooks" / "pre-commit").read_text(encoding="utf-8")
+    hook.write_text(text.replace("\r\n", "\n"), encoding="utf-8", newline="\n")
+    hook.chmod(hook.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
+    written.append(".git/hooks/pre-commit")
+
+
+def main(argv):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--target", choices=TARGETS)
-    ap.add_argument("--dest", default=".")
-    ap.add_argument("--extras", action="store_true", help="claude-code only: usage logging, budget gate, status line")
-    ap.add_argument("--force", action="store_true", help="overwrite existing files (never project.json or memory)")
-    ap.add_argument("--regenerate", action="store_true", help="rebuild the installed target's agent files from roles/")
+    ap.add_argument("--target", required=True, choices=TARGETS)
+    ap.add_argument("--dest", required=True)
+    ap.add_argument("--force", action="store_true", help="overwrite existing files")
     ap.add_argument("--no-verify", action="store_true")
     a = ap.parse_args(argv)
     dest = Path(a.dest).resolve()
-    if a.regenerate:
-        info = json.loads((dest / ".agent-install.json").read_text(encoding="utf-8"))
-        log = []
-        GENERATORS[info["target"]](dest, info.get("extras", False), log)
-        print(f"regenerated {len(log)} file(s) for {info['target']}")
-        return 0
-    if not a.target:
-        ap.error("--target is required")
-    if a.extras and a.target != "claude-code":
-        ap.error("--extras is for claude-code only (the usage data is Claude plan data)")
     dest.mkdir(parents=True, exist_ok=True)
-    log = install(a.target, dest, a.extras, a.force)
-    print(f"installed {len(log)} file(s) for {a.target} into {dest}")
+    skipped, written, notes = [], [], []
+    copy_tree(PKG / "core", dest, a.force, skipped, written)
+    install_floor(dest, written, notes)
+    adapter = PKG / "adapters" / a.target
+    if adapter.is_dir():
+        # an adapter's README.md describes the adapter; it is not the repo's README
+        copy_tree(adapter, dest, a.force, skipped, written, exclude=("README.md",))
+    if a.target == "claude-code":
+        gen_claude(dest, written, a.force)
+    elif a.target == "kilo":
+        gen_kilo(dest, written)
+    record_target(dest, a.target, written)
+    print(f"install: {a.target} -> {dest}")
+    print(f"  wrote {len(written)} files")
+    if skipped:
+        print(f"  kept {len(skipped)} existing files (use --force to overwrite, or merge by hand):")
+        for s in skipped[:40]:
+            print(f"    {s}")
+        if len(skipped) > 40:
+            print(f"    ... {len(skipped) - 40} more")
+    for n in notes:
+        print(f"  note: {n}")
+    print("  next: fill _tools/project.json with the owner (see SETUP.md), then commit.")
+    sys.stdout.flush()
     if a.no_verify:
         return 0
-    return subprocess.run([sys.executable, "-I", str(HERE / "verify.py"), "--target", a.target, "--dest", str(dest)]).returncode
+    return subprocess.run([sys.executable, "-I", str(PKG / "verify.py"), "--target", a.target,
+                           "--dest", str(dest)]).returncode
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    sys.exit(main(sys.argv[1:]))

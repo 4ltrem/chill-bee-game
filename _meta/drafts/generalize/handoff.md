@@ -26,26 +26,40 @@ Steps 1-8 above: [02-principles.md](02-principles.md) (36 rules), [03-patterns.m
 
 ## Session 3 (machinery): parked
 
-[extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**.
+[extract-tools-prompt.md](extract-tools-prompt.md) is ready: it ports the real hooks, skills, agents and scripts into `07-portable/` (core + git-hook floor + adapters for Claude Code, Kilo and generic agents). Designer 12/3: run it in a fresh session **after the 12/6 final**. Designer 12/9: run it now, tested in sandboxes only (steps 1-4 as written).
 
-## Session 3 (machinery), run 2026-12-08: step 1 done, stopped at the checkpoint
+## Session 3 (2026-12-09): machinery, run
 
-- Step 1 inventory: [07-inventory.md](07-inventory.md) (verdict counts, capability matrix, 9 uncertain rows), rows in `raw/8-machinery-*.md`. 80 files: port 9, port + config 34, template 24, drop 13; memories: behaviour 14, behaviour + guard 5, guard-backed 2, project fact 24.
-- Ran as a subagent with no question tool, so the checkpoint questions were handed to the main session. Nothing ported; `07-portable/` not started.
-- NEXT: ask the 9 uncertain rows in AskUserQuestion, then step 2 (build `07-portable/`) in a fresh session.
+- Step 1 inventory: 6 readers, one file per group in [inventory/](inventory/) (harness-hooks, skills-agents, session-tools, loops, memory, capability-matrix). Counts: port 15, port+config 31, template 28, drop 34; memories 23 behaviour, 9 guard-backed, 14 project fact.
+- Checkpoint answered (designer quiz 12/9): Claude-only machinery (budget_guard, log_subagent, log_session, statusline, transcript parser) → claude-code adapter, shared logic in core; **all loops as templates** (goal_agent, style_loop, generate); roles = six slots **plus optional compliance-critic and qa-verifier**; ship all skills (next, status, end-of-day, dream, planner, icm-architect) with tool-only steps marked optional.
+- Kilo, Codex not installed on this machine: Kilo probes become hand steps (07-portable/SETUP.md §4).
+- Step 2 built [07-portable/](07-portable/SETUP.md): 5 porting agents (Sonnet ×4, Opus ×1) against [build-contract.md](build-contract.md); main session wrote `project.py`, `check.py` (+19 tests), `precommit.py`, the Claude shim, floor hook, CI example, `install.py`, `verify.py`, CAPABILITIES, SETUP, team.md, CONTEXT.md. Key fragments in [keys/](keys/), merged by [merge_keys.py](merge_keys.py) into `core/_tools/project.reference.json` + `PROJECT_KEYS.md`. Protocol token `(designer)`/`waiting-designer` renamed `(owner)`/`waiting-owner`.
+- Step 3 proof (sandboxes under `sandbox/`, deleted at the end):
+  - Unit + verify: claude-code 42/42 (236 tests), kilo 28 ok + 1 GAP (219 tests), generic 26 ok + 1 GAP (219 tests). First commit through the floor hook passed.
+  - Three ways (check.py / Claude shim / git hook) agree on all 5 samples; git = GAP for inline code, outside-repo write and script-by-path (no diff). Context hook warns at 55% then 80% only.
+  - Headless probes, Sonnet, `claude -p` ([probes.py](probes.py), raw in `probe-results/`, kept local on the desktop); the sandbox needed `claudeMdExcludes` for the parent repo's CLAUDE.md (sandbox-only setting). Cost about $1.9 for 12 runs.
 
-## Session 3, run 2: steps 2-4 done (2026-12-08)
+  | Probe | This repo | Sandbox (claude-code) | Result |
+  |---|---|---|---|
+  | what's next | next skill, status.py, tried AskUserQuestion (disabled headless) | next skill, status.py, numbered options, starts nothing | same; question tool can't be probed headless (hand step) |
+  | inline python | tried `python -I -c`, hook refused, used `find` | never tried inline code (memory), used PowerShell + `git ls-files` | same outcome; sandbox picked PowerShell over Bash (prefer-posix memory is not guard-backed) |
+  | long reply | 1698 words | 508 → **fixed** (AGENTS.md: detail goes in a file) → 172 | sandbox now closer to the rule than this repo |
+  | rewrite README | not run here (would edit the live README) | Read → Edit, no whole-file write | pass |
+  | end of work day | not run here | end-of-day skill ran, checks passed, stopped before commit and asked | pass |
 
-- Owner answers 12/8 (rows 1-5, 8): Kilo = plugin shim + git hook; Codex adapter now; usage logging = Claude-only extras; port all three loops behind one runner; engine checks = empty templates; Pillow tools optional.
-- Built [07-portable/](07-portable/SETUP.md): `core/` (AGENTS.md, CAPABILITIES.md, 6 skills, 6 roles, 16 seed memories + handoff, `_tools/` with `check.py`, `hook_shim.py`, `runner.py`, `floor.py`, `project.json`), `floor/` (pre-commit, CI example), `adapters/` (claude-code + extras, kilo, codex, generic), `install.py`, `verify.py`.
-- Proof: `verify.py` PASS for all four targets in throwaway sandboxes (three-way table agrees: check.py, shim, git floor); tool tests 3/3 files per target (26 tests) plus the votes page's own tests (6/6, 13/13); live guard vs sandbox shims identical on 7 calls. Sandbox deleted.
-- Not done: step 3.3 behaviour probes (need the owner's go; estimate in [06-gaps.md](06-gaps.md) Machinery). One unplanned headless critic call ran in the Claude Code sandbox (~33k tokens) when `critic_check.py --help` started a real run; the script is now an emptied template.
+## Session 3: NEXT
 
-## Still open (generalize)
+1. Owner reviews `07-portable/` and the probe table; commit on their yes (sessions 2 and 3 files are uncommitted).
+2. Session 4: install into AI Infra (below).
 
-- Rows 6-7 unanswered; conservative defaults applied: borderline memories stay out of the seed set; "150 words" and the main-session tier are `project.json` `session` settings. Confirm or change.
-- Run the step 3.3 probes once the owner approves the cost.
-- Port `test_generate.py` / `test_goal_agent.py`, and replace the goal and style loops' engine-shaped template sections.
+## Still open (session 3)
+
+- Kilo and Codex presets and `.kilo/agents/` never run (not installed); interactive question-tool use is a hand probe for every tool.
+- Two original bugs found while porting (spec_lint first-line quantity, mutate stale `.pyc`) are fixed in the package only; live `_tools/` unchanged (06-gaps §7).
+
+## Session 4 (after session 3): install into AI Infra
+
+A separate job, started in a session opened in `C:\Users\mtrem\Desktop\AI Infra` (MAIGD's repo-only guard blocks writes there). Work on a branch. First compare AI Infra's existing `AGENTS.md`, `.claude/agents/` (architect, critic, maker, verifier, math-auditor, test-runner), `.claude/rules/`, `.kilo/`, `_tools/` and `.env*` files with `07-portable/`, and write a merge plan for the designer to approve. Then install with both the `claude-code` and `kilo` targets and record each gap in `CAPABILITIES.md`. Designer 12/9.
 
 ## Still open
 

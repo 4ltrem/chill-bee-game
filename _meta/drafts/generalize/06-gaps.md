@@ -61,22 +61,21 @@ From [03-patterns.md §28](03-patterns.md#28-test-two-projects-first-week). Fixe
 - **Team use:** both test projects were solo; §4 above still holds.
 - **The test was a walk-through, not a run.** The first real week of either project will find what reasoning missed.
 
-## Machinery (session 3: what couldn't be ported or proven)
+## 7. Machinery (session 3, 2026-12-09)
 
-Package: [07-portable/](07-portable/SETUP.md); inventory: [07-inventory.md](07-inventory.md).
+What couldn't be ported or proven in [07-portable/](07-portable/SETUP.md). Inventory: [inventory/](inventory/).
 
-- **Behaviour probes not run.** Step 3.3 (headless "what's next", inline-python refusal, line edits, 150 words, end-of-day stops before commit) needs the owner's go and a cost estimate first; it was run as a subagent with no question tool. Estimate: 5 probes × 3 targets, about 30-60k tokens per Claude Code probe (one unplanned headless critic call in the sandbox cost 33k); Kilo and Codex CLIs are not installed on the build machine, so their probes are hand steps.
-- **Side by side was mechanical only:** the same 7 hook calls through this repo's live guard and each sandbox's shim gave identical decisions; no agent conversation was compared.
-- **Kilo and Codex never ran end to end.** The Kilo plugin (`guard.ts`), the `kilo run` and `codex exec` runner backends and the Codex event-log context reader follow the docs (2026-12-08) but were only tested through `hook_shim.py` with sample JSON.
-- **Cursor:** docs redirect to another vendor; shim support exists (`--tool cursor`), no installer target.
-- **Rule 7 (runner-only) outside Claude Code:** no other tool passes the calling agent's identity to a hook, so the rule cannot tell the runner from anyone else; leave `guard.runner_scripts` empty there.
-- **Context warning in Kilo and generic:** no context reading at all.
-- **Floor reach:** rules 3, 4, 5, 7, 8 are tool-time only; the floor adds different checks (inline code in committed scripts, whole-file rewrites of ≥20-line files, run-owned paths), not the same ones.
-- **Loops partly ported:** `goal_agent.py` (2701 lines) and `style_loop.py` run through `runner.py` with roles from `project.json`, but their gap scan, impact map, visual-number rules and scene-file locks are still the original engine's, marked as template sections. Their original suites (`test_generate.py` 1625 lines, `test_goal_agent.py` 1636 lines) were not ported; `test_loops.py` only smoke-tests the seam.
-- **Templates emptied** (owner 12/8): `prose_check`, `visual_check`, `code_map`, `test_registry`, `contract_check`, `critic_check`, `mutate` keep their interfaces and plumbing only.
-- **Not ported:** the original's model-mention, loop-number and run-estimate checks in `consistency.py` (kept in the file as templates, not called); `md_to_pdf.py`, `audit_data.py`, every engine runner.
-- **Docstrings still name the original roles** in `goal_agent.py`, `style_loop.py`, `spec_factcheck.py`, `watch.py` and the Claude extras (each file's header maps the names); runtime strings were made neutral.
-- **Open questions 6-7 (conservative defaults applied, owner to confirm):** borderline memories (handoff-rewrite habit, no commit unprompted, tunables in config, one shell dialect, one runner role, usage calibration, one-folder rule) stay out of the seed set; "150 words" and the main-session tier live in `project.json` `session` as settings, not memories.
+- **Kilo, Codex, Cursor not installed here.** The `kilo` and `codex` presets in `agent_runner.py` and the generated `.kilo/agents/` files are checked against docs only (inventory/capability-matrix.md), never run. Kilo's question tool under `kilo run --auto` is unconfirmed.
+- **Kilo pre-action hooks**: Kilo has TypeScript plugins (`tool.execute.before`, block by throwing) but no shell hooks; no plugin shim is shipped, so rules 1, 3, 4, 5, 7, 8 rest on the agent calling `check.py` itself. A `guard.ts` calling `check.py --json` is the next step once Kilo can be tested.
+- **Codex and Cursor adapters** are not generated: their hooks take nearly Claude Code's JSON, so `claude_shim.py` should work, but neither was tried. Cursor's docs redirected to another vendor's pages on 2026-12-09; re-check before building.
+- **Floor can't see commands.** Inline code (rule 1), repo-relative paths (3), writes outside the repo (4), publishing (5), script owner (7) and link deletes (8) leave no diff. Without hooks they are caught only if the agent self-checks. A "many tracked files deleted" pre-commit check would partly cover 8; not built.
+- **Floor rewrite rule is a ratio.** A staged file that lost more than 80% of its old lines (20+ lines) is refused; a large legitimate refactor needs `ALLOW_REWRITE=1`. It can't tell a whole-file Write from a big honest edit.
+- **Context and plan-limit guards are Claude Code only** (no other tool reports context % or plan limits to a script). Elsewhere: a fresh session per job and the handoff.
+- **Transcript tools** (`export_session`, `session_digest`, `run_cost`, `log_subagent`, `log_session`) parse Claude Code's transcript format only; other tools skip with a message.
+- **Loops are templates, not proven on a second stack.** `goal_agent.py` (2308 lines) moved its Godot parts behind `stack.py`; `refine_loop.py` and `domain_check.py` ship one example rule. Tests use fake agents; no real loop run happened in a sandbox. Dropped on porting: the pick-match render step, the real-time test handling and the flaky-suite rerun (game-only).
+- **`compare_page.py` lost its hosted-page save path** (local server only, plus a "copy votes" button).
+- **Two original bugs fixed while porting** (spec_lint never warned on first lines; mutate could reuse a stale `.pyc`). The live `_tools/` still has both; not fixed there (this job writes only under drafts).
+- **Behaviour probes**: see handoff.md session 3 for which ran headless and which are hand steps.
 
 ## Appendix: game-only items (listed once, then dropped)
 

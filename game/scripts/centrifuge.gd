@@ -16,7 +16,7 @@ signal extraction_progress(done: float, total: float)
 signal turn_counted(turns: int)
 signal extraction_done
 signal jar_bottled(count: int)
-signal jar_requested(delay: float)   # an empty jar should fly from the crate to the spigot, starting after `delay` s and taking jar_fly_seconds
+signal jar_requested(delay: float, outlet: int)   # an empty jar should fly from the crate to outlet `outlet` (0 = nearest the centre), starting after `delay` s and taking jar_fly_seconds
 signal bottling_done(jars: int)
 signal lid_moved(open: bool)
 
@@ -87,7 +87,6 @@ var _honey_bottom: Node3D
 var _honey_top: Node3D
 var _spigot_jar: Node3D
 var _spigot_jar_base: Vector3 = Vector3.ZERO   # the scene's jar spot; config.spigot_jar_drop lowers it
-var _pour_stream: MeshInstance3D
 ## 0.3.5 row 13c: every direct Node3D child but SpigotJar and the stand lifts by config.centrifuge_raise (live in Dev), so the jar keeps
 ## its ground spot and the pour has a gap. Bob's placeholder stand goes in the scene as a Node3D named CentrifugeStand (stays on the ground).
 const LEAN_OUT_PER_RAISE: float = 0.45   # LidLeanSpot moves this far out (local -x) per unit of raise (lid tilt ~70 deg)
@@ -343,34 +342,56 @@ var spigot_level_override: int = -1
 
 
 var _spigot: MeshInstance3D
-var _spigot_basis: Basis = Basis.IDENTITY
 var _spigot_level_drawn: int = -1
 
 
-## 0.3.3 item 19: the Spigot's radius grows with its level: local x and z scale 1 + spigot_widen_per_level x level (the pipe's
-## length is local y, so its tip stays at the wall). Redraws only when the level changes.
-func update_spigot_width() -> void:
-	if _spigot == null:
-		return
+const MAX_SPIGOT_LEVEL: int = 3   # SpigotLevel1..SpigotLevel3 groups (props/spigot_levels.tscn)
+const OUTLET_SPACING: float = 0.4   # nozzles sit 0.4 apart (spec 0.3.6 item 6; the groups' nozzles in spigot_levels.tscn)
+var _spigot_levels: Array[Node3D] = []
+var _round_jars: int = 0   # jars in the pour round now running (0 between rounds)
+var _pour_streams: Array[MeshInstance3D] = []
+
+
+## The Spigot Flow level in use (the test hook, else the Economy's), clamped to 0..spigot_flow_max_level.
+func spigot_level() -> int:
 	var level: int = spigot_level_override if spigot_level_override >= 0 else UpgradeLevel.of("spigot_flow")
-	level = clampi(level, 0, config.spigot_flow_max_level)
+	return clampi(level, 0, mini(config.spigot_flow_max_level, config.spigot_jars_at_once.size() - 1))
+
+
+## Jars filled at once at the current level (config.spigot_jars_at_once[level]).
+func jars_at_once() -> int:
+	return maxi(config.spigot_jars_at_once[spigot_level()], 1)
+
+
+## Local x of each of `count` outlets (nozzles OUTLET_SPACING apart, centred), nearest the centre first, then outward (left before right).
+func outlet_offsets(count: int) -> Array[float]:
+	var xs: Array[float] = []
+	for k in count:
+		xs.append((float(k) - float(count - 1) * 0.5) * OUTLET_SPACING)
+	xs.sort_custom(func(a: float, b: float) -> bool:
+		var da: float = absf(a)
+		var db: float = absf(b)
+		return a < b if is_equal_approx(da, db) else da < db)
+	return xs
+
+
+## Spec 0.3.6 item 6: level 0 shows today's Spigot; at level n only SpigotLevel<n> shows (each at scale 1; no widening).
+## Redraws only when the level changes.
+func update_spigot_level() -> void:
+	var level: int = spigot_level()
 	if level == _spigot_level_drawn:
 		return
 	_spigot_level_drawn = level
-	var f: float = 1.0 + config.spigot_widen_per_level * float(level)
-	_spigot.transform.basis = _spigot_basis * Basis.from_scale(Vector3(f, 1.0, f))
+	if _spigot != null:
+		_spigot.visible = level == 0
+	for i in _spigot_levels.size():
+		if _spigot_levels[i] != null:
+			_spigot_levels[i].visible = (i + 1) == level
 
 
-## 0.2 item 12: share of the bottling time that remains, 1 - spigot_flow_cut_per_level x level (level clamped to the max).
-func spigot_multiplier() -> float:
-	var level: int = spigot_level_override if spigot_level_override >= 0 else UpgradeLevel.of("spigot_flow")
-	level = clampi(level, 0, config.spigot_flow_max_level)
-	return maxf(1.0 - config.spigot_flow_cut_per_level * float(level), 0.0)
-
-
-## Bottling seconds per jar: unchanged by Gearing, except the after-automation cut when gearing_post_auto_cut_includes_bottling.
+## Bottling seconds per round (every level the same): bottling_seconds_per_jar, with the after-automation cut when gearing_post_auto_cut_includes_bottling.
 func bottling_seconds() -> float:
-	var s: float = config.bottling_seconds_per_jar * spigot_multiplier()   # 0.2 item 12: Spigot Flow cut
+	var s: float = config.bottling_seconds_per_jar
 	if config.gearing_post_auto_cut_includes_bottling:
 		s *= post_auto_multiplier()
 	return s
@@ -442,13 +463,47 @@ func open_spigot() -> void:
 	_fetch_remaining = 0.0
 	_set_state(State.BOTTLING)
 	if _bottle_count > 0:
-		_begin_fetch(0.0)
+		_begin_round()
 
 
-## The next empty jar flies in after `delay`; the fill starts when it has landed at the spigot.
-func _begin_fetch(delay: float) -> void:
-	_fetch_remaining = delay + maxf(config.jar_fly_seconds, 0.0)
-	jar_requested.emit(delay)
+## A round fills min(the level's outlets, whole jars left in the batch) jars. Each empty flies in (one jar_requested each, with its
+## outlet, 0 = nearest the centre); the fill starts when they have landed. The supply of empties is unlimited until 0.3.7 item 3.
+func _begin_round() -> void:
+	_round_jars = mini(jars_at_once(), _bottle_count - jars_bottled)
+	_fetch_remaining = maxf(config.jar_fly_seconds, 0.0)
+	for i in _round_jars:
+		jar_requested.emit(0.0, i)
+
+
+## Where outlet `i` of the current round's jars stands (world space): straight below its nozzle, at the SpigotJar spot's height and depth.
+func outlet_position(i: int) -> Vector3:
+	var offsets: Array[float] = outlet_offsets(jars_at_once())
+	var x: float = offsets[clampi(i, 0, offsets.size() - 1)]
+	if _spigot_jar != null and _spigot_jar.is_inside_tree():
+		var local: Vector3 = _spigot_jar_base + Vector3(x, -config.spigot_jar_drop, 0.0)
+		return _spigot_jar.get_parent().to_global(local)
+	return (global_position if is_inside_tree() else position) + Vector3(x, 0.0, 0.0)
+
+
+## Where outlet `i`'s stream leaves (world space): over its jar, at the height of its nozzle (the shown SpigotLevel group's Nozzles child
+## nearest in x), else of the Spigot.
+func outlet_nozzle_position(i: int) -> Vector3:
+	var p: Vector3 = outlet_position(i)
+	var level: int = spigot_level()
+	if level >= 1 and level <= _spigot_levels.size() and _spigot_levels[level - 1] != null and _spigot_levels[level - 1].is_inside_tree():
+		var nozzles: Node = _spigot_levels[level - 1].find_child("Nozzles", true, false)   # contract: optional (inside a prop scene instanced at run time)
+		if nozzles != null:
+			var best: float = INF
+			for n in nozzles.get_children():
+				if n is Node3D:
+					var d: float = absf((n as Node3D).global_position.x - p.x)
+					if d < best:
+						best = d
+						p.y = (n as Node3D).global_position.y
+			return p
+	if _spigot != null and _spigot.is_inside_tree():
+		p.y = _spigot.global_position.y
+	return p
 
 
 ## The drawn size of a jar at the spigot (its world scale).
@@ -514,17 +569,23 @@ func _advance_motor(delta: float) -> void:
 		spin_speed = maxf(spin_speed, config.spin_max)   # the crank and gears turn with no input
 
 
+## Spec 0.3.6 item 6: pour rounds. A round's empties fly in together, fill together over one round time (bottling_seconds()), and leave together
+## (one jar_bottled each); the next round starts as they leave. bottling_done comes once, after the last round.
 func _advance_bottling(delta: float) -> void:
-	var per_jar: float = maxf(bottling_seconds(), 0.001)
-	_bottle_timer += delta   # one cycle per jar: the empty flies in, then it fills; the cycle is exactly per_jar
-	while jars_bottled < _bottle_count and _bottle_timer >= per_jar:
-		_bottle_timer -= per_jar
-		jars_bottled += 1
+	var per_round: float = maxf(bottling_seconds(), 0.001)
+	_bottle_timer += delta   # one cycle per round: the empties fly in, then they fill; the cycle is exactly per_round
+	while jars_bottled < _bottle_count and _bottle_timer >= per_round:
+		_bottle_timer -= per_round
+		var done: int = _round_jars
 		_lid_hold = config.jar_lid_seconds
-		jar_bottled.emit(jars_bottled)
+		for i in done:
+			jars_bottled += 1
+			jar_bottled.emit(jars_bottled)
+		_round_jars = 0
 		if jars_bottled < _bottle_count:
-			_begin_fetch(0.0)   # the full jar leaves as the next empty flies in
+			_begin_round()   # the full jars leave as the next empties fly in
 	if jars_bottled >= _bottle_count:
+		_round_jars = 0
 		_bottle_timer = 0.0
 		_fetch_remaining = 0.0
 		var bottled: int = _bottle_count
@@ -593,7 +654,7 @@ func honey_jars() -> float:
 		var frac: float = 0.0
 		if jars_bottled < _bottle_count:
 			frac = clampf(_fill_fraction(), 0.0, 0.999)   # the same value the jar draws (spigot_jar_fraction)
-		return maxf(jars_total - float(jars_bottled) - frac, 0.0)
+		return maxf(jars_total - float(jars_bottled) - frac * float(_round_jars), 0.0)
 	return leftover_jars + maxf(jars - leftover_jars, 0.0) * melt_fraction()
 
 
@@ -648,7 +709,7 @@ func _ready() -> void:
 	_spinner = find_child("Spinner", true, false) as Node3D
 	_lid = find_child("Lid", true, false) as Node3D
 	_crank = find_child("Crank", true, false) as Node3D
-	_motor_node = find_child("Motor", true, false) as Node3D   # 0.4 item 2: Bob's motor box, shown only while the motor is owned
+	_motor_node = find_child("Motor", true, false) as Node3D   # 0.4 item 2: Bob's motor box, shown only while the motor is owned  # contract: optional (guarded; the 0.3.6 nozzle variant scenes have none)
 	_lid_spot = find_child("LidLeanSpot", true, false) as Node3D   # 0.1.3c: the lid leans against the bucket like the hive's (shared LidMotion)
 	if _lid_spot == null:
 		_lid_spot = find_child("CentrifugeLidSpot", true, false) as Node3D
@@ -661,9 +722,10 @@ func _ready() -> void:
 	if _spigot_jar != null:
 		_spigot_jar_base = _spigot_jar.position
 	_spigot = find_child("Spigot", true, false) as MeshInstance3D
-	if _spigot != null:
-		_spigot_basis = _spigot.transform.basis
-	update_spigot_width()
+	for n in range(1, MAX_SPIGOT_LEVEL + 1):
+		var group_name: String = "SpigotLevel" + str(n)   # built first: contract_check reads a literal find_child name; Bob's props/spigot_levels.tscn groups
+		_spigot_levels.append(find_child(group_name, true, false) as Node3D)   # contract: optional (scene may lack them)
+	update_spigot_level()
 	for child in get_children():
 		if child is Node3D and not RAISE_EXEMPT.has(String(child.name)):
 			_lifted.append(child as Node3D)
@@ -768,7 +830,7 @@ func _process(delta: float) -> void:
 		if _crank != null and not lid_open:
 			_crank.rotate_y(spin_speed * delta)   # 0.2 item 11: the lid stays still; only the Crank turns about its own pivot
 	_update_gears(delta)
-	update_spigot_width()
+	update_spigot_level()
 	_update_heap()
 	_update_honey_level()
 	_update_spigot_jar(delta)
@@ -871,8 +933,8 @@ func _update_honey_level() -> void:
 	_honey_level.position.y = _honey_bottom.position.y + height * 0.5
 
 
-## How full the jar at the spigot looks (0 to 1), or -1 when no jar is there (the next one is still flying in): it fills over bottling_seconds_per_jar, then shows
-## full with its lid for jar_lid_seconds (pure function of the logic, so it is testable).
+## How full the round's jars look (0 to 1, all alike), or -1 when none is there (the round's empties are still flying in): they fill over one
+## round time, then show full with their lids for jar_lid_seconds (pure function of the logic, so it is testable).
 func spigot_jar_fraction() -> float:
 	if _lid_hold > 0.0:
 		return 1.0
@@ -896,24 +958,34 @@ func _update_spigot_jar(delta: float) -> void:
 	_spigot_jar.visible = fraction >= 0.0 and not external_jars
 	if fraction >= 0.0:
 		JarFill.set_fraction(_spigot_jar, fraction)
-	_update_pour_stream(fraction)
+	_update_pour_streams(fraction)
 
 
-## True while a jar is filling at the spigot (not while it flies in, shows its lid, or sits hidden): the honey stream is drawn then.
+## True while the round's jars are filling at the outlets (not while they fly in, show their lids, or sit hidden): the honey streams are drawn then.
 func pour_stream_visible() -> bool:
 	# not _spigot_jar.visible: main.gd draws the jars itself and keeps that node hidden
 	return state == State.BOTTLING and _spigot_jar != null and _lid_hold <= 0.0 \
 			and spigot_jar_fraction() >= 0.0 and spigot_jar_fraction() < 1.0
 
 
-## Row 13a: a thin honey-coloured cylinder (placeholder) from the spigot's underside to the jar's honey surface.
-func _update_pour_stream(fraction: float) -> void:
-	if _pour_stream == null:
-		_pour_stream = MeshInstance3D.new()
-		_pour_stream.name = "PourStream"
+## How many pour streams are drawn by the centrifuge itself right now (0 with external_jars: jar_flight.gd draws them).
+func pour_stream_count() -> int:
+	var n: int = 0
+	for s in _pour_streams:
+		if s.visible:
+			n += 1
+	return n
+
+
+## Spec 0.3.6 item 6: one thin honey-coloured cylinder (placeholder) per filling jar, from its nozzle down to the jar's honey surface.
+## Radius is config.pour_stream_radius at every level.
+func _update_pour_streams(fraction: float) -> void:
+	# with external_jars, jar_flight.gd draws the streams (one per visible jar); these belong to the hidden SpigotJar
+	var count: int = _round_jars if (pour_stream_visible() and not external_jars) else 0
+	while _pour_streams.size() < count:
+		var stream := MeshInstance3D.new()
+		stream.name = "PourStream"
 		var cyl := CylinderMesh.new()
-		cyl.top_radius = 0.04
-		cyl.bottom_radius = 0.04
 		cyl.height = 1.0
 		cyl.radial_segments = 8
 		cyl.rings = 1
@@ -923,13 +995,13 @@ func _update_pour_stream(fraction: float) -> void:
 		mat.emission = Color(1.0, 0.75, 0.10)
 		mat.emission_energy_multiplier = 0.6
 		cyl.material = mat
-		_pour_stream.mesh = cyl
-		_pour_stream.visible = false
-		add_child(_pour_stream)
-	# with external_jars, jar_flight.gd draws the one stream (from the visible jar); this one belongs to the hidden SpigotJar
-	var on: bool = pour_stream_visible() and not external_jars
-	_pour_stream.visible = on
-	if not on:
+		stream.mesh = cyl
+		stream.visible = false
+		add_child(stream)
+		_pour_streams.append(stream)
+	for i in _pour_streams.size():
+		_pour_streams[i].visible = i < count
+	if count == 0:
 		return
 	var top_y: float = (_spigot.position.y if _spigot != null else 0.3) - 0.12
 	var bottom: Node3D = _spigot_jar.find_child("JarHoneyBottom", true, false) as Node3D   # contract: optional (inside a prop scene instanced at run time)
@@ -938,5 +1010,11 @@ func _update_pour_stream(fraction: float) -> void:
 	if bottom != null and top != null:
 		surface += (bottom.position.y + clampf(fraction, 0.0, 1.0) * (top.position.y - bottom.position.y)) * _spigot_jar.scale.y
 	var length: float = maxf(top_y - surface, 0.01)
-	_pour_stream.scale = Vector3(1.0, length, 1.0)
-	_pour_stream.position = Vector3(_spigot_jar.position.x, surface + length * 0.5, _spigot_jar.position.z)
+	var offsets: Array[float] = outlet_offsets(jars_at_once())
+	for i in count:
+		var stream: MeshInstance3D = _pour_streams[i]
+		var cyl: CylinderMesh = stream.mesh as CylinderMesh
+		cyl.top_radius = config.pour_stream_radius
+		cyl.bottom_radius = config.pour_stream_radius
+		stream.scale = Vector3(1.0, length, 1.0)
+		stream.position = Vector3(_spigot_jar.position.x + offsets[i], surface + length * 0.5, _spigot_jar.position.z)

@@ -1,7 +1,9 @@
 ---
 author: ruth
 type: research
-status: draft
+status: approved
+decided: 2026-12-08
+decision: placeholder reference; the GDD keeps its cozy harvest on purpose (fork scraping, flying cells, glass centrifuge), the flagged gaps are Bee Journal notes only (designer, /next draft review)
 description: Practical sourced figures on Langstroth hive structure, honey per frame/super, harvest steps and hand-crank extractors, for the designer's hive/centrifuge/harvest redesign (brief hive-harvest-equipment).
 ---
 # Hive and harvest equipment: how real hives and honey extraction work

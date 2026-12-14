@@ -1,11 +1,12 @@
 ---
 name: look-before-done
-description: Never call a visual change done on passing tests alone; look at a fresh render and compare it with the approved reference
-type: feedback
+description: "A change with a look or a reading experience is done only after fresh output is compared with the approved reference"
+metadata:
+  type: feedback
 ---
 
-A change to anything the owner looks at is done only after a fresh render (or screenshot, or page) was compared with the approved reference, side by side.
+Before reporting a change done that has a look, feel or reading experience, render or open fresh output and compare it with the owner's approved reference; tests alone do not make it done.
 
-**Why:** tests check what they were written to check; changes that passed every test still looked wrong to the owner, who reviews by looking, not reading.
+**Why:** Tests check numbers; they do not check how a thing looks or reads. The owner had to say this a second and third time after changes passed every check and still looked wrong.
 
-**How to apply:** render, compare with the picked option, and say what you compared in the report. Related: [[fix-needs-commit]], [[one-votes-page]].
+**How to apply:** Take fresh captures or excerpts of the same moments as the reference, view them side by side, and say what you compared in the report. Use the project's scripts for repeated captures (see script-repeated-captures).

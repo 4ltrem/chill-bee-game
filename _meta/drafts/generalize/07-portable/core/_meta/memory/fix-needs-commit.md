@@ -1,11 +1,12 @@
 ---
 name: fix-needs-commit
-description: Never record a bug as fixed without the commit that changed the code for it; a passing test alone is not a fix
-type: feedback
+description: "A bug is fixed only when a commit changed its cause; a green test alone is not a fix"
+metadata:
+  type: feedback
 ---
 
-A fix is "fixed" only when a commit changed the code that caused the bug, and the handoff or report names that commit. A green test, a ledger entry or an impression is not enough.
+Never say a bug is fixed without the commit that changed the code that caused it, and cite that commit in the handoff. A bug's test must fail on the old version before the fix counts.
 
-**Why:** a handoff once said a bug was fixed and confirmed, but no code had changed: the new test passed on the unchanged build and the bug was still there. The owner: "a fix should always be committed."
+**Why:** A fix logged as done with no code change, written into the handoff from memory, cost a day; a green test or a ledger line is not a fix.
 
-**How to apply:** before writing "fixed", look at the git log of the files that own the bug and cite the commit; a bug's test must fail on the current build before any fix counts. Related: [[look-before-done]].
+**How to apply:** Before writing 'fixed', look up the change in the git log and name the hash. Commit work in progress at every stop so a fix never lives only in the working tree.

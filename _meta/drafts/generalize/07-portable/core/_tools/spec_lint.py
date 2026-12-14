@@ -1,22 +1,30 @@
 #!/usr/bin/env python3
-"""Lint a game spec before agents build from it: the spec-consistency rule, as a script.
+"""Lint a spec before agents build from it: the spec-consistency rule, as a script. No agent call.
 
-    python -I _tools/spec_lint.py game/specs/<spec>.md [--item N]   # FAIL lines exit 1; REVIEW pairs are printed
-    python -I _tools/spec_lint.py --staged                          # the specs staged for commit (pre-commit gate)
+    python -I _tools/spec_lint.py <spec.md> [--item N]   # FAIL lines exit 1; REVIEW pairs are printed
+    python -I _tools/spec_lint.py --staged               # the specs staged for commit (pre-commit gate)
 
-Two kinds of finding, read with goal_agent.parse_spec so the lint sees the spec the way the goal agent does:
-  FAIL    a Quinn contract line names several items. parse_spec gives such a line a `T.n` id tied to all of them,
-          so it waits on every one and a fix can't be traced to one change. Keep one item per line.
-  WARN    a Quinn line names no item and ties on keywords between items (also a `T.n` id). Name its item.
-  REVIEW  two items' sentences meet on the same view (farm view, first zoom, second stop) and share a subject
-          word, and one of them restricts it (never, only, not, hidden...) while the other asserts something there.
-          That's the 2026-11-08 shape: item 11 said the farm view never cranks, then item 13's test line asked for
-          a crank in the farm view, and it could never pass. A person reads each pair; it doesn't fail.
+Spec shape (the same one the goal loop builds from): a `## Changes` section of numbered items
+(`1. **Title** text...`) and a `## Contract` section of owner bullets (`- **Owner (`folder/`):**`) whose indented
+lines are that owner's checks, each naming one item ("item 2: ..."). The owner whose lines are tests is
+`spec.test_owner` (default "Tests"); `spec.owners` limits which bullets count as owners (empty: any).
+
+Findings:
+  FAIL    a test line names several items. A line tied to many items waits on all of them and a fix can't be traced
+          to one change (04-learnings H2: every change item needs a named owner line). Keep one item per line.
+  WARN    a test line names no item and ties on keywords between items. Name its item. Also: a Changes sentence that
+          says a size, speed or area changes but names no quantity (a `key`, a node or a number) for its test.
+  REVIEW  two items' sentences meet on the same view and share a subject word, and one of them restricts it (never,
+          only, not, hidden...) while the other asserts something there: the shape of a spec that contradicts itself
+          (04-learnings B6: check a spec number against the approved reference). A person reads each pair; it doesn't fail.
   REVIEW  (cover) one item covers the screen (a full-height sheet, an overlay) and another shows something timed or
-          passing (a toast, "for 4 s", a timer, a flash). L52, 2026-11-22: 0.3 item 3 made the Shop full-height and
-          item 4's 4 s thriving toast played under it, unread. Say whether the timed thing waits or draws on top.
-`--item N` keeps only the REVIEW pairs touching item N: run it right after writing a play-test item.
-Standard library only.
+          passing (a toast, "for 4 s", a timer, a flash): say whether the timed thing waits or draws on top.
+`--item N` keeps only the REVIEW pairs touching item N: run it right after writing an item.
+
+The domain words are config, with neutral defaults: `spec_lint.views` {name: regex} (the places an item can restrict),
+`spec_lint.generic` (words too common to count as a shared subject), `spec_lint.cover`, `spec_lint.timed`,
+`spec_lint.answered` (regexes). With no views configured the restrict-vs-assert REVIEW is skipped; the FAIL/WARN
+engine needs no config. Standard library only. Tests: python -I _tools/test_loops.py
 """
 import argparse
 import re
@@ -24,26 +32,125 @@ import subprocess
 import sys
 from pathlib import Path
 
-TOOLS = Path(__file__).resolve().parent
-sys.path.insert(0, str(TOOLS))  # -I leaves the script's folder off sys.path
-import goal_agent as ga  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script's folder off sys.path
+import project  # noqa: E402
 
-VIEWS = {"farm view": r"farm view|farm-view|zoomed out|on the farm",
-         "first zoom": r"first zoom|zoom 1\b",
-         "second stop": r"second stop|zoom 2\b|centrifuge zoom"}
 RESTRICT = re.compile(r"\b(never|only|not|no|cannot|can't|shouldn't|doesn't|don't|hidden|hide|without|unless)\b", re.I)
-GENERIC = {"camera", "screen", "button", "player", "tap", "tapped", "show", "shows", "game", "phase", "stage",
-           "farm", "zoom", "first", "second", "stop", "still", "again", "also", "then", "there", "here", "where",
-           "while", "after", "before", "until", "once", "both", "every", "designer", "confirmed", "kept", "play"}
-COVER = re.compile(r"full-height|full-screen|full screen|whole screen|over the whole|covers? (?:the|most of the)|"
-                   r"\boverlay\b|\bsheet\b", re.I)
-TIMED = re.compile(r"\btoasts?\b|\bfor \d+(?:\.\d+)? ?(?:s|sec|seconds)\b|\bseconds\b|\btimer\b|\bflash(?:es)?\b|"
-                   r"\bpop-?ups?\b|\b\w+_seconds\b", re.I)
-ANSWERED = re.compile(r"\b(?:waits?|queued?|draws? (?:above|over|on top))\b[^.]*\b(?:close|closes|closed|sheet|overlay|"
-                      r"shop|panel|zoom)", re.I)
-GENERIC |= {w for w in ("never", "only", "not", "cannot", "hidden", "hide", "without", "unless", "should", "shouldn")}
+STOP = {"the", "and", "for", "that", "this", "with", "from", "into", "when", "then", "than", "are", "was", "were", "has",
+        "have", "its", "not", "but", "all", "any", "each", "one", "two", "new", "item", "items", "test", "tests", "only",
+        "same", "way", "view", "views", "spec", "which", "while", "will", "can", "also", "just", "does", "doesn"}
+GENERIC_DEFAULT = ["screen", "button", "show", "shows", "phase", "stage", "still", "again", "also", "then", "there",
+                   "here", "where", "while", "after", "before", "until", "once", "both", "every", "first", "second",
+                   "never", "only", "not", "cannot", "hidden", "hide", "without", "unless", "should", "shouldn"]
+COVER_DEFAULT = (r"full-height|full-screen|full screen|whole screen|over the whole|covers? (?:the|most of the)|"
+                 r"\boverlay\b|\bsheet\b")
+TIMED_DEFAULT = (r"\btoasts?\b|\bfor \d+(?:\.\d+)? ?(?:s|sec|seconds)\b|\bseconds\b|\btimer\b|\bflash(?:es)?\b|"
+                 r"\bpop-?ups?\b|\b\w+_seconds\b")
+ANSWERED_DEFAULT = (r"\b(?:waits?|queued?|draws? (?:above|over|on top))\b[^.]*\b(?:close|closes|closed|sheet|overlay|"
+                    r"panel)")
+GROWS = re.compile(r"\b(?:widens?|widened|grows?|grew|shrinks?|narrows?|faster|slower|wider|narrower|larger|smaller|bigger|"
+                   r"longer|shorter|louder|quieter)\b", re.I)
+QUANTITY = re.compile(r"`[^`]+`|\d")
 
 
+def settings():
+    """The configured word lists, compiled."""
+    return {"views": dict(project.get("spec_lint.views", {})),
+            "generic": set(GENERIC_DEFAULT) | set(project.get("spec_lint.generic", [])),
+            "cover": re.compile(project.get("spec_lint.cover") or COVER_DEFAULT, re.I),   # null = the default
+            "timed": re.compile(project.get("spec_lint.timed") or TIMED_DEFAULT, re.I),
+            "answered": re.compile(project.get("spec_lint.answered") or ANSWERED_DEFAULT, re.I)}
+
+
+# ---------------------------------------------------------------------------------------------- spec parsing
+def words(text):
+    """Distinct content words, crudely stemmed (frames -> frame), for keyword matching."""
+    out = set()
+    for w in re.findall(r"[a-z]{3,}", text.lower()):
+        if w in STOP:
+            continue
+        out.add(w[:-1] if w.endswith("s") and not w.endswith("ss") and len(w) > 4 else w)
+    return out
+
+
+def backticked(text):
+    return re.findall(r"`([^`]+)`", text)
+
+
+def is_ident(tok):
+    """A name a spec quotes in backticks: CamelCase or snake_case."""
+    return re.fullmatch(r"[A-Z][a-z0-9]+(?:[A-Z][A-Za-z0-9]*)+|[a-z][a-z0-9]*(?:_[a-z0-9]+)+", tok) is not None
+
+
+def item_numbers(text):
+    """Item numbers named in a line: "Item 2", "items 1 and 3", "Items 3-5", "Item 3: ... Item 4: ..."."""
+    nums = []
+    for m in re.finditer(r"\bitems?\s+(\d+(?:\s*(?:,|and|&|–|-|to)\s*\d+)*)", text, re.I):
+        nums += [int(n) for n in re.findall(r"\d+", m.group(1))]
+        for a, b in re.findall(r"(\d+)\s*(?:–|-|to)\s*(\d+)", m.group(1)):   # a range: "Items 3-5"
+            nums += list(range(int(a), int(b) + 1))
+    return sorted(set(nums))
+
+
+def section(text, title):
+    m = re.search(rf"^## {re.escape(title)}\b.*?$(.*?)(?=^## |\Z)", text, re.M | re.S)
+    return m.group(1) if m else ""
+
+
+def parse_changes(body):
+    """[(number, title, text)] of the numbered Changes."""
+    changes, cur = [], None
+    for line in body.splitlines():
+        m = re.match(r"^(\d+)\.\s+\*\*(.+?)\*\*(.*)$", line)
+        if m:
+            cur = [int(m.group(1)), m.group(2).strip(), line]
+            changes.append(cur)
+        elif re.match(r"^\S", line):
+            cur = None
+        elif cur is not None and line.strip():
+            cur[2] += "\n" + line
+    return [tuple(c) for c in changes]
+
+
+def parse_contract(body):
+    """{owner: [(kind, line)]}: kind "head" for the owner's header text and plain lines, "line" for its bullets."""
+    owners = project.get("spec.owners", [])
+    blocks, owner = {}, None
+    for line in body.splitlines():
+        m = re.match(r"^- \*\*(\w+)\b", line)
+        if m:
+            owner = m.group(1) if (not owners or m.group(1) in owners) else None
+            if owner:
+                blocks.setdefault(owner, [])
+                head = re.sub(r"^- \*\*\w+[^*]*\*\*:?,?\s*", "", line).strip()
+                blocks[owner].append(("head", head))   # an empty head still resets the item context
+            continue
+        if owner is None or not line.strip():
+            continue
+        s = line.strip()
+        blocks[owner].append(("line", s[2:]) if s.startswith("- ") else ("head", s))
+    return blocks
+
+
+def match_items(text, changes):
+    """Items a line belongs to: named ones, else the change(s) sharing the most content words (all on 0 or a tie)."""
+    numbers = [n for n, _, _ in changes]
+    named = [n for n in item_numbers(text) if n in numbers]
+    if named:
+        return named
+    w = words(text)
+    scores = {n: len(w & words(t)) for n, _, t in changes}
+    best = max(scores.values(), default=0)
+    top = [n for n, s in scores.items() if s == best]
+    return top if best else numbers
+
+
+def read(spec_path):
+    text = Path(spec_path).read_text(encoding="utf-8")
+    return parse_changes(section(text, "Changes")), parse_contract(section(text, "Contract"))
+
+
+# ---------------------------------------------------------------------------------------------- checks
 def stem(w):
     for suf in ("ing", "ed", "es", "s"):
         if w.endswith(suf) and len(w) - len(suf) >= 4:
@@ -51,17 +158,18 @@ def stem(w):
     return w
 
 
-def subjects(text):
-    """Stemmed content words and node names, minus the view phrases and generic words."""
+def subjects(text, st=None):
+    """Stemmed content words and quoted identifiers, minus the view phrases and generic words."""
+    st = st or settings()
     t = text
-    for pat in VIEWS.values():
+    for pat in st["views"].values():
         t = re.sub(pat, " ", t, flags=re.I)
-    out = {stem(w) for w in ga.words(t) if w not in GENERIC and len(w) >= 4}
-    return out | {n.lower() for n in ga.backticked(text) if ga.is_node(n)}
+    out = {stem(w) for w in words(t) if w not in st["generic"] and len(w) >= 4}
+    return out | {n.lower() for n in backticked(text) if is_ident(n)}
 
 
-def views(text):
-    return {v for v, pat in VIEWS.items() if re.search(pat, text, re.I)}
+def views(text, st=None):
+    return {v for v, pat in (st or settings())["views"].items() if re.search(pat, text, re.I)}
 
 
 def sentences(text):
@@ -71,14 +179,13 @@ def sentences(text):
 
 def item_sentences(spec_path):
     """[(item, where, sentence)] from the Changes and every contract line."""
-    text = Path(spec_path).read_text(encoding="utf-8")
-    changes, _ = ga.parse_changes(ga.section(text, "Changes"))
+    changes, contract = read(spec_path)
     out = [(n, "Changes", s) for n, _, body in changes for s in sentences(body)]
     numbers = {n for n, _, _ in changes}
-    for owner, lines in ga.parse_contract(ga.section(text, "Contract")).items():
+    for owner, lines in contract.items():
         context = None
         for kind, line in lines:
-            named = [n for n in ga.item_numbers(line) if n in numbers]
+            named = [n for n in item_numbers(line) if n in numbers]
             if kind == "head":
                 context = named or None
             for n in (named or context or []):
@@ -92,10 +199,13 @@ def clauses(sentence):
 
 def review(spec_path, only=None):
     """Pairs (restricting, asserting, view, shared words) across different items, one per item pair and view.
-    The restriction is tight: its word, the view and the subject sit in one clause ("the farm view never cranks").
-    The assertion is the whole sentence: it names that view and that subject, with no restricting word."""
+    The restriction is tight: its word, the view and the subject sit in one clause. The assertion is the whole
+    sentence: it names that view and that subject, with no restricting word."""
+    st = settings()
+    if not st["views"]:
+        return []
     sents = item_sentences(spec_path)
-    rules = [(s, c) for s in sents for c in clauses(s[2]) if RESTRICT.search(c) and views(c) and subjects(c)]
+    rules = [(s, c) for s in sents for c in clauses(s[2]) if RESTRICT.search(c) and views(c, st) and subjects(c, st)]
     pairs, seen = [], set()
     for a, clause in rules:
         for b in sents:
@@ -103,8 +213,8 @@ def review(spec_path, only=None):
                 continue
             if only is not None and only not in (a[0], b[0]):
                 continue
-            common_views = views(clause) & views(b[2])
-            shared = subjects(clause) & subjects(b[2])
+            common_views = views(clause, st) & views(b[2], st)
+            shared = subjects(clause, st) & subjects(b[2], st)
             key = (a[0], b[0], tuple(sorted(common_views)))
             if common_views and shared and key not in seen:
                 seen.add(key)
@@ -114,12 +224,12 @@ def review(spec_path, only=None):
 
 def cover_pairs(spec_path, only=None):
     """[(cover item, cover sentence, timed item, timed sentence)]: one per item pair, from the Changes only."""
-    text = Path(spec_path).read_text(encoding="utf-8")
-    changes, _ = ga.parse_changes(ga.section(text, "Changes"))
+    st = settings()
+    changes, _ = read(spec_path)
     sents = [(n, s) for n, _, body in changes for s in sentences(body)]
-    answered = {n for n, _, body in changes if ANSWERED.search(body)}   # the timed item already says what it does
-    covers = [(n, s) for n, s in sents if COVER.search(s)]
-    timed = [(n, s) for n, s in sents if TIMED.search(s) and n not in answered]
+    answered = {n for n, _, body in changes if st["answered"].search(body)}   # the timed item already says what it does
+    covers = [(n, s) for n, s in sents if st["cover"].search(s)]
+    timed = [(n, s) for n, s in sents if st["timed"].search(s) and n not in answered]
     pairs, seen = [], set()
     for cn, cs in covers:
         for tn, ts in timed:
@@ -131,33 +241,35 @@ def cover_pairs(spec_path, only=None):
 
 
 def check_lines(spec_path):
-    """(fails, warns) on Quinn's contract lines."""
-    spec = ga.parse_spec(spec_path)
-    fails, warns = [], []
-    for g in spec["goals"].values():
-        if g["kind"] != "test" or re.search(r"\bmutations?\b", g["text"], re.I):
+    """(fails, warns) on the test owner's contract lines."""
+    changes, contract = read(spec_path)
+    numbers = {n for n, _, _ in changes}
+    owner = project.get("spec.test_owner", "Tests")
+    fails, warns, context = [], [], None
+    for kind, line in contract.get(owner, []):
+        named = [n for n in item_numbers(line) if n in numbers]
+        if kind == "head":
+            context = named or None
             continue
-        named = ga.item_numbers(g["text"])
+        if re.search(r"\bmutations?\b", line, re.I):
+            continue
+        label = f"`{line[:30]}`"
         if len(named) > 1:
-            fails.append(f"{g['id']} names items {', '.join(map(str, named))}: keep one item per line: {g['text'][:90]}")
-        elif not named and len(g["items"]) > 1:
-            warns.append(f"{g['id']} ties on keywords between items {g['items']}: name its item: {g['text'][:90]}")
+            fails.append(f"{label} names items {', '.join(map(str, named))}: keep one item per line: {line[:90]}")
+        elif not named and not context:
+            tied = match_items(line, changes)
+            if len(tied) > 1:
+                warns.append(f"{label} ties on keywords between items {tied}: name its item: {line[:90]}")
     return fails, warns
 
 
-GROWS = re.compile(r"\b(?:widens?|widened|grows?|grew|shrinks?|narrows?|faster|slower|wider|narrower|larger|smaller|bigger|"
-                   r"longer|shorter|louder|quieter)\b", re.I)
-QUANTITY = re.compile(r"`[^`]+`|\d")
-
-
 def vague_changes(spec_path, only=None):
-    """L64: Changes sentences that say a size, speed or area changes but name no quantity (a `key`, a node or a number).
-    0.3.3 item 15 said "Heated Fork reach widens that footprint"; Quinn tested the drawn head, the code grew the uncap box."""
-    text = Path(spec_path).read_text(encoding="utf-8")
-    changes, _ = ga.parse_changes(ga.section(text, "Changes"))
+    """Changes sentences that say a size, speed or area changes but name no quantity (a `key`, a node or a number)."""
+    changes, _ = read(spec_path)
+    # the item's own "N. **Title**" lead is not a quantity: without this strip the "1." of every first line counted as a number
     return [f"item {n} says something changes size or speed but names no quantity (a `key`, node or number) for its test: {s[:110]}"
             for n, _, body in changes if only is None or n == only
-            for s in sentences(body) if GROWS.search(s) and not QUANTITY.search(s)]
+            for s in sentences(re.sub(r"^\d+\.\s+\*\*.+?\*\*\s*", "", body)) if GROWS.search(s) and not QUANTITY.search(s)]
 
 
 def lint(spec_path, only=None, out=print):
@@ -169,7 +281,8 @@ def lint(spec_path, only=None, out=print):
         out(f"FAIL   {name}: {f}")
     for w in warns:
         out(f"WARN   {name}: {w}")
-    for a, b, vs, shared in review(spec_path, only):
+    pairs = review(spec_path, only)
+    for a, b, vs, shared in pairs:
         out(f"REVIEW {name}: item {a[0]} restricts, item {b[0]} asserts, on {', '.join(vs)} ({', '.join(shared)})")
         out(f"         {a[0]} [{a[1]}] {a[2][:160]}")
         out(f"         {b[0]} [{b[1]}] {b[2][:160]}")
@@ -179,15 +292,16 @@ def lint(spec_path, only=None, out=print):
         out(f"         {cn} {cs[:160]}")
         out(f"         {tn} {ts[:160]}")
     if not (fails or warns):
-        out(f"spec_lint {name}: no FAIL or WARN" + ("" if not (review(spec_path, only) or covers) else "; read the REVIEW pairs"))
+        out(f"spec_lint {name}: no FAIL or WARN" + ("" if not (pairs or covers) else "; read the REVIEW pairs"))
     return len(fails)
 
 
 def staged():
-    specs = ga.project.get("paths.specs", "specs")
-    res = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=AM", "--", f"{specs}/*.md"],
-                         capture_output=True, text=True)
-    return [p for p in res.stdout.split() if p.endswith(".md") and "handoff" not in p]
+    glob = f"{project.get('spec.dir', 'specs')}/*.md"
+    res = subprocess.run(["git", "diff", "--cached", "--name-only", "--diff-filter=AM", "--", glob],
+                         capture_output=True, text=True, cwd=project.ROOT)
+    skip = project.get("spec_lint.exclude", "handoff")
+    return [project.ROOT / p for p in res.stdout.split() if p.endswith(".md") and skip not in p]
 
 
 def main(argv=None):

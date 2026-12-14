@@ -1,11 +1,12 @@
 ---
 name: cost-rules
-description: Mechanical work by script, sliced briefs, short replies, a fresh session per milestone
-type: feedback
+description: "Keep costs down: scripts for heavy checks, sliced briefs, short replies, a fresh session per milestone"
+metadata:
+  type: feedback
 ---
 
-Do mechanical work (tests, builds, sweeps, counts) with scripts, not model turns. Give each agent only the slice of context its task needs. Keep replies to `session.reply_words` words (project.json). Start a fresh session per milestone or job.
+Run heavy checks (tests, builds, renders) through scripts that return a summary, not raw logs. Slice every brief to the sections the task needs. Answer number-only questions with a probe script that takes values as arguments, not an agent per value. Cap agent replies near 150 words. Start a fresh session at each milestone, carrying state in the handoff.
 
-**Why:** session length, not model tier, drove most of the cost; the owner approved these cuts together.
+**Why:** Cost came from reading raw logs and from long sessions, not from model choice; the owner approved the cuts after seeing a day's run log.
 
-**How to apply:** a step done by hand twice becomes a script; briefs quote rows, not whole files; the work goes in files the owner reads in the editor.
+**How to apply:** Before briefing an agent, list the sections it needs and give only those. Before a long run, check that a script prints a summary. At a milestone boundary, rewrite the handoff and suggest a fresh session.

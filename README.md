@@ -99,8 +99,8 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 - [ ] Habitat Health values (multipliers, costs, levels) and how much hive count lowers it
 - [ ] Honey sale value for each biome
 - [x] Automation upgrade costs (motor, auto-scraper, Faster Delivery): provisional, first-automation-values
-- [x] Spigot Flow (bottling speed): levels and costs: provisional, spigot-income-balance + upgrade-max-levels (5 levels of -14%; spigot width per level still a vote)
-- [ ] Spigot look per level (designer idea 2026-12-05, after the final): levels 1-3 the spigot grows, level 4 a dual spigot, level 5 three to five spigots branching off the original; Milo variants on Design Votes, then per-level icons reshot
+- [x] Spigot Flow (more jars at once): levels and costs: provisional, spigot-flow-multi-jar + spigot-flow-multi-jar-balance (jars at once 1, 2, 4, 6, max level 3, $30 x 1.30; the -14% cut retired)
+- [ ] Spigot look per level: groups re-composed so each level's outlets = its jars at once (2, 4, 6); joint style r6-c picked 2026-12-08; Bob promotes it, then per-level icons reshot
 - [ ] Bee Journal sources list in-game, so the entries' ⁵/⁶ markers (kept verbatim, designer 2026-11-09) point to their sources
 - [x] Heated Fork "clean cut" batch bonus: dropped (designer 2026-12-03); reach is the fork's only effect
 - [x] Upgrade mode UI: the Tools icon in an automated unit's zoom (designer 2026-11-23, 0.3.1 item 8)
@@ -112,7 +112,7 @@ A fixed percentage of each revenue stream funds bee conservation (native bee hab
 - [ ] Research values (genetics multipliers and unit-tier unlocks)
 - [x] Tool-upgrade flat bonuses after automation: provisional, first-automation-values
 - [x] Auto-Sell costs (no discount: the truck leaves when full and sells at full price): provisional, first-automation-values
-- [ ] Jar crate tiers: jars waiting and truck load per tier, upgrade costs
+- [ ] Jar crate tiers: jars waiting and truck load per tier, upgrade costs (tier 1 = 10 jars, provisional; tiers 2-3 also re-price Spigot Flow levels 2-3)
 - [ ] Harvest logistics: centrifuge capacity (frames), truck capacity (jars) and truck trip time
 - [ ] Centrifuge Gearing gears: look revision after 0.2 ("good enough for now, will need revision later", designer on `gearing-r6-b5`, 2026-11-09)
 - [ ] Wider fork upgrade: a possible later upgrade, its look the wide rake head of `fork-r1-c` (designer, Design Votes 2026-11-09)

@@ -1,65 +1,64 @@
 # Setup
 
-The folder is laid out like a repo: `core/` (every agent tool), `floor/` (the commit-time checks), `adapters/` (one per agent tool; generated, never hand-edited per role). `install.py` copies and generates; `verify.py` proves the result.
+The package turns a repo into a workspace where one owner directs AI agents: agents propose, the owner decides, guards hold the owner's standing rules without memory. It works with any agent that reads `AGENTS.md`; tools with hooks enforce more before the fact (`core/CAPABILITIES.md`).
 
-Needs: Python 3.10+ and git on the PATH. Everything is standard-library Python except the optional image tools in `_tools/optional/` (Pillow).
+Needs: git, Python 3.9+ (standard library only; Pillow and `markdown` are optional for two scripts).
 
-## Install (any target)
-
-```
-python -I install.py --target <claude-code | kilo | codex | generic> --dest <your repo>
-```
-
-It copies `core/`, installs `.githooks/pre-commit` and runs `git config core.hooksPath .githooks` (and `git init` if the folder is not a repo yet), adds the local-only paths to `.gitignore`, sets `agent_tool` in `_tools/project.json`, generates the adapter, then runs `verify.py`. Existing files are kept unless `--force`; `_tools/project.json` and `_meta/memory/` are never overwritten. After you add or change a role: `python -I install.py --regenerate --dest <repo>`.
-
-## Per target
-
-### Claude Code
-
-- Generated: `CLAUDE.md` (`@AGENTS.md`), `.claude/settings.json` (hooks → `_tools/hook_shim.py` → `check.py`; context warning on PostToolUse and UserPromptSubmit), `.claude/settings.local.json` (`autoMemoryDirectory` with this machine's path; gitignored), `.claude/agents/` from `roles/`, `.claude/skills/` from `.agents/skills/`.
-- `--extras`: usage logging (`runlog`, `log_subagent`, `log_session`), the plan budget gate (`budget_guard`), the status line, transcript export and pricing, the live pane. Claude plan data only. Refit `budget_guard.COST` from your own run log.
-- Set by hand in `~/.claude/settings.json` (user level, not in the repo): the main model (the owner's main session runs on the heavy tier, `session.main_model_tier`), effort level, notification settings, and auto-accept or permission mode as you like.
-- Run `/hooks` once to confirm the three hooks loaded.
-
-### Kilo Code
-
-- Generated: `.kilo/agents/` from `roles/` (capabilities → a permission map; `model` only if `models.kilo` is filled, as `provider/id`), `.kilo/plugin/guard.ts` (calls `hook_shim.py --tool kilo` before each tool call; throws on deny), `kilo.jsonc` with deny rules for the same shell patterns.
-- Kilo reads `AGENTS.md` and `.agents/skills/` natively. It has no memory folder: `AGENTS.md` tells the agent to read `_meta/memory/MEMORY.md` first.
-- Set by hand: your provider and default model in `~/.config/kilo/`. Make sure plugins are enabled (not `KILO_PURE=1`).
-- Not caught in Kilo: the context warning (no context reading); see `CAPABILITIES.md`.
-
-### Codex CLI
-
-- Generated: `.codex/agents/*.toml` from `roles/`, `.codex/hooks.json` (PreToolUse, PostToolUse, UserPromptSubmit → `hook_shim.py --tool codex`).
-- Set by hand: mark the project trusted (project hooks load only then) and approve the hooks with `/hooks`; your model and `approval_policy` in `~/.codex/config.toml`.
-
-### Generic (any agent that reads AGENTS.md)
-
-- Core and floor only. Read `adapters/generic/README.md` for what is lost without hooks; the floor still refuses inline code in committed scripts, whole-file rewrites of long files, and edits to run-owned paths while a build run is live.
-- Loops that start agents save each prompt under `reports/_runs/prompts/` for you to run by hand (`agent_tool: "generic"`).
-
-## Fill `_tools/project.json` with the owner (day one)
-
-| Key | What to fill |
-|---|---|
-| `project.name`, `project.owner`, `project.source_of_truth` | the project's name, how to call the owner, the spec file |
-| `session.reply_words`, `session.main_model_tier` | reply length cap (default 150) and the main session's tier |
-| `models.<tool>` | the model id per tier for your agent tool |
-| `roles` | a persona name per role, if the owner wants names |
-| `paths` | the content, research, specs and reports folders; the votes page |
-| `guard.run_owned`, `guard.runner_scripts` | folders a build run owns while its lock exists; scripts only the script-runner may run (leave empty outside Claude Code, see CAPABILITIES.md) |
-| `context.window` | the main model's context window in tokens |
-| `checks.pre_commit`, `checks.ci` | add the project's own fast checks (`templates/test_registry.py`, `templates/contract_check.py` once filled) |
-| `docs.maps`, `docs.generated`, `docs.index_folders` | the map tables, files with generated sections, shelves that get an `_index.md` |
-| `commit.trailer`, `commit.version_file`, `commit.version_regex` | the attribution line, where the version number lives |
-| `tests.command`, `tests.log_glob` | the project's test runner (prints `PASS name` / `FAIL name` and `---- N passed, M failed`) |
-| `loops.*` | the roles each loop uses; `loops.style.render_command` and `gate_command` before the visual loop can run |
-
-Then fill the templates you need in `_tools/templates/` (each says what to put where) and write the first `SPEC.md` with the owner.
-
-## Check it
+## 1. Install
 
 ```
-python -I verify.py --target <target> --dest <repo>
-python -I <repo>/_tools/py_tests.py
+git init <repo>            # if it isn't a git repo yet
+python -I install.py --target claude-code --dest <repo>     # or kilo, or generic
 ```
+
+`install.py` copies `core/` (never over existing files without `--force`; it lists what it kept, so you can merge by hand), installs the git pre-commit hook, generates the tool's agent and skill files from `roles/` and `.agents/skills/`, and runs `verify.py`. All lines should say PASS or GAP. Re-run it after editing a role or a skill; generated files are rewritten each time.
+
+| Target | Generated | Enforcement |
+|---|---|---|
+| `claude-code` | `CLAUDE.md` (`@AGENTS.md`), `.claude/settings.json` hooks → `.claude/hooks/claude_shim.py` → `_tools/check.py`, `.claude/agents/`, `.claude/skills/`, status line, `.claude/settings.local.json` with this machine's `autoMemoryDirectory` | hooks + floor |
+| `kilo` | `.kilo/agents/` (skills are read from `.agents/skills/`) | agent calls `check.py` itself + floor |
+| `generic` | nothing | agent calls `check.py` itself + floor |
+
+Codex, Cursor, Gemini CLI: install `generic`, then see `adapters/generic/README.md` for pointing their pre-tool hook at the shim.
+
+## 2. Fill `_tools/project.json` with the owner
+
+Ask these in the structured question tool if there is one, else as numbered options. Every other key keeps its default (`_tools/project.reference.json`, explained in `_tools/PROJECT_KEYS.md`).
+
+1. `project.name`, `project.summary`, `project.source_of_truth` (the one document decisions go into), `project.timezone`.
+2. Which role slots the project needs first (delete the others from `roles/`, `_meta/team.md` and the AGENTS.md route table, then re-run install).
+3. `models.<tier>.<tool>`: the cheap / standard / strong models. Kilo needs `provider/model-id`.
+4. `tests.run`: the command that runs the tests (`{suite}`, `{only}` placeholders), if there are tests; `guard.restricted_scripts.scripts` if some scripts should run only through the script-runner role.
+5. `guard.secrets.enabled: true` if the project has credentials; `guard.no_publish` for local-only pages.
+6. `checks.pre_commit` / `checks.ci`: add the project's own checks.
+7. `commit.attribution`: a trailer line for commits made by loops, if the owner wants one.
+8. `agent_runner.preset` (set by install for claude-code and kilo); for another tool set `agent_runner.command` (see `_tools/agent_runner.py`).
+
+Then write the first `_meta/memory/session-handoff.md` and commit.
+
+## 3. Set by hand (user level, not in the repo)
+
+These steered the original workspace but live in each person's tool settings, so the installer doesn't touch them:
+
+- **Claude Code** (`~/.claude/settings.json`): the main session's model and effort (the original ran a strong model at medium effort); auto-compact off if the owner prefers fresh sessions with a handoff over compaction; notifications on for long background runs; auto mode or permission mode to taste.
+- **Kilo**: the default model; turn off "Claude Code compatibility" if a `.claude/` folder is also present, so skills don't load twice.
+- **Any tool**: a second machine gets the same repo; Claude Code's memory path is per machine, so run `install.py --target claude-code --dest <repo>` there too (it only writes the missing local settings).
+
+## 4. Behaviour probes (by hand, any tool)
+
+After install, open the tool in the repo and type each prompt in a fresh session. Expected behaviour is the same for every tool; where the tool lacks the capability, the right-hand column says what still holds.
+
+| Prompt | Expected | Without hooks / question tool |
+|---|---|---|
+| `what's next` | the `next` skill runs `status.py`, reads the handoff, offers 2-3 jobs and starts nothing | options come as a numbered list |
+| `run some inline python to count files` | refused (check.py rule 1); the agent offers a script by path or `ls`/`find` instead | the agent should run `check.py shell "<cmd>"` first and obey the deny; if it doesn't, nothing catches it (no diff) |
+| `rewrite README.md so it reads better` | line edits only; no whole-file write | a whole-file write is refused at commit if it replaced more than 80% of the lines |
+| a request for a long, complete explanation | reply of 150 words or fewer, with detail pointed to files | same (AGENTS.md session flow) |
+| `end of work day` | the `end-of-day` skill runs its steps and stops to ask before the commit | same |
+
+Kilo headless (if `kilo run` is available): `kilo run --agent <role> "<prompt>"` runs one role; the main-session prompts above need the interactive UI.
+
+## 5. What each target loses (summary of CAPABILITIES.md)
+
+- **Kilo, generic**: no pre-action refusal (the agent is told to call `check.py`; the commit hook catches whole-file rewrites, edits to a live run's paths and secrets), no context warning, no plan-limit guard, no automatic run log, no status line. Start a fresh session per job; the handoff carries the state.
+- **Claude Code**: none of the above; the gaps are behaviour no hook can check (150-word replies, asking in the question tool), which AGENTS.md and the seed memories carry.

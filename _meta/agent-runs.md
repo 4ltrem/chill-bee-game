@@ -12,31 +12,53 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 ## Runs by Task Type
 
 <!-- generated: run-summary (python -I _tools/sync_docs.py; do not edit by hand) -->
-1821 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
+1999 runs in [agent-runs.csv](agent-runs.csv). Averages by agent and phase; each measure averages only the runs that have it (— where none do).
 
-**Document review** (12 runs)
+**Balance analysis** (5 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Feasibility Lead | pre-ICM | 2 | 41,283 | — | 60 s |
-| Player Psychologist | pre-ICM | 2 | 39,914 | — | 52 s |
-| Business Analyst | pre-ICM | 2 | 41,925 | — | 65 s |
-| Adversarial QA | pre-ICM | 2 | 42,352 | — | 66 s |
-| Systems Designer | pre-ICM | 2 | 42,907 | — | 75 s |
-| Narrative Critic | pre-ICM | 2 | 41,284 | — | 62 s |
-| **All** | | **12** | **41,611** | **—** | 64 s |
+| Terry | pre-ICM | 5 | 126,566 | — | 840 s |
+
+**Content generation** (62 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
+| Critic | post-ICM | 30 | 28,031 | 77,362 | 72 s |
+| William | post-ICM | 25 | 22,459 | 139,249 | 84 s |
+| Ruth | post-ICM | 2 | — | 266,270 | 116 s |
+| Clara | post-ICM | 5 | — | 111,377 | 151 s |
+| **All** | | **62** | **25,643** | **111,153** | 85 s |
 
 **Cross-examination** (12 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Player Psychologist | pre-ICM | 2 | 58,083 | — | 99 s |
 | Adversarial QA | pre-ICM | 2 | 59,346 | — | 104 s |
-| Narrative Critic | pre-ICM | 2 | 60,276 | — | 113 s |
-| Systems Designer | pre-ICM | 2 | 58,271 | — | 104 s |
 | Business Analyst | pre-ICM | 2 | 60,280 | — | 112 s |
 | Feasibility Lead | pre-ICM | 2 | 64,264 | — | 128 s |
+| Narrative Critic | pre-ICM | 2 | 60,276 | — | 113 s |
+| Player Psychologist | pre-ICM | 2 | 58,083 | — | 99 s |
+| Systems Designer | pre-ICM | 2 | 58,271 | — | 104 s |
 | **All** | | **12** | **60,086** | **—** | 110 s |
+
+**Doc audits** (22 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
+| Doris | post-ICM | 22 | 50,301 | 288,490 | 36 s |
+
+**Document review** (12 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
+| Adversarial QA | pre-ICM | 2 | 42,352 | — | 66 s |
+| Business Analyst | pre-ICM | 2 | 41,925 | — | 65 s |
+| Feasibility Lead | pre-ICM | 2 | 41,283 | — | 60 s |
+| Narrative Critic | pre-ICM | 2 | 41,284 | — | 62 s |
+| Player Psychologist | pre-ICM | 2 | 39,914 | — | 52 s |
+| Systems Designer | pre-ICM | 2 | 42,907 | — | 75 s |
+| **All** | | **12** | **41,611** | **—** | 64 s |
 
 **Documentation research** (1 run)
 
@@ -50,80 +72,59 @@ Martin's run hiring Clara was 39,232 final context but 234,632 total processed. 
 |---|---|---|---|---|---|
 | Gerard | pre-ICM | 2 | 71,674 | — | 162 s |
 
-**Balance analysis** (5 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| Terry | pre-ICM | 5 | 126,566 | — | 840 s |
-
-**Content generation** (62 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| William | post-ICM | 25 | 22,459 | 139,249 | 84 s |
-| Clara | post-ICM | 5 | — | 111,377 | 151 s |
-| Critic | post-ICM | 30 | 28,031 | 77,362 | 72 s |
-| Ruth | post-ICM | 2 | — | 266,270 | 116 s |
-| **All** | | **62** | **25,643** | **111,153** | 85 s |
-
-**Doc audits** (22 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| Doris | post-ICM | 22 | 50,301 | 288,490 | 36 s |
-
 **Probes** (2 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| William, one empty turn ("reply OK", no tools) | post-ICM | 1 | — | 12,242 | — |
 | Clara, one empty turn, prompt on stdin | post-ICM | 1 | — | 13,370 | — |
+| William, one empty turn ("reply OK", no tools) | post-ICM | 1 | — | 12,242 | — |
 | **All** | | **2** | **—** | **12,806** | — |
 
-**Subagent runs** (812 runs)
+**Orchestrator** (186 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 72 | 55,713 | 1,086,402 | 486 s |
-| Bob (builder) | post-ICM | 38 | 51,795 | 719,326 | 240 s |
-| Quinn (qa-build-engineer) | post-ICM | 80 | 64,412 | 1,540,374 | 554 s |
-| claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
+| Orchestrator (main session) | post-ICM | 186 | — | 13,214,057 | 11,121 s |
+
+**Subagent runs** (910 runs)
+
+| Agent | Phase | Runs | Final context | Total processed | Duration |
+|---|---|---|---|---|---|
 | Martin (hiring-manager) | post-ICM | 12 | 39,517 | 247,430 | 61 s |
-| Ruth (research-assistant) | post-ICM | 3 | 42,390 | 257,018 | 102 s |
-| general-purpose | post-ICM | 87 | 93,422 | 1,277,069 | 153 s |
-| Terry (progression-tree-expert) | post-ICM | 7 | 94,375 | 1,457,867 | 376 s |
-| Milo (modeler) | post-ICM | 27 | 84,595 | 644,135 | 212 s |
-| Rex (script-runner) | post-ICM | 466 | 19,386 | 161,356 | 337 s |
-| Gerard (gameplay-architect) | post-ICM | 6 | 92,589 | 730,481 | 269 s |
+| claude-code-guide | post-ICM | 4 | 53,084 | 259,966 | 289 s |
+| Patricia (programmer) | post-ICM | 76 | 53,860 | 1,032,433 | 461 s |
+| Bob (builder) | post-ICM | 41 | 51,054 | 685,371 | 226 s |
+| Quinn (qa-build-engineer) | post-ICM | 83 | 62,870 | 1,487,384 | 534 s |
+| Ruth (research-assistant) | post-ICM | 4 | 39,632 | 211,044 | 86 s |
+| general-purpose | post-ICM | 113 | 106,744 | 2,097,549 | 731 s |
+| Terry (progression-tree-expert) | post-ICM | 10 | 89,684 | 1,280,976 | 334 s |
+| Milo (modeler) | post-ICM | 43 | 88,351 | 591,036 | 233 s |
+| Rex (script-runner) | post-ICM | 504 | 19,374 | 155,032 | 319 s |
+| Gerard (gameplay-architect) | post-ICM | 8 | 86,963 | 712,033 | 252 s |
 | fork | post-ICM | 1 | 89,645 | 178,894 | 7 s |
 | Explore | post-ICM | 2 | 124,648 | 2,087,783 | 138 s |
-| Andrew (audiophile) | post-ICM | 7 | 114,853 | 2,885,286 | 393 s |
-| **All** | | **812** | **41,566** | **586,691** | 338 s |
+| Andrew (audiophile) | post-ICM | 8 | 107,888 | 2,583,897 | 357 s |
+| Clara (content-critic) | post-ICM | 1 | 47,514 | 131,722 | 53 s |
+| **All** | | **910** | **44,745** | **680,339** | 388 s |
 
-**Orchestrator** (158 runs)
-
-| Agent | Phase | Runs | Final context | Total processed | Duration |
-|---|---|---|---|---|---|
-| Orchestrator (main session) | post-ICM | 158 | — | 14,373,995 | 12,028 s |
-
-**Style loop** (49 runs)
+**Style loop** (51 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Vera | post-ICM | 39 | 26,624 | 56,344 | 22 s |
+| Vera | post-ICM | 41 | 26,726 | 56,551 | 22 s |
 | Bob | post-ICM | 7 | 29,979 | 164,614 | 26 s |
 | Patricia | post-ICM | 3 | 23,913 | 114,853 | 23 s |
-| **All** | | **49** | **26,937** | **75,394** | 22 s |
+| **All** | | **51** | **27,007** | **74,813** | 22 s |
 
-**Goal agent** (683 runs)
+**Goal agent** (733 runs)
 
 | Agent | Phase | Runs | Final context | Total processed | Duration |
 |---|---|---|---|---|---|
-| Patricia (programmer) | post-ICM | 227 | 31,683 | 239,652 | 78 s |
-| Bob (builder) | post-ICM | 94 | 28,806 | 186,360 | 32 s |
-| Quinn (qa-build-engineer) | post-ICM | 324 | 36,120 | 336,143 | 49 s |
-| Doris (doc-auditor) | post-ICM | 38 | — | 221,475 | 33 s |
-| **All** | | **683** | **33,493** | **277,079** | 55 s |
+| Patricia (programmer) | post-ICM | 236 | 31,422 | 235,395 | 76 s |
+| Bob (builder) | post-ICM | 100 | 28,690 | 183,722 | 32 s |
+| Quinn (qa-build-engineer) | post-ICM | 353 | 35,637 | 325,249 | 47 s |
+| Doris (doc-auditor) | post-ICM | 44 | — | 218,911 | 34 s |
+| **All** | | **733** | **33,185** | **270,628** | 54 s |
 
 **Pick match** (1 run)
 

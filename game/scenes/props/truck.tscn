@@ -1,4 +1,4 @@
-[gd_scene load_steps=36 format=3]
+[gd_scene load_steps=42 format=3]
 
 [ext_resource type="Script" path="res://scripts/truck.gd" id="1_truck"]
 [ext_resource type="Material" path="res://materials/truck_chassis.tres" id="m_chassis"]
@@ -10,6 +10,7 @@
 [ext_resource type="Material" path="res://materials/crank_handle.tres" id="m_flame"]
 [ext_resource type="Material" path="res://materials/steel.tres" id="m_steel"]
 [ext_resource type="Material" path="res://materials/steel_dark.tres" id="m_steel_dark"]
+[ext_resource type="Material" path="res://materials/glass.tres" id="m_glass"]
 
 [sub_resource type="BoxMesh" id="Mesh_Chassis"]
 material = ExtResource("m_chassis")
@@ -110,6 +111,26 @@ material = ExtResource("m_steel_dark")
 top_radius = 0.05
 bottom_radius = 0.05
 height = 0.6
+
+[sub_resource type="BoxMesh" id="Mesh_Pane"]
+material = ExtResource("m_glass")
+size = Vector3(0.05, 0.3, 1.0)
+
+[sub_resource type="BoxMesh" id="Mesh_BarH"]
+material = ExtResource("m_chassis")
+size = Vector3(0.05, 0.05, 1.1)
+
+[sub_resource type="BoxMesh" id="Mesh_BarV"]
+material = ExtResource("m_chassis")
+size = Vector3(0.05, 0.3, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_WiperPivot"]
+material = ExtResource("m_chassis")
+size = Vector3(0.05, 0.08, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh_WiperBlade"]
+material = ExtResource("m_chassis")
+size = Vector3(0.05, 0.05, 0.46)
 
 [node name="Truck" type="Node3D"]
 script = ExtResource("1_truck")
@@ -269,6 +290,39 @@ mesh = SubResource("Mesh_RoofOuter")
 [node name="RoofOuterR" type="MeshInstance3D" parent="FlamesTop"]
 transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, 1.25, 1.43, -0.34)
 mesh = SubResource("Mesh_RoofOuter")
+
+[node name="Windshield" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+
+[node name="Pane" type="MeshInstance3D" parent="Windshield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 1.15,0)
+mesh = SubResource("Mesh_Pane")
+
+[node name="FrameTop" type="MeshInstance3D" parent="Windshield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 1.325, 0)
+mesh = SubResource("Mesh_BarH")
+
+[node name="FrameBottom" type="MeshInstance3D" parent="Windshield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 0.975, 0)
+mesh = SubResource("Mesh_BarH")
+
+[node name="FrameL" type="MeshInstance3D" parent="Windshield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 1.15,0.525)
+mesh = SubResource("Mesh_BarV")
+
+[node name="FrameR" type="MeshInstance3D" parent="Windshield"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.425, 1.15,-0.525)
+mesh = SubResource("Mesh_BarV")
+
+[node name="Wiper" type="Node3D" parent="Windshield"]
+
+[node name="Pivot" type="MeshInstance3D" parent="Windshield/Wiper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 1.15,-0.04)
+mesh = SubResource("Mesh_WiperPivot")
+
+[node name="Blade" type="MeshInstance3D" parent="Windshield/Wiper"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.475, 1.15,-0.25)
+mesh = SubResource("Mesh_WiperBlade")
 
 [node name="BedJars" type="Marker3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2, 0.78, -0.3)

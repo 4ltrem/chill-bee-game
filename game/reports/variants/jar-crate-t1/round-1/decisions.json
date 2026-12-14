@@ -1,0 +1,9 @@
+{
+ "question": "cratet1r1",
+ "read": "2026-12-08",
+ "source": "local Design Votes mirror game/reports/votes/design-votes-db/votes/cratet1r1-*.json",
+ "pick": null,
+ "votes": {"jar-crate-t1-r1-a": "no", "jar-crate-t1-r1-b": "no", "jar-crate-t1-r1-c": "no"},
+ "notes": {},
+ "next": "all no, no notes: round 2 direction asked of the designer"
+}

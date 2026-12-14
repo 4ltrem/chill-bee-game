@@ -5,7 +5,7 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 472d224a-a84f-4a66-bfff-00b669226a91
-  modified: 2026-12-07T01:30:49.798Z
+  modified: 2026-12-08T23:11:56.889Z
 ---
 
 Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 3, 6, 8, 9b, 10, 11, 12 (left part).
@@ -47,7 +47,7 @@ Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 
    blocking rows go to Bob/Patricia and are re-measured before Vera is called.
 
 10. **Godot 4.2.1 -> 4.7.2 upgrade** (designer, 2026-11-17: assessed by a subagent, "add it to future-tbd").
-    NOT before the final turn-in (12/6); after it, on a branch. Assessment (subagent, not yet
+    The 12/6 final is past, so it can start now: on a branch, through the planner. Assessment (subagent, not yet
     re-checked): 4.7.2-stable is real (18 Aug 2026; 4.8 in beta); no GDScript API break found in the 4.3-4.7 guides;
     watch `scripts/ui_bounds_overlay.gd` lines in shots. One-way: the newer editor rewrites project.godot/.tscn/.tres,
     adds `.uid` sidecars, and 4.2.1 can't reopen it. To change: the hard-coded 4.2.1 exe path (`_tools/godot_run.py`,
@@ -57,6 +57,7 @@ Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 
     SDK/JDK needs. Procedure: (1) 4.7.2 alongside 4.2.1, `GODOT` env to the new exe, branch; (2) open/refresh once and
     commit the format-only rewrite alone; (3) Rex: unit then `all` vs 178/178; (4) `ui_shots.py` + style shots old vs
     new by eye; (5) `build.py --smoke` + a real browser check; (6) only then update paths and the workarounds.
+    Web reference: `research/web-loading-screen.md` (approved 12/8: load size, single-thread export, web FPS, open gaps).
 
 11. **A UI agent** (designer, 2026-11-20: "Patricia for now, add the UI agent to backlog"). The visual style loop
     sends UI rows (Vera's `(UI)` rows, V10-V12, rows on the FarmUIRoot tree or UI scripts) to a UI refiner, not
@@ -66,11 +67,8 @@ Tooling backlog the designer named (from 2026-11-01); status per item. Open: 1, 
 
 12. **Tests that survive feature changes** (added 2026-11-21; learnings L39). Items 9 and 14 of 0.2.1 turned
     6-11 stale tests red each, and the play suite sat red from 0.1.4 unseen because `goal_agent.py` checks unit only.
-    BUILT 2026-11-21 (Opus session): (b) `goal_agent.py` test-impact list briefs Quinn beside each change
-    (`--impact GOAL`); (c) the windowed suites it reaches run in the step, and the full suite at the end of a run;
-    (a)/(d) as rules in Quinn's briefs and agent file. Left: a one-off Quinn pass moving the existing copied flows
-    (second stop, shop open, CRANKING waits, the 720x1280 literals in about 20 lines) onto shared helpers and
-    `tests/flow.gd`, after the 0.3.3 run; optionally a lint for literal sizes and indexes in `game/tests/`.
+    BUILT 2026-11-21 (b, c, a/d). Left: a one-off Quinn pass moving the copied flows (second stop, shop open,
+    CRANKING waits, 720x1280 literals) onto shared helpers and `tests/flow.gd` (0.3.3 is done: ready).
 
 **Why:** the designer keeps every session for analysis and wants memory to work across machines.
 

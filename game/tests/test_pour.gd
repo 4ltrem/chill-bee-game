@@ -30,7 +30,7 @@ func t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_
 		_fin()
 		return
 	var fill: float = 1.5
-	var rad_want: float = maxf(float(cv("pour_stream_radius")) * sp.scale.x, 0.05)
+	var rad_want: float = float(cv("pour_stream_radius"))   # spec 0.3.6 item 6: "The stream radius is `pour_stream_radius` at every level (it no longer follows the Spigot's scale)"
 	var squash: float = float(cv("jar_land_squash"))
 	var tip: Vector3 = sp.global_position + Vector3.DOWN * 0.4
 	for run in [1, 2]:
@@ -43,7 +43,7 @@ func t_pour_stream_follows_spigot_flow_gone_after_fill_and_landing_jar_squashes_
 		ck(seen, "%s step fill: the pour stream exists while the jar fills" % L)
 		var st: MeshInstance3D = _pr_stream(jar)
 		if st != null and st.mesh is CylinderMesh:
-			near((st.mesh as CylinderMesh).top_radius, rad_want, "%s step radius: top radius is pour_stream_radius x the Spigot x scale %.3f (min 0.05)" % [L, sp.scale.x], 0.002)
+			near((st.mesh as CylinderMesh).top_radius, rad_want, "%s step radius: top radius is pour_stream_radius %.3f" % [L, rad_want], 0.002)
 			near((st.mesh as CylinderMesh).bottom_radius, rad_want, "%s step radius: bottom radius matches" % L, 0.002)
 		elif st != null:
 			ck(false, "%s step radius: the stream mesh is a CylinderMesh" % L)

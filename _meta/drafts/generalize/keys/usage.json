@@ -1,0 +1,17 @@
+{
+  "runlog": {
+    "subagent_table": "Subagent runs",
+    "orchestrator_table": "Orchestrator",
+    "phase": "",
+    "agent_defs": ".claude/agents"
+  },
+  "budget": {
+    "caps": {"five_hour": 95, "warn": 65, "week": 95, "week_slack": 10},
+    "max_age_minutes": 60,
+    "heavy_at": 10,
+    "unknown_cost": 25,
+    "week_reset": "",
+    "costs": {},
+    "role_map": {}
+  }
+}

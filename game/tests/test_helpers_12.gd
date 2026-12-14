@@ -9,10 +9,10 @@ const RD_DESC_PX: int = 24   # spec: description 24 px
 ## The config value behind each row's note ("" = no number: Auto-Sell).
 const RD_CFG: Dictionary = {
 	"swarm": "swarm_fill_bonus_per_level", "flight": "flight_speed_bonus_per_level", "heated_fork": "heated_fork_radius_bonus_per_level",
-	"gearing": "gearing_cut_per_level", "spigot_flow": "spigot_flow_cut_per_level", "faster_delivery": "faster_delivery_trip_cut_per_level",
 	"deep_frame": "deep_frame_jars_per_level",   # spec 0.4 item 5: whole jars per level, not a fraction
 	"overflow_storage": "overflow_storage_hives_per_level",   # spec 0.4 item 9: 0.5 hive per level (shown as a percent here: the note's wording is not in the spec)
 	"artisanal": "artisanal_value_per_level",   # spec 0.4 item 7: dollars per jar per level (note "+$2.50 per jar")
+	"gearing": "gearing_cut_per_level", "spigot_flow": "spigot_jars_at_once", "faster_delivery": "faster_delivery_trip_cut_per_level",
 	"auto_sell": "", "plant_patch": "habitat_health_per_patch",
 	"long_fork": "", "motor": "", "auto_scraper": "",   # spec 0.4 items 1-3: one-off machines, the note has no number
 }
@@ -23,7 +23,7 @@ func _rd_distinct_cfg() -> void:
 	var v: float = 0.21
 	for id in QB_IDS:
 		var k: String = str(RD_CFG[id])
-		if k == "":
+		if k == "" or id == "spigot_flow":   # spec 0.3.6 item 6: the Spigot note shows the jars at once the next level gives, from an array, not a percent
 			continue
 		if id == "plant_patch":
 			_set_cfg(k, 7)
@@ -43,6 +43,9 @@ func _rd_number(id: String) -> int:
 		return -1
 	if id == "plant_patch" or id == "deep_frame" or id == "artisanal":
 		return int(cv(k))
+	if id == "spigot_flow":   # spec 0.3.6 item 6: shop_note_spigot "%d jars at once", the jars at once the next level gives
+		var jars: Array = cv(k)
+		return int(jars[mini(int(_eco().call("level", id)) + 1, jars.size() - 1)])
 	return roundi(float(cv(k)) * 100.0)
 
 

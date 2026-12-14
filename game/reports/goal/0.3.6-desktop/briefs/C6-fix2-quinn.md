@@ -1,0 +1,20 @@
+Goal agent run `0.3.6`, fix round 2 for goal C6 of `game/specs/0.3.6-after-final-polish.md`, branch `main`. These checks failed after the last step. Fix what is in your folder only; if the failure is in another folder or in the spec, say so instead. Do not commit. Do not run the test suite, mutations or shots: the goal agent runs every check after you. You have 15 turns.
+
+Your folder: tests/. You alone work this round: Patricia put the fault in tests/. Check each failing test against the spec text: if it expects what the spec does not say (a wrong expectation, or state left over from an earlier run in the same scene), fix the test and quote the spec line beside it; if the game breaks the spec, change nothing and say which file and line: the next round goes to the code owners. Where the spec does not say what the game should do, change nothing for it and write one line ending `(designer)`: the question, with options A: and B:. If neither the failure message nor the code shows why a test fails, do not guess a fix: extend that test's FAIL message with one `diag:` part printing the state that would explain it (the state machine's value, counts on each side, elapsed vs. cap time), change nothing else for it, and say so; the next check prints it. Do not run the tests: the goal agent runs them after you. Test rules (L39): a flow step that several tests take (reach the second stop, open the shop, fill the bucket, wait for CRANKING) goes through one shared helper (unit: `tests/test_helpers_*.gd`; the windowed suites, which extend SceneTree: a static func in `tests/flow.gd`, preloaded, created on first need); reuse it, add it if it is missing, and never copy the steps inline, so a change to that step is fixed in one place. No literal cell index, node count or screen size: read it from the config, the scene, or ProjectSettings (`display/window/size/viewport_width` and `_height`).
+
+tests:
+FAIL    unit      17 passed, 1 failed  (godot exit 1, 1651 noise lines dropped)  game/reports/_runs/20261208-025331/unit.log
+    FAIL  t_spigot_widens_per_level_and_jar_lands_under_tip_twice  run 1 Spigot Flow 1 step tip: the level group's tip meets the bucket wall where the Spigot does: expected 0.89599990844727 (+-0.01) got 0.97279995679855 | run 1 Spigot Flow 2 st
+    ERROR: Parameter "m" is nulTIME  t_quickbuy_title_reads_the_row_name_en_fr_above_the_preview  1754 ms wall
+
+Patricia (last round):
+The contract failure is fixed in `game/scripts/centrifuge.gd` (`update_spigot_width`). I haven't run the checks. The goal agent runs them next.
+
+The contract checker only follows literal names, so it couldn't resolve `find_child("SpigotLevel%d" % n)`. The five groups `SpigotLevel1`..`SpigotLevel5` already exist in `props/centrifuge.tscn`. I replaced the formatted lookup with five literal `find_child("SpigotLevelN", ...)` calls collected into an array. The show/hide logic is unchanged.
+
+No touch-target or font changes, no placeholders, and no `diag needed`. Nothing needs to go to Bob's folder or to the spec.
+
+Spec text:
+6. **The Spigot shows its level's look on the centrifuge** (spigot r1-b, "Y-branches"). Today `centrifuge.tscn` has one `Spigot` mesh, and `centrifuge.gd` `update_spigot_width` (:298) scales its radius by `1 + spigot_widen_per_level x level`. The picked look sits in `props/spigot_levels.tscn` as groups `Level1`..`Level5`, laid out side by side for the vote (each group offset on x). After this change Bob instances the five groups on the centrifuge at the `Spigot`'s spot, so each one's tip meets the bucket wall where the `Spigot` does today. At Spigot Flow level 0 the current `Spigot` shows and every level group is hidden. At level n (1-5) only that level's group shows and the `Spigot` is hidden. The groups keep scale 1 at every level: `spigot_widen_per_level` and its scaling are retired (designer, 12/8: "new look only"). The jar still fills under the spout: the `SpigotJar` spot and the honey stream (drawn above the jar, `centrifuge.gd:860`) don't move. At levels 4 and 5 there is still one stream; the play-test judges whether the extra nozzles need streams too.
+
+Reply in at most 150 words.

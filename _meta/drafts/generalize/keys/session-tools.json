@@ -1,0 +1,41 @@
+{
+  "sessions": {
+    "transcript_source": "claude_transcripts",
+    "quiz_answer_markers": ["questions have been answered", "User has answered"]
+  },
+  "end_of_day": {
+    "hooks_path": "",
+    "memory_setting": {},
+    "never_staged": ["(^|/)(session\\.jsonl|manifest\\.json)$", "/subagents/", "^_meta/sessions/runs/"],
+    "prep": [{"label": "export", "cmd": ["_tools/export_session.py", "--all"]},
+             {"label": "sync_docs", "cmd": ["_tools/sync_docs.py"]}],
+    "checks": [{"label": "decision page", "cmd": ["_tools/decision_page.py"]},
+               {"label": "consistency", "cmd": ["_tools/consistency.py"]},
+               {"label": "index", "cmd": ["_tools/index.py"]},
+               {"label": "links", "cmd": ["_tools/links.py"]}]
+  },
+  "decision_page": {"template": "_templates/decision-page.html", "out": "_meta/sessions/decision-comb.html", "id_prefix": "D"},
+  "doc_audit": {"auditor": "doc-auditor", "history_excludes": ["_meta/sessions", "_meta/agent-runs.md"],
+                "run_dir": "_meta/sessions/runs", "log_table": "Doc audits"},
+  "sync_docs": {"docs": [], "generators": {}},
+  "consistency": {
+    "checks": {"generated": true, "roster": true, "map": true},
+    "roster_file": "_meta/team.md",
+    "route_doc": "AGENTS.md",
+    "map_docs": [["AGENTS.md", "## Where things live"]],
+    "map_exempt": ["README.md", "CLAUDE.md", "AGENTS.md", "GEMINI.md", "LICENSE", "CONTEXT.md"],
+    "role_exempt": ["context", "readme", "_index"]
+  },
+  "index": {"folders": [], "skip_names": []},
+  "links": {"skip": ["node_modules", "_archive", "_templates", "raw"]},
+  "checkpoint": {"paths": ["."], "version_file": "", "version_regex": "(\\d+\\.\\d+)", "test_log_glob": "",
+                 "pass_regex": "^PASS\\s+(\\S+)", "fail_regex": "^FAIL\\s+(\\S+)", "partial_regex": "",
+                 "count_command": [], "count_regex": "(\\d+) passed\\D+(\\d+) failed", "lock_file": ""},
+  "run_cost": {"prices": {}, "cache_write_multipliers": [1.25, 2.0], "fallback_model": ""},
+  "status": {"goal_boards_glob": "", "waiting_heading": "Waiting for the owner", "test_runs_glob": "",
+             "test_total_regex": "(\\d+) passed, (\\d+) failed", "stop_pattern": "^\\*\\*STOP",
+             "decision_glob": "_meta/sessions/*/decisions.md", "decision_prefix": "D", "usage_file": "",
+             "deep_folders": ["_meta"]},
+  "rename": {"default_map": "_meta/drafts/naming/moves.tsv", "never_rewrite": [], "short_forms": {}, "text_extensions": []},
+  "md_to_pdf": {"browser": ""}
+}
